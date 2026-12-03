@@ -32,7 +32,26 @@
     },
     "base_url_editable": { "type": "boolean" },
     "per_user": { "type": "boolean" },
-    "webhooks": { "type": "object" },
+    "webhooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "header", "secret"],
+          "properties": {
+            "type": { "type": "string", "enum": ["hmac-sha256", "hmac-sha1", "token"] },
+            "header": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,60}$" },
+            "secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+            "encoding": { "type": "string", "enum": ["hex", "base64"] },
+            "prefix": { "type": "string", "maxLength": 20 }
+          }
+        },
+        "event": { "type": "string", "maxLength": 100 },
+        "id": { "type": "string", "maxLength": 100 }
+      }
+    },
     "hosts": {
       "type": "array",
       "minItems": 1,
@@ -104,7 +123,7 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["none", "bearer", "header", "query", "basic", "signature", "oauth2", "postgres", "mysql"]
+          "enum": ["none", "bearer", "header", "query", "basic", "signature", "oauth2", "secret_url", "postgres", "mysql"]
         },
         "secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
         "header": { "$ref": "#/$defs/templateable" },
@@ -127,7 +146,13 @@
             { "$ref": "#/$defs/templateable" }
           ]
         },
-        "pkce": { "type": "boolean" }
+        "pkce": { "type": "boolean" },
+        "revoke_url": { "$ref": "#/$defs/templateable" },
+        "scope_separator": { "type": "string", "enum": [" ", ","] },
+        "client_auth": { "type": "string", "enum": ["body", "basic"] },
+        "authorize_params": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 200 } },
+        "account": { "type": "string", "pattern": "^[a-z_][a-z0-9_.]{0,80}$" },
+        "url": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" }
       }
     },
     "test": {

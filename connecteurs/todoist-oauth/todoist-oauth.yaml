@@ -1,0 +1,46 @@
+id: todoist-oauth
+name: Todoist (OAuth)
+family: applications
+description: Tâches, projets et étiquettes Todoist lus comme des tables, autorisés par OAuth 2 ; en option, chaque utilisateur de l'application branche son propre compte. Webhooks Todoist vérifiés (signature HMAC).
+extends: todoist
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg
+docs: https://developer.todoist.com/guides/#authorization
+base_url: https://api.todoist.com/api/v1
+base_url_editable: false
+hosts: [api.todoist.com]
+fields:
+  - key: client_id
+    label: Client ID
+    kind: text
+    required: true
+    hint: Sur developer.todoist.com/appconsole.html, créez une application ; l'adresse de rappel (OAuth redirect URL) est montrée par poad.
+  - key: client_secret
+    label: Client secret
+    kind: secret
+    required: true
+    hint: Sert aussi à vérifier la signature des webhooks Todoist.
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://app.todoist.com/oauth/authorize
+  token_url: https://api.todoist.com/oauth/access_token
+  scopes: [data:read]
+  scope_separator: ","
+  pkce: true
+webhooks:
+  signature:
+    type: hmac-sha256
+    header: X-Todoist-Hmac-SHA256
+    encoding: base64
+    secret: client_secret
+  event: event_name
+  id: event_data.id
+test:
+  method: GET
+  path: /projects
