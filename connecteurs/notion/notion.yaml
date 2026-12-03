@@ -1,7 +1,7 @@
 id: notion
 name: Notion
 family: applications
-description: Bases de données Notion, lues comme des tables, par le jeton d'une intégration interne.
+description: Bases de données Notion, lues comme des tables (une colonne par propriété), par le jeton d'une intégration interne.
 extends: generique-bearer
 icon: icon.svg
 icon_source:
@@ -48,5 +48,8 @@ tabular:
     body: { page_size: 100 }
     items: results
     root: properties
+    # Chaque propriété devient sa valeur simple (titre, texte, nombre, case, date, sélection, multi-sélection en
+    # tableau, personnes, relation, url, e-mail, téléphone, formule…) : une colonne par propriété
+    values: notion
     id: id
     pagination: { type: cursor, in: body, param: start_cursor, next: next_cursor }

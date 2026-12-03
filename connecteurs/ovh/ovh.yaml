@@ -1,7 +1,7 @@
 id: ovh
 name: OVHcloud
 family: infra
-description: API d'OVHcloud (comptes, domaines, serveurs…). Chaque appel est signé (AK/AS/CK, SHA-1 horodaté) par la sortie de poad ; les clés ne quittent pas le coffre.
+description: API d'OVHcloud (facturation, comptes, domaines, serveurs…). Factures et consommation en cours lues comme des tables. Chaque appel est signé par la sortie de poad ; les clés ne quittent pas le coffre.
 icon: icon.svg
 icon_source:
   origin: simple-icons
@@ -33,7 +33,7 @@ fields:
     label: Clé de consommateur (CK)
     kind: secret
     required: true
-    hint: Les trois clés se créent ensemble sur la page createToken de la région, avec les seuls droits utiles (par exemple GET /me).
+    hint: "Les trois clés se créent ensemble sur la page createToken de la région, avec les seuls droits utiles : GET /me, GET /me/bill, GET /me/bill/*, GET /me/consumption/*."
 auth:
   type: signature
   signature: ovh
@@ -43,4 +43,41 @@ auth:
 test:
   method: GET
   path: /me
-provides: [http]
+rules:
+  rate: 10/s
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: resource
+      label: Données
+      choices:
+        - value: bills
+          label: Factures
+          records:
+            path: /me/bill
+            # GET /me/bill ne rend que des identifiants : chaque facture se lit par GET /me/bill/{id}
+            each: { path: "/me/bill/{item}", max: 2000 }
+            id: billId
+            # Le mot de passe d'une facture (et les liens qui le portent) ouvre son PDF : jamais proposé en colonne
+            omit: [password, pdfUrl, url]
+            params:
+              - name: date.from
+                label: Émises depuis le
+                hint: "Date AAAA-MM-JJ : seules les factures émises à partir de ce jour (conseillé : chaque facture coûte un appel)."
+              - name: date.to
+                label: Émises jusqu'au
+                hint: Date AAAA-MM-JJ.
+        - value: usage
+          label: Consommation en cours
+          records:
+            path: /me/consumption/usage/current
+            id: id
+        - value: forecast
+          label: Prévision de consommation
+          records:
+            path: /me/consumption/usage/forecast
+            id: id
+  records:
+    method: GET
+    path: /me/bill
+    pagination: { type: none }

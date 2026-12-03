@@ -416,18 +416,29 @@ function checkTabular(t, file, err) {
     }
     known.push(o.id);
   });
-  for (const p of placeholders(records.path)) {
-    if (!known.includes(p)) err(file, '/tabular/records/path', `{${p}} ne désigne aucun objet`);
+  // La lecture du type, puis celle de chaque choix fixe qui la change (fusion superficielle, comme poad)
+  const variants = [{ r: records, at: '/tabular/records' }];
+  objects.forEach((o, i) =>
+    (o.choices ?? []).forEach((c, j) => {
+      if (c.records) variants.push({ r: { ...records, ...c.records }, at: `/tabular/objects/${i}/choices/${j}/records` });
+    }),
+  );
+  for (const { r, at } of variants) {
+    for (const p of placeholders(r.path)) {
+      if (!known.includes(p)) err(file, `${at}/path`, `{${p}} ne désigne aucun objet`);
+    }
+    if (r.method === 'POST' && !r.body) err(file, `${at}/body`, 'une lecture en POST doit donner son corps (body)');
+    if (r.method !== 'POST' && r.body) err(file, `${at}/body`, 'body réservé à method: POST');
+    checkPagination(r.pagination, file, `${at}/pagination`, err, r.method);
+    const params = new Set((r.params ?? []).map((p) => p.name));
+    (r.pushdown ?? []).forEach((p, i) => {
+      const base = `${at}/pushdown/${i}`;
+      if (!p.column && !p.formula) err(file, base, 'un filtre transmis donne une colonne (column) ou une formule (formula)');
+      if (!params.has(p.param)) err(file, `${base}/param`, `paramètre « ${p.param} » absent de records.params`);
+    });
+    if (r.values === 'notion' && r.shape === 'rows') err(file, `${at}/values`, 'le décodeur notion lit des objets (shape: objects)');
+    if (r.each && r.shape === 'rows') err(file, `${at}/each`, 'each lit des identifiants, pas des lignes (shape: rows)');
   }
-  if (records.method === 'POST' && !records.body) err(file, '/tabular/records/body', 'une lecture en POST doit donner son corps (body)');
-  if (records.method !== 'POST' && records.body) err(file, '/tabular/records/body', 'body réservé à method: POST');
-  checkPagination(records.pagination, file, '/tabular/records/pagination', err, records.method);
-  const params = new Set((records.params ?? []).map((p) => p.name));
-  (records.pushdown ?? []).forEach((p, i) => {
-    const base = `/tabular/records/pushdown/${i}`;
-    if (!p.column && !p.formula) err(file, base, 'un filtre transmis donne une colonne (column) ou une formule (formula)');
-    if (!params.has(p.param)) err(file, `${base}/param`, `paramètre « ${p.param} » absent de records.params`);
-  });
 }
 
 function checkPagination(p, file, path, err, method = 'GET') {

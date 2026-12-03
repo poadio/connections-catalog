@@ -2,6 +2,7 @@ name: Validation du catalogue
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -21,5 +22,12 @@ jobs:
         run: npm run validate
       - name: Tests du validateur
         run: npm test
+      - name: Provenance des icônes à jour (ICONS.md)
+        run: npm run icons:check
       - name: Construire dist/catalog.json
         run: npm run build
+      - name: Garder le catalogue construit
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: dist/catalog.json

@@ -1,0 +1,32 @@
+# Provenance des icônes
+
+Fichier écrit par `npm run icons` d'après le champ `icon_source` de chaque type ; l'intégration continue vérifie
+qu'il est à jour. Chaque connecteur garde aussi son `ICON.md`.
+
+Les icônes de marques viennent de [simple-icons](https://simple-icons.org/) (CC0-1.0), version épinglée. La licence
+couvre le dessin, pas la marque : noms et logos restent la propriété de leurs titulaires, employés ici pour désigner le
+service, sans affiliation ni approbation. Une marque absente de simple-icons reçoit un monogramme neutre dessiné pour
+ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
+
+| Type | Fichier | Origine | Licence |
+|---|---|---|---|
+| Airtable | `connecteurs/airtable/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/airtable.svg) | CC0-1.0 |
+| Calendly | `connecteurs/calendly/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/calendly.svg) | CC0-1.0 |
+| Google Sheets | `connecteurs/google-sheets/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg) | CC0-1.0 |
+| NocoDB | `connecteurs/nocodb/icon.svg` | poad | CC0-1.0 |
+| Notion | `connecteurs/notion/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg) | CC0-1.0 |
+| Todoist | `connecteurs/todoist/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
+| Anthropic | `connecteurs/anthropic/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/anthropic.svg) | CC0-1.0 |
+| Gemini | `connecteurs/gemini/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlegemini.svg) | CC0-1.0 |
+| Mistral AI | `connecteurs/mistral/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mistralai.svg) | CC0-1.0 |
+| OpenAI | `connecteurs/openai/icon.svg` | poad | CC0-1.0 |
+| OVHcloud | `connecteurs/ovh/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/ovh.svg) | CC0-1.0 |
+| MySQL | `connecteurs/mysql/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mysql.svg) | CC0-1.0 |
+| PostgreSQL | `connecteurs/postgres/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/postgresql.svg) | CC0-1.0 |
+| API OAuth 2.0 | `generiques/generique-oauth2/generique-oauth2.svg` | poad | CC0-1.0 |
+| API par clé dans l'adresse | `generiques/generique-query/generique-query.svg` | poad | CC0-1.0 |
+| API par clé dans un en-tête | `generiques/generique-header/generique-header.svg` | poad | CC0-1.0 |
+| API par identifiant et mot de passe (Basic) | `generiques/generique-basic/generique-basic.svg` | poad | CC0-1.0 |
+| API par jeton porteur (Bearer) | `generiques/generique-bearer/generique-bearer.svg` | poad | CC0-1.0 |
+| Base MySQL | `generiques/generique-mysql/generique-mysql.svg` | poad | CC0-1.0 |
+| Base PostgreSQL | `generiques/generique-postgres/generique-postgres.svg` | poad | CC0-1.0 |

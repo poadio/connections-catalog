@@ -31,6 +31,8 @@
       "pattern": "^(https?://\\S+|\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}\\S*)$"
     },
     "base_url_editable": { "type": "boolean" },
+    "per_user": { "type": "boolean" },
+    "webhooks": { "type": "object" },
     "hosts": {
       "type": "array",
       "minItems": 1,
@@ -173,7 +175,37 @@
       "additionalProperties": false,
       "properties": {
         "value": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 }
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "records": { "$ref": "#/$defs/records_patch" }
+      }
+    },
+    "each": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["GET"] },
+        "path": { "type": "string", "pattern": "^/\\S*\\{item\\}\\S*$", "maxLength": 300 },
+        "max": { "type": "integer" }
+      }
+    },
+    "records_patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST"] },
+        "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
+        "body": { "type": "object" },
+        "items": { "type": "string", "maxLength": 120 },
+        "root": { "type": "string", "maxLength": 120 },
+        "id": { "type": "string", "maxLength": 120 },
+        "shape": { "type": "string", "enum": ["objects", "rows"] },
+        "pagination": { "$ref": "#/$defs/pagination" },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
+        "pushdown": { "type": "array", "items": { "$ref": "#/$defs/pushdown" } },
+        "values": { "type": "string", "enum": ["notion"] },
+        "each": { "$ref": "#/$defs/each" },
+        "omit": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 120 } }
       }
     },
     "object": {
@@ -242,7 +274,10 @@
             "shape": { "type": "string", "enum": ["objects", "rows"] },
             "pagination": { "$ref": "#/$defs/pagination" },
             "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
-            "pushdown": { "type": "array", "items": { "$ref": "#/$defs/pushdown" } }
+            "pushdown": { "type": "array", "items": { "$ref": "#/$defs/pushdown" } },
+            "values": { "type": "string", "enum": ["notion"] },
+            "each": { "$ref": "#/$defs/each" },
+            "omit": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 120 } }
           }
         }
       }

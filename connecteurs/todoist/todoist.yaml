@@ -1,7 +1,7 @@
 id: todoist
 name: Todoist
 family: applications
-description: Tâches, projets, étiquettes et sections Todoist, lus comme des tables, par le jeton d'API du compte.
+description: Tâches (échéances comprises), projets, étiquettes et sections Todoist, lus comme des tables par le jeton d'API ; à synchroniser pour un agenda.
 extends: generique-bearer
 icon: icon.svg
 icon_source:
@@ -29,6 +29,19 @@ tabular:
       label: Ressource
       choices:
         - { value: tasks, label: Tâches }
+        - value: agenda
+          label: Tâches d'un filtre (agenda)
+          records:
+            path: /tasks/filter
+            params:
+              - name: query
+                label: Filtre Todoist
+                required: true
+                hint: "Par exemple « 7 days », « overdue | today » ou « due before: +30 days » : les tâches à venir, pour un agenda."
+              - name: lang
+                label: Langue du filtre
+                hint: "fr pour écrire le filtre en français (« aujourd'hui »)."
+        - { value: completed, label: Tâches terminées, records: { path: /tasks/completed/by_completion_date, items: items, params: [{ name: since, label: Depuis, required: true, hint: "Horodatage ISO, par exemple 2026-11-01T00:00:00Z." }, { name: until, label: Jusqu'à, required: true, hint: "Horodatage ISO, au plus trois mois après « Depuis »." }] } }
         - { value: projects, label: Projets }
         - { value: labels, label: Étiquettes }
         - { value: sections, label: Sections }
