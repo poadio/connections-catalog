@@ -1,0 +1,48 @@
+id: google-sheets
+name: Google Sheets
+family: applications
+description: Feuilles de calcul Google Sheets, lues comme des tables, par un compte de service Google.
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg
+docs: https://developers.google.com/sheets/api/reference/rest
+base_url: https://sheets.googleapis.com/v4
+hosts: [sheets.googleapis.com, oauth2.googleapis.com]
+fields:
+  - key: service_account
+    label: Clé du compte de service (JSON)
+    kind: secret_textarea
+    required: true
+    placeholder: '{ "type": "service_account", … }'
+    hint: Dans Google Cloud, créez un compte de service, activez l'API Google Sheets, téléchargez sa clé JSON et collez-la ici. Partagez ensuite chaque feuille avec l'adresse du compte de service, en lecture.
+auth:
+  type: signature
+  signature: google-service-account
+  service_account: service_account
+  scopes: [https://www.googleapis.com/auth/spreadsheets.readonly]
+test:
+  method: GET
+  path: /spreadsheets/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms?fields=spreadsheetId
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: spreadsheet
+      label: Feuille de calcul
+      input: true
+      hint: L'identifiant de la feuille, pris dans son adresse (docs.google.com/spreadsheets/d/<identifiant>/edit).
+    - id: sheet
+      label: Onglet
+      list:
+        path: "/spreadsheets/{spreadsheet}?fields=sheets.properties"
+        items: sheets
+        value: properties.title
+        label: properties.title
+  records:
+    method: GET
+    path: "/spreadsheets/{spreadsheet}/values/{sheet}"
+    items: values
+    shape: rows
+    pagination: { type: none }

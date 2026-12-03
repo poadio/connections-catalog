@@ -1,0 +1,24 @@
+id: generique-bearer
+name: API par jeton porteur (Bearer)
+family: generique
+description: "Toute API HTTP qui attend « Authorization: Bearer <jeton> ». Vous saisissez l'adresse de l'API ; le jeton n'est envoyé qu'à son hôte."
+icon: generique-bearer.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+base_url: https://api.exemple.fr
+base_url_editable: true
+hosts: [base_url]
+fields:
+  - key: token
+    label: Jeton d'accès
+    kind: secret
+    required: true
+    hint: Le jeton fourni par le service, sans le mot « Bearer ».
+auth:
+  type: bearer
+  secret: token
+test:
+  method: GET
+  path: /
+provides: [http]

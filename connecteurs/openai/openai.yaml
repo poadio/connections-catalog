@@ -1,0 +1,26 @@
+id: openai
+name: OpenAI
+family: ia
+description: Modèles d'OpenAI, par une clé d'API.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://platform.openai.com/docs/api-reference
+base_url: https://api.openai.com/v1
+base_url_editable: false
+hosts: [api.openai.com]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+    placeholder: "sk-…"
+    hint: Créée sur platform.openai.com, rubrique « API keys ».
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides: [http, ai]

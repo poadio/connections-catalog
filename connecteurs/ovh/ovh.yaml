@@ -1,0 +1,46 @@
+id: ovh
+name: OVHcloud
+family: infra
+description: API d'OVHcloud (comptes, domaines, serveurs…). Chaque appel est signé (AK/AS/CK, SHA-1 horodaté) par la sortie de poad ; les clés ne quittent pas le coffre.
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/ovh.svg
+docs: https://help.ovhcloud.com/csm/fr-api-getting-started-ovhcloud-api
+base_url: "{{endpoint}}"
+hosts: [eu.api.ovh.com, ca.api.ovh.com, api.us.ovhcloud.com]
+fields:
+  - key: endpoint
+    label: Région de l'API
+    kind: select
+    required: true
+    default: https://eu.api.ovh.com/1.0
+    options:
+      - { value: https://eu.api.ovh.com/1.0, label: Europe }
+      - { value: https://ca.api.ovh.com/1.0, label: Canada }
+      - { value: https://api.us.ovhcloud.com/1.0, label: États-Unis }
+  - key: application_key
+    label: Clé d'application (AK)
+    kind: text
+    required: true
+  - key: application_secret
+    label: Secret d'application (AS)
+    kind: secret
+    required: true
+  - key: consumer_key
+    label: Clé de consommateur (CK)
+    kind: secret
+    required: true
+    hint: Les trois clés se créent ensemble sur la page createToken de la région, avec les seuls droits utiles (par exemple GET /me).
+auth:
+  type: signature
+  signature: ovh
+  application_key: application_key
+  application_secret: application_secret
+  consumer_key: consumer_key
+test:
+  method: GET
+  path: /me
+provides: [http]

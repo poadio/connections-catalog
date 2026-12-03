@@ -1,0 +1,27 @@
+id: mistral
+name: Mistral AI
+family: ia
+description: Modèles de Mistral AI, par une clé d'API.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mistralai.svg
+docs: https://docs.mistral.ai/api/
+base_url: https://api.mistral.ai/v1
+base_url_editable: false
+hosts: [api.mistral.ai]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+    hint: Créée sur console.mistral.ai, rubrique « Clés API ».
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides: [http, ai]

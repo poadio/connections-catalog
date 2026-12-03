@@ -1,0 +1,52 @@
+id: todoist
+name: Todoist
+family: applications
+description: Tâches, projets, étiquettes et sections Todoist, lus comme des tables, par le jeton d'API du compte.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg
+docs: https://developer.todoist.com/api/v1/
+base_url: https://api.todoist.com/api/v1
+base_url_editable: false
+hosts: [api.todoist.com]
+fields:
+  - key: token
+    label: Jeton d'API
+    kind: secret
+    required: true
+    hint: Dans Todoist, Paramètres › Intégrations › Développeur.
+test:
+  method: GET
+  path: /projects
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: resource
+      label: Ressource
+      choices:
+        - { value: tasks, label: Tâches }
+        - { value: projects, label: Projets }
+        - { value: labels, label: Étiquettes }
+        - { value: sections, label: Sections }
+  records:
+    method: GET
+    path: "/{resource}"
+    items: results
+    id: id
+    pagination:
+      type: cursor
+      param: cursor
+      next: next_cursor
+      size_param: limit
+      size: 100
+    params:
+      - name: project_id
+        label: Projet
+        hint: Identifiant d'un projet, pour ne lire que ses tâches ou ses sections.
+      - name: label
+        label: Étiquette
+        hint: Nom d'une étiquette, pour ne lire que les tâches qui la portent.

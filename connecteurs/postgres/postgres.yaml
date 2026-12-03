@@ -1,0 +1,13 @@
+id: postgres
+name: PostgreSQL
+family: bases
+description: Une base PostgreSQL externe, dont les tables se lisent depuis poad. La connexion passe par le tunnel gardé de la sortie.
+extends: generique-postgres
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/postgresql.svg
+docs: https://www.postgresql.org/docs/current/libpq-connect.html
+provides: [postgres, tabular]

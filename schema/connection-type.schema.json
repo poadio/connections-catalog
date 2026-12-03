@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/poadio/connections-catalog/schema/connection-type.schema.json",
+  "title": "Type de connexion poad",
+  "description": "Un fichier YAML par type de connexion, dans le catalogue public comme dans un projet (poad/connections/types/<id>.yaml).",
+  "type": "object",
+  "required": ["id", "name", "family", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "family": { "type": "string", "enum": ["applications", "ia", "bases", "infra", "generique"] },
+    "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "extends": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+    "icon": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*\\.svg$" },
+    "icon_source": {
+      "type": "object",
+      "required": ["origin", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "license": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "url": { "type": "string", "pattern": "^https://\\S+$" }
+      }
+    },
+    "docs": { "type": "string", "pattern": "^https://\\S+$" },
+    "base_url": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^(https?://\\S+|\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}\\S*)$"
+    },
+    "base_url_editable": { "type": "boolean" },
+    "hosts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(base_url|(\\*\\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/field" }
+    },
+    "auth": { "$ref": "#/$defs/auth" },
+    "headers": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "maxLength": 300 }
+    },
+    "test": { "$ref": "#/$defs/test" },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rate": { "type": "string", "pattern": "^[0-9]+/(s|min|h)$" },
+        "timeout": { "type": "string", "pattern": "^[0-9]+(ms|s|min)$" }
+      }
+    },
+    "provides": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["http", "tabular", "postgres", "mysql", "ai"] }
+    },
+    "tabular": { "$ref": "#/$defs/tabular" }
+  },
+  "$defs": {
+    "templateable": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "field": {
+      "type": "object",
+      "required": ["key", "label", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "secret", "number", "boolean", "select", "textarea", "secret_textarea"]
+        },
+        "required": { "type": "boolean" },
+        "placeholder": { "type": "string", "maxLength": 200 },
+        "hint": { "type": "string", "maxLength": 400 },
+        "default": {},
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "string", "minLength": 1, "maxLength": 300 },
+              "label": { "type": "string", "minLength": 1, "maxLength": 80 }
+            }
+          }
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["none", "bearer", "header", "query", "basic", "signature", "oauth2", "postgres", "mysql"]
+        },
+        "secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "header": { "$ref": "#/$defs/templateable" },
+        "prefix": { "type": "string", "maxLength": 40 },
+        "param": { "$ref": "#/$defs/templateable" },
+        "username": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "password": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "signature": { "type": "string", "enum": ["ovh", "google-service-account"] },
+        "application_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "application_secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "consumer_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "service_account": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "client_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "client_secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "authorize_url": { "$ref": "#/$defs/templateable" },
+        "token_url": { "$ref": "#/$defs/templateable" },
+        "scopes": {
+          "oneOf": [
+            { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
+            { "$ref": "#/$defs/templateable" }
+          ]
+        },
+        "pkce": { "type": "boolean" }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST", "HEAD"] },
+        "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
+        "body": { "type": "object" },
+        "kind": { "type": "string", "enum": ["http", "postgres", "mysql"] }
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["none", "cursor", "offset", "page", "link"] },
+        "in": { "type": "string", "enum": ["query", "body"] },
+        "param": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "next": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "size_param": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "size": { "type": "integer" },
+        "stop": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "start": { "type": "integer" }
+      }
+    },
+    "list": {
+      "type": "object",
+      "required": ["path", "value", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST"] },
+        "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
+        "body": { "type": "object" },
+        "items": { "type": "string", "maxLength": 120 },
+        "value": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "pagination": { "$ref": "#/$defs/pagination" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["value", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": ["id", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hint": { "type": "string", "maxLength": 400 },
+        "input": { "type": "boolean" },
+        "list": { "$ref": "#/$defs/list" },
+        "choices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } }
+      }
+    },
+    "param": {
+      "type": "object",
+      "required": ["name", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.\\[\\]-]{0,80}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hint": { "type": "string", "maxLength": 400 },
+        "required": { "type": "boolean" },
+        "default": {},
+        "default_from": {
+          "type": "object",
+          "required": ["path", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string", "pattern": "^/\\S*$" },
+            "value": { "type": "string", "minLength": 1, "maxLength": 120 }
+          }
+        }
+      }
+    },
+    "pushdown": {
+      "type": "object",
+      "required": ["op", "param"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "type": "string", "enum": ["=", "!=", "<", "<=", ">", ">="] },
+        "column": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "param": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "formula": { "type": "string", "enum": ["airtable"] },
+        "format": { "type": "string", "enum": ["rfc3339", "date", "string", "number"] }
+      }
+    },
+    "tabular": {
+      "type": "object",
+      "required": ["objects", "records"],
+      "additionalProperties": false,
+      "properties": {
+        "objects": { "type": "array", "items": { "$ref": "#/$defs/object" } },
+        "records": {
+          "type": "object",
+          "required": ["path", "pagination"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "type": "string", "enum": ["GET", "POST"] },
+            "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
+            "body": { "type": "object" },
+            "items": { "type": "string", "maxLength": 120 },
+            "root": { "type": "string", "maxLength": 120 },
+            "id": { "type": "string", "maxLength": 120 },
+            "shape": { "type": "string", "enum": ["objects", "rows"] },
+            "pagination": { "$ref": "#/$defs/pagination" },
+            "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
+            "pushdown": { "type": "array", "items": { "$ref": "#/$defs/pushdown" } }
+          }
+        }
+      }
+    }
+  }
+}

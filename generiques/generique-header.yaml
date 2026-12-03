@@ -1,0 +1,31 @@
+id: generique-header
+name: API par clé dans un en-tête
+family: generique
+description: Toute API HTTP qui attend sa clé dans un en-tête (X-Api-Key ou autre). Vous saisissez l'adresse de l'API ; la clé n'est envoyée qu'à son hôte.
+icon: generique-header.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+base_url: https://api.exemple.fr
+base_url_editable: true
+hosts: [base_url]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+    hint: La clé fournie par le service. Elle reste dans le coffre de poad et ne part que vers l'hôte de l'adresse saisie.
+  - key: header
+    label: Nom de l'en-tête
+    kind: text
+    required: true
+    default: X-Api-Key
+    hint: L'en-tête qui porte la clé, tel que l'attend l'API (X-Api-Key, Api-Key, xc-token…).
+auth:
+  type: header
+  secret: api_key
+  header: "{{header}}"
+test:
+  method: GET
+  path: /
+provides: [http]

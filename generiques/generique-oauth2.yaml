@@ -1,0 +1,46 @@
+id: generique-oauth2
+name: API OAuth 2.0
+family: generique
+description: Toute API HTTP protégée par OAuth 2.0, avec un consentement par utilisateur. Réservé à poad 0.70 ; ce type décrit déjà les champs attendus.
+icon: generique-oauth2.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+base_url: https://api.exemple.fr
+base_url_editable: true
+hosts: [base_url]
+fields:
+  - key: client_id
+    label: Identifiant client
+    kind: text
+    required: true
+  - key: client_secret
+    label: Secret client
+    kind: secret
+    required: true
+  - key: authorize_url
+    label: Adresse d'autorisation
+    kind: text
+    required: true
+    placeholder: https://exemple.fr/oauth/authorize
+  - key: token_url
+    label: Adresse d'obtention du jeton
+    kind: text
+    required: true
+    placeholder: https://exemple.fr/oauth/token
+  - key: scopes
+    label: Portées (scopes)
+    kind: text
+    hint: Séparées par des espaces, telles que les nomme le service.
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: "{{authorize_url}}"
+  token_url: "{{token_url}}"
+  scopes: "{{scopes}}"
+  pkce: true
+test:
+  method: GET
+  path: /
+provides: [http]

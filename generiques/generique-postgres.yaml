@@ -1,0 +1,45 @@
+id: generique-postgres
+name: Base PostgreSQL
+family: generique
+description: Une base PostgreSQL joignable depuis poad. La connexion passe par le tunnel gardé de la sortie ; le mot de passe reste dans le coffre.
+icon: generique-postgres.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+fields:
+  - key: host
+    label: Hôte
+    kind: text
+    required: true
+    placeholder: db.exemple.fr
+  - key: port
+    label: Port
+    kind: number
+    required: true
+    default: 5432
+  - key: database
+    label: Base
+    kind: text
+    required: true
+  - key: user
+    label: Utilisateur
+    kind: text
+    required: true
+    hint: De préférence un rôle en lecture seule, dédié à poad.
+  - key: password
+    label: Mot de passe
+    kind: secret
+    required: true
+  - key: sslmode
+    label: Chiffrement (TLS)
+    kind: select
+    default: require
+    options:
+      - { value: disable, label: Désactivé }
+      - { value: require, label: Exigé }
+      - { value: verify-full, label: "Exigé, certificat et nom d'hôte vérifiés" }
+auth:
+  type: postgres
+test:
+  kind: postgres
+provides: [postgres]
