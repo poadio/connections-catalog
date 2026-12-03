@@ -1,0 +1,39 @@
+id: google-sheets-oauth
+name: Google Sheets (OAuth)
+family: applications
+description: Feuilles de calcul Google Sheets lues comme des tables, avec le compte Google autorisé par OAuth 2 (lecture seule) ; en option, chaque utilisateur de l'application branche son propre compte.
+extends: google-sheets
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg
+docs: https://developers.google.com/identity/protocols/oauth2/web-server
+base_url: https://sheets.googleapis.com/v4
+hosts: [sheets.googleapis.com]
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: Google Cloud › API et services › Identifiants › ID client OAuth (application Web) ; déclarez l'adresse de rappel montrée par poad.
+  - key: client_secret
+    label: Code secret du client
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  revoke_url: https://oauth2.googleapis.com/revoke
+  scopes: [https://www.googleapis.com/auth/spreadsheets.readonly]
+  authorize_params:
+    access_type: offline
+    prompt: consent
+  pkce: true
+test:
+  method: GET
+  path: /spreadsheets/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms?fields=spreadsheetId

@@ -1,0 +1,52 @@
+id: notion-oauth
+name: Notion (OAuth)
+family: applications
+description: Bases de données Notion lues comme des tables, autorisées par OAuth 2 (intégration publique) ; en option, chaque utilisateur de l'application branche son propre espace Notion.
+extends: notion
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg
+docs: https://developers.notion.com/docs/authorization
+base_url: https://api.notion.com/v1
+base_url_editable: false
+hosts: [api.notion.com]
+fields:
+  - key: client_id
+    label: Identifiant OAuth (client ID)
+    kind: text
+    required: true
+    hint: Sur notion.so/my-integrations, créez une intégration publique ; l'adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret OAuth (client secret)
+    kind: secret
+    required: true
+  - key: webhook_token
+    label: Jeton de vérification des webhooks
+    kind: secret
+    hint: Facultatif. Rendu par Notion à l'abonnement d'un webhook ; sert à vérifier la signature des événements.
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://api.notion.com/v1/oauth/authorize
+  token_url: https://api.notion.com/v1/oauth/token
+  client_auth: basic
+  authorize_params:
+    owner: user
+  account: workspace_name
+  pkce: true
+webhooks:
+  signature:
+    type: hmac-sha256
+    header: X-Notion-Signature
+    prefix: "sha256="
+    encoding: hex
+    secret: webhook_token
+  event: type
+  id: id
+test:
+  method: GET
+  path: /users/me

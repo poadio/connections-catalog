@@ -253,7 +253,13 @@ function checkResolved(t, file, err) {
     if (!/^[A-Za-z0-9-]+$/.test(name)) err(file, `/headers/${name}`, `nom d’en-tête invalide : « ${name} »`);
     checkTemplates(`/headers/${name}`, value);
   }
-  for (const key of ['header', 'param', 'authorize_url', 'token_url', 'scopes']) {
+  if (t.per_user === true && t.auth.type !== 'oauth2') err(file, '/per_user', 'per_user : seulement avec auth.type oauth2');
+  if (t.webhooks?.signature) {
+    const k = t.webhooks.signature.secret;
+    if (!fields.has(k)) err(file, '/webhooks/signature/secret', `champ « ${k} » introuvable dans fields`);
+    else if (!isSecret(k)) err(file, '/webhooks/signature/secret', `le champ « ${k} » doit être secret`);
+  }
+  for (const key of ['header', 'param', 'authorize_url', 'token_url', 'revoke_url', 'scopes']) {
     if (typeof t.auth[key] === 'string') checkTemplates(`/auth/${key}`, t.auth[key]);
   }
   if (t.test?.path) checkTemplates('/test/path', t.test.path);
@@ -303,6 +309,10 @@ function checkResolved(t, file, err) {
       for (const key of ['authorize_url', 'token_url']) {
         if (!t.auth[key]) err(file, `/auth/${key}`, `« auth.${key} » obligatoire pour oauth2`);
       }
+      break;
+    case 'secret_url':
+      // L'adresse entière est le secret (flux iCal…) : son hôte doit être déclaré dans hosts
+      needField('url', { secret: true });
       break;
     case 'postgres':
     case 'mysql':

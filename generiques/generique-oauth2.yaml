@@ -1,7 +1,7 @@
 id: generique-oauth2
 name: API OAuth 2.0
 family: generique
-description: Toute API HTTP protégée par OAuth 2.0, avec un consentement par utilisateur. Réservé à poad 0.70 ; ce type décrit déjà les champs attendus.
+description: Toute API HTTP protégée par OAuth 2.0 (code d’autorisation et PKCE) ; jetons au coffre, rafraîchis par poad ; en option, un compte par utilisateur de l’application.
 icon: generique-oauth2.svg
 icon_source:
   origin: poad

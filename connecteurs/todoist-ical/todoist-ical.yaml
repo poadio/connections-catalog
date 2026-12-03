@@ -1,0 +1,28 @@
+id: todoist-ical
+name: Todoist (flux iCal)
+family: applications
+description: Le flux d'agenda (iCal) de Todoist, dont l'adresse privée est gardée au coffre ; lu par une fonction ou un flow, jamais journalisé.
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg
+docs: https://www.todoist.com/help/articles/use-a-calendar-feed-to-view-todoist-tasks-in-your-calendar
+base_url: https://ics.todoist.com
+base_url_editable: false
+hosts: [ics.todoist.com, todoist.com]
+fields:
+  - key: url
+    label: Adresse du flux iCal
+    kind: secret
+    required: true
+    placeholder: "https://ics.todoist.com/…"
+    hint: "Dans Todoist, Paramètres › Calendrier › « Flux d'agenda », copiez l'adresse. Elle donne accès à vos tâches ; poad la garde au coffre et ne l'écrit dans aucun journal."
+auth:
+  type: secret_url
+  url: url
+test:
+  method: GET
+  path: /
+provides: [http]
