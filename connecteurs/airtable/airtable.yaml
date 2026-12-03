@@ -1,0 +1,67 @@
+id: airtable
+name: Airtable
+family: applications
+description: Bases et tables Airtable, lues comme des tables, par un jeton d'accès personnel.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/airtable.svg
+docs: https://airtable.com/developers/web/api/introduction
+base_url: https://api.airtable.com/v0
+base_url_editable: false
+hosts: [api.airtable.com]
+fields:
+  - key: token
+    label: Jeton d'accès personnel
+    kind: secret
+    required: true
+    placeholder: "pat…"
+    hint: Créé sur airtable.com/create/tokens, avec les portées data.records:read et schema.bases:read, limité aux bases utiles.
+test:
+  method: GET
+  path: /meta/whoami
+rules:
+  rate: 5/s
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: base
+      label: Base
+      list:
+        method: GET
+        path: /meta/bases
+        items: bases
+        value: id
+        label: name
+        pagination: { type: cursor, param: offset, next: offset }
+    - id: table
+      label: Table
+      list:
+        path: "/meta/bases/{base}/tables"
+        items: tables
+        value: id
+        label: name
+  records:
+    method: GET
+    path: "/{base}/{table}"
+    items: records
+    root: fields
+    id: id
+    pagination:
+      type: cursor
+      param: offset
+      next: offset
+      size_param: pageSize
+      size: 100
+    params:
+      - name: filterByFormula
+        label: Formule de filtre
+        hint: "Formule Airtable, par exemple AND({Statut}='Publié', {Année}>2020)."
+      - name: view
+        label: Vue
+        hint: "Nom ou identifiant d'une vue : ses filtres et son tri s'appliquent."
+    pushdown:
+      - { op: "=", formula: airtable, param: filterByFormula }

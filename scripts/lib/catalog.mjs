@@ -1,0 +1,446 @@
+// Chargement et contrôle du catalogue des types de connexion.
+// Disposition : generiques/<id>.yaml (+ <id>.svg) et connecteurs/<id>/<id>.yaml (+ icon.svg, ICON.md).
+
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse as parseYaml } from 'yaml';
+import { validateSchema } from './schema.mjs';
+
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+export const SCHEMA_PATH = join(HERE, '..', '..', 'schema', 'connection-type.schema.json');
+
+export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
+const ICON_MAX_BYTES = 20 * 1024;
+const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
+const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql']);
+const TEMPLATE = /\{\{\s*([^}]*?)\s*\}\}/g;
+const FIELD_KEY = /^[a-z][a-z0-9_]{0,40}$/;
+
+/** Charge les fichiers du catalogue situé à `root`. Renvoie { entries, errors }. */
+export function loadCatalog(root) {
+  const entries = [];
+  const errors = [];
+  const err = (file, path, message) => errors.push({ file, path, message });
+
+  const genDir = join(root, 'generiques');
+  if (existsSync(genDir)) {
+    for (const name of readdirSync(genDir).sort()) {
+      if (name.endsWith('.svg')) {
+        const id = name.slice(0, -4);
+        if (!existsSync(join(genDir, `${id}.yaml`))) err(`generiques/${name}`, '/', 'icône sans type (aucun YAML du même nom)');
+        continue;
+      }
+      if (!name.endsWith('.yaml')) {
+        if (name.endsWith('.yml')) err(`generiques/${name}`, '/', 'extension « .yml » : utiliser « .yaml »');
+        continue;
+      }
+      entries.push({ dir: genDir, folderId: name.slice(0, -5), kind: 'generique', file: `generiques/${name}`, path: `generiques/${name.slice(0, -5)}` });
+    }
+  }
+
+  const conDir = join(root, 'connecteurs');
+  if (existsSync(conDir)) {
+    for (const name of readdirSync(conDir).sort()) {
+      const dir = join(conDir, name);
+      if (!statSync(dir).isDirectory()) {
+        err(`connecteurs/${name}`, '/', 'fichier inattendu : chaque connecteur vit dans son propre dossier');
+        continue;
+      }
+      const file = `connecteurs/${name}/${name}.yaml`;
+      if (!existsSync(join(root, file))) {
+        err(`connecteurs/${name}`, '/', `fichier « ${name}.yaml » absent du dossier`);
+        continue;
+      }
+      entries.push({ dir, folderId: name, kind: 'connecteur', file, path: `connecteurs/${name}` });
+    }
+  }
+
+  for (const entry of entries) {
+    try {
+      const text = readFileSync(join(root, entry.file), 'utf8');
+      entry.type = parseYaml(text, { uniqueKeys: true });
+    } catch (e) {
+      err(entry.file, '/', `YAML illisible : ${e.message.split('\n')[0]}`);
+    }
+  }
+
+  return { entries: entries.filter((e) => e.type !== undefined), errors };
+}
+
+/** Fusion d'un type avec son parent : superficielle ; auth, headers, rules, test fusionnés clé par clé. */
+function merge(parent, child) {
+  const out = { ...parent, ...child };
+  for (const key of ['auth', 'headers', 'rules', 'test']) {
+    if (parent[key] && child[key]) out[key] = { ...parent[key], ...child[key] };
+  }
+  delete out.extends;
+  return out;
+}
+
+/** Résout `extends` (avec détection de cycle). Renvoie le type résolu ou null. */
+export function resolveType(id, byId, seen = []) {
+  const entry = byId.get(id);
+  if (!entry) return null;
+  const type = entry.type;
+  if (!type.extends) return { ...type };
+  if (seen.includes(id)) return null;
+  const parent = resolveType(type.extends, byId, [...seen, id]);
+  if (!parent) return null;
+  return merge(parent, type);
+}
+
+function templateRefs(text) {
+  if (typeof text !== 'string') return [];
+  return [...text.matchAll(TEMPLATE)].map((m) => m[1]);
+}
+
+function hostCovered(host, hosts, editable) {
+  return hosts.some((h) => {
+    if (h === 'base_url') return editable;
+    if (h.startsWith('*.')) return host.endsWith(h.slice(1)) && host.length > h.length - 1;
+    return host === h;
+  });
+}
+
+/** Contrôle d'un SVG : renvoie la liste des problèmes. */
+export function svgProblems(svg) {
+  const problems = [];
+  if (!/^\s*(<\?xml[^>]*\?>\s*)?<svg[\s>]/.test(svg)) problems.push('le fichier ne commence pas par <svg');
+  if (!/<\/svg>\s*$/.test(svg)) problems.push('le fichier ne se termine pas par </svg>');
+  if (/<script/i.test(svg)) problems.push('balise <script interdite');
+  if (/<foreignObject/i.test(svg)) problems.push('balise <foreignObject interdite');
+  if (/<!ENTITY/i.test(svg)) problems.push('déclaration <!ENTITY interdite');
+  if (/<!DOCTYPE/i.test(svg)) problems.push('déclaration <!DOCTYPE interdite');
+  if (/\son[a-z]+\s*=/i.test(svg)) problems.push('attribut d’événement (on…=) interdit');
+  if (/url\(\s*['"]?\s*(https?:|\/\/|data:)/i.test(svg)) problems.push('url() vers une ressource externe interdite');
+  if (/javascript:/i.test(svg)) problems.push('« javascript: » interdit');
+  for (const m of svg.matchAll(/(?:xlink:)?href\s*=\s*(["'])(.*?)\1/gi)) {
+    if (!m[2].startsWith('#')) problems.push(`lien externe interdit (${m[0]})`);
+  }
+  return problems;
+}
+
+/**
+ * Valide le catalogue situé à `root`. Renvoie { errors, entries } ; chaque erreur : { file, path, message }.
+ */
+export function validateCatalog(root) {
+  const schema = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8'));
+  const { entries, errors } = loadCatalog(root);
+  const err = (file, path, message) => errors.push({ file, path, message });
+
+  // 1. Schéma, identifiant, doublons.
+  const byId = new Map();
+  for (const entry of entries) {
+    const { type, file } = entry;
+    const schemaErrors = validateSchema(schema, type);
+    for (const e of schemaErrors) err(file, e.path, e.message);
+    entry.schemaOk = schemaErrors.length === 0;
+    if (typeof type?.id !== 'string') continue;
+    if (type.id !== entry.folderId) {
+      err(file, '/id', `l’id « ${type.id} » doit être égal au nom ${entry.kind === 'generique' ? 'du fichier' : 'du dossier'} (« ${entry.folderId} »)`);
+    }
+    if (byId.has(type.id)) err(file, '/id', `id « ${type.id} » déjà utilisé par ${byId.get(type.id).file}`);
+    else byId.set(type.id, entry);
+  }
+
+  // 2. Règles, sur les types dont le schéma est correct.
+  for (const entry of entries) {
+    if (!entry.schemaOk) continue;
+    const { type, file, dir, kind } = entry;
+
+    // Famille et emplacement.
+    if (kind === 'generique' && type.family !== 'generique') {
+      err(file, '/family', 'un type rangé dans generiques/ doit avoir la famille « generique »');
+    }
+    if (kind === 'connecteur' && type.family === 'generique') {
+      err(file, '/family', 'la famille « generique » est réservée aux types de generiques/');
+    }
+
+    // Icône.
+    const expectedIcon = kind === 'generique' ? `${type.id}.svg` : 'icon.svg';
+    if (!type.icon) {
+      err(file, '/icon', `icône obligatoire (« icon: ${expectedIcon} »)`);
+    } else {
+      if (type.icon !== expectedIcon) err(file, '/icon', `l’icône doit s’appeler « ${expectedIcon} » (reçu « ${type.icon} »)`);
+      if (!type.icon_source) err(file, '/icon_source', 'icon_source obligatoire avec icon (origine et licence)');
+      const iconFile = join(dir, type.icon);
+      if (!existsSync(iconFile)) {
+        err(file, '/icon', `fichier d’icône introuvable : ${relative(root, iconFile)}`);
+      } else {
+        const bytes = statSync(iconFile).size;
+        if (bytes >= ICON_MAX_BYTES) err(file, '/icon', `icône trop lourde (${bytes} octets, limite ${ICON_MAX_BYTES - 1})`);
+        for (const p of svgProblems(readFileSync(iconFile, 'utf8'))) err(file, '/icon', `SVG non nettoyé : ${p}`);
+      }
+    }
+    if (type.icon_source?.origin === 'simple-icons' && (!type.icon_source.version || !type.icon_source.url)) {
+      err(file, '/icon_source', 'une icône simple-icons doit donner sa version épinglée et son URL');
+    }
+    if (kind === 'connecteur' && !existsSync(join(dir, 'ICON.md'))) {
+      err(file, '/icon', 'ICON.md absent : y noter l’origine, la version, la licence et l’URL de l’icône');
+    }
+
+    // extends.
+    let resolved = type;
+    if (type.extends) {
+      if (type.extends === type.id) {
+        err(file, '/extends', 'un type ne peut pas s’étendre lui-même');
+        continue;
+      }
+      if (!byId.has(type.extends)) {
+        err(file, '/extends', `type parent inconnu : « ${type.extends} »`);
+        continue;
+      }
+      if (!byId.get(type.extends).schemaOk) continue; // l’erreur est déjà signalée sur le parent
+      resolved = resolveType(type.id, byId);
+      if (!resolved) {
+        err(file, '/extends', `cycle d’héritage à partir de « ${type.extends} »`);
+        continue;
+      }
+    }
+    checkResolved(resolved, file, err);
+  }
+
+  return { errors, entries };
+}
+
+/** Règles portant sur le type une fois `extends` résolu. */
+function checkResolved(t, file, err) {
+  for (const key of ['fields', 'auth', 'test', 'provides']) {
+    if (t[key] === undefined) err(file, `/${key}`, `« ${key} » obligatoire (ici ou chez le parent)`);
+  }
+  if (!t.fields || !t.auth) return;
+  if (!t.auth.type) {
+    err(file, '/auth/type', '« auth.type » obligatoire (ici ou chez le parent)');
+    return;
+  }
+
+  const fields = new Map();
+  t.fields.forEach((f, i) => {
+    if (fields.has(f.key)) err(file, `/fields/${i}/key`, `clé de champ en double : « ${f.key} »`);
+    fields.set(f.key, f);
+    if (f.kind === 'select') {
+      if (!f.options) err(file, `/fields/${i}/options`, 'un champ « select » doit donner ses options');
+      else if (f.default !== undefined && !f.options.some((o) => o.value === f.default)) {
+        err(file, `/fields/${i}/default`, `défaut « ${f.default} » absent des options`);
+      }
+    } else if (f.options) {
+      err(file, `/fields/${i}/options`, 'options réservées aux champs « select »');
+    }
+    if (SECRET_KINDS.has(f.kind) && f.default !== undefined) {
+      err(file, `/fields/${i}/default`, 'un champ secret ne peut pas avoir de valeur par défaut');
+    }
+    if (f.kind === 'number' && f.default !== undefined && typeof f.default !== 'number') {
+      err(file, `/fields/${i}/default`, 'le défaut d’un champ « number » doit être un nombre');
+    }
+    if (f.kind === 'boolean' && f.default !== undefined && typeof f.default !== 'boolean') {
+      err(file, `/fields/${i}/default`, 'le défaut d’un champ « boolean » doit être un booléen');
+    }
+  });
+
+  const isSecret = (key) => SECRET_KINDS.has(fields.get(key)?.kind);
+
+  // Gabarits {{champ}} : champ existant et non secret.
+  const checkTemplates = (path, text) => {
+    for (const ref of templateRefs(text)) {
+      if (!FIELD_KEY.test(ref)) err(file, path, `gabarit {{${ref}}} mal formé`);
+      else if (!fields.has(ref)) err(file, path, `gabarit {{${ref}}} : champ inconnu`);
+      else if (isSecret(ref)) err(file, path, `gabarit {{${ref}}} : un champ secret ne peut pas être recopié dans un gabarit`);
+    }
+  };
+  checkTemplates('/base_url', t.base_url);
+  for (const [name, value] of Object.entries(t.headers ?? {})) {
+    if (!/^[A-Za-z0-9-]+$/.test(name)) err(file, `/headers/${name}`, `nom d’en-tête invalide : « ${name} »`);
+    checkTemplates(`/headers/${name}`, value);
+  }
+  for (const key of ['header', 'param', 'authorize_url', 'token_url', 'scopes']) {
+    if (typeof t.auth[key] === 'string') checkTemplates(`/auth/${key}`, t.auth[key]);
+  }
+  if (t.test?.path) checkTemplates('/test/path', t.test.path);
+
+  // Champs nommés par auth.
+  const needField = (authKey, { secret }) => {
+    const key = t.auth[authKey];
+    if (key === undefined) {
+      err(file, `/auth/${authKey}`, `« auth.${authKey} » obligatoire pour auth.type « ${t.auth.type} »${t.auth.signature ? ` (${t.auth.signature})` : ''}`);
+      return;
+    }
+    if (!fields.has(key)) err(file, `/auth/${authKey}`, `champ « ${key} » introuvable dans fields`);
+    else if (secret && !isSecret(key)) err(file, `/auth/${authKey}`, `le champ « ${key} » doit être de nature secret ou secret_textarea`);
+    else if (!secret && isSecret(key)) err(file, `/auth/${authKey}`, `le champ « ${key} » ne doit pas être secret`);
+  };
+  switch (t.auth.type) {
+    case 'bearer':
+      needField('secret', { secret: true });
+      break;
+    case 'header':
+      needField('secret', { secret: true });
+      if (!t.auth.header) err(file, '/auth/header', 'nom d’en-tête obligatoire pour auth.type « header »');
+      break;
+    case 'query':
+      needField('secret', { secret: true });
+      if (!t.auth.param) err(file, '/auth/param', 'nom de paramètre obligatoire pour auth.type « query »');
+      break;
+    case 'basic':
+      needField('username', { secret: false });
+      needField('password', { secret: true });
+      break;
+    case 'signature':
+      if (!t.auth.signature) err(file, '/auth/signature', 'module de signature obligatoire (ovh | google-service-account)');
+      if (t.auth.signature === 'ovh') {
+        needField('application_key', { secret: false });
+        needField('application_secret', { secret: true });
+        needField('consumer_key', { secret: true });
+      }
+      if (t.auth.signature === 'google-service-account') {
+        needField('service_account', { secret: true });
+        if (!Array.isArray(t.auth.scopes)) err(file, '/auth/scopes', 'liste de scopes obligatoire pour google-service-account');
+      }
+      break;
+    case 'oauth2':
+      needField('client_id', { secret: false });
+      needField('client_secret', { secret: true });
+      for (const key of ['authorize_url', 'token_url']) {
+        if (!t.auth[key]) err(file, `/auth/${key}`, `« auth.${key} » obligatoire pour oauth2`);
+      }
+      break;
+    case 'postgres':
+    case 'mysql':
+      for (const key of ['host', 'port', 'database', 'user', 'password']) {
+        if (!fields.has(key)) err(file, '/fields', `champ « ${key} » obligatoire pour auth.type « ${t.auth.type} »`);
+      }
+      if (fields.has('password') && !isSecret('password')) err(file, '/fields', 'le champ « password » doit être secret');
+      if (!t.provides?.includes(t.auth.type)) err(file, '/provides', `un type « ${t.auth.type} » doit fournir « ${t.auth.type} »`);
+      break;
+  }
+
+  // Test.
+  const testKind = t.test?.kind ?? 'http';
+  if (t.test) {
+    if (testKind === 'http') {
+      if (!t.test.path) err(file, '/test/path', 'un test http doit donner son chemin');
+      if (!t.test.method) err(file, '/test/method', 'un test http doit donner sa méthode');
+    } else if (testKind !== t.auth.type) {
+      err(file, '/test/kind', `test « ${testKind} » incohérent avec auth.type « ${t.auth.type} »`);
+    }
+  }
+
+  // Hôtes autorisés et base_url.
+  const httpType = !NO_HOST_AUTH.has(t.auth.type) || t.provides?.includes('http');
+  const editable = t.base_url_editable === true;
+  if (httpType) {
+    if (!t.base_url) err(file, '/base_url', 'base_url obligatoire pour un type http');
+    if (!NO_HOST_AUTH.has(t.auth.type) && !t.hosts?.length) {
+      err(file, '/hosts', 'hosts obligatoire : la sortie n’envoie le secret qu’aux hôtes déclarés');
+    }
+  } else {
+    if (t.base_url) err(file, '/base_url', `base_url sans objet pour auth.type « ${t.auth.type} »`);
+    if (t.hosts) err(file, '/hosts', `hosts sans objet pour auth.type « ${t.auth.type} »`);
+  }
+  const hosts = t.hosts ?? [];
+  if (hosts.includes('base_url') && !editable) {
+    err(file, '/hosts', '« base_url » dans hosts n’est permis qu’avec base_url_editable: true');
+  }
+  if (t.base_url) {
+    const refs = templateRefs(t.base_url);
+    if (refs.length > 0) {
+      if (editable) err(file, '/base_url', 'une adresse modifiable ne peut pas contenir de gabarit {{…}}');
+      // Gabarit en tête : il porte l’hôte, donc chaque valeur possible doit être couverte.
+      // Gabarit ailleurs : l’hôte reste celui de la partie fixe.
+      const head = t.base_url.match(/^\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/);
+      if (head) {
+        const f = fields.get(head[1]);
+        if (f && f.kind !== 'select') {
+          err(file, '/base_url', `le champ {{${head[1]}}} qui porte l’hôte doit être une liste (select) pour que les hôtes restent connus`);
+        } else if (f?.options) {
+          for (const o of f.options) checkUrlHost(o.value.trim() + t.base_url.slice(head[0].length), hosts, false, file, `/fields/${head[1]}/options`, err);
+        }
+      } else {
+        const authority = t.base_url.indexOf('/', t.base_url.indexOf('://') + 3);
+        if (authority === -1 || t.base_url.indexOf('{{') < authority) {
+          err(file, '/base_url', 'un gabarit {{…}} ne peut figurer dans l’hôte que s’il occupe toute la tête de l’adresse (champ select)');
+        }
+        checkUrlHost(t.base_url.replace(TEMPLATE, 'x'), hosts, editable, file, '/base_url', err);
+      }
+    } else {
+      checkUrlHost(t.base_url, hosts, editable, file, '/base_url', err);
+    }
+  }
+
+  // Ce que fournit le type.
+  const provides = t.provides ?? [];
+  if (provides.includes('ai') && !provides.includes('http')) err(file, '/provides', '« ai » suppose « http »');
+  if (provides.includes('http') && NO_HOST_AUTH.has(t.auth.type) && t.auth.type !== 'none') {
+    err(file, '/provides', `« http » incompatible avec auth.type « ${t.auth.type} »`);
+  }
+
+  // Lecture tabulaire.
+  if (t.tabular) checkTabular(t, file, err);
+  if (t.tabular && !provides.includes('tabular')) err(file, '/provides', 'un type avec « tabular » doit fournir « tabular »');
+  if (provides.includes('tabular') && !t.tabular && provides.includes('http')) {
+    err(file, '/tabular', 'un type http qui fournit « tabular » doit décrire sa lecture tabulaire');
+  }
+}
+
+function checkUrlHost(url, hosts, editable, file, path, err) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    err(file, path, `adresse invalide : « ${url} »`);
+    return;
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol)) err(file, path, `protocole non permis : ${parsed.protocol}`);
+  if (parsed.username || parsed.password) err(file, path, 'une adresse ne doit pas contenir d’identifiants');
+  if (!hostCovered(parsed.hostname, hosts, editable)) {
+    err(file, '/hosts', `l’hôte « ${parsed.hostname} » de ${path.slice(1)} n’est pas couvert par hosts`);
+  }
+}
+
+function checkTabular(t, file, err) {
+  const { objects, records } = t.tabular;
+  const known = [];
+  const placeholders = (text) => [...String(text).matchAll(/\{([a-z][a-z0-9_]*)\}/g)].map((m) => m[1]);
+  objects.forEach((o, i) => {
+    const base = `/tabular/objects/${i}`;
+    if (known.includes(o.id)) err(file, `${base}/id`, `objet « ${o.id} » en double`);
+    const modes = [o.list, o.choices, o.input].filter((x) => x !== undefined && x !== false).length;
+    if (modes !== 1) err(file, base, 'un objet donne exactement une façon de choisir : list, choices ou input: true');
+    if (o.input && !o.hint) err(file, `${base}/hint`, 'un objet saisi (input: true) doit guider la saisie par un hint');
+    if (o.list) {
+      for (const p of placeholders(o.list.path)) {
+        if (!known.includes(p)) err(file, `${base}/list/path`, `{${p}} ne désigne aucun objet précédent`);
+      }
+      if (o.list.method === 'POST' && !o.list.body) err(file, `${base}/list/body`, 'une liste en POST doit donner son corps (body)');
+      checkPagination(o.list.pagination, file, `${base}/list/pagination`, err);
+    }
+    known.push(o.id);
+  });
+  for (const p of placeholders(records.path)) {
+    if (!known.includes(p)) err(file, '/tabular/records/path', `{${p}} ne désigne aucun objet`);
+  }
+  if (records.method === 'POST' && !records.body) err(file, '/tabular/records/body', 'une lecture en POST doit donner son corps (body)');
+  if (records.method !== 'POST' && records.body) err(file, '/tabular/records/body', 'body réservé à method: POST');
+  checkPagination(records.pagination, file, '/tabular/records/pagination', err, records.method);
+  const params = new Set((records.params ?? []).map((p) => p.name));
+  (records.pushdown ?? []).forEach((p, i) => {
+    const base = `/tabular/records/pushdown/${i}`;
+    if (!p.column && !p.formula) err(file, base, 'un filtre transmis donne une colonne (column) ou une formule (formula)');
+    if (!params.has(p.param)) err(file, `${base}/param`, `paramètre « ${p.param} » absent de records.params`);
+  });
+}
+
+function checkPagination(p, file, path, err, method = 'GET') {
+  if (!p) return;
+  const need = (key) => {
+    if (p[key] === undefined) err(file, `${path}/${key}`, `« ${key} » obligatoire pour une pagination « ${p.type} »`);
+  };
+  if (p.type === 'cursor') {
+    need('param');
+    need('next');
+  }
+  if (p.type === 'offset' || p.type === 'page') need('param');
+  if (p.type === 'link') need('next');
+  if (p.in === 'body' && method !== 'POST' && path.includes('records')) err(file, `${path}/in`, 'pagination dans le corps réservée à method: POST');
+  if (p.size !== undefined && p.size <= 0) err(file, `${path}/size`, 'la taille de page doit être positive');
+}

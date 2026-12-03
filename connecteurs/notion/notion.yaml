@@ -1,0 +1,52 @@
+id: notion
+name: Notion
+family: applications
+description: Bases de données Notion, lues comme des tables, par le jeton d'une intégration interne.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg
+docs: https://developers.notion.com/reference/intro
+base_url: https://api.notion.com/v1
+base_url_editable: false
+hosts: [api.notion.com]
+fields:
+  - key: token
+    label: Jeton de l'intégration
+    kind: secret
+    required: true
+    placeholder: "ntn_…"
+    hint: Créé sur notion.so/my-integrations. Partagez ensuite chaque base de données avec l'intégration (menu « Connexions » de la page).
+headers:
+  Notion-Version: "2022-06-28"
+test:
+  method: GET
+  path: /users/me
+rules:
+  rate: 3/s
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: database
+      label: Base de données
+      list:
+        method: POST
+        path: /search
+        body:
+          filter: { property: object, value: database }
+          page_size: 100
+        items: results
+        value: id
+        label: title.0.plain_text
+        pagination: { type: cursor, in: body, param: start_cursor, next: next_cursor }
+  records:
+    method: POST
+    path: "/databases/{database}/query"
+    body: { page_size: 100 }
+    items: results
+    root: properties
+    id: id
+    pagination: { type: cursor, in: body, param: start_cursor, next: next_cursor }

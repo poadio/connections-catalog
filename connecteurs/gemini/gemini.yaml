@@ -1,0 +1,29 @@
+id: gemini
+name: Gemini
+family: ia
+description: Modèles Gemini de Google, par une clé d'API Google AI Studio.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlegemini.svg
+docs: https://ai.google.dev/api
+base_url: https://generativelanguage.googleapis.com
+base_url_editable: false
+hosts: [generativelanguage.googleapis.com]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+    hint: Créée sur aistudio.google.com, rubrique « Get API key ».
+auth:
+  type: header
+  secret: api_key
+  header: x-goog-api-key
+test:
+  method: GET
+  path: /v1beta/models
+provides: [http, ai]

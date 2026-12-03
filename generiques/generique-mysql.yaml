@@ -1,0 +1,45 @@
+id: generique-mysql
+name: Base MySQL
+family: generique
+description: Une base MySQL ou MariaDB joignable depuis poad. La connexion passe par le tunnel gardé de la sortie ; le mot de passe reste dans le coffre.
+icon: generique-mysql.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+fields:
+  - key: host
+    label: Hôte
+    kind: text
+    required: true
+    placeholder: db.exemple.fr
+  - key: port
+    label: Port
+    kind: number
+    required: true
+    default: 3306
+  - key: database
+    label: Base
+    kind: text
+    required: true
+  - key: user
+    label: Utilisateur
+    kind: text
+    required: true
+    hint: De préférence un compte en lecture seule, dédié à poad.
+  - key: password
+    label: Mot de passe
+    kind: secret
+    required: true
+  - key: sslmode
+    label: Chiffrement (TLS)
+    kind: select
+    default: required
+    options:
+      - { value: disabled, label: Désactivé }
+      - { value: required, label: Exigé }
+      - { value: verify_identity, label: "Exigé, certificat et nom d'hôte vérifiés" }
+auth:
+  type: mysql
+test:
+  kind: mysql
+provides: [mysql]

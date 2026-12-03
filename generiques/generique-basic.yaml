@@ -1,0 +1,28 @@
+id: generique-basic
+name: API par identifiant et mot de passe (Basic)
+family: generique
+description: Toute API HTTP protégée par l'authentification Basic (identifiant et mot de passe). Vous saisissez l'adresse de l'API ; le mot de passe n'est envoyé qu'à son hôte.
+icon: generique-basic.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+base_url: https://api.exemple.fr
+base_url_editable: true
+hosts: [base_url]
+fields:
+  - key: username
+    label: Identifiant
+    kind: text
+    required: true
+  - key: password
+    label: Mot de passe
+    kind: secret
+    required: true
+auth:
+  type: basic
+  username: username
+  password: password
+test:
+  method: GET
+  path: /
+provides: [http]

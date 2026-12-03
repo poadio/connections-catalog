@@ -1,0 +1,61 @@
+id: calendly
+name: Calendly
+family: applications
+description: Rendez-vous et types d'événements Calendly, lus comme des tables, par un jeton d'accès personnel.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/calendly.svg
+docs: https://developer.calendly.com/api-docs
+base_url: https://api.calendly.com
+base_url_editable: false
+hosts: [api.calendly.com]
+fields:
+  - key: token
+    label: Jeton d'accès personnel
+    kind: secret
+    required: true
+    hint: Dans Calendly, Intégrations › API et webhooks › Jetons d'accès personnels.
+test:
+  method: GET
+  path: /users/me
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: resource
+      label: Ressource
+      choices:
+        - { value: scheduled_events, label: Rendez-vous }
+        - { value: event_types, label: Types d'événements }
+  records:
+    method: GET
+    path: "/{resource}"
+    items: collection
+    id: uri
+    pagination:
+      type: cursor
+      param: page_token
+      next: pagination.next_page_token
+      size_param: count
+      size: 100
+    params:
+      - name: organization
+        label: Organisation
+        required: true
+        hint: Adresse de l'organisation ; par défaut, celle du compte du jeton.
+        default_from: { path: /users/me, value: resource.current_organization }
+      - name: status
+        label: Statut
+        hint: active ou canceled (rendez-vous seulement).
+      - name: min_start_time
+        label: Début au plus tôt
+        hint: Date et heure RFC 3339, par exemple 2026-01-01T00:00:00Z.
+      - name: max_start_time
+        label: Début au plus tard
+        hint: Date et heure RFC 3339, exclue.
+    pushdown:
+      - { column: start_time, op: ">=", param: min_start_time, format: rfc3339 }
+      - { column: start_time, op: "<", param: max_start_time, format: rfc3339 }

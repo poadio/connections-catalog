@@ -1,0 +1,62 @@
+id: nocodb
+name: NocoDB
+family: applications
+description: Bases et tables NocoDB, sur nocodb.com ou auto-hébergé, lues comme des tables, par un jeton d'API.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.nocodb.com/
+base_url: https://app.nocodb.com
+base_url_editable: true
+hosts: [base_url]
+fields:
+  - key: token
+    label: Jeton d'API
+    kind: secret
+    required: true
+    hint: Créé dans NocoDB, menu « Jetons d'API » du compte. Pour une instance auto-hébergée, saisissez son adresse ci-dessus.
+auth:
+  type: header
+  secret: token
+  header: xc-token
+test:
+  method: GET
+  path: /api/v2/meta/bases
+provides: [http, tabular]
+tabular:
+  objects:
+    - id: base
+      label: Base
+      list:
+        path: /api/v2/meta/bases
+        items: list
+        value: id
+        label: title
+    - id: table
+      label: Table
+      list:
+        path: "/api/v2/meta/bases/{base}/tables"
+        items: list
+        value: id
+        label: title
+  records:
+    method: GET
+    path: "/api/v2/tables/{table}/records"
+    items: list
+    id: Id
+    pagination:
+      type: offset
+      param: offset
+      size_param: limit
+      size: 100
+      stop: pageInfo.isLastPage
+      start: 0
+    params:
+      - name: where
+        label: Filtre
+        hint: "Syntaxe NocoDB, par exemple (Statut,eq,Publié)~and(Année,gt,2020)."
+      - name: viewId
+        label: Vue
+        hint: Identifiant d'une vue de la table.

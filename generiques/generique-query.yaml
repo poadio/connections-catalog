@@ -1,0 +1,30 @@
+id: generique-query
+name: API par clé dans l'adresse
+family: generique
+description: Toute API HTTP qui attend sa clé en paramètre d'URL (?api_key=…). À réserver aux services qui n'acceptent rien d'autre, car l'adresse peut être journalisée par le service.
+icon: generique-query.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+base_url: https://api.exemple.fr
+base_url_editable: true
+hosts: [base_url]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+  - key: param
+    label: Nom du paramètre
+    kind: text
+    required: true
+    default: api_key
+    hint: Le paramètre d'URL qui porte la clé, tel que l'attend l'API (api_key, key, token…).
+auth:
+  type: query
+  secret: api_key
+  param: "{{param}}"
+test:
+  method: GET
+  path: /
+provides: [http]

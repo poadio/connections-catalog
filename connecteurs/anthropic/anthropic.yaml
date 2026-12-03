@@ -1,0 +1,36 @@
+id: anthropic
+name: Anthropic
+family: ia
+description: Modèles Claude d'Anthropic, par une clé d'API.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/anthropic.svg
+docs: https://docs.anthropic.com/en/api/overview
+base_url: https://api.anthropic.com
+base_url_editable: false
+hosts: [api.anthropic.com]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+    placeholder: "sk-ant-…"
+    hint: Créée sur console.anthropic.com, rubrique « API Keys ».
+  - key: workspace_id
+    label: Espace de travail
+    kind: text
+    hint: Facultatif. Identifiant de l'espace de travail de la clé, pour s'y retrouver ; il n'est pas transmis.
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+headers:
+  anthropic-version: "2023-06-01"
+test:
+  method: GET
+  path: /v1/models
+provides: [http, ai]
