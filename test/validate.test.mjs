@@ -77,6 +77,32 @@ describe('validateur du catalogue', () => {
     assert.deepEqual(catalog(), []);
   });
 
+  it('vérifie la lecture que change un choix fixe (OVH : factures, consommation)', () => {
+    const tab = `provides: [http, tabular]
+tabular:
+  objects:
+    - id: resource
+      label: Données
+      choices:
+        - { value: bills, label: Factures, records: { path: "/x/{inconnu}", each: { path: "/me/bill/{item}" } } }
+        - { value: rows, label: Lignes, records: { shape: rows, values: notion } }
+  records: { path: /me/bill, pagination: { type: none } }
+`;
+    const errors = catalog((root) => edit(demo(root), 'test: { method: GET, path: /me }\n', `test: { method: GET, path: /me }\n${tab}`));
+    expectError(errors, /choices\/0\/records\/path : \{inconnu\} ne désigne aucun objet/);
+    expectError(errors, /choices\/1\/records\/values : le décodeur notion lit des objets/);
+  });
+
+  it('refuse un each sans {item}', () => {
+    const tab = `provides: [http, tabular]
+tabular:
+  objects: [{ id: resource, label: Données, choices: [{ value: a, label: A }] }]
+  records: { path: /me/bill, each: { path: /me/bill }, pagination: { type: none } }
+`;
+    const errors = catalog((root) => edit(demo(root), 'test: { method: GET, path: /me }\n', `test: { method: GET, path: /me }\n${tab}`));
+    expectError(errors, /each\/path/);
+  });
+
   it('refuse un SVG avec un script', () => {
     const errors = catalog((root) =>
       writeFileSync(join(root, 'connecteurs', 'demo', 'icon.svg'), ICON.replace('</svg>', '<script>alert(1)</script></svg>')),

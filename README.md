@@ -123,6 +123,24 @@ lecteur « api » de poad-files) :
   par défaut peut être lue sur l'API (`default_from`, comme l'organisation Calendly).
 - `pushdown` : les filtres de Postgres (`WHERE`) que l'API sait appliquer elle-même (formule Airtable, bornes de dates
   Calendly).
+- `values` : un décodeur nommé des valeurs, appliqué par poad (comme une signature, le catalogue ne fait que le
+  nommer). `notion` aplatit chaque propriété d'une page en une colonne simple : titre et texte (texte), nombre, case
+  (booléen), date (début), sélection et statut (texte), multi-sélection, personnes, relation et fichiers (tableau de
+  textes, `text[]`), url, e-mail, téléphone (texte), formule (sa valeur), identifiant unique (`PRÉFIXE-n`).
+- `each` : la liste ne rend que des identifiants (OVH : `GET /me/bill`) ; chaque enregistrement se lit par un appel de
+  plus, `{item}` remplacé par l'identifiant (`/me/bill/{item}`), `max` appels au plus par lecture.
+- `omit` : champs jamais proposés comme colonnes (le mot de passe d'une facture OVH et les liens qui le portent).
+- Un choix fixe d'un niveau peut changer la lecture : `choices: [{ value, label, records: { path, each, params… } }]`
+  (fusion superficielle avec `records`), comme les factures et la consommation d'OVHcloud, ou l'agenda de Todoist.
+
+Un objet imbriqué aux valeurs simples (`due: { date, string }` chez Todoist, `priceWithTax: { value, currencyCode }`
+chez OVH) est proposé en colonnes séparées (`due_date`, `pricewithtax_value`…).
+
+### Clés réservées
+
+`per_user` (une connexion par utilisateur de l'application), `webhooks` (webhooks entrants du service) et, dans
+`auth`, `client_id`, `client_secret`, `authorize_url`, `token_url`, `scopes` et `pkce` (`auth.type: oauth2`) sont
+acceptées par le schéma pour préparer OAuth 2 ; poad 0.70 ne les lit pas encore.
 
 ## Proposer un connecteur
 
@@ -137,6 +155,7 @@ lecteur « api » de poad-files) :
    npm run validate   # schéma et règles ; messages « fichier : chemin : problème »
    npm test           # tests du validateur
    npm run build      # produit dist/catalog.json
+   npm run icons      # met à jour ICONS.md (provenance des icônes)
    ```
 
 6. Ouvrez une demande de fusion : la même vérification tourne en intégration continue.
@@ -155,6 +174,9 @@ Quand une marque est absente de simple-icons, on n'imite pas son logo : le catal
 (cercle et initiale, `currentColor`, origine `poad`, CC0). C'est le cas d'OpenAI et de NocoDB. Les icônes des
 génériques sont dessinées pour ce catalogue, monochromes (`currentColor`), sous CC0.
 
+La provenance de toutes les icônes est rassemblée dans [`ICONS.md`](ICONS.md), écrit par `npm run icons` et vérifié
+par l'intégration continue (`npm run icons:check`).
+
 Toute icône fait moins de 20 Ko et doit être un SVG nettoyé : ni `<script>`, ni attribut `on…=`, ni lien externe
 (`href`), ni `<foreignObject>`, ni `url(http…)`, ni entité `<!ENTITY>`.
 
@@ -172,6 +194,12 @@ L'engine de poad épingle **un commit** de ce dépôt, comme il le fait pour le 
 `services/meta/connections-catalog/VERSION` de l'engine contient le sha retenu, et le `catalog.json` construit à ce
 commit est embarqué dans le service meta. Une nouvelle version du catalogue n'atteint donc un projet qu'à la montée de
 version de son engine.
+
+## Intégration continue
+
+`.github/workflows/validate.yml`, à chaque demande de fusion et à chaque poussée sur `main` : `npm ci`, validation
+(schéma et règles), tests du validateur, `ICONS.md` à jour, construction de `dist/catalog.json` (gardé comme artefact).
+Aucun secret n'est nécessaire : le dépôt n'en contient ni n'en lit aucun.
 
 ## Licence
 
