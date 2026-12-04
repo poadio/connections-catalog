@@ -34,3 +34,42 @@ test:
   method: GET
   path: /v1/models
 provides: [http, ai]
+actions:
+  - id: generate_text
+    label: Générer un texte
+    label_en: Generate text
+    description: Une réponse du modèle à une consigne, avec une consigne système facultative.
+    description_en: A model answer to a prompt, with an optional system prompt.
+    docs: https://platform.claude.com/docs/en/api/messages
+    method: POST
+    path: "/v1/messages"
+    # Modèles vérifiés le 04/12/2026 sur https://platform.claude.com/docs/en/about-claude/models/overview :
+    # claude-opus-5-5 (recommandé), claude-fable-5-2, claude-sonnet-5-5, claude-haiku-5-5. La température est
+    # acceptée avec l'en-tête anthropic-version 2023-06-01 du type (retirée à partir de la version 2026-10-21).
+    body:
+      model: "{{model}}"
+      max_tokens: "{{max_tokens}}"
+      system: "{{system}}"
+      messages:
+        - { role: user, content: "{{prompt}}" }
+      temperature: "{{temperature}}"
+    params:
+      - { key: prompt, label: Consigne, label_en: Prompt, type: textarea, required: true }
+      - { key: system, label: Consigne système, label_en: System prompt, type: textarea, hint: "Rôle, ton, format attendu.", hint_en: "Role, tone, expected format." }
+      - key: model
+        label: Modèle
+        label_en: Model
+        type: text
+        default: claude-opus-5-5
+        hint: "claude-opus-5-5 (défaut), claude-fable-5-2, claude-sonnet-5-5, claude-haiku-5-5."
+        hint_en: "claude-opus-5-5 (default), claude-fable-5-2, claude-sonnet-5-5, claude-haiku-5-5."
+      - { key: max_tokens, label: Longueur maximale, label_en: Max tokens, type: integer, default: 1024, hint: "En jetons (obligatoire chez Anthropic).", hint_en: "In tokens (required by Anthropic)." }
+      - { key: temperature, label: Température, label_en: Temperature, type: number, hint: "De 0 à 1 ; celle du modèle si vide.", hint_en: "From 0 to 1; the model's own if empty." }
+    output:
+      type: object
+      fields: { text: content.0.text, model: model, stop_reason: stop_reason, input_tokens: usage.input_tokens, output_tokens: usage.output_tokens }
+      sample: { text: "Voici le résumé…", model: claude-opus-5-5, stop_reason: end_turn, input_tokens: 120, output_tokens: 80 }
+    errors:
+      - { status: 404, match: not_found_error, message: "Modèle inconnu (identifiants : claude-opus-5-5, claude-sonnet-5-5…).", message_en: "Unknown model (ids: claude-opus-5-5, claude-sonnet-5-5…)." }
+      - { status: 400, message: "Requête refusée par Anthropic (modèle, longueur ou paramètres).", message_en: "Request refused by Anthropic (model, length or parameters)." }
+      - { status: 529, message: "Anthropic est surchargé : réessayez plus tard.", message_en: "Anthropic is overloaded: try again later." }

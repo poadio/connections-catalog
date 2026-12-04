@@ -63,3 +63,103 @@ tabular:
       - name: label
         label: Étiquette
         hint: Nom d'une étiquette, pour ne lire que les tâches qui la portent.
+actions:
+  - id: create_task
+    label: Créer une tâche
+    label_en: Create a task
+    description: Ajoute une tâche, avec son échéance en langage naturel (« demain 9h ») ou à une date précise.
+    description_en: Adds a task, with a due date in natural language ("tomorrow 9am") or an exact date.
+    docs: https://developer.todoist.com/api/v1/#tag/Tasks/operation/create_task_api_v1_tasks_post
+    method: POST
+    path: /tasks
+    body:
+      content: "{{content}}"
+      description: "{{description}}"
+      project_id: "{{project_id}}"
+      priority: "{{priority}}"
+      labels: "{{labels}}"
+      due_string: "{{due_string}}"
+      due_lang: "{{due_lang}}"
+      due_date: "{{due_date}}"
+      due_datetime: "{{due_datetime}}"
+    params:
+      - { key: content, label: Titre, label_en: Title, type: text, required: true, hint: "Markdown permis.", hint_en: "Markdown allowed." }
+      - { key: description, label: Description, label_en: Description, type: textarea }
+      - key: due_string
+        label: Échéance en langage naturel
+        label_en: Due date in natural language
+        type: text
+        placeholder: demain 9h
+        hint: "« demain 9h », « tous les lundis »… Ne remplissez qu'une échéance : texte, date ou date et heure."
+        hint_en: "\"tomorrow 9am\", \"every monday\"… Fill a single due field: text, date or date and time."
+      - key: due_lang
+        label: Langue de l'échéance
+        label_en: Due date language
+        type: select
+        options:
+          - { value: fr, label: Français, label_en: French }
+          - { value: en, label: Anglais, label_en: English }
+      - { key: due_date, label: Date d'échéance, label_en: Due date, type: date, hint: "AAAA-MM-JJ, sans heure.", hint_en: "YYYY-MM-DD, no time." }
+      - { key: due_datetime, label: Échéance (date et heure), label_en: Due date and time, type: datetime, hint: "RFC 3339, en UTC ou avec décalage.", hint_en: "RFC 3339, UTC or with an offset." }
+      - { key: project_id, label: Projet, label_en: Project, type: text, hint: "Identifiant du projet ; la boîte de réception par défaut.", hint_en: "Project id; the inbox by default." }
+      - key: priority
+        label: Priorité
+        label_en: Priority
+        type: integer
+        hint: "4 est la plus urgente (p1 dans l'application)."
+        hint_en: "4 is the most urgent (p1 in the app)."
+        options:
+          - { value: "1", label: Normale (p4), label_en: Normal (p4) }
+          - { value: "2", label: Moyenne (p3), label_en: Medium (p3) }
+          - { value: "3", label: Haute (p2), label_en: High (p2) }
+          - { value: "4", label: Urgente (p1), label_en: Urgent (p1) }
+      - { key: labels, label: Étiquettes, label_en: Labels, type: list, items: text, hint: "Noms d'étiquettes.", hint_en: "Label names." }
+    output:
+      type: object
+      fields: { id: id, content: content, project_id: project_id, due_date: due.date, due_string: due.string, priority: priority }
+      sample: { id: "6X7rM8997g3RQmvh", content: Appeler Marie, project_id: "6Jf8VQXxpwv56VQ7", due_date: "2026-12-05", due_string: demain, priority: 1 }
+    errors:
+      - { status: 400, message: "Todoist refuse la tâche : vérifiez l'échéance (une seule forme) et le projet.", message_en: "Todoist refused the task: check the due date (a single form) and the project." }
+      - { status: 404, message: Projet introuvable pour ce jeton., message_en: Project not found for this token. }
+  - id: close_task
+    label: Terminer une tâche
+    label_en: Close a task
+    description: Marque une tâche comme terminée (une tâche récurrente passe à sa prochaine occurrence).
+    description_en: Marks a task as done (a recurring task moves to its next occurrence).
+    docs: https://developer.todoist.com/api/v1/#tag/Tasks/operation/close_task_api_v1_tasks__task_id__close_post
+    method: POST
+    path: "/tasks/{{task_id}}/close"
+    params:
+      - { key: task_id, label: Tâche, label_en: Task, type: text, required: true, hint: Identifiant de la tâche., hint_en: Task id. }
+    output:
+      type: none
+    errors:
+      - { status: 404, message: Tâche introuvable (supprimée ou d'un autre compte)., message_en: Task not found (deleted or from another account). }
+  - id: filter_tasks
+    label: Lister les tâches d'un filtre
+    label_en: List tasks of a filter
+    description: Les tâches qui répondent à un filtre Todoist (« today | overdue », « 7 days », « #Travail »).
+    description_en: The tasks that match a Todoist filter ("today | overdue", "7 days", "#Work").
+    docs: https://developer.todoist.com/api/v1/#tag/Tasks/operation/tasks_list_by_filter_api_v1_tasks_filter_get
+    method: GET
+    path: /tasks/filter
+    query:
+      query: "{{query}}"
+      lang: "{{lang}}"
+    params:
+      - { key: query, label: Filtre, label_en: Filter, type: text, required: true, placeholder: "today | overdue", hint: "Syntaxe des filtres Todoist.", hint_en: "Todoist filter syntax." }
+      - key: lang
+        label: Langue du filtre
+        label_en: Filter language
+        type: select
+        options:
+          - { value: fr, label: Français, label_en: French }
+          - { value: en, label: Anglais, label_en: English }
+    pagination: { type: cursor, param: cursor, next: next_cursor, size_param: limit, size: 100, max_pages: 10 }
+    output:
+      type: list
+      items: results
+      fields: { id: id, content: content, due_date: due.date, priority: priority, project_id: project_id, labels: labels }
+      sample: { items: [{ id: "6X7rM8997g3RQmvh", content: Appeler Marie, due_date: "2026-12-05", priority: 1, project_id: "6Jf8VQXxpwv56VQ7", labels: [] }], count: 1 }
+    errors:
+      - { status: 400, message: "Filtre Todoist invalide.", message_en: "Invalid Todoist filter." }

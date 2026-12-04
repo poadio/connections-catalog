@@ -26,3 +26,49 @@ test:
   method: GET
   path: /
 provides: [http]
+actions:
+  # Appel libre : héritée par chaque connecteur qui part de ce générique. Le corps n'est envoyé qu'avec POST, PUT
+  # ou PATCH ; l'authentification est celle de la connexion, posée par la sortie de poad.
+  - id: http_request
+    label: Appel libre
+    label_en: Free request
+    description: Une requête quelconque vers l'API de la connexion (méthode, chemin, paramètres d'URL, corps JSON), avec son authentification.
+    description_en: Any request to the connection's API (method, path, query parameters, JSON body), with its authentication.
+    method: "{{method}}"
+    path: "{{path}}"
+    query: "{{query}}"
+    body: "{{body}}"
+    params:
+      - key: method
+        label: Méthode
+        label_en: Method
+        type: select
+        default: GET
+        options:
+          - { value: GET, label: GET }
+          - { value: POST, label: POST }
+          - { value: PUT, label: PUT }
+          - { value: PATCH, label: PATCH }
+          - { value: DELETE, label: DELETE }
+      - key: path
+        label: Chemin
+        label_en: Path
+        type: path
+        required: true
+        placeholder: /v1/ressources
+        hint: Relatif à l'adresse de la connexion, commence par « / ».
+        hint_en: Relative to the connection's address, starts with "/".
+      - key: query
+        label: Paramètres d'URL
+        label_en: Query parameters
+        type: object
+        hint: "Objet JSON, par exemple { \"page\": 2 }."
+        hint_en: "JSON object, for example { \"page\": 2 }."
+      - key: body
+        label: Corps JSON
+        label_en: JSON body
+        type: object
+        hint: Envoyé avec POST, PUT ou PATCH.
+        hint_en: Sent with POST, PUT or PATCH.
+    output:
+      type: object

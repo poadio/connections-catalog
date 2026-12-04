@@ -17,12 +17,12 @@ fields:
     kind: secret_textarea
     required: true
     placeholder: '{ "type": "service_account", … }'
-    hint: Dans Google Cloud, créez un compte de service, activez l'API Google Sheets, téléchargez sa clé JSON et collez-la ici. Partagez ensuite chaque feuille avec l'adresse du compte de service, en lecture.
+    hint: Dans Google Cloud, créez un compte de service, activez l'API Google Sheets, téléchargez sa clé JSON et collez-la ici. Partagez ensuite chaque feuille avec l'adresse du compte de service, en lecture (en modification pour y ajouter des lignes).
 auth:
   type: signature
   signature: google-service-account
   service_account: service_account
-  scopes: [https://www.googleapis.com/auth/spreadsheets.readonly]
+  scopes: [https://www.googleapis.com/auth/spreadsheets]  # lecture et écriture (action « Ajouter une ligne ») ; le partage de la feuille décide
 test:
   method: GET
   path: /spreadsheets/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms?fields=spreadsheetId
@@ -46,3 +46,66 @@ tabular:
     items: values
     shape: rows
     pagination: { type: none }
+actions:
+  - id: append_row
+    label: Ajouter une ligne
+    label_en: Append a row
+    description: Ajoute une ligne après le dernier tableau de la plage, valeurs interprétées comme une saisie (dates, nombres, formules).
+    description_en: Appends a row after the last table of the range, values parsed as if typed (dates, numbers, formulas).
+    docs: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append
+    method: POST
+    path: "/spreadsheets/{{spreadsheet}}/values/{{range}}:append"
+    query:
+      valueInputOption: "{{value_input}}"
+      insertDataOption: INSERT_ROWS
+    body:
+      majorDimension: ROWS
+      values: ["{{values}}"]
+    params:
+      - { key: spreadsheet, label: Feuille de calcul, label_en: Spreadsheet, type: text, required: true, hint: "Identifiant pris dans l'adresse (…/spreadsheets/d/<identifiant>/edit).", hint_en: "Id taken from the URL (…/spreadsheets/d/<id>/edit)." }
+      - { key: range, label: Plage, label_en: Range, type: text, required: true, default: "A1", placeholder: "Feuille1!A1", hint: "Onglet et cellule de départ ; la ligne va après le tableau trouvé.", hint_en: "Sheet and start cell; the row goes after the table found." }
+      - { key: values, label: Valeurs, label_en: Values, type: list, required: true, hint: "Une valeur par colonne, dans l'ordre.", hint_en: "One value per column, in order." }
+      - key: value_input
+        label: Interprétation
+        label_en: Value input
+        type: select
+        default: USER_ENTERED
+        options:
+          - { value: USER_ENTERED, label: Comme une saisie, label_en: As typed }
+          - { value: RAW, label: Texte brut, label_en: Raw }
+    output:
+      type: object
+      fields: { range: updates.updatedRange, rows: updates.updatedRows }
+      sample: { range: "Feuille1!A12:C12", rows: 1 }
+    errors:
+      - { status: 403, message: "Feuille non partagée en modification avec le compte.", message_en: "Spreadsheet not shared for editing with the account." }
+      - { status: 404, message: Feuille de calcul introuvable., message_en: Spreadsheet not found. }
+      - { status: 400, message: "Plage invalide (par exemple « Feuille1!A1 »).", message_en: "Invalid range (for example \"Sheet1!A1\")." }
+  - id: read_range
+    label: Lire une plage
+    label_en: Read a range
+    description: Les valeurs d'une plage, ligne par ligne.
+    description_en: The values of a range, row by row.
+    docs: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/get
+    method: GET
+    path: "/spreadsheets/{{spreadsheet}}/values/{{range}}"
+    query:
+      valueRenderOption: "{{render}}"
+    params:
+      - { key: spreadsheet, label: Feuille de calcul, label_en: Spreadsheet, type: text, required: true }
+      - { key: range, label: Plage, label_en: Range, type: text, required: true, placeholder: "Feuille1!A1:D50" }
+      - key: render
+        label: Rendu
+        label_en: Rendering
+        type: select
+        default: FORMATTED_VALUE
+        options:
+          - { value: FORMATTED_VALUE, label: Valeurs affichées, label_en: Formatted values }
+          - { value: UNFORMATTED_VALUE, label: Valeurs brutes, label_en: Unformatted values }
+          - { value: FORMULA, label: Formules, label_en: Formulas }
+    output:
+      type: list
+      items: values
+    errors:
+      - { status: 400, message: "Plage invalide (par exemple « Feuille1!A1:D50 »).", message_en: "Invalid range (for example \"Sheet1!A1:D50\")." }
+      - { status: 404, message: Feuille de calcul introuvable., message_en: Spreadsheet not found. }

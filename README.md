@@ -7,7 +7,8 @@ Notion, OpenAI, OVHcloud, PostgreSQL… Chaque type tient dans un fichier YAML q
 - comment s'authentifier auprès du service (jeton, en-tête, signature…) ;
 - à quels hôtes, et à eux seuls, la sortie de poad a le droit d'envoyer le secret ;
 - comment vérifier que la connexion fonctionne (bouton « Tester ») ;
-- au besoin, comment lire les données du service comme des tables.
+- au besoin, comment lire les données du service comme des tables ;
+- au besoin, quelles **actions** un flow peut y mener (créer, modifier, lister, générer).
 
 Aucun code n'est exécuté depuis ce catalogue : poad lit des descriptions, que sa sortie applique. Aucun secret n'y
 figure jamais ; les valeurs saisies vivent dans le coffre de chaque projet.
@@ -135,6 +136,66 @@ lecteur « api » de poad-files) :
 
 Un objet imbriqué aux valeurs simples (`due: { date, string }` chez Todoist, `priceWithTax: { value, currencyCode }`
 chez OVH) est proposé en colonnes séparées (`due_date`, `pricewithtax_value`…).
+
+### Actions : écrire dans le service depuis un flow
+
+Un type peut décrire des **actions** : une requête que poad exécute dans une étape de flow « Connexion » (créer une
+tâche Todoist, ajouter une ligne Airtable, générer un texte…), comme les nœuds de n8n. Une action reste une
+description : poad la remplit avec les paramètres de l'étape et l'envoie **par sa sortie**, qui pose
+l'authentification de la connexion (le secret ne quitte jamais le coffre).
+
+```yaml
+actions:
+  - id: create_task                # ^[a-z][a-z0-9_]{0,40}$, unique dans le type
+    label: Créer une tâche         # libellés en français…
+    label_en: Create a task        # … et en anglais (obligatoire)
+    description: Ajoute une tâche…
+    description_en: Adds a task…
+    docs: https://developer.todoist.com/api/v1/#tag/Tasks/operation/create_task_api_v1_tasks_post   # page officielle
+    method: POST                   # GET | POST | PUT | PATCH | DELETE, ou "{{param}}" (liste de méthodes)
+    path: "/tasks"                 # relatif à base_url ; "{{x}}" dans un segment (encodé), ou "{{chemin}}" entier
+    query: { lang: "{{lang}}" }    # paramètres d'URL ; ou "{{objet}}" pour tout un objet
+    headers: { X-Trace: "{{t}}" }  # rares ; jamais Authorization, Cookie, x-api-key ni x-poad-*
+    body:                          # gabarit JSON
+      content: "{{content}}"
+      due_string: "{{due_string}}"
+    params:                        # le formulaire de l'étape, dans la console
+      - { key: content, label: Titre, label_en: Title, type: text, required: true }
+      - { key: due_string, label: Échéance, label_en: Due date, type: text, hint: "« demain 9h »" }
+    pagination: { type: cursor, param: cursor, next: next_cursor, size_param: limit, size: 100, max_pages: 10 }
+    output:                        # ce que l'étape rend
+      type: object                 # object | list | none
+      items: results               # list : où est le tableau (racine si absent)
+      fields: { id: id, due_date: due.date }   # champs utiles, par chemin (pointé, index compris : content.0.text)
+      sample: { id: "123", due_date: "2026-12-05" }   # aperçu dans la console
+    errors:                        # messages clairs pour les erreurs connues
+      - { status: 404, match: not_found, message: Projet introuvable., message_en: Project not found. }
+```
+
+**Paramètres** (`type`) : `text`, `textarea`, `number`, `integer`, `boolean`, `date` (AAAA-MM-JJ), `datetime`
+(RFC 3339), `select` (`options`), `list` (`items` : text, number, object), `object`, `path` (un chemin relatif
+entier, pour l'appel libre). `integer` et `number` peuvent avoir des `options` (la valeur envoyée reste un nombre).
+`default_from: { path, value }` lit un défaut sur l'API (l'organisation Calendly). Chaque paramètre déclaré sert
+quelque part, et un paramètre d'un segment de chemin est obligatoire (ou a un défaut).
+
+**Gabarits** `{{param}}` (seulement les paramètres de l'action, jamais un champ de la connexion) :
+
+- une valeur qui est **exactement** `"{{x}}"` prend la valeur typée (nombre, booléen, liste, objet) ; si `x` est
+  vide, la clé disparaît, un objet vidé disparaît aussi, et un élément de liste dont un gabarit manque disparaît
+  (le message « system » d'une IA sans consigne système) ;
+- dans un texte (`"Titre : {{x}}"`), la valeur est écrite en texte (un objet ou une liste y est refusé) ;
+- une **clé** peut être un gabarit (`"{{title_property}}": …`, la colonne titre d'une base Notion) ;
+- la clé `"...": "{{objet}}"` étale un paramètre objet dans l'objet qui la porte (les autres propriétés Notion).
+
+**Pagination** (`cursor`, `offset`, `page`, dans la query ou, en POST, dans le corps) : poad lit au plus `max_pages`
+pages (10 par défaut, 50 au plus) et rend `{ items, count, pages, truncated }`.
+
+**Héritage** : les actions d'un générique passent à tout type qui l'étend (l'appel libre `http_request` des
+génériques HTTP), une action de même `id` remplace celle du parent.
+
+Le validateur refuse un gabarit qui ne désigne aucun paramètre, un paramètre inutilisé, un corps avec GET ou
+DELETE, un en-tête d'authentification, une pagination sur une sortie objet, une action sans `docs` (sauf l'appel
+libre) ou sans `label_en`.
 
 ### Clés réservées
 

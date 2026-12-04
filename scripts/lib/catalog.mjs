@@ -74,7 +74,19 @@ function merge(parent, child) {
   for (const key of ['auth', 'headers', 'rules', 'test']) {
     if (parent[key] && child[key]) out[key] = { ...parent[key], ...child[key] };
   }
+  if (parent.actions || child.actions) out.actions = mergeActions(parent.actions, child.actions);
   delete out.extends;
+  return out;
+}
+
+/** Actions héritées : celles du parent, puis celles du type ; un même id remplace celle du parent. */
+export function mergeActions(parent = [], child = []) {
+  const out = [...(Array.isArray(parent) ? parent : [])];
+  for (const a of Array.isArray(child) ? child : []) {
+    const i = out.findIndex((x) => x?.id === a?.id);
+    if (i === -1) out.push(a);
+    else out[i] = a;
+  }
   return out;
 }
 
@@ -384,6 +396,10 @@ function checkResolved(t, file, err) {
     err(file, '/provides', `« http » incompatible avec auth.type « ${t.auth.type} »`);
   }
 
+  // Actions (étapes de flow).
+  if (t.actions) checkActions(t, file, err);
+  if (t.actions?.length && !provides.includes('http')) err(file, '/actions', 'des actions supposent un type « http »');
+
   // Lecture tabulaire.
   if (t.tabular) checkTabular(t, file, err);
   if (t.tabular && !provides.includes('tabular')) err(file, '/provides', 'un type avec « tabular » doit fournir « tabular »');
@@ -464,4 +480,115 @@ function checkPagination(p, file, path, err, method = 'GET') {
   if (p.type === 'link') need('next');
   if (p.in === 'body' && method !== 'POST' && path.includes('records')) err(file, `${path}/in`, 'pagination dans le corps réservée à method: POST');
   if (p.size !== undefined && p.size <= 0) err(file, `${path}/size`, 'la taille de page doit être positive');
+}
+
+const ACTION_TEMPLATE = /\{\{\s*([^}]*?)\s*\}\}/g;
+const WHOLE_TEMPLATE = /^\{\{\s*([a-z][a-z0-9_]*)\s*\}\}$/;
+const FORBIDDEN_HEADER = /^(authorization|proxy-authorization|cookie|host|content-length|x-api-key|api-key|apikey)$|^x-poad-/i;
+const MAX_PAGES = 50;
+
+/** Gabarits {{x}} d'une valeur JSON (clés et valeurs), avec leur chemin. */
+function bodyRefs(value, path, out) {
+  if (typeof value === 'string') {
+    for (const m of value.matchAll(ACTION_TEMPLATE)) out.push({ ref: m[1], path, whole: WHOLE_TEMPLATE.test(value) });
+  } else if (Array.isArray(value)) {
+    value.forEach((v, i) => bodyRefs(v, `${path}/${i}`, out));
+  } else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if (k === '...') {
+        if (typeof v !== 'string' || !WHOLE_TEMPLATE.test(v)) out.push({ ref: '', path: `${path}/...`, bad: 'la clé « ... » étale un paramètre objet : sa valeur est exactement « {{param}} »' });
+        else out.push({ ref: v.match(WHOLE_TEMPLATE)[1], path: `${path}/...`, whole: true, spread: true });
+        continue;
+      }
+      for (const m of k.matchAll(ACTION_TEMPLATE)) out.push({ ref: m[1], path: `${path}/${k}`, key: true });
+      bodyRefs(v, `${path}/${k}`, out);
+    }
+  }
+  return out;
+}
+
+/** Règles des actions : identifiants, paramètres, gabarits, pagination, sortie. */
+function checkActions(t, file, err) {
+  const ids = new Set();
+  t.actions.forEach((a, i) => {
+    const at = `/actions/${i}`;
+    if (ids.has(a.id)) err(file, `${at}/id`, `action « ${a.id} » en double`);
+    ids.add(a.id);
+    // Une action d’un service cite sa documentation ; l’appel libre d’un générique ({{path}}) n’en a pas
+    if (!a.docs && !WHOLE_TEMPLATE.test(a.path)) err(file, `${at}/docs`, 'une action cite la page de la documentation officielle de l’API (docs)');
+    const methodRef = a.method.match(WHOLE_TEMPLATE)?.[1];
+    if (!a.label_en) err(file, `${at}/label_en`, 'libellé anglais obligatoire (label_en)');
+    const params = new Map();
+    (a.params ?? []).forEach((p, j) => {
+      const pa = `${at}/params/${j}`;
+      if (params.has(p.key)) err(file, `${pa}/key`, `paramètre « ${p.key} » en double`);
+      params.set(p.key, p);
+      if (p.type === 'select' && !p.options) err(file, `${pa}/options`, 'un paramètre « select » donne ses options');
+      // Des options sur un nombre : une liste dont la valeur envoyée reste un nombre (priorité Todoist)
+      if (!['select', 'integer', 'number'].includes(p.type) && p.options) err(file, `${pa}/options`, 'options réservées aux paramètres « select », « integer » et « number »');
+      if (p.options && ['integer', 'number'].includes(p.type) && p.options.some((o) => !/^-?\d+(\.\d+)?$/.test(o.value))) err(file, `${pa}/options`, 'les options d’un nombre sont des nombres');
+      if (p.options && p.default !== undefined && !p.options.some((o) => o.value === String(p.default))) err(file, `${pa}/default`, `défaut « ${p.default} » absent des options`);
+      if (p.items && p.type !== 'list') err(file, `${pa}/items`, 'items réservé aux paramètres « list »');
+      if (['number', 'integer'].includes(p.type) && p.default !== undefined && typeof p.default !== 'number') err(file, `${pa}/default`, 'le défaut d’un nombre est un nombre');
+      if (p.type === 'boolean' && p.default !== undefined && typeof p.default !== 'boolean') err(file, `${pa}/default`, 'le défaut d’un booléen est un booléen');
+      if (!p.label_en) err(file, `${pa}/label_en`, 'libellé anglais obligatoire (label_en)');
+    });
+    const used = new Set();
+    if (methodRef) {
+      const mp = params.get(methodRef);
+      if (!mp || mp.type !== 'select' || !mp.options?.every((o) => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(o.value))) err(file, `${at}/method`, `{{${methodRef}}} : un paramètre « select » dont les options sont des méthodes HTTP`);
+      used.add(methodRef);
+    }
+    const use = (ref, path, extra = {}) => {
+      if (!FIELD_KEY.test(ref)) return err(file, path, `gabarit {{${ref}}} mal formé`);
+      const p = params.get(ref);
+      if (!p) return err(file, path, `gabarit {{${ref}}} : paramètre inconnu de l’action`);
+      used.add(ref);
+      if (p.type === 'path' && !extra.wholePath) err(file, path, `{{${ref}}} est un chemin : il ne sert que comme chemin entier (path: "{{${ref}}}")`);
+      if (extra.spread && p.type !== 'object') err(file, path, `« ... » étale un paramètre « object » ({{${ref}}} est « ${p.type} »)`);
+      if (extra.inText && ['object', 'list'].includes(p.type)) err(file, path, `{{${ref}}} (${p.type}) ne peut être qu’une valeur entière, pas un morceau de texte`);
+      if (extra.segment && !p.required && p.default === undefined) err(file, path, `{{${ref}}} figure dans le chemin : il doit être obligatoire`);
+    };
+    // Chemin
+    const whole = a.path.match(WHOLE_TEMPLATE);
+    if (whole) use(whole[1], `${at}/path`, { wholePath: true });
+    else for (const m of a.path.matchAll(ACTION_TEMPLATE)) use(m[1], `${at}/path`, { segment: true, inText: true });
+    if (/[?#]/.test(a.path)) err(file, `${at}/path`, 'pas de « ? » ni de « # » dans le chemin : les paramètres d’URL vont dans « query »');
+    // Paramètres d’URL
+    if (typeof a.query === 'string') use(a.query.match(WHOLE_TEMPLATE)[1], `${at}/query`, { spread: true });
+    else
+      for (const [k, v] of Object.entries(a.query ?? {})) {
+        const w = v.match(WHOLE_TEMPLATE);
+        for (const m of v.matchAll(ACTION_TEMPLATE)) use(m[1], `${at}/query/${k}`, w ? {} : { inText: true });
+      }
+    // En-têtes
+    for (const [k, v] of Object.entries(a.headers ?? {})) {
+      if (!/^[A-Za-z0-9-]+$/.test(k) || FORBIDDEN_HEADER.test(k)) err(file, `${at}/headers/${k}`, `en-tête « ${k} » interdit dans une action (l’authentification est celle de la connexion)`);
+      for (const m of v.matchAll(ACTION_TEMPLATE)) use(m[1], `${at}/headers/${k}`, { inText: true });
+    }
+    // Corps
+    if (a.body !== undefined) {
+      if (['GET', 'DELETE'].includes(a.method)) err(file, `${at}/body`, `pas de corps pour ${a.method}`);
+      for (const r of bodyRefs(a.body, `${at}/body`, [])) {
+        if (r.bad) err(file, r.path, r.bad);
+        else use(r.ref, r.path, { spread: r.spread, inText: r.key || !r.whole });
+      }
+    }
+    for (const key of params.keys()) if (!used.has(key)) err(file, `${at}/params`, `paramètre « ${key} » jamais utilisé (chemin, query, en-têtes ou corps)`);
+    // Pagination et sortie
+    const pg = a.pagination;
+    const out = a.output ?? { type: 'object' };
+    if (pg && pg.type !== 'none') {
+      if (out.type !== 'list') err(file, `${at}/pagination`, 'une action paginée rend une liste (output.type: list)');
+      if (pg.type === 'cursor' && (!pg.param || !pg.next)) err(file, `${at}/pagination`, 'pagination « cursor » : param et next obligatoires');
+      if ((pg.type === 'offset' || pg.type === 'page') && !pg.param) err(file, `${at}/pagination`, `pagination « ${pg.type} » : param obligatoire`);
+      if (pg.in === 'body' && !['POST', 'PUT', 'PATCH'].includes(a.method)) err(file, `${at}/pagination/in`, 'pagination dans le corps : méthode POST, PUT ou PATCH');
+      if (pg.max_pages !== undefined && (pg.max_pages < 1 || pg.max_pages > MAX_PAGES)) err(file, `${at}/pagination/max_pages`, `de 1 à ${MAX_PAGES} pages`);
+      if (pg.size !== undefined && pg.size <= 0) err(file, `${at}/pagination/size`, 'la taille de page doit être positive');
+    }
+    if (out.items !== undefined && out.type !== 'list') err(file, `${at}/output/items`, 'items réservé à output.type: list');
+    (a.errors ?? []).forEach((e, j) => {
+      if (e.status < 400 || e.status > 599) err(file, `${at}/errors/${j}/status`, 'un statut d’erreur HTTP (400 à 599)');
+    });
+  });
 }

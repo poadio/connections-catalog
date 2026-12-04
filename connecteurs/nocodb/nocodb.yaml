@@ -60,3 +60,47 @@ tabular:
       - name: viewId
         label: Vue
         hint: Identifiant d'une vue de la table.
+actions:
+  - id: create_row
+    label: Créer une ligne
+    label_en: Create a row
+    description: Ajoute une ligne à une table NocoDB.
+    description_en: Adds a row to a NocoDB table.
+    docs: https://meta-apis-v2.nocodb.com/#tag/Table-Records/operation/db-data-table-row-create
+    method: POST
+    path: "/api/v2/tables/{{table}}/records"
+    body: "{{fields}}"
+    params:
+      - { key: table, label: Table, label_en: Table, type: text, required: true, hint: "Identifiant de la table (m…), dans « Détails » de la table.", hint_en: "Table id (m…), in the table's \"Details\"." }
+      - { key: fields, label: Champs, label_en: Fields, type: object, required: true, hint: "Par exemple { \"Titre\": \"Bonjour\" }.", hint_en: "For example { \"Title\": \"Hello\" }." }
+    output:
+      type: object
+      fields: { id: Id }
+      sample: { id: 12 }
+    errors:
+      - { status: 404, message: Table introuvable., message_en: Table not found. }
+      - { status: 400, message: "NocoDB refuse la ligne : vérifiez les noms des champs.", message_en: "NocoDB refused the row: check the field names." }
+  - id: list_rows
+    label: Lister des lignes
+    label_en: List rows
+    description: Les lignes d'une table, avec un filtre et un tri NocoDB.
+    description_en: The rows of a table, with a NocoDB filter and sort.
+    docs: https://meta-apis-v2.nocodb.com/#tag/Table-Records/operation/db-data-table-row-list
+    method: GET
+    path: "/api/v2/tables/{{table}}/records"
+    query:
+      where: "{{where}}"
+      sort: "{{sort}}"
+      viewId: "{{view}}"
+    params:
+      - { key: table, label: Table, label_en: Table, type: text, required: true }
+      - { key: where, label: Filtre, label_en: Filter, type: text, placeholder: "(Statut,eq,Publié)" }
+      - { key: sort, label: Tri, label_en: Sort, type: text, placeholder: "-CreatedAt", hint: "Champ, précédé de « - » pour l'ordre décroissant.", hint_en: "Field, prefixed with \"-\" for descending order." }
+      - { key: view, label: Vue, label_en: View, type: text }
+    pagination: { type: offset, param: offset, size_param: limit, size: 100, start: 0, max_pages: 10 }
+    output:
+      type: list
+      items: list
+    errors:
+      - { status: 404, message: Table introuvable., message_en: Table not found. }
+      - { status: 422, message: "Filtre ou tri invalide.", message_en: "Invalid filter or sort." }

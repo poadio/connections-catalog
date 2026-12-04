@@ -59,3 +59,44 @@ tabular:
     pushdown:
       - { column: start_time, op: ">=", param: min_start_time, format: rfc3339 }
       - { column: start_time, op: "<", param: max_start_time, format: rfc3339 }
+actions:
+  - id: list_events
+    label: Lister les rendez-vous
+    label_en: List events
+    description: Les rendez-vous de l'organisation (ou d'un utilisateur), entre deux dates.
+    description_en: The scheduled events of the organization (or of a user), between two dates.
+    docs: https://developer.calendly.com/api-docs/2d5ed9bbd2952-list-events
+    method: GET
+    path: /scheduled_events
+    query:
+      organization: "{{organization}}"
+      user: "{{user}}"
+      status: "{{status}}"
+      min_start_time: "{{min_start_time}}"
+      max_start_time: "{{max_start_time}}"
+      sort: "start_time:asc"
+    params:
+      - key: organization
+        label: Organisation
+        label_en: Organization
+        type: text
+        hint: "Adresse de l'organisation ; par défaut, celle du compte du jeton."
+        hint_en: "Organization URI; by default, the token account's one."
+        default_from: { path: /users/me, value: resource.current_organization }
+      - { key: user, label: Utilisateur, label_en: User, type: text, hint: "Adresse d'un utilisateur, pour ne voir que ses rendez-vous.", hint_en: "A user URI, to see only their events." }
+      - key: status
+        label: Statut
+        label_en: Status
+        type: select
+        options:
+          - { value: active, label: Actifs, label_en: Active }
+          - { value: canceled, label: Annulés, label_en: Canceled }
+      - { key: min_start_time, label: Début au plus tôt, label_en: Earliest start, type: datetime }
+      - { key: max_start_time, label: Début au plus tard, label_en: Latest start, type: datetime }
+    pagination: { type: cursor, param: page_token, next: pagination.next_page_token, size_param: count, size: 100, max_pages: 10 }
+    output:
+      type: list
+      items: collection
+      fields: { uri: uri, name: name, status: status, start_time: start_time, end_time: end_time, location: location.location }
+    errors:
+      - { status: 403, message: "Le jeton ne voit pas cette organisation.", message_en: "The token cannot see this organization." }

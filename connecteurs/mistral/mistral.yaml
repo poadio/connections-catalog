@@ -25,3 +25,32 @@ test:
   method: GET
   path: /models
 provides: [http, ai]
+actions:
+  - id: generate_text
+    label: Générer un texte
+    label_en: Generate text
+    description: Une réponse du modèle à une consigne, avec une consigne système facultative.
+    description_en: A model answer to a prompt, with an optional system prompt.
+    docs: https://docs.mistral.ai/api/#tag/chat/operation/chat_completion_v1_chat_completions_post
+    method: POST
+    path: "/chat/completions"
+    body:
+      model: "{{model}}"
+      messages:
+        - { role: system, content: "{{system}}" }
+        - { role: user, content: "{{prompt}}" }
+      temperature: "{{temperature}}"
+      max_tokens: "{{max_tokens}}"
+    params:
+      - { key: prompt, label: Consigne, label_en: Prompt, type: textarea, required: true }
+      - { key: system, label: Consigne système, label_en: System prompt, type: textarea, hint: "Rôle, ton, format attendu.", hint_en: "Role, tone, expected format." }
+      - { key: model, label: Modèle, label_en: Model, type: text, default: mistral-large-4, hint: "Le modèle par défaut du socle IA de poad.", hint_en: "The default model of poad's AI layer." }
+      - { key: temperature, label: Température, label_en: Temperature, type: number, hint: "De 0 (constant) à 1 (varié) ; celle du modèle si vide.", hint_en: "From 0 (steady) to 1 (varied); the model's own if empty." }
+      - { key: max_tokens, label: Longueur maximale, label_en: Max tokens, type: integer, hint: "En jetons.", hint_en: "In tokens." }
+    output:
+      type: object
+      fields: { text: choices.0.message.content, model: model, finish_reason: choices.0.finish_reason, input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens }
+      sample: { text: "Voici le résumé…", model: mistral-large-4, finish_reason: stop, input_tokens: 120, output_tokens: 80 }
+    errors:
+      - { status: 404, message: "Modèle inconnu pour cette clé.", message_en: "Unknown model for this key." }
+      - { status: 400, message: "Requête refusée par le modèle (modèle, température ou longueur).", message_en: "Request refused by the model (model, temperature or length)." }

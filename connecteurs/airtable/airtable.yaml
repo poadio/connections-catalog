@@ -19,7 +19,7 @@ fields:
     kind: secret
     required: true
     placeholder: "pat…"
-    hint: Créé sur airtable.com/create/tokens, avec les portées data.records:read et schema.bases:read, limité aux bases utiles.
+    hint: Créé sur airtable.com/create/tokens, avec les portées data.records:read et schema.bases:read (et data.records:write pour créer ou modifier), limité aux bases utiles.
 test:
   method: GET
   path: /meta/whoami
@@ -65,3 +65,77 @@ tabular:
         hint: "Nom ou identifiant d'une vue : ses filtres et son tri s'appliquent."
     pushdown:
       - { op: "=", formula: airtable, param: filterByFormula }
+actions:
+  - id: create_record
+    label: Créer un enregistrement
+    label_en: Create a record
+    description: Ajoute une ligne à une table Airtable.
+    description_en: Adds a row to an Airtable table.
+    docs: https://airtable.com/developers/web/api/create-records
+    method: POST
+    path: "/{{base}}/{{table}}"
+    body:
+      fields: "{{fields}}"
+      typecast: "{{typecast}}"
+    params:
+      - { key: base, label: Base, label_en: Base, type: text, required: true, placeholder: appXXXXXXXXXXXXXX, hint: "Identifiant de la base (app…).", hint_en: "Base id (app…)." }
+      - { key: table, label: Table, label_en: Table, type: text, required: true, hint: "Identifiant (tbl…) ou nom de la table.", hint_en: "Table id (tbl…) or name." }
+      - { key: fields, label: Champs, label_en: Fields, type: object, required: true, hint: "Par exemple { \"Nom\": \"Dupont\", \"Âge\": 42 }.", hint_en: "For example { \"Name\": \"Smith\", \"Age\": 42 }." }
+      - { key: typecast, label: Conversion automatique, label_en: Typecast, type: boolean, hint: "Airtable convertit les valeurs texte (et crée les options de sélection manquantes).", hint_en: "Airtable converts text values (and creates missing select options)." }
+    output:
+      type: object
+      fields: { id: id, created_time: createdTime, fields: fields }
+      sample: { id: recXXXXXXXXXXXXXX, created_time: "2026-12-04T10:00:00.000Z", fields: { Nom: Dupont } }
+    errors:
+      - { status: 422, match: UNKNOWN_FIELD_NAME, message: "Un champ n'existe pas dans la table.", message_en: "A field does not exist in the table." }
+      - { status: 422, match: INVALID_VALUE_FOR_COLUMN, message: "Une valeur ne convient pas au type de sa colonne (essayez la conversion automatique).", message_en: "A value does not fit its column type (try typecast)." }
+      - { status: 404, message: "Base ou table introuvable pour ce jeton.", message_en: "Base or table not found for this token." }
+  - id: update_record
+    label: Modifier un enregistrement
+    label_en: Update a record
+    description: Change des champs d'une ligne ; les autres champs ne bougent pas.
+    description_en: Changes fields of a row; the other fields are kept.
+    docs: https://airtable.com/developers/web/api/update-record
+    method: PATCH
+    path: "/{{base}}/{{table}}/{{record_id}}"
+    body:
+      fields: "{{fields}}"
+      typecast: "{{typecast}}"
+    params:
+      - { key: base, label: Base, label_en: Base, type: text, required: true, placeholder: appXXXXXXXXXXXXXX }
+      - { key: table, label: Table, label_en: Table, type: text, required: true }
+      - { key: record_id, label: Enregistrement, label_en: Record, type: text, required: true, placeholder: recXXXXXXXXXXXXXX }
+      - { key: fields, label: Champs, label_en: Fields, type: object, required: true }
+      - { key: typecast, label: Conversion automatique, label_en: Typecast, type: boolean }
+    output:
+      type: object
+      fields: { id: id, fields: fields }
+    errors:
+      - { status: 404, message: "Enregistrement, table ou base introuvable.", message_en: "Record, table or base not found." }
+      - { status: 422, match: UNKNOWN_FIELD_NAME, message: "Un champ n'existe pas dans la table.", message_en: "A field does not exist in the table." }
+  - id: list_records
+    label: Lister des enregistrements
+    label_en: List records
+    description: Les lignes d'une table, page par page (100 par page), avec une formule de filtre et une vue.
+    description_en: The rows of a table, page by page (100 per page), with a filter formula and a view.
+    docs: https://airtable.com/developers/web/api/list-records
+    method: GET
+    path: "/{{base}}/{{table}}"
+    query:
+      filterByFormula: "{{formula}}"
+      view: "{{view}}"
+      maxRecords: "{{max_records}}"
+    params:
+      - { key: base, label: Base, label_en: Base, type: text, required: true, placeholder: appXXXXXXXXXXXXXX }
+      - { key: table, label: Table, label_en: Table, type: text, required: true }
+      - { key: formula, label: Formule de filtre, label_en: Filter formula, type: text, placeholder: "{Statut}='Actif'" }
+      - { key: view, label: Vue, label_en: View, type: text }
+      - { key: max_records, label: Nombre maximal, label_en: Maximum records, type: integer, hint: "Au plus 1 000 avec les 10 pages lues.", hint_en: "At most 1,000 with the 10 pages read." }
+    pagination: { type: cursor, param: offset, next: offset, size_param: pageSize, size: 100, max_pages: 10 }
+    output:
+      type: list
+      items: records
+      fields: { id: id, created_time: createdTime, fields: fields }
+    errors:
+      - { status: 422, match: INVALID_FILTER_BY_FORMULA, message: "Formule de filtre invalide.", message_en: "Invalid filter formula." }
+      - { status: 404, message: "Base ou table introuvable pour ce jeton.", message_en: "Base or table not found for this token." }

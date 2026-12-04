@@ -27,3 +27,30 @@ test:
   method: GET
   path: /v1beta/models
 provides: [http, ai]
+actions:
+  - id: generate_text
+    label: Générer un texte
+    label_en: Generate text
+    description: Une réponse du modèle à une consigne, avec une consigne système facultative.
+    description_en: A model answer to a prompt, with an optional system prompt.
+    docs: https://ai.google.dev/api/generate-content#method:-models.generatecontent
+    method: POST
+    path: "/v1beta/models/{{model}}:generateContent"
+    body:
+      systemInstruction: { parts: [{ text: "{{system}}" }] }
+      contents:
+        - { role: user, parts: [{ text: "{{prompt}}" }] }
+      generationConfig: { temperature: "{{temperature}}", maxOutputTokens: "{{max_tokens}}" }
+    params:
+      - { key: prompt, label: Consigne, label_en: Prompt, type: textarea, required: true }
+      - { key: system, label: Consigne système, label_en: System prompt, type: textarea }
+      - { key: model, label: Modèle, label_en: Model, type: text, default: gemini-4-neon, hint: "Le modèle par défaut du socle IA de poad.", hint_en: "The default model of poad's AI layer." }
+      - { key: temperature, label: Température, label_en: Temperature, type: number }
+      - { key: max_tokens, label: Longueur maximale, label_en: Max tokens, type: integer }
+    output:
+      type: object
+      fields: { text: candidates.0.content.parts.0.text, model: modelVersion, finish_reason: candidates.0.finishReason, input_tokens: usageMetadata.promptTokenCount, output_tokens: usageMetadata.candidatesTokenCount }
+      sample: { text: "Voici le résumé…", model: gemini-4-neon, finish_reason: STOP, input_tokens: 120, output_tokens: 80 }
+    errors:
+      - { status: 404, message: "Modèle inconnu pour cette clé.", message_en: "Unknown model for this key." }
+      - { status: 400, message: "Requête refusée par Gemini.", message_en: "Request refused by Gemini." }

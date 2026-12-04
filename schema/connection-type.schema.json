@@ -83,9 +83,126 @@
       "minItems": 1,
       "items": { "type": "string", "enum": ["http", "tabular", "postgres", "mysql", "ai"] }
     },
-    "tabular": { "$ref": "#/$defs/tabular" }
+    "tabular": { "$ref": "#/$defs/tabular" },
+    "actions": {
+      "type": "array",
+      "description": "Actions utilisables dans une étape de flow : une requête décrite, jamais du code (README, « Actions »).",
+      "items": { "$ref": "#/$defs/action" }
+    }
   },
   "$defs": {
+    "action": {
+      "type": "object",
+      "required": ["id", "label", "method", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "label_en": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "description_en": { "type": "string", "maxLength": 400 },
+        "docs": { "type": "string", "pattern": "^https://\\S+$" },
+        "method": {
+          "oneOf": [
+            { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+            { "type": "string", "pattern": "^\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}$" }
+          ]
+        },
+        "path": { "type": "string", "pattern": "^(/\\S*|\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\})$", "maxLength": 300 },
+        "query": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": { "type": "string", "maxLength": 300 } },
+            { "type": "string", "pattern": "^\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}$" }
+          ]
+        },
+        "headers": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 300 } },
+        "body": {},
+        "params": { "type": "array", "items": { "$ref": "#/$defs/action_param" } },
+        "pagination": { "$ref": "#/$defs/action_pagination" },
+        "output": { "$ref": "#/$defs/action_output" },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/action_error" } }
+      }
+    },
+    "action_param": {
+      "type": "object",
+      "required": ["key", "label", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "label_en": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": {
+          "type": "string",
+          "enum": ["text", "textarea", "number", "integer", "boolean", "date", "datetime", "select", "list", "object", "path"]
+        },
+        "items": { "type": "string", "enum": ["text", "number", "object"] },
+        "required": { "type": "boolean" },
+        "default": {},
+        "placeholder": { "type": "string", "maxLength": 200 },
+        "hint": { "type": "string", "maxLength": 400 },
+        "hint_en": { "type": "string", "maxLength": 400 },
+        "default_from": {
+          "type": "object",
+          "required": ["path", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string", "pattern": "^/\\S*$" },
+            "value": { "type": "string", "minLength": 1, "maxLength": 120 }
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "label_en": { "type": "string", "minLength": 1, "maxLength": 80 }
+            }
+          }
+        }
+      }
+    },
+    "action_pagination": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["none", "cursor", "offset", "page"] },
+        "in": { "type": "string", "enum": ["query", "body"] },
+        "param": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "next": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "size_param": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "size": { "type": "integer" },
+        "start": { "type": "integer" },
+        "max_pages": { "type": "integer" }
+      }
+    },
+    "action_output": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["object", "list", "none"] },
+        "items": { "type": "string", "maxLength": 120 },
+        "fields": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 120 } },
+        "sample": {}
+      }
+    },
+    "action_error": {
+      "type": "object",
+      "required": ["status", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "integer" },
+        "match": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "message_en": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    },
     "templateable": { "type": "string", "minLength": 1, "maxLength": 300 },
     "field": {
       "type": "object",
