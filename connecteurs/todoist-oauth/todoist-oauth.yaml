@@ -24,6 +24,9 @@ fields:
     kind: secret
     required: true
     hint: Sert aussi à vérifier la signature des webhooks Todoist.
+# Service personnel : une nouvelle connexion agit par défaut avec le compte de l'utilisateur qui déclenche ;
+# « compte du projet » (per_user: false dans la connexion) reste possible
+per_user_default: true
 auth:
   type: oauth2
   client_id: client_id

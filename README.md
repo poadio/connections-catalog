@@ -203,6 +203,10 @@ libre) ou sans `label_en`.
 `auth`, `client_id`, `client_secret`, `authorize_url`, `token_url`, `scopes` et `pkce` (`auth.type: oauth2`) sont
 acceptées par le schéma pour préparer OAuth 2 ; poad 0.70 ne les lit pas encore.
 
+`per_user_default: true` (OAuth 2 seulement) : une nouvelle connexion de ce type agit par défaut avec le compte de
+l'utilisateur qui déclenche (services personnels : Todoist, Google Sheets, Notion). La connexion peut choisir le
+compte du projet (`per_user: false`).
+
 ## Proposer un connecteur
 
 1. Créez `connecteurs/<id>/<id>.yaml`, en partant d'un générique (`extends`) quand c'est possible.
