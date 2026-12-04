@@ -266,6 +266,7 @@ function checkResolved(t, file, err) {
     checkTemplates(`/headers/${name}`, value);
   }
   if (t.per_user === true && t.auth.type !== 'oauth2') err(file, '/per_user', 'per_user : seulement avec auth.type oauth2');
+  if (t.per_user_default === true && t.auth.type !== 'oauth2') err(file, '/per_user_default', 'per_user_default : seulement avec auth.type oauth2');
   if (t.webhooks?.signature) {
     const k = t.webhooks.signature.secret;
     if (!fields.has(k)) err(file, '/webhooks/signature/secret', `champ « ${k} » introuvable dans fields`);

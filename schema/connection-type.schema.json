@@ -32,6 +32,7 @@
     },
     "base_url_editable": { "type": "boolean" },
     "per_user": { "type": "boolean" },
+    "per_user_default": { "type": "boolean", "description": "Une nouvelle connexion de ce type est par utilisateur par défaut (compte de l'utilisateur qui déclenche) ; « compte du projet » reste possible (per_user: false)" },
     "webhooks": {
       "type": "object",
       "additionalProperties": false,
