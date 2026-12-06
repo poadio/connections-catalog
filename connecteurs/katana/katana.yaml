@@ -1,0 +1,133 @@
+# Converti depuis la pièce Activepieces « katana » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: katana
+name: Katana
+family: applications
+description: Katana est un logiciel de fabrication ERP basé sur le nuage pour la gestion des stocks, de la production et des commandes.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/katana
+source:
+  origin: activepieces
+  piece: katana
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.katanamrp.com/v1
+base_url_editable: false
+hosts:
+  - api.katanamrp.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To generate your API key: 1. Log in to your Katana account 2. Go to **Settings > API** 3. Select **Add new API key** 4. Copy and paste the key here"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /products
+provides:
+  - http
+actions:
+  - id: find_customer
+    version: 1.0.0
+    label: Trouver le client
+    label_en: Find Customer
+    description: Trouver un client par nom, email ou numéro de téléphone.
+    description_en: Find a customer by name, email, or phone number.
+    method: GET
+    path: /customers
+    query:
+      name: "{{name}}"
+      first_name: "{{first_name}}"
+      last_name: "{{last_name}}"
+      company: "{{company}}"
+      email: "{{email}}"
+      phone: "{{phone}}"
+      currency: "{{currency}}"
+      reference_id: "{{reference_id}}"
+      category: "{{category}}"
+      include_deleted: "{{include_deleted}}"
+      limit: "{{limit}}"
+      page: "{{page}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        hint: Filtre les clients par nom.
+        hint_en: Filters customers by name.
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+        hint: Filtre les clients par prénom.
+        hint_en: Filters customers by first name.
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+        hint: Filtre les clients par nom de famille.
+        hint_en: Filters customers by last name.
+      - key: company
+        label: Entreprise
+        label_en: Company
+        type: text
+        hint: Filtre les clients par entreprise.
+        hint_en: Filters customers by company.
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        hint: Filtre les clients par e-mail.
+        hint_en: Filters customers by email.
+      - key: phone
+        label: Téléphone
+        label_en: Phone
+        type: text
+        hint: Filtre les clients par numéro de téléphone.
+        hint_en: Filters customers by phone number.
+      - key: currency
+        label: Devise
+        label_en: Currency
+        type: text
+        hint: Filtre les clients par devise.
+        hint_en: Filters customers by currency.
+      - key: reference_id
+        label: ID de référence
+        label_en: Reference ID
+        type: text
+        hint: Filtre les clients par ID de référence.
+        hint_en: Filters customers by reference ID.
+      - key: category
+        label: Catégorie
+        label_en: Category
+        type: text
+        hint: Filtre les clients par catégorie.
+        hint_en: Filters customers by category.
+      - key: include_deleted
+        label: Inclure les éléments supprimés
+        label_en: Include Deleted
+        type: boolean
+        hint: Inclure les clients supprimés du logiciel dans les résultats.
+        hint_en: Include soft-deleted customers in results.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à retourner (50 par défaut).
+        hint_en: Maximum number of results to return (default is 50).
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page pour la pagination (par défaut 1).
+        hint_en: Page number for pagination (default is 1).

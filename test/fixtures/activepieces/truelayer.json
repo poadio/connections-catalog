@@ -1,0 +1,638 @@
+{
+  "id": "truelayer",
+  "piece": "truelayer",
+  "version": "0.2.5",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/data/v1/info",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-jeton-oauth-0123"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_payout",
+      "cases": [
+        {
+          "params": {
+            "idempotency_key_header": "valeur-idempotency-key-header",
+            "signature_header": "valeur-signature-header"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payouts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "headers": {
+              "idempotency-key": "valeur-idempotency-key-header",
+              "signature": "valeur-signature-header"
+            },
+            "body": {
+              "IdempotencyKeyHeader": "valeur-idempotency-key-header",
+              "SignatureHeader": "valeur-signature-header"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_mandate",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/mandates/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "start_mandate_authorization_flow",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/mandates/valeur-id/authorization-flow",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_consent_mandate",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/mandates/valeur-id/authorization-flow/actions/consent",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_mandate_provider_selection",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/mandates/valeur-id/authorization-flow/actions/provider-selection",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "revoke_mandate",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/mandates/valeur-id/revoke",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirm_mandate_funds",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id",
+            "amount_in_minor": "valeur-amount-in-minor",
+            "currency": "valeur-currency"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/mandates/valeur-id/funds",
+            "query": [
+              [
+                "amount_in_minor",
+                "valeur-amount-in-minor"
+              ],
+              [
+                "currency",
+                "valeur-currency"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_constraints",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/mandates/valeur-id/constraints",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_operating_accounts",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/merchant-accounts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_operating_account",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/merchant-accounts/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "merchant_account_setup_sweeping",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id",
+            "max_amount_in_minor": "valeur-max-amount-in-minor",
+            "frequency": "valeur-frequency",
+            "iban": "valeur-iban"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/merchant-accounts/valeur-id/sweeping",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "max_amount_in_minor": "valeur-max-amount-in-minor",
+              "frequency": "valeur-frequency",
+              "iban": "valeur-iban"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "merchant_account_disable_sweeping",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v3/merchant-accounts/valeur-id/sweeping",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "merchant_account_get_sweeping",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/merchant-accounts/valeur-id/sweeping",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_merchant_account_payment_sources",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id",
+            "user_id": "valeur-user-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/merchant-accounts/valeur-id/payment-sources",
+            "query": [
+              [
+                "user_id",
+                "valeur-user-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment_link",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/payment-links/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_payment",
+      "cases": [
+        {
+          "params": {
+            "idempotency_key_header": "valeur-idempotency-key-header",
+            "signature_header": "valeur-signature-header",
+            "psu_ip_address_header": "valeur-psu-ip-address-header",
+            "device_user_agent_header": "valeur-device-user-agent-header"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "headers": {
+              "idempotency-key": "valeur-idempotency-key-header",
+              "signature": "valeur-signature-header",
+              "psu-ip-address": "valeur-psu-ip-address-header",
+              "device-user-agent": "valeur-device-user-agent-header"
+            },
+            "body": {
+              "IdempotencyKeyHeader": "valeur-idempotency-key-header",
+              "SignatureHeader": "valeur-signature-header",
+              "PsuIpAddressHeader": "valeur-psu-ip-address-header",
+              "DeviceUserAgentHeader": "valeur-device-user-agent-header"
+            }
+          }
+        },
+        {
+          "params": {
+            "idempotency_key_header": "valeur-idempotency-key-header",
+            "signature_header": "valeur-signature-header"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "headers": {
+              "idempotency-key": "valeur-idempotency-key-header",
+              "signature": "valeur-signature-header"
+            },
+            "body": {
+              "IdempotencyKeyHeader": "valeur-idempotency-key-header",
+              "SignatureHeader": "valeur-signature-header"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "start_payment_authorization_flow",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/authorization-flow",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_provider_selection",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/authorization-flow/actions/provider-selection",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_scheme_selection",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/authorization-flow/actions/scheme-selection",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_form",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/authorization-flow/actions/form",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_consent",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/authorization-flow/actions/consent",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_user_account_selection",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/authorization-flow/actions/user-account-selection",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel_payment",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/actions/cancel",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "save_user_account_payment",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/payments/valeur-id/actions/save-user-account",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "id": "valeur-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/payments/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment_refunds",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/payments/valeur-id/refunds",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment_refund",
+      "cases": [
+        {
+          "params": {
+            "payment_id": "valeur-payment-id",
+            "refund_id": "valeur-refund-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/payments/valeur-payment-id/refunds/valeur-refund-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/truelayer/truelayer.yaml"
+}

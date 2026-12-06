@@ -1,0 +1,63 @@
+# Converti depuis la pièce Activepieces « robolly » 0.4.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: robolly
+name: Robolly
+family: applications
+description: Robolly est le service tout-en-un pour une image personnalisée, la génération de vidéos et de PDF avec API
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/robolly
+source:
+  origin: activepieces
+  piece: robolly
+  version: 0.4.0
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.robolly.com
+base_url_editable: false
+hosts:
+  - api.robolly.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API key: 1. Log in to [Robolly](https://robolly.com/dashboard/). 2. Open your project and go to **API**. 3. Copy the API key and paste it here."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /v1/templates
+provides:
+  - http
+actions:
+  - id: list_templates
+    version: 1.0.0
+    label: Lister les modèles
+    label_en: List Templates
+    description: Liste les modèles de votre compte Robolly.
+    description_en: Lists the templates in your Robolly account.
+    method: GET
+    path: /v1/templates
+  - id: list_template_elements
+    version: 1.0.0
+    label: Lister les éléments du modèle
+    label_en: List Template Elements
+    description: Liste les éléments d'un modèle et les modifications que chacun accepte.
+    description_en: Lists a template's elements and the modifications each one accepts.
+    method: GET
+    path: /v1/templates/{{template_id}}/accepted-modifications
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: L'ID du modèle, par ex. "6416bcbab241242aa0b22ecb". Utilisez Lister les modèles pour le trouver.
+        hint_en: The template ID, e.g. "6416bcbab241242aa0b22ecb". Use List Templates to find it.

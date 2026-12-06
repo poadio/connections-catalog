@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « frill » 0.1.5 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: frill
+name: Frill
+family: applications
+description: Collectez des commentaires, gérez des idées et publiez des annonces avec Frill.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/frill
+source:
+  origin: activepieces
+  piece: frill
+  version: 0.1.5
+  license: MIT
+verified: false
+categories:
+  - customer-support
+base_url: https://api.frill.co/v1
+base_url_editable: false
+hosts:
+  - api.frill.co
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API Frill : 1. Connectez-vous à votre tableau de bord Frill https://app.frill.co 2. Allez dans **Paramètres > API** 3. Cliquez sur **Créer une clé API** 4. Copiez la clé et collez-la ici La clé est utilisée dans l'en-tête d'Autorisation comme jeton de Porteur."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /ideas?limit=1
+provides:
+  - http

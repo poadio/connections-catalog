@@ -1,0 +1,171 @@
+{
+  "id": "fathom-analytics",
+  "piece": "fathom-analytics",
+  "version": "0.1.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/account",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "list_sites",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "starting_after": "valeur-starting-after",
+            "ending_before": "valeur-ending-before"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/sites",
+            "query": [
+              [
+                "ending_before",
+                "valeur-ending-before"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "starting_after",
+                "valeur-starting-after"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/sites",
+            "query": [
+              [
+                "limit",
+                "10"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_site",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/sites/valeur-site-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_event",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/sites/valeur-site-id/events",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_events",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "starting_after": "valeur-starting-after",
+            "ending_before": "valeur-ending-before"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/sites/valeur-site-id/events",
+            "query": [
+              [
+                "ending_before",
+                "valeur-ending-before"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "starting_after",
+                "valeur-starting-after"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/sites/valeur-site-id/events",
+            "query": [
+              [
+                "limit",
+                "10"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/fathom-analytics/fathom-analytics.yaml"
+}

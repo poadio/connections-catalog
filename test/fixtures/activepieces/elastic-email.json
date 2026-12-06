@@ -1,0 +1,148 @@
+{
+  "id": "elastic-email",
+  "piece": "elastic-email",
+  "version": "0.3.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_segment",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "rule": "valeur-rule"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v4/segments",
+            "query": [],
+            "auth": {
+              "header": "x-elasticemail-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "Name": "valeur-name",
+              "Rule": "valeur-rule"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaigns",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v4/campaigns",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "x-elasticemail-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v4/campaigns",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "x-elasticemail-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contacts",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v4/contacts",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "x-elasticemail-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v4/contacts",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "x-elasticemail-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/elastic-email/elastic-email.yaml"
+}

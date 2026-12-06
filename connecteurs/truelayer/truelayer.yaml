@@ -1,0 +1,599 @@
+# Converti depuis la pièce Activepieces « truelayer » 0.2.5 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: truelayer
+name: TrueLayer
+family: applications
+description: Connectez-vous avec TrueLayer pour tirer parti des services bancaires ouverts sécurisés. Cette intégration permet une interaction transparente avec l'API de TrueLayer pour gérer différents processus financiers.
+extends: generique-oauth2
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/truelayer
+source:
+  origin: activepieces
+  piece: truelayer
+  version: 0.2.5
+  license: MIT
+verified: false
+categories:
+  - payments
+base_url: https://api.truelayer.com
+base_url_editable: false
+hosts:
+  - api.truelayer.com
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret client OAuth
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://auth.truelayer.com
+  token_url: https://auth.truelayer.com/connect/token
+  scopes:
+    - info
+    - accounts
+    - balance
+    - cards
+    - transactions
+    - direct_debits
+    - standing_orders
+    - offline_access
+    - signupplus
+    - verification
+  pkce: false
+test:
+  method: GET
+  path: /data/v1/info
+provides:
+  - http
+actions:
+  - id: create_payout
+    version: 1.0.0
+    label: Créer un paiement
+    label_en: Create payout
+    description: Payez depuis un de vos comptes marchands.
+    description_en: Pay out from one of your merchant accounts.
+    method: POST
+    path: /v3/payouts
+    headers:
+      Idempotency-Key: "{{idempotency_key_header}}"
+      Signature: "{{signature_header}}"
+    body:
+      IdempotencyKeyHeader: "{{idempotency_key_header}}"
+      SignatureHeader: "{{signature_header}}"
+    params:
+      - key: idempotency_key_header
+        label: Utilisé pour assurer les requêtes idémpotentes
+        label_en: Used to ensure idempotent requests
+        type: text
+        required: true
+      - key: signature_header
+        label: Utilisé pour la vérification de la signature de la requête
+        label_en: Used for request signature verification
+        type: text
+        required: true
+  - id: get_mandate
+    version: 1.0.0
+    label: Get Mandate
+    label_en: Get Mandate
+    description: Renvoie un mandat avec l'ID indiqué. Ce point de terminaison peut être appelé soit par le « jeton backend » ou le « jeton de mandat » pour ce mandat.
+    description_en: Returns a mandate with the stated ID. This endpoint can be called either by the regular `backend token` or the `mandate token` for that mandate.
+    method: GET
+    path: /v3/mandates/{{id}}
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: L'ID du mandat à récupérer.
+        hint_en: The ID of the mandate to retrieve.
+  - id: start_mandate_authorization_flow
+    version: 1.0.0
+    label: Démarrer le flux d'autorisation
+    label_en: Start Authorization Flow
+    description: Démarre le flux d'autorisation pour un mandat. Cette API peut être appelée en utilisant soit le mandate_token associé au mandat, soit un jeton porteur du backend.
+    description_en: Start the authorization flow for a mandate. This API can be called using either the mandate_token associated with the mandate or a backend bearer token.
+    method: POST
+    path: /v3/mandates/{{id}}/authorization-flow
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: L'ID du mandat pour démarrer le flux d'autorisation.
+        hint_en: The ID of the mandate to start the authorization flow for.
+  - id: submit_consent_mandate
+    version: 1.0.0
+    label: Soumettre le consentement
+    label_en: Submit consent
+    description: Soumettez le consentement donné par l'utilisateur. Cette API peut être appelée en utilisant soit le mandate_token associé au mandat, soit un jeton porteur du backend.
+    description_en: Submit the consent given by the user. This API can be called using either the mandate_token associated with the mandate or a backend bearer token.
+    method: POST
+    path: /v3/mandates/{{id}}/authorization-flow/actions/consent
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: L'ID du mandat pour lequel le consentement est présenté.
+        hint_en: The ID of the mandate for which consent is being submitted.
+  - id: submit_mandate_provider_selection
+    version: 1.0.0
+    label: Soumettre la sélection du fournisseur
+    label_en: Submit provider selection
+    description: Soumettez les détails du fournisseur sélectionnés par le RFP. Cette API peut être appelée en utilisant soit le mandate_token associé au mandat, soit un jeton porteur du backend.
+    description_en: Submit the provider details selected by the PSU. This API can be called using either the mandate_token associated with the mandate or a backend bearer token.
+    method: POST
+    path: /v3/mandates/{{id}}/authorization-flow/actions/provider-selection
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: L'ID du mandat pour lequel la sélection des fournisseurs est soumise.
+        hint_en: The ID of the mandate for which provider selection is being submitted.
+  - id: revoke_mandate
+    version: 1.0.0
+    label: Revoke Mandate
+    label_en: Revoke Mandate
+    description: Révoquer un mandat. Cette API doit être appelée en utilisant un jeton porteur d'arrière-plan.
+    description_en: Revoke a mandate. This API must be called using a backend bearer token.
+    method: POST
+    path: /v3/mandates/{{id}}/revoke
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: L'ID du mandat à révoquer.
+        hint_en: The ID of the mandate to revoke.
+  - id: confirm_mandate_funds
+    version: 1.0.0
+    label: Confirmer les fonds de mandat
+    label_en: Confirm Mandate Funds
+    description: Confirmez que le RFP a les fonds fournis. Cette API peut être appelée en utilisant le mandate_token associé au mandat ou en utilisant un jeton porteur du backend.
+    description_en: Confirm that the PSU has the given funds. This API can be called using the mandate_token associated with the mandate or using a backend bearer token.
+    method: GET
+    path: /v3/mandates/{{id}}/funds
+    query:
+      amount_in_minor: "{{amount_in_minor}}"
+      currency: "{{currency}}"
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: ID du mandat à confirmer.
+        hint_en: ID of the Mandate to be confirmed.
+      - key: amount_in_minor
+        label: Quantité en Soldats Mineurs
+        label_en: Amount in Minor Units
+        type: text
+        required: true
+        hint: Une valeur "cent" représentant le montant. Par exemple, 100 == 1 GBP.
+        hint_en: A "cent" value representing the amount. For example, 100 == 1 GBP.
+      - key: currency
+        label: Devise
+        label_en: Currency
+        type: text
+        required: true
+        hint: Code de la devise (par exemple, GBP, EUR).
+        hint_en: Currency code (e.g., GBP, EUR).
+  - id: get_constraints
+    version: 1.0.0
+    label: Obtenir des contraintes de mandat
+    label_en: Get Mandate Constraints
+    description: Récupérer les contraintes définies sur le mandat, ainsi que l'utilisation actuelle de ces contraintes dans les périodes.
+    description_en: Retrieve the constraints defined on the mandate, as well as the current utilization of those constraints within the periods.
+    method: GET
+    path: /v3/mandates/{{id}}/constraints
+    params:
+      - key: id
+        label: Mandate ID
+        label_en: Mandate ID
+        type: text
+        required: true
+        hint: L'ID du mandat pour lequel récupérer les contraintes.
+        hint_en: The ID of the mandate to retrieve the constraints for.
+  - id: list_operating_accounts
+    version: 1.0.0
+    label: Lister les comptes marchands
+    label_en: List Merchant Accounts
+    description: Lister tous vos comptes marchands TrueLayer. Il peut y avoir plus d'un compte par devise.
+    description_en: List all your TrueLayer merchant accounts. There might be more than one account per currency.
+    method: GET
+    path: /v3/merchant-accounts
+  - id: get_operating_account
+    version: 1.0.0
+    label: Obtenir un compte marchand
+    label_en: Get Merchant Account
+    description: Obtenez les détails d'un seul compte marchand.
+    description_en: Get the details of a single merchant account.
+    method: GET
+    path: /v3/merchant-accounts/{{id}}
+    params:
+      - key: id
+        label: ID du compte marchand
+        label_en: Merchant Account ID
+        type: text
+        required: true
+        hint: L'ID du compte marchand à récupérer.
+        hint_en: The ID of the merchant account to be retrieved.
+  - id: merchant_account_setup_sweeping
+    version: 1.0.0
+    label: Configurer ou mettre à jour le balayage
+    label_en: Set Up or Update Sweeping
+    description: Définissez les paramètres de balayage automatique pour un compte marchand. À intervalles réguliers, tout solde disponible au-delà du `max_amount_in_mineure` configuré est retiré à un IBAN pré-configuré.
+    description_en: Set the automatic sweeping settings for a merchant account. At regular intervals, any available balance in excess of the configured `max_amount_in_minor` is withdrawn to a pre-configured IBAN.
+    method: POST
+    path: /v3/merchant-accounts/{{id}}/sweeping
+    body:
+      max_amount_in_minor: "{{max_amount_in_minor}}"
+      frequency: "{{frequency}}"
+      iban: "{{iban}}"
+    params:
+      - key: id
+        label: ID du compte marchand
+        label_en: Merchant Account ID
+        type: text
+        required: true
+        hint: L'ID du compte marchand pour lequel définir ou mettre à jour les paramètres de balayage.
+        hint_en: The ID of the merchant account to set or update sweeping settings for.
+      - key: max_amount_in_minor
+        label: Nombre Max d'Unités Mineures
+        label_en: Max Amount in Minor Units
+        type: text
+        required: true
+        hint: Le montant au-dessus duquel le balayage aura lieu, exprimé en unités mineures (par exemple, 100 signifie 1 GBP).
+        hint_en: The amount above which sweeping will occur, expressed in minor units (e.g., 100 means 1 GBP).
+      - key: frequency
+        label: Fréquence de balayage
+        label_en: Sweeping Frequency
+        type: text
+        required: true
+        hint: La fréquence des opérations de balayage (par exemple, quotidiennement, chaque semaine).
+        hint_en: The frequency of the sweeping operation (e.g., daily, weekly).
+      - key: iban
+        label: IBAN
+        label_en: IBAN
+        type: text
+        required: true
+        hint: L'IBAN vers lequel seront transférés les fonds en balayage.
+        hint_en: The IBAN to which sweeping funds will be transferred.
+  - id: merchant_account_disable_sweeping
+    version: 1.0.0
+    label: Désactiver le balayage
+    label_en: Disable Sweeping
+    description: Désactiver le balayage automatique pour un compte marchand.
+    description_en: Disable automatic sweeping for a merchant account.
+    method: DELETE
+    path: /v3/merchant-accounts/{{id}}/sweeping
+    params:
+      - key: id
+        label: ID du compte marchand
+        label_en: Merchant Account ID
+        type: text
+        required: true
+        hint: L'ID du compte marchand pour désactiver le balayage.
+        hint_en: The ID of the merchant account to disable sweeping for.
+  - id: merchant_account_get_sweeping
+    version: 1.0.0
+    label: Obtenir les paramètres de balayage
+    label_en: Get Sweeping Settings
+    description: Obtenez les paramètres de balayage automatique pour un compte marchand.
+    description_en: Get the automatic sweeping settings for a merchant account.
+    method: GET
+    path: /v3/merchant-accounts/{{id}}/sweeping
+    params:
+      - key: id
+        label: ID du compte marchand
+        label_en: Merchant Account ID
+        type: text
+        required: true
+        hint: L'ID du compte marchand pour lequel récupérer les paramètres de balayage.
+        hint_en: The ID of the merchant account to fetch the sweeping settings for.
+  - id: get_merchant_account_payment_sources
+    version: 1.0.0
+    label: Obtenir les sources de paiement
+    label_en: Get Payment Sources
+    description: Obtenez les sources de paiement à partir desquelles le compte marchand a reçu des paiements.
+    description_en: Get the payment sources from which the merchant account has received payments.
+    method: GET
+    path: /v3/merchant-accounts/{{id}}/payment-sources
+    query:
+      user_id: "{{user_id}}"
+    params:
+      - key: id
+        label: ID du compte marchand
+        label_en: Merchant Account ID
+        type: text
+        required: true
+        hint: L'ID du compte marchand dans lequel les paiements ont été effectués.
+        hint_en: The ID of the merchant account into which payments were made.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: L'ID de l'utilisateur dont les sources de paiement sont en cours de récupération.
+        hint_en: The ID of the user whose payment sources are being retrieved.
+  - id: get_payment_link
+    version: 1.0.0
+    label: Obtenir le lien de paiement
+    label_en: Get Payment Link
+    description: Récupère les détails du lien de paiement. Cette API doit être appelée en utilisant un jeton de porteur d'arrière-plan.
+    description_en: Retrieves payment link details. This API must be called using a backend bearer token.
+    method: GET
+    path: /v3/payment-links/{{id}}
+    params:
+      - key: id
+        label: ID du lien de paiement
+        label_en: Payment Link ID
+        type: text
+        required: true
+        hint: L'ID du lien de paiement à récupérer.
+        hint_en: The ID of the payment link to retrieve.
+  - id: create_payment
+    version: 1.0.0
+    label: Créer un paiement
+    label_en: Create Payment
+    description: Créer un nouveau paiement. Cette API doit être appelée en utilisant un jeton porteur du backend.
+    description_en: Create a new payment. This API must be called using a backend bearer token.
+    method: POST
+    path: /v3/payments
+    headers:
+      Idempotency-Key: "{{idempotency_key_header}}"
+      Signature: "{{signature_header}}"
+      PSU-IP-Address: "{{psu_ip_address_header}}"
+      Device-User-Agent: "{{device_user_agent_header}}"
+    body:
+      IdempotencyKeyHeader: "{{idempotency_key_header}}"
+      SignatureHeader: "{{signature_header}}"
+      PsuIpAddressHeader: "{{psu_ip_address_header}}"
+      DeviceUserAgentHeader: "{{device_user_agent_header}}"
+    params:
+      - key: idempotency_key_header
+        label: Clé de puissance démoniaque
+        label_en: Idempotency Key
+        type: text
+        required: true
+        hint: Une clé qui identifie de manière unique la requête. Si la même clé est envoyée dans une autre requête, l'opération aura le même résultat que la première requête.
+        hint_en: A key that uniquely identifies the request. If the same key is sent in another request, the operation will have the same result as the first request.
+      - key: signature_header
+        label: En-tête de signature
+        label_en: Signature Header
+        type: text
+        required: true
+        hint: En-tête contenant la signature de la charge utile de la requête à des fins d'authentification.
+        hint_en: Header containing the signature of the request payload for authentication purposes.
+      - key: psu_ip_address_header
+        label: Adresse IP PSU
+        label_en: PSU IP Address
+        type: text
+        hint: Utilisé pour collecter et enregistrer l'adresse IP de l'utilisateur final. Seulement considéré si l'objet authorization_flow dans le corps de la requête est spécifié.
+        hint_en: Used to collect and record the end-user's IP address. Only considered if the authorization_flow object in the request body is specified.
+      - key: device_user_agent_header
+        label: Agent utilisateur de l'appareil
+        label_en: Device User Agent
+        type: text
+        hint: Utilisé pour améliorer l'expérience d'authentification de l'utilisateur final en fonction du type de périphérique. Si omis, l'en-tête `User-Agent` sera utilisé à la place. Uniquement considéré si l'objet authorization_flow dans le corps de la requête est spécifié.
+        hint_en: Used to improve the end-user's authentication experience based on the device type. If omitted, the `User-Agent` header will be used instead. Only considered if the authorization_flow object in the request body is specified.
+  - id: start_payment_authorization_flow
+    version: 1.0.0
+    label: Commencer le flux d'autorisation de paiement
+    label_en: Start Payment Authorization Flow
+    description: Démarre le flux d'autorisation pour un paiement. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton porteur du backend.
+    description_en: Start the authorization flow for a payment. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/authorization-flow
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel démarrer le flux d'autorisation.
+        hint_en: The ID of the payment for which to start the authorization flow.
+  - id: submit_provider_selection
+    version: 1.0.0
+    label: Soumettre la sélection du fournisseur
+    label_en: Submit Provider Selection
+    description: Soumettez les détails du fournisseur sélectionnés par le PSU. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton porteur du backend.
+    description_en: Submit the provider details selected by the PSU. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/authorization-flow/actions/provider-selection
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel la sélection du fournisseur est soumise.
+        hint_en: The ID of the payment for which provider selection is being submitted.
+  - id: submit_scheme_selection
+    version: 1.0.0
+    label: Soumettre la sélection du schéma
+    label_en: Submit Scheme Selection
+    description: Soumettez les détails du schéma sélectionné par le PSU. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton porteur du backend.
+    description_en: Submit the scheme details selected by the PSU. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/authorization-flow/actions/scheme-selection
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel les détails du régime sont soumis.
+        hint_en: The ID of the payment for which the scheme details are being submitted.
+  - id: submit_form
+    version: 1.0.0
+    label: Soumettre le formulaire
+    label_en: Submit Form
+    description: Soumettez les détails du formulaire remplis par le PSU. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton de porteur du backend.
+    description_en: Submit form details filled by the PSU. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/authorization-flow/actions/form
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel le formulaire est soumis.
+        hint_en: The ID of the payment for which the form is being submitted.
+  - id: submit_consent
+    version: 1.0.0
+    label: Soumettre le consentement
+    label_en: Submit Consent
+    description: Soumettez le consentement donné par l'utilisateur. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton de porteur du backend.
+    description_en: Submit the consent given by the user. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/authorization-flow/actions/consent
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel le consentement est soumis.
+        hint_en: The ID of the payment for which consent is being submitted.
+  - id: submit_user_account_selection
+    version: 1.0.0
+    label: Soumettre la sélection du compte d'utilisateur
+    label_en: Submit User Account Selection
+    description: Soumettez l'option de sélection du compte utilisateur donnée par l'utilisateur. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton porteur du backend.
+    description_en: Submit the user account selection option given by the user. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/authorization-flow/actions/user-account-selection
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel la sélection du compte d'utilisateur est soumise.
+        hint_en: The ID of the payment for which the user account selection is being submitted.
+  - id: cancel_payment
+    version: 1.0.0
+    label: Annuler le paiement
+    label_en: Cancel Payment
+    description: Annuler un paiement. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton de porteur du backend.
+    description_en: Cancel a payment. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/actions/cancel
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement à annuler.
+        hint_en: The ID of the payment to cancel.
+  - id: save_user_account_payment
+    version: 1.0.0
+    label: Enregistrer le compte de paiement
+    label_en: Save Payment Account
+    description: Enregistrez les détails du compte associés à un paiement pour une réutilisation ultérieure. Cette API peut être appelée en utilisant le `resource_token` associé au paiement ou un jeton porteur du backend.
+    description_en: Save the account details associated with a payment for subsequent re-use. This API can be called using the `resource_token` associated with the payment or a backend bearer token.
+    method: POST
+    path: /v3/payments/{{id}}/actions/save-user-account
+    body:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel enregistrer les détails du compte.
+        hint_en: The ID of the payment to save the account details for.
+  - id: get_payment
+    version: 1.0.0
+    label: Recevoir le paiement
+    label_en: Get Payment
+    description: Renvoie les détails du paiement. Cette API peut être appelée en utilisant soit le `resource_token` associé au paiement soit un jeton porteur du backend.
+    description_en: Returns payment details. This API can be called using either the `resource_token` associated with the payment or a backend bearer token.
+    method: GET
+    path: /v3/payments/{{id}}
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement à récupérer.
+        hint_en: The ID of the payment to retrieve.
+  - id: get_payment_refunds
+    version: 1.0.0
+    label: Recevoir des remboursements de paiement
+    label_en: Get Payment Refunds
+    description: Renvoie tous les remboursements d'un paiement.
+    description_en: Returns all refunds of a payment.
+    method: GET
+    path: /v3/payments/{{id}}/refunds
+    params:
+      - key: id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement du compte marchand pour récupérer tous les remboursements.
+        hint_en: The ID of the merchant account payment to retrieve all refunds for.
+  - id: get_payment_refund
+    version: 1.0.0
+    label: Recevoir un remboursement de paiement
+    label_en: Get Payment Refund
+    description: Renvoie les détails du remboursement pour un paiement spécifique.
+    description_en: Returns refund details for a specific payment.
+    method: GET
+    path: /v3/payments/{{payment_id}}/refunds/{{refund_id}}
+    params:
+      - key: payment_id
+        label: ID de paiement
+        label_en: Payment ID
+        type: text
+        required: true
+        hint: L'ID du paiement pour lequel le remboursement a été effectué.
+        hint_en: The ID of the payment for which the refund was made.
+      - key: refund_id
+        label: ID de remboursement
+        label_en: Refund ID
+        type: text
+        required: true
+        hint: L'ID du remboursement pour lequel récupérer les détails.
+        hint_en: The ID of the refund to retrieve details for.

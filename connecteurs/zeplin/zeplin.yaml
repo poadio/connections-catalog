@@ -1,0 +1,176 @@
+# Converti depuis la pièce Activepieces « zeplin » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: zeplin
+name: Zeplin
+family: applications
+description: Zeplin
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/zeplin
+source:
+  origin: activepieces
+  piece: zeplin
+  version: 0.1.2
+  license: MIT
+verified: false
+base_url: https://api.zeplin.dev/v1
+base_url_editable: false
+hosts:
+  - api.zeplin.dev
+fields:
+  - key: api_key
+    label: Jeton d'accès personnel Zeplin
+    hint: Jeton d'accès personnel Zeplin
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /projects
+provides:
+  - http
+actions:
+  - id: create_note
+    version: 1.0.0
+    label: Créer une note
+    label_en: Create Note
+    description: Créer une note sur un écran dans Zeplin
+    description_en: Create a note on a screen in Zeplin
+    method: POST
+    path: /projects/{{project_id}}/screens/{{screen_id}}/notes
+    body:
+      content: "{{content}}"
+      position:
+        x: "{{x}}"
+        y: "{{y}}"
+        x_start: "{{x_start}}"
+        y_start: "{{y_start}}"
+      color: "{{color}}"
+    params:
+      - key: project_id
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Sélectionnez le projet Zeplin
+        hint_en: Select the Zeplin project
+        options_from:
+          path: /projects
+          value: id
+          label: name
+      - key: screen_id
+        label: Ecran
+        label_en: Screen
+        type: text
+        required: true
+        hint: Sélectionnez l'écran Zeplin
+        hint_en: Select the Zeplin screen
+        options_from:
+          path: /projects/{{project_id}}/screens
+          value: id
+          label: name
+      - key: content
+        label: Contenu de la note
+        label_en: Note content
+        type: textarea
+        required: true
+        hint: Le contenu de la note
+        hint_en: The content of the note
+      - key: x
+        label: Coordonnées X
+        label_en: X Coordinate
+        type: number
+        required: true
+        hint: La position de la coordonnée x de la note sur l'écran
+        hint_en: The x coordinate position of the note on the screen
+      - key: y
+        label: Coordonnées Y
+        label_en: Y Coordinate
+        type: number
+        required: true
+        hint: La position de la coordonnée y de la note sur l'écran
+        hint_en: The y coordinate position of the note on the screen
+      - key: x_start
+        label: Coordonnées de départ X
+        label_en: X Start Coordinate
+        type: number
+        hint: La coordonnée x de départ pour la sélection de l'intervalle (facultatif)
+        hint_en: The starting x coordinate for range selection (optional)
+      - key: y_start
+        label: Coordonnées de début Y
+        label_en: Y Start Coordinate
+        type: number
+        hint: La coordonnée de départ pour la sélection de l'intervalle (facultatif)
+        hint_en: The starting y coordinate for range selection (optional)
+      - key: color
+        label: Couleur
+        label_en: Color
+        type: select
+        options:
+          - value: orange
+            label: Orange
+          - value: peach
+            label: Pêche
+            label_en: Peach
+          - value: green
+            label: Vert
+            label_en: Green
+          - value: yellow
+            label: Jaune
+            label_en: Yellow
+          - value: turquoise
+            label: Turquoise
+          - value: cornflower_blue
+            label: Bleu Cornflower
+            label_en: Cornflower Blue
+          - value: deep_purple
+            label: Violet profond
+            label_en: Deep Purple
+        required: true
+        hint: La couleur de la note
+        hint_en: The color of the note
+  - id: update_screen
+    version: 1.0.0
+    label: Écran de mise à jour
+    label_en: Update Screen
+    description: Mettre à jour la description d'un écran
+    description_en: Update a screen's description
+    method: PATCH
+    path: /projects/{{project_id}}/screens/{{screen_id}}
+    body:
+      description: "{{description}}"
+    params:
+      - key: project_id
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Sélectionnez le projet Zeplin
+        hint_en: Select the Zeplin project
+        options_from:
+          path: /projects
+          value: id
+          label: name
+      - key: screen_id
+        label: Ecran
+        label_en: Screen
+        type: text
+        required: true
+        hint: Sélectionnez l'écran Zeplin
+        hint_en: Select the Zeplin screen
+        options_from:
+          path: /projects/{{project_id}}/screens
+          value: id
+          label: name
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: textarea
+        required: true
+        hint: La nouvelle description de l'écran
+        hint_en: The new description for the screen

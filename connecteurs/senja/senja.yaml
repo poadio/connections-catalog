@@ -1,0 +1,71 @@
+# Converti depuis la pièce Activepieces « senja » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: senja
+name: Senja
+family: applications
+description: Collectez, gérez et partagez vos témoignages avec Senja.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/senja
+source:
+  origin: activepieces
+  piece: senja
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.senja.io/v1
+base_url_editable: false
+hosts:
+  - api.senja.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API Senja : 1. Connectez-vous à votre compte Senja. 2. Allez dans **Automate** dans la barre latérale gauche. 3. Cliquez sur **REST API** et copiez votre clé API."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /testimonials?limit=1
+provides:
+  - http
+actions:
+  - id: delete_testimonial
+    version: 1.0.0
+    label: Supprimer un témoignage
+    label_en: Delete Testimonial
+    description: Supprimer définitivement un témoignage de votre projet Senja. Cette action est irréversible.
+    description_en: Permanently delete a testimonial from your Senja project. This action cannot be undone.
+    method: DELETE
+    path: /testimonials/{{id}}
+    params:
+      - key: id
+        label: ID du témoignage
+        label_en: Testimonial ID
+        type: text
+        required: true
+        hint: L'identifiant unique du témoignage à supprimer. Vous pouvez le trouver dans l'URL lors de la consultation d'un témoignage dans Senja, ou dans la sortie d'une étape "Lister les témoignages".
+        hint_en: The unique ID of the testimonial to delete. You can find it in the URL when viewing a testimonial in Senja, or from the output of a "List Testimonials" step.
+  - id: remove_testimonial
+    version: 1.0.0
+    label: Supprimer un témoignage
+    label_en: Remove Testimonial
+    description: Supprimer définitivement un témoignage de votre projet Senja. Cette action est irréversible.
+    description_en: Permanently delete a testimonial from your Senja project. This action cannot be undone.
+    method: DELETE
+    path: /testimonials/{{id}}
+    params:
+      - key: id
+        label: ID du témoignage
+        label_en: Testimonial ID
+        type: text
+        required: true
+        hint: L'identifiant unique du témoignage à supprimer. Vous pouvez le trouver dans l'URL lors de la consultation d'un témoignage dans Senja, ou dans la sortie d'une étape "Lister les témoignages".
+        hint_en: The unique ID of the testimonial to delete. You can find it in the URL when viewing a testimonial in Senja, or from the output of a "List Testimonials" step.

@@ -17,3 +17,6 @@ paquets:
   - numero: 5
     nom: IA, voix et extraction de données
     pieces: [clarifai, chatbase, gladia, murf-api, photoroom, browse-ai, skyvern, supadata, cometapi, straico, image-router, griptape, valyu, vlm-run, camb-ai, scrapegrapghai, alt-text-ai, parseur, enrichlayer]
+  - numero: 6
+    nom: Marketing, analyse et produit
+    pieces: [elastic-email, fathom-analytics, fathom, granola, slite, zeplin, katana, truelayer, tapfiliate, woodpecker, reachinbox, respond-io, plunk, beamer, frill, senja, placid, robolly, serpstat]

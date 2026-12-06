@@ -1,0 +1,64 @@
+{
+  "id": "senja",
+  "piece": "senja",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/testimonials",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "delete_testimonial",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/testimonials/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_testimonial",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/testimonials/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/senja/senja.yaml"
+}

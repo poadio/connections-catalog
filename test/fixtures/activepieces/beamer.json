@@ -1,0 +1,68 @@
+{
+  "id": "beamer",
+  "piece": "beamer",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v0/ping",
+    "query": [],
+    "auth": {
+      "header": "beamer-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_new_comment",
+      "cases": [
+        {
+          "params": {
+            "feature_request_id": 42,
+            "text": "valeur-text",
+            "user_id": 42,
+            "user_email": "valeur-user-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v0/requests/42/comments",
+            "query": [],
+            "auth": {
+              "header": "beamer-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "text": "valeur-text",
+              "userId": 42,
+              "userEmail": "valeur-user-email",
+              "visible": "true"
+            }
+          }
+        },
+        {
+          "params": {
+            "feature_request_id": 42,
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v0/requests/42/comments",
+            "query": [],
+            "auth": {
+              "header": "beamer-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "text": "valeur-text",
+              "visible": "true"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/beamer/beamer.yaml"
+}

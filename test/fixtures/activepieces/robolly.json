@@ -1,0 +1,49 @@
+{
+  "id": "robolly",
+  "piece": "robolly",
+  "version": "0.4.0",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "list_templates",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/templates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_template_elements",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/templates/valeur-template-id/accepted-modifications",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/robolly/robolly.yaml"
+}

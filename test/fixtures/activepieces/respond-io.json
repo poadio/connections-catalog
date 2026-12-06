@@ -1,0 +1,62 @@
+{
+  "id": "respond-io",
+  "piece": "respond-io",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "token": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/space/user",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "delete_contact",
+      "cases": [
+        {
+          "params": {
+            "identifier": "valeur-identifier"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/contact/valeur-identifier",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "open_conversation",
+      "cases": [
+        {
+          "params": {
+            "identifier": "valeur-identifier"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/contact/valeur-identifier/conversation/status",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "status": "open"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/respond-io/respond-io.yaml"
+}

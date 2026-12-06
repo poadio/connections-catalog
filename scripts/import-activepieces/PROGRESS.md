@@ -129,7 +129,31 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | parseur | `connecteurs/parseur` | SecretText | 15 | 15 | 5 |
 | enrichlayer | `connecteurs/enrichlayer` | SecretText | 25 | 0 | 0 |
 
-90 pièces publiées en 5 paquets.
+### Paquet 6 : Marketing, analyse et produit
+
+| Pièce | Connecteur | Authentification | Actions converties | Actions écartées | Déclencheurs |
+|---|---|---|---|---|---|
+| elastic-email | `connecteurs/elastic-email` | SecretText | 3 | 7 | 0 |
+| fathom-analytics | `connecteurs/fathom-analytics` | SecretText | 4 | 1 | 0 |
+| fathom | `connecteurs/fathom` | SecretText | 0 | 13 | 1 |
+| granola | `connecteurs/granola` | SecretText | 0 | 2 | 2 |
+| slite | `connecteurs/slite` | SecretText | 0 | 8 | 0 |
+| zeplin | `connecteurs/zeplin` | SecretText | 2 | 3 | 2 |
+| katana | `connecteurs/katana` | SecretText | 1 | 2 | 0 |
+| truelayer | `connecteurs/truelayer` | OAuth2 | 27 | 11 | 0 |
+| tapfiliate | `connecteurs/tapfiliate` | SecretText | 1 | 3 | 0 |
+| woodpecker | `connecteurs/woodpecker` | SecretText | 2 | 3 | 20 |
+| reachinbox | `connecteurs/reachinbox` | SecretText | 2 | 10 | 7 |
+| respond-io | `connecteurs/respond-io` | CustomAuth | 2 | 6 | 7 |
+| plunk | `connecteurs/plunk` | CustomAuth | 1 | 3 | 0 |
+| beamer | `connecteurs/beamer` | SecretText | 1 | 3 | 1 |
+| frill | `connecteurs/frill` | SecretText | 0 | 8 | 2 |
+| senja | `connecteurs/senja` | SecretText | 2 | 8 | 1 |
+| placid | `connecteurs/placid` | SecretText | 0 | 7 | 0 |
+| robolly | `connecteurs/robolly` | SecretText | 2 | 8 | 0 |
+| serpstat | `connecteurs/serpstat` | SecretText | 0 | 2 | 0 |
+
+109 pièces publiées en 6 paquets.
 
 ## Connecteurs faits main : versions comparées
 
@@ -239,6 +263,6 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 ## À faire
 
-- 72 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, truelayer, cody, whatsscale, pubrio, promotekit, linkupapi, produktly, promptmate, lobstermail, sendr, deftform, fathom-analytics, quizell, elastic-email, fragment, openmic-ai, socialkit, sofya, timelines-ai, waitwhile, add-event, appfollow, chaindesk, fliqr-ai, reachinbox, respond-io, robolly, sardis, senja, tidely, wafeq, woodpecker, zeplin, beamer, chatling, chatnode, editionguard, guidelite, intruder, katana, ninety, plunk, raia-ai, sessions-us, slidespeak, swarmnode, tapfiliate, aidbase, air-ops, bonjoro, chatsistant, fathom, floqer, frill, gender-api, granola, kizeo-forms, peekshot, placid, presentation, prompthub, saastic, serpstat, slite, strale, surveytale, time-ops, uscreen, uxsniff, validatedmails, xquik.
+- 53 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, cody, whatsscale, pubrio, promotekit, linkupapi, produktly, promptmate, lobstermail, sendr, deftform, quizell, fragment, openmic-ai, socialkit, sofya, timelines-ai, waitwhile, add-event, appfollow, chaindesk, fliqr-ai, sardis, tidely, wafeq, chatling, chatnode, editionguard, guidelite, intruder, ninety, raia-ai, sessions-us, slidespeak, swarmnode, aidbase, air-ops, bonjoro, chatsistant, floqer, gender-api, kizeo-forms, peekshot, presentation, prompthub, saastic, strale, surveytale, time-ops, uscreen, uxsniff, validatedmails, xquik.
 - Déclencheurs (webhooks entrants, sondage) : lot suivant, listés par pièce dans `import-report.json`.
 - Pièces écartées : voir les raisons ci-dessus et le détail de chaque pièce dans `import-report.json`.

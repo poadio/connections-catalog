@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « fathom » 0.4.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: fathom
+name: Fathom
+family: applications
+description: Fathom est un assistant de réunion de l'IA qui enregistre automatiquement, transcrire, met en évidence et génère des résumés et des éléments d'action IA à partir de vos réunions. Intégrer aux workflows pour réagir aux événements de réunion et récupérer les données de la réunion.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/fathom
+source:
+  origin: activepieces
+  piece: fathom
+  version: 0.4.1
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.fathom.ai/external/v1
+base_url_editable: false
+hosts:
+  - api.fathom.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your Fathom API key: 1. Sign in to Fathom and open **Settings**. 2. Go to **API Access**. 3. Click **Generate API Key**, give it a name and copy the key. 4. Paste it here."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Key
+test:
+  method: GET
+  path: /teams
+provides:
+  - http

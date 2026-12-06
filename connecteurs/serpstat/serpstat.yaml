@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « serpstat » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: serpstat
+name: Serpstat
+family: applications
+description: Serpstat
+extends: generique-query
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://api-docs.serpstat.com/docs/serpstat-public-api/w7jh5sk9kc0cm-get-keywords
+source:
+  origin: activepieces
+  piece: serpstat
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.serpstat.com/v4
+base_url_editable: false
+hosts:
+  - api.serpstat.com
+fields:
+  - key: api_key
+    label: API Token
+    hint: Vous pouvez obtenir votre jeton API depuis votre compte Serpstat. Allez dans votre tableau de bord Serpstat et accédez aux paramètres de l'API pour obtenir votre jeton.
+    kind: secret
+    required: true
+auth:
+  type: query
+  secret: api_key
+  param: token
+test:
+  method: GET
+  path: /
+provides:
+  - http

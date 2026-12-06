@@ -1,0 +1,84 @@
+{
+  "id": "woodpecker",
+  "piece": "woodpecker",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/rest/v2/users",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "blacklist_domain",
+      "cases": [
+        {
+          "params": {
+            "domain": "valeur-domain"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/rest/v2/blacklist/domains",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "domains": [
+                "valeur-domain"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_prospect_responses",
+      "cases": [
+        {
+          "params": {
+            "prospect_id": 42,
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/rest/v2/prospects/42/responses",
+            "query": [
+              [
+                "campaign_id",
+                "valeur-campaign-id"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "prospect_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/rest/v2/prospects/42/responses",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/woodpecker/woodpecker.yaml"
+}

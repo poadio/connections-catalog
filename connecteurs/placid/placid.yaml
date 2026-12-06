@@ -1,0 +1,39 @@
+# Converti depuis la pièce Activepieces « placid » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: placid
+name: Placid
+family: applications
+description: Moteur d'automatisation créatif qui génère des images dynamiques, des PDF et des vidéos à partir de modèles et de données.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://placid.app/docs/2.0/rest/
+source:
+  origin: activepieces
+  piece: placid
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - content-files
+  - marketing
+base_url: https://api.placid.app/api/rest
+base_url_editable: false
+hosts:
+  - api.placid.app
+fields:
+  - key: api_key
+    label: API Token
+    hint: 'To obtain your Placid API token: 1. Log in to [placid.app](https://placid.app/login). 2. Go to Projects overview. 3. Select your desired project. 4. Click "API Tokens" in the left menu. 5. Copy your API token. The token is project-specific and will only work with templates from that project.'
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /templates
+provides:
+  - http

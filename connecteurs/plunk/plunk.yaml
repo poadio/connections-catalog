@@ -1,0 +1,56 @@
+# Converti depuis la pièce Activepieces « plunk » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: plunk
+name: Plunk
+family: applications
+description: Plateforme de messagerie open source pour les e-mails transactionnels, les campagnes de marketing et la gestion des contacts.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/plunk
+source:
+  origin: activepieces
+  piece: plunk
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - communication
+base_url: https://next-api.useplunk.com
+base_url_editable: false
+hosts:
+  - next-api.useplunk.com
+fields:
+  - key: secret_key
+    label: Clé secrète API
+    hint: Utilisé pour /v1/send, /v1/contacts, et l'action d'appel d'API personnalisée.
+    kind: secret
+    required: true
+auth:
+  secret: secret_key
+test:
+  method: GET
+  path: /contacts
+provides:
+  - http
+actions:
+  - id: get_contact
+    version: 1.0.0
+    label: Obtenir un contact
+    label_en: Get Contact
+    description: Récupérer un seul contact par ID.
+    description_en: Retrieve a single contact by ID.
+    method: GET
+    path: /contacts/{{contact_id}}
+    params:
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: L'ID du contact Plunk.
+        hint_en: The Plunk contact ID.

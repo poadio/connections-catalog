@@ -1,0 +1,71 @@
+# Converti depuis la pièce Activepieces « respond-io » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: respond-io
+name: Respond.io
+family: applications
+description: Respond.io
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/respond-io
+source:
+  origin: activepieces
+  piece: respond-io
+  version: 0.2.2
+  license: MIT
+verified: false
+base_url: https://api.respond.io/v2
+base_url_editable: false
+hosts:
+  - api.respond.io
+fields:
+  - key: token
+    label: API Token
+    hint: Votre jeton API v2 de Respond.io.
+    kind: secret
+    required: true
+auth:
+  secret: token
+test:
+  method: GET
+  path: /space/user
+provides:
+  - http
+actions:
+  - id: delete_contact
+    version: 1.0.0
+    label: Supprimer le contact
+    label_en: Delete Contact
+    description: Supprimer définitivement un contact de Respond.io.
+    description_en: Permanently delete a contact from Respond.io.
+    method: DELETE
+    path: /contact/{{identifier}}
+    params:
+      - key: identifier
+        label: Contacter
+        label_en: Contact
+        type: text
+        required: true
+        hint: Sélectionnez le contact. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the contact. Identifier, as the API expects it.
+  - id: open_conversation
+    version: 1.0.0
+    label: Ouvrir la conversation
+    label_en: Open Conversation
+    description: Marquer une conversation comme ouverte dans Respond.io.
+    description_en: Mark a conversation as open in Respond.io.
+    method: POST
+    path: /contact/{{identifier}}/conversation/status
+    body:
+      status: open
+    params:
+      - key: identifier
+        label: Contacter
+        label_en: Contact
+        type: text
+        required: true
+        hint: Sélectionnez le contact. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the contact. Identifier, as the API expects it.
