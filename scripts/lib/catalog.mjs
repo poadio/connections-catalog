@@ -21,10 +21,13 @@ export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
 // 3 : serveur MCP distant (`mcp` des types, lu à partir de l'engine 0.78) ; contient le 2
 // 4 : modes d'authentification d'un même service (`auth_modes`, lus à partir de l'engine 0.81) ; contient le 3
 export const SCHEMA_VERSION = 4;
-/** Le schéma 4 (clé « auth_modes ») n'est lu qu'à partir de l'engine 0.81.0 : min_engine de son entrée du permalink. */
-export const MIN_ENGINE = '0.81.0';
+/**
+ * Le schéma 4 (clé « auth_modes ») n'est lu qu'à partir de l'engine 0.81.0, la clé plugin_unavailable d'un mode
+ * (GitLab en OAuth) à partir de la 0.81.1 : min_engine de son entrée du permalink.
+ */
+export const MIN_ENGINE = '0.81.1';
 /** Clés qu'un mode d'authentification peut donner (le reste du type est commun à tous les modes) */
-export const MODE_KEYS = ['description', 'docs', 'base_url', 'base_url_editable', 'per_user', 'per_user_default', 'webhooks', 'hosts', 'fields', 'auth', 'headers', 'test', 'rules'];
+export const MODE_KEYS = ['description', 'docs', 'base_url', 'base_url_editable', 'per_user', 'per_user_default', 'webhooks', 'hosts', 'fields', 'auth', 'headers', 'test', 'rules', 'plugin_unavailable'];
 /** Identifiant interne du type d'un mode (contrôle seulement, jamais publié) : <type>-<mode> ; le premier est le type */
 export const modeTypeId = (type, mode, index) => (index === 0 ? type.id : `${type.id}-${mode.id}`);
 

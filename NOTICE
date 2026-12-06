@@ -172,6 +172,12 @@ steampipe-plugin-github
   https://github.com/turbot/steampipe-plugin-github (v1.11.2, commit 2cdcb718c86a672f5f8a056e82c8ab4c6c168c10)
   Type : connecteurs/github/
 
+steampipe-plugin-gitlab
+  Auteur : The APS Group
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/theapsgroup/steampipe-plugin-gitlab (v0.6.0, commit 25db19c51dc3fc589a7b24779113e514ef432698)
+  Type : connecteurs/gitlab/
+
 steampipe-plugin-godaddy
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0

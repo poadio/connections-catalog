@@ -131,6 +131,9 @@ auth_modes:
   résout comme un `extends` du service (même fusion), et chaque mode résolu passe les mêmes règles qu'un type.
 - Jamais de fiche en double pour un même service : les anciens types `todoist-oauth`, `notion-oauth` et
   `google-sheets-oauth` sont devenus le mode `oauth` de leur service, et ne sont plus reconnus.
+- `plugin_unavailable` (engine 0.81.1) : dans ce mode, le plugin du service ne lit pas ; meta refuse ses tables avec
+  cette raison (424 `plugin_unavailable`), les actions restent. GitLab : le plugin n'accepte que le jeton personnel
+  (`PRIVATE-TOKEN`), son mode OAuth sert aux actions seulement.
 - Les engines d'avant la 0.81 refusent la clé `auth_modes` : le catalogue passe au schéma 4 (`min_engine` 0.81.0) ;
   elles gardent le catalogue qu'elles ont.
 
@@ -486,6 +489,7 @@ est la plus petite version d'engine qui le lit, à reprendre dans le permalink (
 | 2 | 0.77.0 | tables d'API |
 | 3 | 0.78.0 | `mcp` : serveur MCP distant du service |
 | 4 | 0.81.0 | `auth_modes` : modes d'authentification d'un même service |
+| 4 | 0.81.1 | `plugin_unavailable` d'un mode : le plugin du service ne lit pas dans ce mode (GitLab en OAuth), raison dite à chaque lecture |
 
 ### Catalogue embarqué
 

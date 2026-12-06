@@ -4,7 +4,8 @@
 paquets:
   - numero: 1
     nom: Développement, messagerie et paiement
-    pieces: [github, gitlab, slack, discord, stripe, resend, postmark, pagerduty, asana, webflow, hubspot, gmail, google-calendar, typeform]
+    # gitlab : écrit à la main depuis le 06/12/2026 (modes Jeton | OAuth, plugin Steampipe) ; publié dans ce paquet
+    pieces: [github, slack, discord, stripe, resend, postmark, pagerduty, asana, webflow, hubspot, gmail, google-calendar, typeform]
   - numero: 2
     nom: IA, courriel marketing et analyse d'audience
     pieces: [groq, cohere, open-router, firecrawl, tavily, convertkit, klaviyo, mailer-lite, sendinblue, attio, clockify, plausible, umami, bitly, dub, ticktick, heygen, wistia]

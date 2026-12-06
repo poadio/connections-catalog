@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import { actionMajor, loadCatalog, resolveType } from '../scripts/lib/catalog.mjs';
+import { actionMajor, loadCatalog, modeTypes, resolveType } from '../scripts/lib/catalog.mjs';
 import { coerceParams, egressSend, renderAction } from './lib/render.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
@@ -27,7 +27,16 @@ const { entries } = loadCatalog(REPO);
 const byIdBase = new Map(entries.map((e) => [e.type.id, e]));
 /** Type résolu d'une fixture : le connecteur du catalogue, ou la version comparée (compare/<id>.yaml). */
 function typeOf(fx) {
-  if (fx.file.startsWith('connecteurs/')) return resolveType(fx.id, byIdBase);
+  if (fx.file.startsWith('connecteurs/')) {
+    // Type à plusieurs modes (schéma 4) : la pièce convertie est le mode dont les champs sont ceux de la fixture
+    // (GitLab : la pièce est le mode OAuth)
+    const raw = byIdBase.get(fx.id)?.type;
+    for (const m of raw?.auth_modes ? modeTypes(raw) : []) {
+      const keys = (m.fields ?? []).map((f) => f.key);
+      if (keys.length && Object.keys(fx.fields).every((k) => keys.includes(k))) return resolveType(m.id, new Map([...byIdBase, [m.id, { type: m }]]));
+    }
+    return resolveType(fx.id, byIdBase);
+  }
   const byId = new Map(byIdBase);
   byId.set(fx.id, { type: parseYaml(readFileSync(join(REPO, fx.file), 'utf8')) });
   return resolveType(fx.id, byId);

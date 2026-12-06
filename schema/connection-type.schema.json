@@ -183,7 +183,8 @@
         "auth": { "$ref": "#/$defs/auth" },
         "headers": { "$ref": "#/properties/headers" },
         "test": { "$ref": "#/$defs/test" },
-        "rules": { "$ref": "#/properties/rules" }
+        "rules": { "$ref": "#/properties/rules" },
+        "plugin_unavailable": { "type": "string", "minLength": 1, "description": "Engine 0.81.1 : dans ce mode, le plugin (steampipe) du service ne lit pas ; la raison est dite à chaque lecture ou déclaration d'une de ses tables (GitLab en OAuth). Les actions restent." }
       }
     },
     "action": {
