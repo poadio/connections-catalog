@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « tidycal » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: tidycal
+name: TidyCal
+family: applications
+description: Simplifiez votre planification
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/tidycal
+source:
+  origin: activepieces
+  piece: tidycal
+  version: 0.3.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://tidycal.com/api
+base_url_editable: false
+hosts:
+  - tidycal.com
+fields:
+  - key: api_key
+    label: Personal Access Token
+    hint: "To create a personal access token: 1. In TidyCal, open [Manage API keys](https://tidycal.com/integrations/advanced) under Integrations. 2. On the **Personal tokens** tab, click **Create token**, enter a name and click **Create**. 3. Copy the token now: TidyCal shows it only once. API access needs a paid TidyCal plan."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /bookings
+provides:
+  - http

@@ -1,0 +1,217 @@
+# Converti depuis la pièce Activepieces « typefully » 0.3.5 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: typefully
+name: Typefully
+family: applications
+description: Rédigez, planifiez et publiez du contenu sur les réseaux sociaux.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/typefully
+source:
+  origin: activepieces
+  piece: typefully
+  version: 0.3.5
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.typefully.com/v2
+base_url_editable: false
+hosts:
+  - api.typefully.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API dans **Typefully Settings → API**.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /me
+provides:
+  - http
+actions:
+  - id: publish_draft_now
+    version: 1.0.0
+    label: Publier le contenu maintenant
+    label_en: Publish Draft Now
+    description: Publie immédiatement un contenu sur toutes les plateformes configurées.
+    description_en: Immediately publishes an existing draft to all configured platforms.
+    docs: https://support.typefully.com/en/articles/13133296-typefully-api-v1-v2-migration-guide#h_687086a25b
+    method: PATCH
+    path: /social-sets/{{social_set_id}}/drafts/{{draft_id}}
+    body:
+      publish_at: now
+    params:
+      - key: social_set_id
+        label: Compte social
+        label_en: Social Set
+        type: text
+        required: true
+        hint: Le compte social à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The social set (account) to use. Identifier, as the API expects it.
+      - key: draft_id
+        label: ID du contenu
+        label_en: Draft ID
+        type: text
+        required: true
+        hint: L'ID du contenu à publier.
+        hint_en: The ID of the draft to publish.
+  - id: schedule_draft
+    version: 1.0.0
+    label: Planifier un contenu
+    label_en: Schedule Draft
+    description: Planifie un contenu pour publication à une heure précise.
+    description_en: Schedules an existing draft to be published at a specific time.
+    method: PATCH
+    path: /social-sets/{{social_set_id}}/drafts/{{draft_id}}
+    body:
+      publish_at: "{{schedule_at}}"
+    params:
+      - key: social_set_id
+        label: Compte social
+        label_en: Social Set
+        type: text
+        required: true
+        hint: Le compte social à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The social set (account) to use. Identifier, as the API expects it.
+      - key: draft_id
+        label: ID du contenu
+        label_en: Draft ID
+        type: text
+        required: true
+        hint: L'ID du contenu à planifier.
+        hint_en: The ID of the draft to schedule.
+      - key: schedule_at
+        label: Planifier à
+        label_en: Schedule At
+        type: datetime
+        required: true
+        hint: La date et l'heure de publication du contenu (format ISO 8601 avec fuseau horaire).
+        hint_en: The date and time to publish the draft (ISO 8601 format with timezone).
+  - id: get_draft
+    version: 1.0.0
+    label: Obtenir un contenu
+    label_en: Get Draft
+    description: Récupérer un contenu spécifique par son ID.
+    description_en: Retrieve a specific draft by its ID.
+    method: GET
+    path: /social-sets/{{social_set_id}}/drafts/{{draft_id}}
+    params:
+      - key: social_set_id
+        label: Compte social
+        label_en: Social Set
+        type: text
+        required: true
+        hint: Le compte social à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The social set (account) to use. Identifier, as the API expects it.
+      - key: draft_id
+        label: ID du contenu
+        label_en: Draft ID
+        type: text
+        required: true
+        hint: L'ID du contenu à récupérer.
+        hint_en: The ID of the draft to retrieve.
+  - id: list_drafts
+    version: 1.0.0
+    label: Lister les contenus
+    label_en: List Drafts
+    description: Lister les contenus avec des filtres optionnels.
+    description_en: List drafts with optional filters.
+    method: GET
+    path: /social-sets/{{social_set_id}}/drafts
+    query:
+      status: "{{status}}"
+      order_by: "{{order_by}}"
+      limit: "{{limit}}"
+    params:
+      - key: social_set_id
+        label: Compte social
+        label_en: Social Set
+        type: text
+        required: true
+        hint: Le compte social à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The social set (account) to use. Identifier, as the API expects it.
+      - key: status
+        label: Statut
+        label_en: Status
+        type: select
+        options:
+          - value: draft
+            label: Brouillon
+            label_en: Draft
+          - value: scheduled
+            label: Planifié
+            label_en: Scheduled
+          - value: published
+            label: Publié
+            label_en: Published
+          - value: publishing
+            label: En cours de publication
+            label_en: Publishing
+          - value: error
+            label: Erreur
+            label_en: Error
+        hint: Filtrer par statut.
+        hint_en: Filter by draft status.
+      - key: order_by
+        label: Trier par
+        label_en: Order By
+        type: select
+        options:
+          - value: -created_at
+            label: Date de création (récent d'abord)
+            label_en: Created At (newest first)
+          - value: created_at
+            label: Date de création (ancien d'abord)
+            label_en: Created At (oldest first)
+          - value: -updated_at
+            label: Date de modification (récent d'abord)
+            label_en: Updated At (newest first)
+          - value: updated_at
+            label: Date de modification (ancien d'abord)
+            label_en: Updated At (oldest first)
+          - value: -scheduled_date
+            label: Date planifiée (récent d'abord)
+            label_en: Scheduled Date (newest first)
+          - value: scheduled_date
+            label: Date planifiée (ancien d'abord)
+            label_en: Scheduled Date (oldest first)
+        hint: Ordre de tri des résultats.
+        hint_en: Sort order for the results.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: Nombre maximum de contenus à retourner (1-50).
+        hint_en: Maximum number of drafts to return (1-50).
+  - id: delete_draft
+    version: 1.0.0
+    label: Supprimer un contenu
+    label_en: Delete Draft
+    description: Supprimer un contenu existant.
+    description_en: Delete an existing draft.
+    method: DELETE
+    path: /social-sets/{{social_set_id}}/drafts/{{draft_id}}
+    params:
+      - key: social_set_id
+        label: Compte social
+        label_en: Social Set
+        type: text
+        required: true
+        hint: Le compte social à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The social set (account) to use. Identifier, as the API expects it.
+      - key: draft_id
+        label: ID du contenu
+        label_en: Draft ID
+        type: text
+        required: true
+        hint: L'ID du contenu à supprimer.
+        hint_en: The ID of the draft to delete.

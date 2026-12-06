@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « fillout-forms » 0.3.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: fillout-forms
+name: Fillout Forms
+family: applications
+description: Créer des formulaires interactifs et automatiser les workflows avec le remplissage
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/fillout-forms
+source:
+  origin: activepieces
+  piece: fillout-forms
+  version: 0.3.1
+  license: MIT
+verified: false
+categories:
+  - forms-surveys
+base_url: https://api.fillout.com/v1/api
+base_url_editable: false
+hosts:
+  - api.fillout.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: 'Pour obtenir votre clé API : 1. Allez dans les paramètres de votre compte de remplissage. 2. Cliquez sur "Paramètres du développeur". 3. Générez et copiez votre clé API. 4. Collez-la ici.'
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /forms
+provides:
+  - http

@@ -1,0 +1,171 @@
+{
+  "id": "savvycal",
+  "piece": "savvycal",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "token": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "cancel_event",
+      "cases": [
+        {
+          "params": {
+            "event_id": "valeur-event-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/events/valeur-event-id/cancel",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_scheduling_link",
+      "cases": [
+        {
+          "params": {
+            "link_id": "valeur-link-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/links/valeur-link-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_link_slots",
+      "cases": [
+        {
+          "params": {
+            "link_id": "valeur-link-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/links/valeur-link-id/slots",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "toggle_scheduling_link",
+      "cases": [
+        {
+          "params": {
+            "link_id": "valeur-link-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/links/valeur-link-id/toggle",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate_scheduling_link",
+      "cases": [
+        {
+          "params": {
+            "link_id": "valeur-link-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/links/valeur-link-id/duplicate",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_scheduling_link",
+      "cases": [
+        {
+          "params": {
+            "link_id": "valeur-link-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/links/valeur-link-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_workflow_rules",
+      "cases": [
+        {
+          "params": {
+            "workflow_id": "valeur-workflow-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/workflows/valeur-workflow-id/rules",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_current_user",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/me",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/savvycal/savvycal.yaml"
+}

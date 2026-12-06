@@ -1,0 +1,89 @@
+# Converti depuis la pièce Activepieces « feedhive » 0.1.5 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: feedhive
+name: FeedHive
+family: applications
+description: Planifiez, gérez et publiez des contenus sur les réseaux sociaux avec FeedHive.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/feedhive
+source:
+  origin: activepieces
+  piece: feedhive
+  version: 0.1.5
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.feedhive.com
+base_url_editable: false
+hosts:
+  - api.feedhive.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API FeedHive : 1. Connectez-vous à votre compte FeedHive. 2. Allez dans **Settings** → **Account** (ou **Workspace**). 3. Repérez la section **API Key** et copiez votre clé. Votre clé commence par `fh_`."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /status
+provides:
+  - http
+actions:
+  - id: get_post
+    version: 1.0.0
+    label: Obtenir un contenu
+    label_en: Get Post
+    description: Récupère les détails d'un contenu spécifique.
+    description_en: Retrieves the details of a specific post.
+    method: GET
+    path: /posts/{{post_id}}
+    params:
+      - key: post_id
+        label: Contenu
+        label_en: Post
+        type: text
+        required: true
+        hint: Sélectionnez le contenu sur lequel agir. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the post you want to act on. Identifier, as the API expects it.
+  - id: delete_post
+    version: 1.0.0
+    label: Supprimer un contenu
+    label_en: Delete Post
+    description: Supprime un contenu de FeedHive. Cette action est irréversible.
+    description_en: Deletes a post from FeedHive. This action cannot be undone.
+    method: DELETE
+    path: /posts/{{post_id}}
+    params:
+      - key: post_id
+        label: Contenu
+        label_en: Post
+        type: text
+        required: true
+        hint: Sélectionnez le contenu sur lequel agir. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the post you want to act on. Identifier, as the API expects it.
+  - id: create_label
+    version: 1.0.0
+    label: Créer une étiquette
+    label_en: Create Label
+    description: Crée une nouvelle étiquette dans FeedHive pour organiser les contenus.
+    description_en: Creates a new label in FeedHive for organising posts.
+    method: POST
+    path: /labels
+    body:
+      title: "{{title}}"
+    params:
+      - key: title
+        label: Nom de l'étiquette
+        label_en: Label Name
+        type: text
+        required: true
+        hint: Le nom de l'étiquette (ex. « Campagne T1 », « Contenu evergreen »).
+        hint_en: The name of the label (e.g. "Campaign Q1", "Evergreen Content").

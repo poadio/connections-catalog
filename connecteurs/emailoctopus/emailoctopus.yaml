@@ -1,0 +1,433 @@
+# Converti depuis la pièce Activepieces « emailoctopus » 0.3.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: emailoctopus
+name: EmailOctopus
+family: applications
+description: Plateforme de marketing par e-mail pour la gestion de listes, l'envoi de campagnes, le marquage et la désinscription. Automatiser la gestion des contacts et le suivi de l'engagement de campagne.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/emailoctopus
+source:
+  origin: activepieces
+  piece: emailoctopus
+  version: 0.3.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.emailoctopus.com
+base_url_editable: false
+hosts:
+  - api.emailoctopus.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API key: 1. Log in to your EmailOctopus account. 2. Go to your **account settings**. 3. Generate a new API key. **Note:** If you have a 'legacy' key, you must generate a new one for API v2."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /lists
+provides:
+  - http
+actions:
+  - id: create_list
+    version: 1.0.0
+    label: Créer une liste
+    label_en: Create List
+    description: Créer une nouvelle liste de diffusion.
+    description_en: Creates a new mailing list.
+    method: POST
+    path: /lists
+    body:
+      name: "{{name}}"
+    params:
+      - key: name
+        label: Nom de la liste
+        label_en: List Name
+        type: text
+        required: true
+        hint: Le nom de la nouvelle liste.
+        hint_en: The name for the new list.
+  - id: list_lists
+    version: 1.0.0
+    label: Lister les listes
+    label_en: List Lists
+    description: Liste les listes de diffusion du compte.
+    description_en: Lists the mailing lists in the account.
+    method: GET
+    path: /lists
+    query:
+      limit: "{{limit}}"
+      starting_after: "{{starting_after}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximal d'éléments à renvoyer (1-100). Par défaut, 100.
+        hint_en: Max items to return (1-100). Defaults to 100.
+      - key: starting_after
+        label: Commence après
+        label_en: Starting After
+        type: text
+        hint: "Curseur pour la page suivante : `paging.next.starting_after` de l'appel précédent avec les mêmes filtres. Laissez vide pour la première page."
+        hint_en: "Cursor for the next page: `paging.next.starting_after` from the previous call with the same filters. Leave empty for the first page."
+  - id: get_list
+    version: 1.0.0
+    label: Obtenir la liste
+    label_en: Get List
+    description: Récupère une liste avec ses champs, ses tags et le nombre de contacts.
+    description_en: Gets one list with its fields, tags and contact counts.
+    method: GET
+    path: /lists/{{list_id}}
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+  - id: update_list
+    version: 1.0.0
+    label: Renommer la liste
+    label_en: Rename List
+    description: Renomme une liste de diffusion.
+    description_en: Renames a mailing list.
+    method: PUT
+    path: /lists/{{list_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nouveau nom de la liste.
+        hint_en: The new name for the list.
+  - id: delete_list
+    version: 1.0.0
+    label: Supprimer la liste
+    label_en: Delete List
+    description: Supprime définitivement une liste et tous ses contacts.
+    description_en: Permanently deletes a list and all its contacts.
+    method: DELETE
+    path: /lists/{{list_id}}
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+  - id: delete_field
+    version: 1.0.0
+    label: Supprimer le champ
+    label_en: Delete Field
+    description: Supprime un champ personnalisé d'une liste.
+    description_en: Deletes a custom field from a list.
+    method: DELETE
+    path: /lists/{{list_id}}/fields/{{tag}}
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+      - key: tag
+        label: Tag du champ
+        label_en: Field Tag
+        type: text
+        required: true
+        hint: Le tag du champ à supprimer. Utilisez Get List pour voir les champs.
+        hint_en: The tag of the field to delete. Use Get List to see the fields.
+  - id: list_tags
+    version: 1.0.0
+    label: Lister les tags
+    label_en: List Tags
+    description: Liste les tags d'une liste.
+    description_en: Lists the tags on a list.
+    method: GET
+    path: /lists/{{list_id}}/tags
+    query:
+      limit: "{{limit}}"
+      starting_after: "{{starting_after}}"
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximal d'éléments à renvoyer (1-100). Par défaut, 100.
+        hint_en: Max items to return (1-100). Defaults to 100.
+      - key: starting_after
+        label: Commence après
+        label_en: Starting After
+        type: text
+        hint: "Curseur pour la page suivante : `paging.next.starting_after` de l'appel précédent avec les mêmes filtres. Laissez vide pour la première page."
+        hint_en: "Cursor for the next page: `paging.next.starting_after` from the previous call with the same filters. Leave empty for the first page."
+  - id: create_tag
+    version: 1.0.0
+    label: Créer une étiquette
+    label_en: Create Tag
+    description: Crée un tag dans une liste.
+    description_en: Creates a tag on a list.
+    method: POST
+    path: /lists/{{list_id}}/tags
+    body:
+      tag: "{{tag}}"
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+      - key: tag
+        label: Étiquette
+        label_en: Tag
+        type: text
+        required: true
+        hint: Le nom du tag.
+        hint_en: The tag name.
+  - id: update_tag
+    version: 1.0.0
+    label: Renommer le tag
+    label_en: Rename Tag
+    description: Renomme un tag dans une liste.
+    description_en: Renames a tag on a list.
+    method: PUT
+    path: /lists/{{list_id}}/tags/{{tag}}
+    body:
+      tag: "{{new_tag}}"
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+      - key: tag
+        label: Étiquette
+        label_en: Tag
+        type: text
+        required: true
+        hint: Le nom du tag, exactement tel qu'il apparaît dans la liste. Utilisez List Tags pour le trouver.
+        hint_en: The tag name, exactly as it appears on the list. Use List Tags to find it.
+      - key: new_tag
+        label: Nouveau tag
+        label_en: New Tag
+        type: text
+        required: true
+        hint: Le nouveau nom du tag.
+        hint_en: The new tag name.
+  - id: delete_tag
+    version: 1.0.0
+    label: Supprimer le tag
+    label_en: Delete Tag
+    description: Supprime un tag d'une liste.
+    description_en: Deletes a tag from a list.
+    method: DELETE
+    path: /lists/{{list_id}}/tags/{{tag}}
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: L'ID de la liste (UUID). Utilisez List Lists pour le trouver.
+        hint_en: The list ID (UUID). Use List Lists to find it.
+      - key: tag
+        label: Étiquette
+        label_en: Tag
+        type: text
+        required: true
+        hint: Le nom du tag, exactement tel qu'il apparaît dans la liste. Utilisez List Tags pour le trouver.
+        hint_en: The tag name, exactly as it appears on the list. Use List Tags to find it.
+  - id: list_campaigns
+    version: 1.0.0
+    label: Lister les campagnes
+    label_en: List Campaigns
+    description: Liste les campagnes du compte.
+    description_en: Lists the campaigns in the account.
+    method: GET
+    path: /campaigns
+    query:
+      limit: "{{limit}}"
+      starting_after: "{{starting_after}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximal d'éléments à renvoyer (1-100). Par défaut, 100.
+        hint_en: Max items to return (1-100). Defaults to 100.
+      - key: starting_after
+        label: Commence après
+        label_en: Starting After
+        type: text
+        hint: "Curseur pour la page suivante : `paging.next.starting_after` de l'appel précédent avec les mêmes filtres. Laissez vide pour la première page."
+        hint_en: "Cursor for the next page: `paging.next.starting_after` from the previous call with the same filters. Leave empty for the first page."
+  - id: get_campaign
+    version: 1.0.0
+    label: Obtenir la campagne
+    label_en: Get Campaign
+    description: Récupère une campagne avec son contenu et ses destinataires.
+    description_en: Gets one campaign with its content and recipients.
+    method: GET
+    path: /campaigns/{{campaign_id}}
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: L'ID de la campagne (UUID). Utilisez List Campaigns pour le trouver.
+        hint_en: The campaign ID (UUID). Use List Campaigns to find it.
+  - id: get_campaign_contact_report
+    version: 1.0.0
+    label: Obtenir le rapport des contacts de la campagne
+    label_en: Get Campaign Contact Report
+    description: Liste les contacts qui ont ouvert, cliqué, rebondi, … pour une campagne.
+    description_en: Lists the contacts who opened, clicked, bounced, … for a campaign.
+    method: GET
+    path: /campaigns/{{campaign_id}}/reports
+    query:
+      limit: "{{limit}}"
+      starting_after: "{{starting_after}}"
+      status: "{{status}}"
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: L'ID de la campagne (UUID). Utilisez List Campaigns pour le trouver.
+        hint_en: The campaign ID (UUID). Use List Campaigns to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximal d'éléments à renvoyer (1-100). Par défaut, 100.
+        hint_en: Max items to return (1-100). Defaults to 100.
+      - key: starting_after
+        label: Commence après
+        label_en: Starting After
+        type: text
+        hint: "Curseur pour la page suivante : `paging.next.starting_after` de l'appel précédent avec les mêmes filtres. Laissez vide pour la première page."
+        hint_en: "Cursor for the next page: `paging.next.starting_after` from the previous call with the same filters. Leave empty for the first page."
+      - key: status
+        label: Statut
+        label_en: Status
+        type: select
+        options:
+          - value: sent
+            label: Envoyé
+            label_en: Sent
+          - value: opened
+            label: Ouvert
+            label_en: Opened
+          - value: clicked
+            label: Cliqué
+            label_en: Clicked
+          - value: bounced
+            label: Rebondi
+            label_en: Bounced
+          - value: complained
+            label: Signalé comme spam
+            label_en: Complained
+          - value: unsubscribed
+            label: Désabonné
+            label_en: Unsubscribed
+          - value: not-opened
+            label: Non ouvert
+            label_en: Not opened
+          - value: not-clicked
+            label: Non cliqué
+            label_en: Not clicked
+        required: true
+        hint: Quels contacts lister.
+        hint_en: Which contacts to list.
+  - id: get_campaign_links_report
+    version: 1.0.0
+    label: Obtenir le rapport des liens de la campagne
+    label_en: Get Campaign Links Report
+    description: Récupère les clics totaux et uniques pour chaque lien d'une campagne.
+    description_en: Gets total and unique clicks for each link in a campaign.
+    method: GET
+    path: /campaigns/{{campaign_id}}/reports/links
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: L'ID de la campagne (UUID). Utilisez List Campaigns pour le trouver.
+        hint_en: The campaign ID (UUID). Use List Campaigns to find it.
+  - id: get_campaign_summary_report
+    version: 1.0.0
+    label: Obtenir le rapport récapitulatif de la campagne
+    label_en: Get Campaign Summary Report
+    description: Récupère les totaux d'envoi, d'ouverture, de clic, de rebond et de désabonnement pour une campagne.
+    description_en: Gets sent, open, click, bounce and unsubscribe totals for a campaign.
+    method: GET
+    path: /campaigns/{{campaign_id}}/reports/summary
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: L'ID de la campagne (UUID). Utilisez List Campaigns pour le trouver.
+        hint_en: The campaign ID (UUID). Use List Campaigns to find it.
+  - id: start_automation
+    version: 1.0.0
+    label: Démarrer l'automatisation
+    label_en: Start Automation
+    description: Démarre une automatisation pour un contact.
+    description_en: Starts an automation for a contact.
+    method: POST
+    path: /automations/{{automation_id}}/queue
+    body:
+      contact_id: "{{contact_id}}"
+    params:
+      - key: automation_id
+        label: ID de l'automatisation
+        label_en: Automation ID
+        type: text
+        required: true
+        hint: L'ID de l'automatisation (UUID), depuis la page de l'automatisation dans EmailOctopus.
+        hint_en: The automation ID (UUID), from the automation's page in EmailOctopus.
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: L'ID du contact (UUID), depuis Get Contact ou List Contacts. Une adresse e-mail ne fonctionne pas ici.
+        hint_en: The contact ID (UUID), from Get Contact or List Contacts. An email address does not work here.

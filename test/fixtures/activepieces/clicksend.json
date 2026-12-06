@@ -1,0 +1,42 @@
+{
+  "id": "clicksend",
+  "piece": "clicksend",
+  "version": "0.3.1",
+  "auth": {},
+  "fields": {
+    "username": "faux-identifiant",
+    "password": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v3/account",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Basic ZmF1eC1pZGVudGlmaWFudDpmYXV4LXNlY3JldC0wMTIzNDU2Nzg5"
+    }
+  },
+  "actions": [
+    {
+      "id": "delete_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_list_id": "valeur-contact-list-id",
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v3/lists/valeur-contact-list-id/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Basic ZmF1eC1pZGVudGlmaWFudDpmYXV4LXNlY3JldC0wMTIzNDU2Nzg5"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/clicksend/clicksend.yaml"
+}

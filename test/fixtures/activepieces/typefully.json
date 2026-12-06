@@ -1,0 +1,163 @@
+{
+  "id": "typefully",
+  "piece": "typefully",
+  "version": "0.3.5",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "publish_draft_now",
+      "cases": [
+        {
+          "params": {
+            "social_set_id": "valeur-social-set-id",
+            "draft_id": "valeur-draft-id"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/v2/social-sets/valeur-social-set-id/drafts/valeur-draft-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "publish_at": "now"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "schedule_draft",
+      "cases": [
+        {
+          "params": {
+            "social_set_id": "valeur-social-set-id",
+            "draft_id": "valeur-draft-id",
+            "schedule_at": "2026-12-06T10:00:00.000Z"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/v2/social-sets/valeur-social-set-id/drafts/valeur-draft-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "publish_at": "2026-12-06T10:00:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_draft",
+      "cases": [
+        {
+          "params": {
+            "social_set_id": "valeur-social-set-id",
+            "draft_id": "valeur-draft-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/social-sets/valeur-social-set-id/drafts/valeur-draft-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_drafts",
+      "cases": [
+        {
+          "params": {
+            "social_set_id": "valeur-social-set-id",
+            "status": "draft",
+            "order_by": "-created_at",
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/social-sets/valeur-social-set-id/drafts",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "order_by",
+                "-created_at"
+              ],
+              [
+                "status",
+                "draft"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "social_set_id": "valeur-social-set-id",
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/social-sets/valeur-social-set-id/drafts",
+            "query": [
+              [
+                "limit",
+                "10"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_draft",
+      "cases": [
+        {
+          "params": {
+            "social_set_id": "valeur-social-set-id",
+            "draft_id": "valeur-draft-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/social-sets/valeur-social-set-id/drafts/valeur-draft-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/typefully/typefully.yaml"
+}

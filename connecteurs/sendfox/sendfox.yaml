@@ -1,0 +1,459 @@
+# Converti depuis la pièce Activepieces « sendfox » 0.4.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: sendfox
+name: SendFox
+family: applications
+description: Courriel marketing simplifié
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/sendfox
+source:
+  origin: activepieces
+  piece: sendfox
+  version: 0.4.1
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.sendfox.com
+base_url_editable: false
+hosts:
+  - api.sendfox.com
+fields:
+  - key: api_key
+    label: Personal Access Token
+    hint: "Pour obtenir votre jeton d'accès personnel : 1. Dans SendFox, ouvrez **Settings → Connections → API tokens**, ou allez sur [sendfox.com/account/oauth](https://sendfox.com/account/oauth). 2. Sous **Personal Access Tokens**, cliquez sur **Create New Token**. 3. Saisissez un nom pour le jeton et cliquez sur **Create**. 4. Copiez le jeton tout de suite (SendFox ne l'affiche qu'une fois) et collez-le…"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /me
+provides:
+  - http
+actions:
+  - id: create_list
+    version: 1.0.0
+    label: Créer une liste
+    label_en: Create List
+    description: Créer une liste de contacts dans SendFox
+    description_en: Create a contact list in SendFox
+    method: POST
+    path: /lists
+    body:
+      name: "{{task_name}}"
+    params:
+      - key: task_name
+        label: Nom de la liste
+        label_en: List Name
+        type: text
+        required: true
+  - id: unsubscribe
+    version: 1.0.0
+    label: Se désabonner du contact
+    label_en: Unsubscribe Contact
+    description: Arrêter tous les e-mails SendFox envoyés à un contact
+    description_en: Stop all SendFox emails to a contact
+    method: PATCH
+    path: /unsubscribe
+    body:
+      email: "{{email}}"
+    params:
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        required: true
+  - id: create_contact
+    version: 1.0.0
+    label: Créer un contact
+    label_en: Create Contact
+    description: Ajouter un contact à SendFox, et éventuellement à l'une de vos listes
+    description_en: Add a contact to SendFox, optionally to one of your lists
+    method: POST
+    path: /contacts
+    body:
+      email: "{{email}}"
+      first_name: "{{firstname}}"
+      last_name: "{{lastname}}"
+      lists:
+        - "{{list}}"
+    params:
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        required: true
+      - key: firstname
+        label: First Name
+        label_en: First Name
+        type: text
+      - key: lastname
+        label: Last Name
+        label_en: Last Name
+        type: text
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        hint: Laissez vide pour ajouter le contact sans liste. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Leave empty to add the contact without a list. Identifier, as the API expects it.
+  - id: add_tag_to_contact
+    version: 1.0.0
+    label: Ajouter un tag au contact
+    label_en: Add Tag to Contact
+    description: Taguer un contact SendFox
+    description_en: Tag a SendFox contact
+    method: POST
+    path: /contacts/{{contact_id}}/tags/{{tag_id}}
+    params:
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: ID d'un contact SendFox, par ex. "98765432". Créer un contact le renvoie.
+        hint_en: ID of a SendFox contact, e.g. "98765432". Create Contact returns it.
+      - key: tag_id
+        label: ID du tag
+        label_en: Tag ID
+        type: text
+        required: true
+        hint: ID d'un tag de contact SendFox, par ex. "4321". Utilisez Lister les tags pour le trouver.
+        hint_en: ID of a SendFox contact tag, e.g. "4321". Use List Tags to find it.
+  - id: get_tag
+    version: 1.0.0
+    label: Obtenir un tag
+    label_en: Get Tag
+    description: Obtenir un tag de contact SendFox
+    description_en: Get one SendFox contact tag
+    method: GET
+    path: /contact-tags/{{tag_id}}
+    params:
+      - key: tag_id
+        label: ID du tag
+        label_en: Tag ID
+        type: text
+        required: true
+        hint: ID d'un tag de contact SendFox, par ex. "4321". Utilisez Lister les tags pour le trouver.
+        hint_en: ID of a SendFox contact tag, e.g. "4321". Use List Tags to find it.
+  - id: list_tags
+    version: 1.0.0
+    label: Lister les tags
+    label_en: List Tags
+    description: Lister les tags de contact de votre compte SendFox
+    description_en: List the contact tags in your SendFox account
+    method: GET
+    path: /contact-tags
+    query:
+      page: "{{page}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: get_campaign_stats
+    version: 1.0.0
+    label: Obtenir les statistiques d'une campagne
+    label_en: Get Campaign Stats
+    description: Obtenir les statistiques de performance d'une campagne SendFox
+    description_en: Get performance stats for one SendFox campaign
+    method: GET
+    path: /campaigns/{{campaign_id}}/stats
+    query:
+      include_link_stats: "{{include_link_stats}}"
+      link_limit: "{{link_limit}}"
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: ID d'une campagne SendFox, par ex. "1234567". Utilisez Lister les campagnes pour le trouver.
+        hint_en: ID of a SendFox campaign, e.g. "1234567". Use List Campaigns to find it.
+      - key: include_link_stats
+        label: Inclure les statistiques des liens
+        label_en: Include Link Stats
+        type: select
+        options:
+          - value: "true"
+            label: Oui
+            label_en: Yes
+          - value: "false"
+            label: Non
+            label_en: No
+        hint: '"true" ajoute les clics par lien. Laissez vide pour utiliser la valeur par défaut de SendFox.'
+        hint_en: "\"true\" adds clicks per link. Leave empty for SendFox's default."
+      - key: link_limit
+        label: Limite de liens
+        label_en: Link Limit
+        type: number
+        hint: Nombre maximal de liens à inclure dans les statistiques des liens.
+        hint_en: Most links to include in the link stats.
+  - id: get_campaign
+    version: 1.0.0
+    label: Obtenir une campagne
+    label_en: Get Campaign
+    description: Obtenir une campagne SendFox
+    description_en: Get one SendFox campaign
+    method: GET
+    path: /campaigns/{{campaign_id}}
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: ID d'une campagne SendFox, par ex. "1234567". Utilisez Lister les campagnes pour le trouver.
+        hint_en: ID of a SendFox campaign, e.g. "1234567". Use List Campaigns to find it.
+  - id: list_campaigns
+    version: 1.0.0
+    label: Lister les campagnes
+    label_en: List Campaigns
+    description: Lister les campagnes d'e-mails de votre compte SendFox
+    description_en: List the email campaigns in your SendFox account
+    method: GET
+    path: /campaigns
+    query:
+      page: "{{page}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: get_form
+    version: 1.0.0
+    label: Obtenir un formulaire
+    label_en: Get Form
+    description: Obtenir un formulaire d'inscription SendFox
+    description_en: Get one SendFox signup form
+    method: GET
+    path: /forms/{{form_id}}
+    params:
+      - key: form_id
+        label: ID du formulaire
+        label_en: Form ID
+        type: text
+        required: true
+        hint: ID d'un formulaire d'inscription, par ex. "54321". Utilisez Lister les formulaires pour le trouver.
+        hint_en: ID of a signup form, e.g. "54321". Use List Forms to find it.
+  - id: list_forms
+    version: 1.0.0
+    label: Lister les formulaires
+    label_en: List Forms
+    description: Lister les formulaires d'inscription de votre compte SendFox
+    description_en: List the signup forms in your SendFox account
+    method: GET
+    path: /forms
+    query:
+      query: "{{query}}"
+      page: "{{page}}"
+    params:
+      - key: query
+        label: Recherche
+        label_en: Search
+        type: text
+        hint: Texte pour filtrer les formulaires par titre. Laissez vide pour renvoyer tous les formulaires.
+        hint_en: Text to filter forms by title. Leave empty to return all forms.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: get_current_user
+    version: 1.0.0
+    label: Obtenir l'utilisateur actuel
+    label_en: Get Current User
+    description: Obtenir le compte SendFox auquel la connexion appartient
+    description_en: Get the SendFox account the connection belongs to
+    method: GET
+    path: /me
+  - id: list_campaign_sections
+    version: 1.0.0
+    label: Lister les sections de campagne
+    label_en: List Campaign Sections
+    description: Lister vos sections de campagne SendFox enregistrées
+    description_en: List your saved SendFox campaign sections
+    method: GET
+    path: /campaign-sections
+    query:
+      q: "{{search}}"
+      page: "{{page}}"
+    params:
+      - key: search
+        label: Recherche
+        label_en: Search
+        type: text
+        hint: Texte pour filtrer les sections par nom ; les jokers SQL LIKE (%) fonctionnent. Laissez vide pour tout renvoyer.
+        hint_en: Text to filter sections by name; SQL LIKE wildcards (%) work. Leave empty to return all.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: list_campaign_templates
+    version: 1.0.0
+    label: Lister les modèles de campagne
+    label_en: List Campaign Templates
+    description: Lister vos modèles de campagne SendFox enregistrés
+    description_en: List your saved SendFox campaign templates
+    method: GET
+    path: /campaign-templates
+    query:
+      q: "{{search}}"
+      page: "{{page}}"
+    params:
+      - key: search
+        label: Recherche
+        label_en: Search
+        type: text
+        hint: Texte pour filtrer les modèles par nom ; les jokers SQL LIKE (%) fonctionnent. Laissez vide pour tout renvoyer.
+        hint_en: Text to filter templates by name; SQL LIKE wildcards (%) work. Leave empty to return all.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: get_contact_field
+    version: 1.0.0
+    label: Obtenir un champ de contact
+    label_en: Get Contact Field
+    description: Obtenir un champ de contact personnalisé SendFox
+    description_en: Get one SendFox custom contact field
+    method: GET
+    path: /contact-fields/{{field_id}}
+    params:
+      - key: field_id
+        label: ID du champ
+        label_en: Field ID
+        type: text
+        required: true
+        hint: ID d'un champ de contact personnalisé, par ex. "123". Utilisez Lister les champs de contact pour le trouver.
+        hint_en: ID of a custom contact field, e.g. "123". Use List Contact Fields to find it.
+  - id: list_contact_fields
+    version: 1.0.0
+    label: Lister les champs de contact
+    label_en: List Contact Fields
+    description: Lister les champs de contact personnalisés de votre compte SendFox
+    description_en: List the custom contact fields in your SendFox account
+    method: GET
+    path: /contact-fields
+    query:
+      page: "{{page}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: add_contact_to_list
+    version: 1.0.0
+    label: Ajouter un contact à la liste
+    label_en: Add Contact to List
+    description: Ajouter un contact SendFox existant à une liste
+    description_en: Add an existing SendFox contact to a list
+    method: POST
+    path: /lists/{{list_id}}/contacts
+    body:
+      contact_id: "{{contact_id}}"
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: ID d'une liste SendFox, par ex. "123456". Utilisez Lister les listes pour la trouver.
+        hint_en: ID of a SendFox list, e.g. "123456". Use List Lists to find it.
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: ID d'un contact SendFox, par ex. "98765432". Créer un contact le renvoie.
+        hint_en: ID of a SendFox contact, e.g. "98765432". Create Contact returns it.
+  - id: get_list
+    version: 1.0.0
+    label: Obtenir la liste
+    label_en: Get List
+    description: Obtenir une liste de contacts SendFox
+    description_en: Get one SendFox contact list
+    method: GET
+    path: /lists/{{list_id}}
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: ID d'une liste SendFox, par ex. "123456". Utilisez Lister les listes pour la trouver.
+        hint_en: ID of a SendFox list, e.g. "123456". Use List Lists to find it.
+  - id: list_lists
+    version: 1.0.0
+    label: Lister les listes
+    label_en: List Lists
+    description: Lister les listes de contacts de votre compte SendFox
+    description_en: List the contact lists in your SendFox account
+    method: GET
+    path: /lists
+    query:
+      query: "{{query}}"
+      page: "{{page}}"
+    params:
+      - key: query
+        label: Recherche
+        label_en: Search
+        type: text
+        hint: Texte pour filtrer les listes par nom. Laissez vide pour renvoyer toutes les listes.
+        hint_en: Text to filter lists by name. Leave empty to return all lists.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.
+  - id: get_automation
+    version: 1.0.0
+    label: Obtenir une automatisation
+    label_en: Get Automation
+    description: Obtenir une automatisation SendFox
+    description_en: Get one SendFox automation
+    method: GET
+    path: /automations/{{automation_id}}
+    params:
+      - key: automation_id
+        label: ID de l'automatisation
+        label_en: Automation ID
+        type: text
+        required: true
+        hint: ID d'une automatisation, par ex. "9876". Utilisez Lister les automatisations pour la trouver.
+        hint_en: ID of an automation, e.g. "9876". Use List Automations to find it.
+  - id: list_automations
+    version: 1.0.0
+    label: Automatisation de la liste
+    label_en: List Automations
+    description: Lister les automatisations de votre compte SendFox
+    description_en: List the automations in your SendFox account
+    method: GET
+    path: /automations
+    query:
+      page: "{{page}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Numéro de page à renvoyer, en commençant à 1. La valeur par défaut est 1. La réponse contient `current_page` et `total`; demandez la page suivante tant qu'il reste des résultats.
+        hint_en: Page number to return, starting at 1. Defaults to 1. The response has `current_page` and `total`; request the next page while more results remain.

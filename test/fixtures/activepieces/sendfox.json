@@ -1,0 +1,630 @@
+{
+  "id": "sendfox",
+  "piece": "sendfox",
+  "version": "0.4.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_list",
+      "cases": [
+        {
+          "params": {
+            "task_name": "valeur-task-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/lists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-task-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsubscribe",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/unsubscribe",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_contact",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email",
+            "firstname": "valeur-firstname",
+            "lastname": "valeur-lastname",
+            "list": "valeur-list"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/contacts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email",
+              "first_name": "valeur-firstname",
+              "last_name": "valeur-lastname",
+              "lists": [
+                "valeur-list"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/contacts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_tag_to_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id",
+            "tag_id": "valeur-tag-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/contacts/valeur-contact-id/tags/valeur-tag-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_tag",
+      "cases": [
+        {
+          "params": {
+            "tag_id": "valeur-tag-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contact-tags/valeur-tag-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tags",
+      "cases": [
+        {
+          "params": {
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contact-tags",
+            "query": [
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/contact-tags",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_campaign_stats",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id",
+            "include_link_stats": "true",
+            "link_limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id/stats",
+            "query": [
+              [
+                "include_link_stats",
+                "true"
+              ],
+              [
+                "link_limit",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id/stats",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaigns",
+      "cases": [
+        {
+          "params": {
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns",
+            "query": [
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_form",
+      "cases": [
+        {
+          "params": {
+            "form_id": "valeur-form-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/forms/valeur-form-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_forms",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/forms",
+            "query": [
+              [
+                "page",
+                "42"
+              ],
+              [
+                "query",
+                "valeur-query"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/forms",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_current_user",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/me",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaign_sections",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaign-sections",
+            "query": [
+              [
+                "page",
+                "42"
+              ],
+              [
+                "q",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/campaign-sections",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaign_templates",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaign-templates",
+            "query": [
+              [
+                "page",
+                "42"
+              ],
+              [
+                "q",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/campaign-templates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_contact_field",
+      "cases": [
+        {
+          "params": {
+            "field_id": "valeur-field-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contact-fields/valeur-field-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contact_fields",
+      "cases": [
+        {
+          "params": {
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contact-fields",
+            "query": [
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/contact-fields",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_contact_to_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/lists/valeur-list-id/contacts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "contact_id": "valeur-contact-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/lists/valeur-list-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_lists",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/lists",
+            "query": [
+              [
+                "page",
+                "42"
+              ],
+              [
+                "query",
+                "valeur-query"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/lists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_automation",
+      "cases": [
+        {
+          "params": {
+            "automation_id": "valeur-automation-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/automations/valeur-automation-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_automations",
+      "cases": [
+        {
+          "params": {
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/automations",
+            "query": [
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/automations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sendfox/sendfox.yaml"
+}

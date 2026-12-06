@@ -1,0 +1,174 @@
+{
+  "id": "omnisend",
+  "piece": "omnisend",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/contacts",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Omnisend-API-Key faux-secret-0123456789"
+    },
+    "headers": {
+      "omnisend-version": "2026-03-15"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Omnisend-API-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "omnisend-version": "2026-03-15"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contacts",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42,
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/contacts",
+            "query": [
+              [
+                "email",
+                "valeur-email"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Omnisend-API-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "omnisend-version": "2026-03-15"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/contacts",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Omnisend-API-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "omnisend-version": "2026-03-15"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaigns",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42,
+            "status": "draft"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "status",
+                "draft"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Omnisend-API-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "omnisend-version": "2026-03-15"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 25,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "query": [
+              [
+                "limit",
+                "25"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Omnisend-API-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "omnisend-version": "2026-03-15"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/omnisend/omnisend.yaml"
+}

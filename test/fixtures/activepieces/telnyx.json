@@ -1,0 +1,70 @@
+{
+  "id": "telnyx",
+  "piece": "telnyx",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/messaging_profiles",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "send_sms",
+      "cases": [
+        {
+          "params": {
+            "from": "valeur-from",
+            "to": "valeur-to",
+            "text": "valeur-text",
+            "messaging_profile_id": "valeur-messaging-profile-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/messages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "from": "valeur-from",
+              "to": "valeur-to",
+              "text": "valeur-text",
+              "messaging_profile_id": "valeur-messaging-profile-id"
+            }
+          }
+        },
+        {
+          "params": {
+            "from": "valeur-from",
+            "to": "valeur-to",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/messages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "from": "valeur-from",
+              "to": "valeur-to",
+              "text": "valeur-text"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/telnyx/telnyx.yaml"
+}

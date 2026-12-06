@@ -16,13 +16,20 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Bitly | `connecteurs/bitly/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/bitly.svg) | CC0-1.0 |
 | Brevo | `connecteurs/sendinblue/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/brevo.svg) | CC0-1.0 |
 | Calendly | `connecteurs/calendly/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/calendly.svg) | CC0-1.0 |
+| ClickSend SMS | `connecteurs/clicksend/icon.svg` | poad | CC0-1.0 |
 | Clockify | `connecteurs/clockify/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/clockify.svg) | CC0-1.0 |
 | Cohere | `connecteurs/cohere/icon.svg` | poad | CC0-1.0 |
 | ConvertKit | `connecteurs/convertkit/icon.svg` | poad | CC0-1.0 |
 | Discord | `connecteurs/discord/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/discord.svg) | CC0-1.0 |
 | Dub | `connecteurs/dub/icon.svg` | poad | CC0-1.0 |
+| EmailOctopus | `connecteurs/emailoctopus/icon.svg` | poad | CC0-1.0 |
+| Everhour | `connecteurs/everhour/icon.svg` | poad | CC0-1.0 |
+| FeedHive | `connecteurs/feedhive/icon.svg` | poad | CC0-1.0 |
+| Fillout Forms | `connecteurs/fillout-forms/icon.svg` | poad | CC0-1.0 |
+| GetResponse | `connecteurs/getresponse/icon.svg` | poad | CC0-1.0 |
 | GitHub | `connecteurs/github/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/github.svg) | CC0-1.0 |
 | GitLab | `connecteurs/gitlab/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gitlab.svg) | CC0-1.0 |
+| Glide | `connecteurs/glide/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/glide.svg) | CC0-1.0 |
 | Gmail | `connecteurs/gmail/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gmail.svg) | CC0-1.0 |
 | Google Calendar | `connecteurs/google-calendar/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlecalendar.svg) | CC0-1.0 |
 | Google Sheets | `connecteurs/google-sheets/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg) | CC0-1.0 |
@@ -30,20 +37,33 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | HubSpot | `connecteurs/hubspot/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/hubspot.svg) | CC0-1.0 |
 | Klaviyo | `connecteurs/klaviyo/icon.svg` | poad | CC0-1.0 |
 | MailerLite | `connecteurs/mailer-lite/icon.svg` | poad | CC0-1.0 |
+| MeisterTask | `connecteurs/meistertask/icon.svg` | poad | CC0-1.0 |
+| Mem | `connecteurs/mem/icon.svg` | poad | CC0-1.0 |
+| Motion | `connecteurs/motion/icon.svg` | poad | CC0-1.0 |
+| Ninox | `connecteurs/ninox/icon.svg` | poad | CC0-1.0 |
 | NocoDB | `connecteurs/nocodb/icon.svg` | poad | CC0-1.0 |
 | Notion | `connecteurs/notion/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg) | CC0-1.0 |
 | Notion (OAuth) | `connecteurs/notion-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg) | CC0-1.0 |
+| Omnisend | `connecteurs/omnisend/icon.svg` | poad | CC0-1.0 |
 | PagerDuty | `connecteurs/pagerduty/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pagerduty.svg) | CC0-1.0 |
 | Plausible Analytics | `connecteurs/plausible/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/plausibleanalytics.svg) | CC0-1.0 |
 | Postmark | `connecteurs/postmark/icon.svg` | poad | CC0-1.0 |
+| Pushbullet | `connecteurs/pushbullet/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pushbullet.svg) | CC0-1.0 |
 | Resend | `connecteurs/resend/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/resend.svg) | CC0-1.0 |
+| Retable | `connecteurs/retable/icon.svg` | poad | CC0-1.0 |
+| SavvyCal | `connecteurs/savvycal/icon.svg` | poad | CC0-1.0 |
+| SendFox | `connecteurs/sendfox/icon.svg` | poad | CC0-1.0 |
 | Slack | `connecteurs/slack/icon.svg` | poad | CC0-1.0 |
+| Softr | `connecteurs/softr/icon.svg` | poad | CC0-1.0 |
 | Stripe | `connecteurs/stripe/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/stripe.svg) | CC0-1.0 |
+| Telnyx | `connecteurs/telnyx/icon.svg` | poad | CC0-1.0 |
 | TickTick | `connecteurs/ticktick/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/ticktick.svg) | CC0-1.0 |
+| TidyCal | `connecteurs/tidycal/icon.svg` | poad | CC0-1.0 |
 | Todoist | `connecteurs/todoist/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (flux iCal) | `connecteurs/todoist-ical/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (OAuth) | `connecteurs/todoist-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Typeform | `connecteurs/typeform/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/typeform.svg) | CC0-1.0 |
+| Typefully | `connecteurs/typefully/icon.svg` | poad | CC0-1.0 |
 | Umami | `connecteurs/umami/icon.svg` | poad | CC0-1.0 |
 | Webflow | `connecteurs/webflow/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/webflow.svg) | CC0-1.0 |
 | Wistia | `connecteurs/wistia/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/wistia.svg) | CC0-1.0 |

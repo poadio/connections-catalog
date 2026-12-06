@@ -1,0 +1,162 @@
+# Converti depuis la pièce Activepieces « meistertask » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: meistertask
+name: MeisterTask
+family: applications
+description: Gestionnaire de tâches en ligne intuitif pour les équipes, la productivité personnelle et tout ce qui se passe entre les deux.
+extends: generique-oauth2
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/meistertask
+source:
+  origin: activepieces
+  piece: meistertask
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://www.meistertask.com/api
+base_url_editable: false
+hosts:
+  - www.meistertask.com
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret client OAuth
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://www.mindmeister.com/oauth2/authorize
+  token_url: https://www.mindmeister.com/oauth2/token
+  scopes:
+    - userinfo.profile
+    - userinfo.email
+    - meistertask
+  pkce: false
+test:
+  method: GET
+  path: /projects
+provides:
+  - http
+actions:
+  - id: create_label
+    version: 1.0.0
+    label: Créer une étiquette
+    label_en: Create Label
+    description: Crée une nouvelle étiquette
+    description_en: Creates a new label
+    method: POST
+    path: /projects/{{project}}/labels
+    body:
+      name: "{{name}}"
+      color: "{{color}}"
+    params:
+      - key: project
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: name
+        label: Nom de l'étiquette
+        label_en: Label Name
+        type: text
+        required: true
+      - key: color
+        label: Couleur
+        label_en: Color
+        type: text
+        hint: "Code couleur hexadécimal (par exemple, #FF0000)"
+        hint_en: "Hex color code (e.g., #FF0000)"
+  - id: create_task_label
+    version: 1.0.0
+    label: Créer une étiquette de tâche
+    label_en: Create Task Label
+    description: Crée une nouvelle étiquette de tâche
+    description_en: Creates a new task label
+    method: POST
+    path: /tasks/{{task_id}}/task_labels
+    body:
+      label_id: "{{label}}"
+    params:
+      - key: task_id
+        label: Tâche
+        label_en: Task
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: label
+        label: Étiquette
+        label_en: Label
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: create_task
+    version: 1.0.0
+    label: Créer une tâche
+    label_en: Create Task
+    description: Crée une nouvelle tâche
+    description_en: Creates a new task
+    method: POST
+    path: /tasks
+    body:
+      name: "{{name}}"
+      section_id: "{{section}}"
+      notes: "{{notes}}"
+      assigned_to_id: "{{assigned_to}}"
+      due: "{{due_date}}"
+    params:
+      - key: name
+        label: Nom de la tâche
+        label_en: Task Name
+        type: text
+        required: true
+      - key: section
+        label: Section
+        label_en: Section
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: notes
+        label: Notes
+        label_en: Notes
+        type: textarea
+      - key: assigned_to
+        label: Personne
+        label_en: Person
+        type: text
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: due_date
+        label: Date de fin
+        label_en: Due Date
+        type: datetime
+  - id: find_person
+    version: 1.0.0
+    label: Trouver une personne
+    label_en: Find Person
+    description: Trouve une personne basée sur person_id
+    description_en: Finds a person based on person_id
+    method: GET
+    path: /persons/{{person_id}}
+    params:
+      - key: person_id
+        label: ID de la personne
+        label_en: Person ID
+        type: number
+        required: true

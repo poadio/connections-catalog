@@ -1,0 +1,452 @@
+{
+  "id": "emailoctopus",
+  "piece": "emailoctopus",
+  "version": "0.3.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/lists",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_list",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/lists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_lists",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "starting_after": "valeur-starting-after"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/lists",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "starting_after",
+                "valeur-starting-after"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/lists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/lists/valeur-list-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/lists/valeur-list-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/lists/valeur-list-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_field",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/lists/valeur-list-id/fields/valeur-tag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tags",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "limit": 42,
+            "starting_after": "valeur-starting-after"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/lists/valeur-list-id/tags",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "starting_after",
+                "valeur-starting-after"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "list_id": "valeur-list-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/lists/valeur-list-id/tags",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_tag",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/lists/valeur-list-id/tags",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "tag": "valeur-tag"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_tag",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "tag": "valeur-tag",
+            "new_tag": "valeur-new-tag"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/lists/valeur-list-id/tags/valeur-tag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "tag": "valeur-new-tag"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_tag",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/lists/valeur-list-id/tags/valeur-tag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaigns",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "starting_after": "valeur-starting-after"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "starting_after",
+                "valeur-starting-after"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_campaign_contact_report",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id",
+            "limit": 42,
+            "starting_after": "valeur-starting-after",
+            "status": "sent"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id/reports",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "starting_after",
+                "valeur-starting-after"
+              ],
+              [
+                "status",
+                "sent"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id",
+            "status": "sent"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id/reports",
+            "query": [
+              [
+                "status",
+                "sent"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_campaign_links_report",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id/reports/links",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_campaign_summary_report",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/campaigns/valeur-campaign-id/reports/summary",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "start_automation",
+      "cases": [
+        {
+          "params": {
+            "automation_id": "valeur-automation-id",
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/automations/valeur-automation-id/queue",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "contact_id": "valeur-contact-id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/emailoctopus/emailoctopus.yaml"
+}

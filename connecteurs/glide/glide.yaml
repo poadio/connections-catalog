@@ -1,0 +1,49 @@
+# Converti depuis la pièce Activepieces « glide » 0.1.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: glide
+name: Glide
+family: applications
+description: Gérer Glide Big Tables et les lignes avec l’API de Glide.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/glide.svg
+docs: https://www.activepieces.com/pieces/glide
+source:
+  origin: activepieces
+  piece: glide
+  version: 0.1.4
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.glideapps.com
+base_url_editable: false
+hosts:
+  - api.glideapps.com
+fields:
+  - key: api_key
+    label: Secret Token
+    hint: "To get your token: 1. Open Glide and go to the **Data** editor. 2. Open a Big Table and click **Show API**. 3. Copy the **secret token** shown in the API details. 4. Paste it below. This piece uses Glide's Big Tables API, so the available actions work with Big Tables only."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /tables
+provides:
+  - http
+actions:
+  - id: list_tables
+    version: 1.0.0
+    label: Lister les tables
+    label_en: List Tables
+    description: Listez les Big Tables Glide disponibles pour l'équipe authentifiée.
+    description_en: List the Glide Big Tables available to the authenticated team.
+    method: GET
+    path: /tables

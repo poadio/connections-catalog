@@ -1,0 +1,63 @@
+{
+  "id": "motion",
+  "piece": "motion",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/workspaces",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_task",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/tasks/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "move_task",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id",
+            "new_workspace_id": "valeur-new-workspace-id"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/v1/tasks/valeur-task-id/move",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "workspaceId": "valeur-new-workspace-id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/motion/motion.yaml"
+}
