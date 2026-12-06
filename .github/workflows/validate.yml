@@ -68,6 +68,7 @@ jobs:
           SHA256=$(sha256sum build/catalog.json | cut -d' ' -f1)
           SCHEMA=$(node -e 'const c=JSON.parse(require("fs").readFileSync("build/catalog.json","utf8")); if (c.commit !== process.env.COMMIT) { console.error("commit du catalogue construit inattendu : " + c.commit); process.exit(1) } process.stdout.write(String(c.schema_version))')
           MAX_SCHEMA=$(tr -dc 0-9 < publication-schema)
+          MIN_ENGINE=$(node -e 'const c=JSON.parse(require("fs").readFileSync("build/catalog.json","utf8")); process.stdout.write(String(c.min_engine ?? "0.76.0"))')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin publication >/dev/null; then
@@ -82,7 +83,7 @@ jobs:
           for attempt in 1 2 3; do
             mkdir -p "pub/$COMMIT"
             cp build/catalog.json "pub/$COMMIT/catalog.json"
-            printf '{\n  "commit": "%s",\n  "sha256": "%s",\n  "schema": %s,\n  "built_at": "%s"\n}\n' "$COMMIT" "$SHA256" "$SCHEMA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "pub/latest-schema-$SCHEMA.json"
+            printf '{\n  "commit": "%s",\n  "sha256": "%s",\n  "schema": %s,\n  "min_engine": "%s",\n  "built_at": "%s"\n}\n' "$COMMIT" "$SHA256" "$SCHEMA" "$MIN_ENGINE" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "pub/latest-schema-$SCHEMA.json"
             git -C pub add "$COMMIT/catalog.json" "latest-schema-$SCHEMA.json"
             if [ "$SCHEMA" -le "$MAX_SCHEMA" ]; then
               cp "pub/latest-schema-$SCHEMA.json" pub/latest.json

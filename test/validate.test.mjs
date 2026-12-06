@@ -211,4 +211,19 @@ tabular:
     );
     expectError(errors, /un gabarit \{\{…\}\} ne peut figurer dans l’hôte/);
   });
+  it('accepte un serveur MCP (schéma 3) et refuse une adresse http ou une association inconnue', () => {
+    assert.deepEqual(catalog((root) => edit(demo(root), 'test: { method: GET, path: /me }', 'test: { method: GET, path: /me }\nmcp: { url: "https://mcp.demo.fr/mcp", hide: [demo-x] }')), []);
+    expectError(
+      catalog((root) => edit(demo(root), 'test: { method: GET, path: /me }', 'test: { method: GET, path: /me }\nmcp: { url: "http://mcp.demo.fr/mcp" }')),
+      /\/mcp\/url/,
+    );
+    expectError(
+      catalog((root) => edit(demo(root), 'test: { method: GET, path: /me }', 'test: { method: GET, path: /me }\nmcp: { url: "https://mcp.demo.fr/mcp", same_as: { demo-create: create_inconnue } }')),
+      /action REST « create_inconnue » inconnue/,
+    );
+    expectError(
+      catalog((root) => edit(demo(root), 'test: { method: GET, path: /me }', 'test: { method: GET, path: /me }\nmcp: { url: "https://mcp.demo.fr/mcp", autre: 1 }')),
+      /\/mcp/,
+    );
+  });
 });

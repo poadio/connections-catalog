@@ -409,11 +409,18 @@ Toute icône fait moins de 20 Ko et doit être un SVG nettoyé : ni `<script>`, 
 `npm run build` produit `dist/catalog.json` :
 
 ```json
-{ "format": 1, "schema_version": 1, "commit": "<sha du commit>", "types": [ { "id": "airtable", "…": "…", "icon_svg": "<svg…>", "path": "connecteurs/airtable" } ] }
+{ "format": 1, "schema_version": 3, "min_engine": "0.78.0", "commit": "<sha du commit>", "types": [ { "id": "airtable", "…": "…", "icon_svg": "<svg…>", "path": "connecteurs/airtable" } ] }
 ```
 
 Les types y sont triés par famille (applications, ia, infra, bases, generique) puis par nom, avec leur icône en ligne.
-`schema_version` ne monte que pour un changement que les engines déjà publiés ne sauraient pas lire.
+`schema_version` ne monte que pour un changement que les engines déjà publiés ne sauraient pas lire ; `min_engine`
+est la plus petite version d'engine qui le lit, à reprendre dans le permalink (`latest.json` la donne aussi).
+
+| schéma | engine | ajout |
+|---|---|---|
+| 1 | 0.76.0 | catalogue en ligne, versions des actions, provenance |
+| 2 | 0.77.0 | tables d'API |
+| 3 | 0.78.0 | `mcp` : serveur MCP distant du service |
 
 ### Catalogue embarqué
 
@@ -461,3 +468,24 @@ Seul le `GITHUB_TOKEN` du dépôt sert (permission `contents: write` pour le job
 Code, schéma et descriptions YAML : MIT (voir `LICENSE`) ; les connecteurs convertis depuis Activepieces gardent
 la mention de leur origine (voir `NOTICE`). Icônes : leur propre licence, notée dans `icon_source` et
 dans `ICON.md`.
+
+## Serveur MCP distant (`mcp`, schéma 3, engine 0.78.0)
+
+Un type peut nommer le serveur MCP distant officiel du service, à côté de ses actions REST :
+
+```yaml
+mcp:
+  url: https://mcp.notion.com/mcp     # Streamable HTTP, https obligatoire
+  same_as:                            # facultatif : outil MCP → action REST qui fait la même chose
+    notion-create-pages: create_page
+  hide: [notion-duplicate-page]       # facultatif : outils jamais proposés
+  scopes: []                          # facultatif : portées si le serveur n'en annonce pas
+```
+
+Dans la console, la fiche du type montre alors **« Se connecter avec <service> »** : poad découvre l'autorisation
+(RFC 9728, RFC 8414), s'enregistre seul (Client ID Metadata Document, sinon RFC 7591), et l'utilisateur n'a qu'à
+accepter chez le service. La clé d'API ou « votre propre application » restent sous « Avancé ».
+
+Règles appliquées par poad : une action REST utilisable passe toujours en premier ; les outils MCP complètent ;
+un outil de même nom qu'une action REST (préfixe du service retiré : `notion-search` ≈ `search`) ou déclaré dans
+`same_as` est caché quand l'action REST est utilisable. Les tables (sources) restent REST seulement.

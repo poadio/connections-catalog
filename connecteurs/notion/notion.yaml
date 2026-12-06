@@ -53,6 +53,13 @@ tabular:
     values: notion
     id: id
     pagination: { type: cursor, in: body, param: start_cursor, next: next_cursor }
+# Serveur MCP officiel (engine 0.78.0) : « Se connecter avec Notion » en un clic, sans intégration à créer.
+# Ses outils complètent les actions REST ci-dessous ; un doublon garde l'action REST quand le jeton est renseigné.
+mcp:
+  url: https://mcp.notion.com/mcp
+  docs: https://developers.notion.com/docs/mcp
+  same_as:
+    notion-update-page: update_page
 actions:
   - id: create_page
     label: Créer une page dans une base

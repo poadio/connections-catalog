@@ -47,6 +47,24 @@
         "enum": ["ai", "productivity", "marketing", "communication", "sales-crm", "developer-tools", "content-files", "business-intelligence", "commerce", "forms-surveys", "accounting", "customer-support", "payments", "human-resources"]
       }
     },
+    "mcp": {
+      "type": "object",
+      "description": "Serveur MCP distant du service (schéma 3, engine 0.78.0) : « Se connecter » en un clic (OAuth découvert, enregistrement dynamique) ; ses outils complètent les actions REST",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "maxLength": 300, "pattern": "^https://[^\\s{}]+$", "description": "adresse Streamable HTTP du serveur MCP (https)" },
+        "same_as": {
+          "type": "object",
+          "description": "outil MCP → action REST qui fait la même chose : l'outil est caché quand l'action REST est utilisable",
+          "propertyNames": { "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+          "additionalProperties": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" }
+        },
+        "hide": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$" }, "description": "outils jamais proposés" },
+        "scopes": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "description": "portées demandées si le serveur n'en annonce pas" },
+        "docs": { "type": "string", "pattern": "^https://\\S+$" }
+      }
+    },
     "base_url": {
       "type": "string",
       "maxLength": 300,
