@@ -1,4 +1,4 @@
-poadio/infra 9d278d756cbcd9499204886e17b3e8bb5b0e6347
-meta 1.58.0 (engine 0.81.0)
+poadio/infra 36e21096979ce120b8bb61e61712649690109392
+meta 1.59.0 (engine 0.81.0)
 bun 1.4.4
 services/meta/src/catalog-online.ts › checkCatalog, empaqueté par scripts/meta/bundle.sh
