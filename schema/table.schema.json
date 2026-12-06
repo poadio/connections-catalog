@@ -11,6 +11,7 @@
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "title": { "type": "string", "minLength": 1, "maxLength": 120 },
     "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "description_fr": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Traduction française relue de description (gardée en anglais, telle que reprise du plugin)" },
     "docs": { "type": "string", "pattern": "^https://", "maxLength": 300 },
     "source": {
       "type": "object",
@@ -135,6 +136,7 @@
           "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,62}$" },
           "type": { "type": "string", "enum": ["text", "bigint", "integer", "double precision", "numeric", "boolean", "timestamptz", "date", "jsonb", "inet", "cidr", "text[]"] },
           "description": { "type": "string", "maxLength": 1000 },
+          "description_fr": { "type": "string", "minLength": 1, "maxLength": 1000 },
           "from": { "type": "string", "minLength": 1, "maxLength": 200 },
           "transform": { "type": "string", "enum": ["unix"] }
         }
