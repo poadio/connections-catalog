@@ -532,7 +532,12 @@ paquets:
       excluded: "hôtes incertains : le pilote Snowflake joint aussi des répondeurs OCSP et des stockages de résultats (S3, GCS, Azure) selon le compte"
     - repo: theapsgroup/steampipe-plugin-gitlab
       version: v0.6.0
-      excluded: "impossibilité réelle avec la connexion OAuth existante : le plugin envoie son jeton en PRIVATE-TOKEN (go-gitlab NewClient), en-tête que GitLab réserve aux jetons personnels ; un jeton OAuth n'y est pas accepté (seulement en Authorization: Bearer). À trancher : champ « jeton personnel » facultatif sur le type gitlab, ou plugin modifié"
+      # Tranché (06/12/2026) : le type gitlab a deux modes (schéma 4, auth_modes), Jeton (jeton personnel, lu par le
+      # plugin en PRIVATE-TOKEN) et OAuth (actions seulement : les tables du plugin y sont indisponibles, avec la raison)
+      type: gitlab
+      hosts: [ gitlab.com ]
+      config: { token: "{{token}}" }
+      commit: 25db19c51dc3fc589a7b24779113e514ef432698
     - repo: francois2metz/steampipe-plugin-airtable
       version: v0.7.0
       type: airtable
