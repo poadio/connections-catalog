@@ -43,3 +43,17 @@ test:
   path: /incidents?limit=1
 provides:
   - http
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: pagerduty
+  repo: turbot/steampipe-plugin-pagerduty
+  version: v1.4.0
+  commit: 5e1fa71ad34714721d6b119828e6cb4491224f64
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "2c40354bf442d4fd8b9d72581229d04c8b4bbec6f5ed5d023671c68158a7fbba"
+    linux_arm64: "06d12eb0cae55d767ac86e28400d070eecd45d6d403830974daffd5f0f1a0543"
+  config:
+    token: "{{api_key}}"

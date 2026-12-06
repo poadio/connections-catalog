@@ -199,3 +199,17 @@ actions:
         label_en: After
         type: text
         hint: Paging cursor returned by a previous call; omit for the first page.
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: hubspot
+  repo: turbot/steampipe-plugin-hubspot
+  version: v1.3.1
+  commit: 9f7cc27a4ce3a8a07f82f9bb81d9d346c80934fb
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "da5d39fce42a2e19619a3f3342b0f5780167357e57d3fcd68adca988db9fa66f"
+    linux_arm64: "5ce462d46d68a15f0d5efb6855fdd0cb82cf89985b8a56517c783ace62594500"
+  config:
+    private_app_token: "{{access_token}}"

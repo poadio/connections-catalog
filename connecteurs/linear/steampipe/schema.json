@@ -1,0 +1,2352 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "linear_attachment",
+      "description": "Linear Attachment",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "group_by_source",
+          "type": "BOOL",
+          "description": "Indicates if attachments for the same source application should be grouped in the Linear UI."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Custom metadata related to the attachment."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "Information about the source which created the attachment."
+        },
+        {
+          "name": "source_type",
+          "type": "STRING",
+          "description": "An accessor helper to source.type, defines the source type of the attachment."
+        },
+        {
+          "name": "subtitle",
+          "type": "STRING",
+          "description": "Content for the subtitle line in the Linear attachment widget."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e., for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Location of the attachment which is also used as an identifier."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "The creator of the attachment."
+        },
+        {
+          "name": "issue",
+          "type": "JSON",
+          "description": "The issue this attachment belongs to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The attachment's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "title",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "subtitle",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "source_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "url",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_comment",
+      "description": "Linear Comment",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "body",
+          "type": "STRING",
+          "description": "The comment content in markdown format."
+        },
+        {
+          "name": "body_data",
+          "type": "STRING",
+          "description": "The comment content as a Prosemirror document."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "edited_at",
+          "type": "TIMESTAMP",
+          "description": "The time user edited the comment."
+        },
+        {
+          "name": "reaction_data",
+          "type": "JSON",
+          "description": "Emoji reaction summary, grouped by emoji type."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e., for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Comment's URL."
+        },
+        {
+          "name": "comment_user",
+          "type": "JSON",
+          "description": "The user who wrote the comment."
+        },
+        {
+          "name": "parent",
+          "type": "JSON",
+          "description": "The parent comment under which the current comment is nested."
+        },
+        {
+          "name": "issue",
+          "type": "JSON",
+          "description": "The issue that the comment is associated with."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The comment's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "body",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_integration",
+      "description": "Linear Integration",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "service",
+          "type": "STRING",
+          "description": "The integration's type."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e., for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "team",
+          "type": "JSON",
+          "description": "The team that the integration is associated with."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "The user that added the integration."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "The organization that the integration is associated with."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The integration's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_issue",
+      "description": "Linear Issue",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated. This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "number",
+          "type": "DOUBLE",
+          "description": "The issue's unique number."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The issue's description in markdown format."
+        },
+        {
+          "name": "priority",
+          "type": "DOUBLE",
+          "description": "The priority of the issue. 0 = No priority, 1 = Urgent, 2 = High, 3 = Normal, 4 = Low."
+        },
+        {
+          "name": "estimate",
+          "type": "DOUBLE",
+          "description": "The estimate of the complexity of the issue."
+        },
+        {
+          "name": "sort_order",
+          "type": "DOUBLE",
+          "description": "The order of the item in relation to other items in the organization."
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the issue was moved into started state."
+        },
+        {
+          "name": "completed_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the issue was moved into completed state."
+        },
+        {
+          "name": "canceled_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the issue was moved into canceled state."
+        },
+        {
+          "name": "auto_closed_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the issue was automatically closed by the auto pruning process."
+        },
+        {
+          "name": "auto_archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the issue was automatically archived by the auto pruning process."
+        },
+        {
+          "name": "due_date",
+          "type": "TIMESTAMP",
+          "description": "The date at which the issue is due."
+        },
+        {
+          "name": "trashed",
+          "type": "BOOL",
+          "description": "A flag that indicates whether the issue is in the trash bin."
+        },
+        {
+          "name": "snoozed_until_at",
+          "type": "TIMESTAMP",
+          "description": "The time until an issue will be snoozed in Triage view."
+        },
+        {
+          "name": "previous_identifiers",
+          "type": "JSON",
+          "description": "Previous identifiers of the issue if it has been moved between teams."
+        },
+        {
+          "name": "sub_issue_sort_order",
+          "type": "DOUBLE",
+          "description": "The order of the item in the sub-issue list. Only set if the issue has a parent."
+        },
+        {
+          "name": "priority_label",
+          "type": "STRING",
+          "description": "Label for the priority."
+        },
+        {
+          "name": "identifier",
+          "type": "STRING",
+          "description": "Issue's human readable identifier (e.g. ENG-123)."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Issue URL."
+        },
+        {
+          "name": "branch_name",
+          "type": "STRING",
+          "description": "Suggested branch name for the issue."
+        },
+        {
+          "name": "customer_ticket_count",
+          "type": "INT",
+          "description": "Returns the number of Attachment resources which are created by customer support ticketing systems (e.g. Zendesk)."
+        },
+        {
+          "name": "team",
+          "type": "JSON",
+          "description": "The team that the issue is associated with."
+        },
+        {
+          "name": "cycle",
+          "type": "JSON",
+          "description": "The cycle that the issue is associated with."
+        },
+        {
+          "name": "project",
+          "type": "JSON",
+          "description": "The project that the issue is associated with."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "The user who created the issue."
+        },
+        {
+          "name": "assignee",
+          "type": "JSON",
+          "description": "The user to whom the issue is assigned to."
+        },
+        {
+          "name": "snoozed_by",
+          "type": "JSON",
+          "description": "The user who snoozed the issue."
+        },
+        {
+          "name": "state",
+          "type": "JSON",
+          "description": "The workflow state that the issue is associated with."
+        },
+        {
+          "name": "parent",
+          "type": "JSON",
+          "description": "The parent of the issue."
+        },
+        {
+          "name": "project_milestone",
+          "type": "JSON",
+          "description": "The projectMilestone that the issue is associated with."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The issue's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "number",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "title",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "priority",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "started_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "completed_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "canceled_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "auto_closed_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "auto_archived_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "due_date",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "snoozed_until_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_issue_label",
+      "description": "Linear Issue Label",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The label's color as a HEX string."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The label's description."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The label's name."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e. for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "team",
+          "type": "JSON",
+          "description": "The team that the label is associated with. If null, the label is associated with the global workspace."
+        },
+        {
+          "name": "issue_ids",
+          "type": "JSON",
+          "description": "The issue ids associated with the label."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "The user who created the label."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "The organization associated with the label."
+        },
+        {
+          "name": "parent",
+          "type": "JSON",
+          "description": "The parent label."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The issue label's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_organization",
+      "description": "Linear Organization",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "allowed_auth_services",
+          "type": "JSON",
+          "description": "Allowed authentication providers, empty array means all are allowed"
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "created_issue_count",
+          "type": "INT",
+          "description": "Number of issues in the organization."
+        },
+        {
+          "name": "deletion_requested_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which deletion of the organization was requested."
+        },
+        {
+          "name": "git_branch_format",
+          "type": "STRING",
+          "description": "How git branches are formatted. If null, default formatting will be used."
+        },
+        {
+          "name": "git_linkback_messages_enabled",
+          "type": "BOOL",
+          "description": "Whether the Git integration linkback messages should be sent to private repositories."
+        },
+        {
+          "name": "git_public_linkback_messages_enabled",
+          "type": "BOOL",
+          "description": "Whether the Git integration linkback messages should be sent to public repositories."
+        },
+        {
+          "name": "logo_url",
+          "type": "STRING",
+          "description": "The organization's logo URL."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The organization's name."
+        },
+        {
+          "name": "period_upload_volume",
+          "type": "DOUBLE",
+          "description": "Rolling 30-day total upload volume for the organization, in megabytes."
+        },
+        {
+          "name": "previous_url_keys",
+          "type": "JSON",
+          "description": "Previously used URL keys for the organization (last 3 are kept and redirected)."
+        },
+        {
+          "name": "project_update_reminders_day",
+          "type": "STRING",
+          "description": "The day at which to prompt for project updates."
+        },
+        {
+          "name": "project_update_reminders_hour",
+          "type": "DOUBLE",
+          "description": "The hour at which to prompt for project updates."
+        },
+        {
+          "name": "project_updates_reminder_frequency",
+          "type": "STRING",
+          "description": "The frequency at which to prompt for project updates."
+        },
+        {
+          "name": "release_channel",
+          "type": "STRING",
+          "description": "The feature release channel the organization belongs to."
+        },
+        {
+          "name": "roadmap_enabled",
+          "type": "BOOL",
+          "description": "Whether the organization is using a roadmap."
+        },
+        {
+          "name": "saml_enabled",
+          "type": "BOOL",
+          "description": "Whether SAML authentication is enabled for organization."
+        },
+        {
+          "name": "scim_enabled",
+          "type": "BOOL",
+          "description": "Whether SCIM provisioning is enabled for organization."
+        },
+        {
+          "name": "trial_ends_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the trial of the plus plan will end."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e. for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "url_key",
+          "type": "STRING",
+          "description": "The organization's unique URL key."
+        },
+        {
+          "name": "user_count",
+          "type": "INT",
+          "description": "Number of active users in the organization."
+        },
+        {
+          "name": "subscription",
+          "type": "JSON",
+          "description": "The organization's subscription to a paid plan."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The organization's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_project",
+      "description": "Linear Project",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "auto_archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the project was automatically archived by the auto pruning process."
+        },
+        {
+          "name": "canceled_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the project was moved into canceled state."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The project's color."
+        },
+        {
+          "name": "completed_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the project was moved into completed state."
+        },
+        {
+          "name": "completed_issue_count_history",
+          "type": "JSON",
+          "description": "The number of completed issues in the project after each week."
+        },
+        {
+          "name": "completed_scope_history",
+          "type": "JSON",
+          "description": "The number of completed estimation points after each week."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The project's description."
+        },
+        {
+          "name": "icon",
+          "type": "STRING",
+          "description": "The icon of the project."
+        },
+        {
+          "name": "in_progress_scope_history",
+          "type": "JSON",
+          "description": "The number of in progress estimation points after each week."
+        },
+        {
+          "name": "issue_count_history",
+          "type": "JSON",
+          "description": "The total number of issues in the project after each week."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The project's name."
+        },
+        {
+          "name": "progress",
+          "type": "DOUBLE",
+          "description": "The overall progress of the project. This is the (completed estimate points + 0.25 * in progress estimate points) / total estimate points."
+        },
+        {
+          "name": "project_update_reminders_paused_until_at",
+          "type": "TIMESTAMP",
+          "description": "The time until which project update reminders are paused."
+        },
+        {
+          "name": "scope",
+          "type": "DOUBLE",
+          "description": "The overall scope (total estimate points) of the project."
+        },
+        {
+          "name": "scope_history",
+          "type": "JSON",
+          "description": "The total number of estimation points after each week."
+        },
+        {
+          "name": "slack_issue_comments",
+          "type": "BOOL",
+          "description": "Whether to send new issue comment notifications to Slack."
+        },
+        {
+          "name": "slack_issue_statuses",
+          "type": "BOOL",
+          "description": "Whether to send new issue status updates to Slack."
+        },
+        {
+          "name": "slack_new_issue",
+          "type": "BOOL",
+          "description": "Whether to send new issue notifications to Slack."
+        },
+        {
+          "name": "slug_id",
+          "type": "STRING",
+          "description": "The project's unique URL slug."
+        },
+        {
+          "name": "sort_order",
+          "type": "DOUBLE",
+          "description": "The sort order for the project within the organization."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "The estimated start date of the project."
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the project was moved into started state."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The type of the state."
+        },
+        {
+          "name": "target_date",
+          "type": "TIMESTAMP",
+          "description": "The estimated completion date of the project."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e. for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Project URL."
+        },
+        {
+          "name": "converted_from_issue",
+          "type": "JSON",
+          "description": "The project was created based on this issue."
+        },
+        {
+          "name": "integrations_settings",
+          "type": "JSON",
+          "description": "Settings for all integrations associated with that project."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "The user who created the project."
+        },
+        {
+          "name": "lead",
+          "type": "JSON",
+          "description": "The project lead."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The project's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "state",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "slug_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "start_date",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "target_date",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_team",
+      "description": "Linear Team",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the team."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the team was archived (if it has been)."
+        },
+        {
+          "name": "auto_archive_period",
+          "type": "INT",
+          "description": "The period (in months) after which automatically closed and completed issues are automatically archived."
+        },
+        {
+          "name": "auto_close_period",
+          "type": "INT",
+          "description": "The period (in months) after which issues are automatically closed. Null/undefined means this feature is disabled."
+        },
+        {
+          "name": "auto_close_state_id",
+          "type": "STRING",
+          "description": "The canceled workflow state which auto closed issues will be set to. Defaults to the first canceled state."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The team's color."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the team was created."
+        },
+        {
+          "name": "cycle_calender_url",
+          "type": "STRING",
+          "description": "Calendar feed URL (iCal) for cycles."
+        },
+        {
+          "name": "cycle_cooldown_time",
+          "type": "INT",
+          "description": "The cooldown time after each cycle in weeks."
+        },
+        {
+          "name": "cycle_duration",
+          "type": "INT",
+          "description": "The duration of a cycle in weeks."
+        },
+        {
+          "name": "cycle_issue_auto_assign_completed",
+          "type": "BOOL",
+          "description": "Whether completed issues are automatically assigned to the current cycle."
+        },
+        {
+          "name": "cycle_issue_auto_assign_started",
+          "type": "BOOL",
+          "description": "Whether started issues are automatically assigned to the current cycle."
+        },
+        {
+          "name": "cycle_lock_to_active",
+          "type": "BOOL",
+          "description": "Whether only issues with cycles in Active Issues are allowed."
+        },
+        {
+          "name": "cycle_start_day",
+          "type": "STRING",
+          "description": "The day of the week that a new cycle starts."
+        },
+        {
+          "name": "cycles_enabled",
+          "type": "BOOL",
+          "description": "Whether the team uses cycles."
+        },
+        {
+          "name": "default_issue_estimate",
+          "type": "INT",
+          "description": "The default estimate for unestimated issues."
+        },
+        {
+          "name": "default_template_for_members_id",
+          "type": "STRING",
+          "description": "The ID of the default template to use for new issues created by members of the team."
+        },
+        {
+          "name": "default_template_for_non_members_id",
+          "type": "STRING",
+          "description": "The ID of the default template to use for new issues created by non-members of the team."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The team's description."
+        },
+        {
+          "name": "group_issue_history",
+          "type": "BOOL",
+          "description": "Whether to group recent issue history entries."
+        },
+        {
+          "name": "icon",
+          "type": "STRING",
+          "description": "The team's icon."
+        },
+        {
+          "name": "invite_hash",
+          "type": "STRING",
+          "description": "A unique hash for the team to be used in invite URLs."
+        },
+        {
+          "name": "issue_estimation_allow_zero",
+          "type": "BOOL",
+          "description": "Whether to allow zeros in issues estimates."
+        },
+        {
+          "name": "issue_estimation_extended",
+          "type": "BOOL",
+          "description": "Whether to add additional points to the estimate scale."
+        },
+        {
+          "name": "issue_estimation_type",
+          "type": "STRING",
+          "description": "The issue estimation type to use."
+        },
+        {
+          "name": "issue_ordering_no_priority_first",
+          "type": "BOOL",
+          "description": "Whether issues without priority should be sorted first."
+        },
+        {
+          "name": "issue_sort_order_default_to_bottom",
+          "type": "BOOL",
+          "description": "Whether to move issues to bottom of the column when changing state."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The team's unique key. The key is used in URLs."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The team's name."
+        },
+        {
+          "name": "private",
+          "type": "BOOL",
+          "description": "Whether the team is private or not."
+        },
+        {
+          "name": "require_priority_to_leave_triage",
+          "type": "BOOL",
+          "description": "Whether an issue needs to have a priority set before leaving triage."
+        },
+        {
+          "name": "slack_issue_comments",
+          "type": "BOOL",
+          "description": "Whether to send new issue comment notifications to Slack."
+        },
+        {
+          "name": "slack_issue_statuses",
+          "type": "BOOL",
+          "description": "Whether to send new issue status updates to Slack."
+        },
+        {
+          "name": "slack_new_issue",
+          "type": "BOOL",
+          "description": "Whether to send new issue notifications to Slack."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The timezone of the team. Defaults to 'America/Los_Angeles'"
+        },
+        {
+          "name": "triage_enabled",
+          "type": "BOOL",
+          "description": "Whether triage mode is enabled for the team or not."
+        },
+        {
+          "name": "upcoming_cycle_count",
+          "type": "DOUBLE",
+          "description": "How many upcoming cycles to create."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e. for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "active_cycle",
+          "type": "JSON",
+          "description": "Team's currently active cycle."
+        },
+        {
+          "name": "default_issue_state",
+          "type": "JSON",
+          "description": "The default workflow state into which issues are set when they are opened by team members."
+        },
+        {
+          "name": "default_template_for_members",
+          "type": "JSON",
+          "description": "The default template to use for new issues created by members of the team."
+        },
+        {
+          "name": "default_template_for_non_members",
+          "type": "JSON",
+          "description": "The default template to use for new issues created by non-members of the team."
+        },
+        {
+          "name": "draft_workflow_state",
+          "type": "JSON",
+          "description": "The workflow state into which issues are moved when a PR has been opened as draft."
+        },
+        {
+          "name": "integrations_settings",
+          "type": "JSON",
+          "description": "Settings for all integrations associated with that team."
+        },
+        {
+          "name": "marked_as_duplicate_workflow_state",
+          "type": "JSON",
+          "description": "The workflow state into which issues are moved when they are marked as a duplicate of another issue. Defaults to the first canceled state."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "The organization that the team is associated with."
+        },
+        {
+          "name": "review_workflow_state",
+          "type": "JSON",
+          "description": "The workflow state into which issues are moved when a review has been requested for the PR."
+        },
+        {
+          "name": "start_workflow_state",
+          "type": "JSON",
+          "description": "The workflow state into which issues are moved when a PR has been opened."
+        },
+        {
+          "name": "triage_issue_state",
+          "type": "JSON",
+          "description": "The workflow state into which issues are set when they are opened by non-team members or integrations if triage is enabled."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The team's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_team_membership",
+      "description": "Linear Team Membership",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "owner",
+          "type": "BOOL",
+          "description": "Whether the user is the owner of the team."
+        },
+        {
+          "name": "sort_order",
+          "type": "DOUBLE",
+          "description": "The order of the item in the user's team list."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e., for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "team",
+          "type": "JSON",
+          "description": "The team that the membership is associated with."
+        },
+        {
+          "name": "membership_user",
+          "type": "JSON",
+          "description": "The user that the membership is associated with."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The issue label's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "linear_user",
+      "description": "Linear User",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the entity."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Whether the user account is active or disabled (suspended)."
+        },
+        {
+          "name": "admin",
+          "type": "BOOL",
+          "description": "Whether the user is an organization administrator."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was archived. Null if the entity has not been archived."
+        },
+        {
+          "name": "avatar_url",
+          "type": "STRING",
+          "description": "An URL to the user's avatar image."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the entity was created."
+        },
+        {
+          "name": "created_issue_count",
+          "type": "INT",
+          "description": "Number of issues created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A short description of the user, either its title or bio."
+        },
+        {
+          "name": "disable_reason",
+          "type": "STRING",
+          "description": "Reason why is the account disabled."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The user's display (nick) name. Unique within each organization."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The user's email address."
+        },
+        {
+          "name": "guest",
+          "type": "BOOL",
+          "description": "Whether the user is a guest in the workspace and limited to accessing a subset of teams."
+        },
+        {
+          "name": "invite_hash",
+          "type": "STRING",
+          "description": "Unique hash for the user to be used in invite URLs."
+        },
+        {
+          "name": "is_me",
+          "type": "BOOL",
+          "description": "Whether the user is the currently authenticated user."
+        },
+        {
+          "name": "last_seen",
+          "type": "TIMESTAMP",
+          "description": "The last time the user was seen online. If null, the user is currently online."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The user's full name."
+        },
+        {
+          "name": "status_emoji",
+          "type": "STRING",
+          "description": "The emoji to represent the user current status."
+        },
+        {
+          "name": "status_label",
+          "type": "STRING",
+          "description": "The label of the user current status."
+        },
+        {
+          "name": "status_until_at",
+          "type": "TIMESTAMP",
+          "description": "A date at which the user current status should be cleared."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The local timezone of the user."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time at which the entity was meaningfully updated, i.e. for all changes of syncable properties except those for which updates should not produce an update to updatedAt (see skipUpdatedAtKeys). This is the same as the creation time if the entity hasn't been updated after creation."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "User's profile URL."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "Organization the user belongs to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The user's title."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "active",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "admin",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "is_me",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

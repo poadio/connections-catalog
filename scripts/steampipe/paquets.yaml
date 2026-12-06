@@ -1,0 +1,168 @@
+# Plugins Steampipe empaquetés, par paquets publiés au fil de l'eau (scripts/steampipe/import.mjs).
+#
+# Une entrée ne porte que ce qui demande un jugement : l'étiquette épinglée (et son commit), les hôtes que la sortie
+# laissera joindre au plugin, et, si besoin, le type existant auquel il s'ajoute ou un réglage de champ. Tout le reste
+# (champs de connexion, configuration HCL, nom, icône, tables, sha256) est tiré du plugin par import.mjs et build.sh.
+#
+# hosts : chaque hôte fixe (ou le suffixe d'un joker) doit apparaître comme adresse littérale dans le code du plugin
+# ou de ses bibliothèques clientes (relevé de scripts/steampipe/inspect) ; sinon hosts_evidence dit d'où il vient.
+# Un plugin dont les hôtes ne sont pas certains est écarté (excluded, avec la raison), jamais publié.
+#
+# Champs :
+#   repo, version, commit   étiquette épinglée (commit vérifié au clonage)
+#   type                    type existant auquel le plugin s'ajoute (sinon : nouveau type, id = nom du plugin)
+#   hosts, hosts_evidence   voir plus haut
+#   drop                    clés de configuration du plugin non proposées (en plus des réglages et chemins de fichier)
+#   config                  valeurs fixées ou correspondance vers un champ existant ({{champ}})
+#   fields                  réglages d'un champ généré : label, kind, required, default, options, placeholder, hint
+#   categories              catégories du catalogue (facultatif)
+#   excluded                raison de l'écart (l'entrée n'est pas publiée)
+
+paquets:
+  1:
+    - repo: turbot/steampipe-plugin-slack
+      version: v1.3.0
+      type: slack
+      hosts: [ slack.com ]
+      config: { token: "{{bot_token}}" }
+      commit: ffe19fe8cf1fc3c5da460b7b15d0fd22fea9096b
+    - repo: turbot/steampipe-plugin-hubspot
+      version: v1.3.1
+      type: hubspot
+      hosts: [ api.hubapi.com ]
+      config: { private_app_token: "{{access_token}}" }
+      commit: 9f7cc27a4ce3a8a07f82f9bb81d9d346c80934fb
+    - repo: turbot/steampipe-plugin-openai
+      version: v1.3.0
+      type: openai
+      hosts: [ api.openai.com ]
+      config: { api_key: "{{api_key}}" }
+      commit: 705affb9331a9745a800b0285407c2391701c01b
+    - repo: turbot/steampipe-plugin-pagerduty
+      version: v1.4.0
+      type: pagerduty
+      hosts: [ api.pagerduty.com ]
+      config: { token: "{{api_key}}" }
+      commit: 5e1fa71ad34714721d6b119828e6cb4491224f64
+    - repo: turbot/steampipe-plugin-cloudflare
+      version: v1.6.2
+      # Type écrit à la main (mêmes champs que le type cloudflare d'avant le catalogue) ; R2 (access_key, secret_key,
+      # *.r2.cloudflarestorage.com) hors de ce type
+      type: cloudflare
+      hosts: [ api.cloudflare.com ]
+      config: { token: "{{api_token}}" }
+      commit: a5dbbb5dcc95bf409a67eeadccb876d77b478faf
+    - repo: turbot/steampipe-plugin-datadog
+      version: v1.3.0
+      hosts: [ api.datadoghq.com, api.datadoghq.eu, api.us3.datadoghq.com, api.us5.datadoghq.com, api.ap1.datadoghq.com, api.ddog-gov.com ]
+      hosts_evidence: "api.datadoghq.com relevé ; les autres sont les sites Datadog proposés par api_url (liste fermée du formulaire)"
+      fields:
+        api_url:
+          kind: select
+          default: https://api.datadoghq.com/
+          options:
+            - { value: https://api.datadoghq.com/, label: US1 }
+            - { value: https://api.us3.datadoghq.com/, label: US3 }
+            - { value: https://api.us5.datadoghq.com/, label: US5 }
+            - { value: https://api.datadoghq.eu/, label: EU1 }
+            - { value: https://api.ap1.datadoghq.com/, label: AP1 }
+            - { value: https://api.ddog-gov.com/, label: US1-FED }
+      categories: [ developer-tools ]
+      commit: a974f574ff87a0adb0a59627c5404898e78594bc
+    - repo: turbot/steampipe-plugin-linear
+      version: v1.3.0
+      hosts: [ api.linear.app ]
+      categories: [ productivity ]
+      commit: 38801e79c1d2166939cac48b9944dfd6ac8803eb
+    - repo: turbot/steampipe-plugin-zendesk
+      version: v1.3.0
+      hosts: [ "*.zendesk.com" ]
+      fields:
+        subdomain: { required: true, placeholder: monentreprise, hint: "Le sous-domaine de monentreprise.zendesk.com." }
+        email: { required: true }
+      categories: [ customer-support ]
+      commit: 505dbc2bfe1f3c9659ac9fa9373c15b212a1dbd2
+    - repo: turbot/steampipe-plugin-shopify
+      version: v1.3.0
+      hosts: [ "*.myshopify.com" ]
+      hosts_evidence: "le client go-shopify vise https://<shop_name>.myshopify.com (adresse composée, non littérale)"
+      fields:
+        shop_name: { required: true, placeholder: maboutique, hint: "Le nom de maboutique.myshopify.com." }
+      categories: [ commerce ]
+      commit: 2f667ff41200b5f99c0e6c6b68e2935f6361ad5d
+    - repo: turbot/steampipe-plugin-okta
+      version: v1.4.0
+      hosts: [ "*.okta.com", "*.oktapreview.com", "*.okta-emea.com" ]
+      hosts_evidence: "le SDK Okta vise l'adresse de l'organisation (domain), toujours sous okta.com, oktapreview.com ou okta-emea.com ; domaines personnalisés non pris en charge"
+      drop: [ client_id, private_key ]
+      fields:
+        domain: { required: true, placeholder: "https://monentreprise.okta.com" }
+      categories: [ developer-tools ]
+      commit: 19d3bbecfc4439fb0092eed873170d03ea5033a0
+    - repo: turbot/steampipe-plugin-digitalocean
+      version: v1.3.0
+      hosts: [ api.digitalocean.com ]
+      categories: [ developer-tools ]
+      commit: 3db631c4f281a5975b67c2d031c7b1c85f27f16d
+    - repo: turbot/steampipe-plugin-tailscale
+      version: v1.3.0
+      hosts: [ api.tailscale.com ]
+      fields:
+        tailnet_name: { required: true }
+      categories: [ developer-tools ]
+      commit: 4e6ec1796f7bd6fa78cf043b0936a28c3430f704
+    - repo: turbot/steampipe-plugin-vercel
+      version: v1.3.0
+      hosts: [ api.vercel.com ]
+      categories: [ developer-tools ]
+      commit: df3e3a3b4b6cb15e48b700a31868099714f332a4
+    - repo: turbot/steampipe-plugin-heroku
+      version: v1.3.0
+      hosts: [ api.heroku.com ]
+      fields:
+        email: { required: true }
+      categories: [ developer-tools ]
+      commit: 8dc8b74016588edc685b307ba1fcb9d433a78540
+    - repo: turbot/steampipe-plugin-trello
+      version: v1.3.0
+      hosts: [ api.trello.com ]
+      fields:
+        api_key: { required: true }
+      categories: [ productivity ]
+      commit: 17c256125885de45826a6700d85c37b95a522651
+    - repo: turbot/steampipe-plugin-twilio
+      version: v1.3.0
+      hosts: [ "*.twilio.com" ]
+      fields:
+        account_sid: { required: true }
+      categories: [ communication ]
+      commit: 90a4e0ec4212a5b8da5ad4f0803d41593ae0ec93
+    - repo: turbot/steampipe-plugin-bitbucket
+      version: v1.4.0
+      hosts: [ api.bitbucket.org ]
+      # base_url : Bitbucket Server (hôte variable), non pris en charge
+      drop: [ base_url ]
+      fields:
+        username: { required: true }
+      categories: [ developer-tools ]
+      commit: a79af7c60f96118d26a2ea6928b63e0de5af3687
+    - repo: turbot/steampipe-plugin-sentry
+      version: v1.3.0
+      hosts: [ sentry.io ]
+      # base_url : Sentry auto-hébergé (hôte variable), non pris en charge
+      drop: [ base_url ]
+      categories: [ developer-tools ]
+      commit: 4d035f56c3a5f4010501008195d411bbb023f946
+    - repo: turbot/steampipe-plugin-hackernews
+      version: v1.3.0
+      hosts: [ hacker-news.firebaseio.com ]
+      drop: [ max_items ]
+      categories: [ content-files ]
+      commit: 36fa00897e0be843975acaed345e12c93cb44849
+    - repo: turbot/steampipe-plugin-ipinfo
+      version: v1.3.0
+      hosts: [ ipinfo.io, api.ipinfo.io ]
+      fields:
+        token: { required: false, hint: "Facultatif : sans jeton, les informations de base avec un quota réduit." }
+      categories: [ developer-tools ]
+      commit: 49fd0af15bcbfaf3b8087262f523ed23a17d5aee

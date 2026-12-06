@@ -1,0 +1,1234 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "slack_access_log",
+      "description": "Logins to Slack, grouped by User, IP and User Agent.",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "Unique identifier of the user"
+        },
+        {
+          "name": "user_name",
+          "type": "STRING",
+          "description": "Name of the user."
+        },
+        {
+          "name": "ip",
+          "type": "STRING",
+          "description": "IP address the login came from."
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "description": "Number of sequential logins from this device."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Country the login originated from, if available. Often null."
+        },
+        {
+          "name": "date_first",
+          "type": "TIMESTAMP",
+          "description": "Date of the first login in a sequence from this device."
+        },
+        {
+          "name": "date_last",
+          "type": "TIMESTAMP",
+          "description": "Date of the last login in a sequence from this device."
+        },
+        {
+          "name": "isp",
+          "type": "STRING",
+          "description": "ISP the login originated from, if available. Often null."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region the login originated from, if available. Often null."
+        },
+        {
+          "name": "user_agent",
+          "type": "STRING",
+          "description": "User agent of the device used for login."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_connection",
+      "description": "Information about the connection to the Slack workspace.",
+      "columns": [
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the workspace."
+        },
+        {
+          "name": "team",
+          "type": "STRING",
+          "description": "Name of the workspace team."
+        },
+        {
+          "name": "user",
+          "type": "STRING",
+          "description": "Name of the user making the connection."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "ID of the workspace team."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the user making the connection."
+        },
+        {
+          "name": "enterprise_id",
+          "type": "STRING",
+          "description": "ID of the enterprise grid. null if not an enterprise workspace."
+        },
+        {
+          "name": "bot_id",
+          "type": "STRING",
+          "description": "ID of the bot making the connection. null if not a bot."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_conversation",
+      "description": "Unified interface to all conversation like things including public channels, private channels, direct messages, group direct messages and shared channels.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the conversation."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the conversation."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time when the conversation was created."
+        },
+        {
+          "name": "creator",
+          "type": "STRING",
+          "description": "ID of the user who created the conversation."
+        },
+        {
+          "name": "is_archived",
+          "type": "BOOL",
+          "description": "If true, the conversation has been archived."
+        },
+        {
+          "name": "is_channel",
+          "type": "BOOL",
+          "description": "If true, the conversation is a public channel inside the workspace."
+        },
+        {
+          "name": "is_ext_shared",
+          "type": "BOOL",
+          "description": "If true, the conversation is shared with an external workspace."
+        },
+        {
+          "name": "is_general",
+          "type": "BOOL",
+          "description": "If true, this is the #general public channel (even if it's been renamed)."
+        },
+        {
+          "name": "is_group",
+          "type": "BOOL",
+          "description": "If true, the conversation is a private channel."
+        },
+        {
+          "name": "is_im",
+          "type": "BOOL",
+          "description": "If true, the conversation is a direct message between two individuals or a user and a bot."
+        },
+        {
+          "name": "is_member",
+          "type": "BOOL",
+          "description": "If true, the user running this query is a member of this conversation."
+        },
+        {
+          "name": "is_mpim",
+          "type": "BOOL",
+          "description": "If true, this is an unnamed private conversation between multiple users."
+        },
+        {
+          "name": "is_org_shared",
+          "type": "BOOL",
+          "description": "If true, the conversation is shared between multiple workspaces within the same Enterprise Grid."
+        },
+        {
+          "name": "is_pending_ext_shared",
+          "type": "BOOL",
+          "description": "If true, the conversation hopes is awaiting approval to become is_ext_shared."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "If true, the conversation is privileged between two or more members."
+        },
+        {
+          "name": "is_shared",
+          "type": "BOOL",
+          "description": "If true, the conversation is shared across multiple workspaces. See also is_ext_shared."
+        },
+        {
+          "name": "name_normalized",
+          "type": "STRING",
+          "description": "Name of the conversation normalized into simple ASCII characters."
+        },
+        {
+          "name": "num_members",
+          "type": "INT",
+          "description": "Number of members in the conversation. Not set if the conversation is individual messages between fixed number of users."
+        },
+        {
+          "name": "purpose",
+          "type": "STRING",
+          "description": "Purpose of the conversation / channel."
+        },
+        {
+          "name": "purpose_creator",
+          "type": "STRING",
+          "description": "User who created the purpose for the conversation."
+        },
+        {
+          "name": "purpose_last_set",
+          "type": "TIMESTAMP",
+          "description": "Time when the purpose was last set."
+        },
+        {
+          "name": "topic",
+          "type": "STRING",
+          "description": "Topic of the conversation / channel."
+        },
+        {
+          "name": "topic_creator",
+          "type": "STRING",
+          "description": "User who created the topic for the conversation."
+        },
+        {
+          "name": "topic_last_set",
+          "type": "TIMESTAMP",
+          "description": "Time when the topic was last set."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_conversation_member",
+      "description": "Retrieve members of a conversation.",
+      "columns": [
+        {
+          "name": "conversation_id",
+          "type": "STRING",
+          "description": "ID of the conversation to retrieve members for."
+        },
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "Unique identifier for the user."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "conversation_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_emoji",
+      "description": "Slack emoji installed in the workspace.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the emoji, used in message text."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the emoji image."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_group",
+      "description": "Slack workspace user groups.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the group."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "Team ID the group is defined in."
+        },
+        {
+          "name": "is_user_group",
+          "type": "BOOL",
+          "description": "True if this is a user group."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the group."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the group."
+        },
+        {
+          "name": "handle",
+          "type": "STRING",
+          "description": "The handle parameter indicates the value used to notify group members via a mention without a leading @ sign."
+        },
+        {
+          "name": "is_external",
+          "type": "BOOL",
+          "description": "True if the group is external facing."
+        },
+        {
+          "name": "date_create",
+          "type": "TIMESTAMP",
+          "description": "Date when the group was created."
+        },
+        {
+          "name": "date_update",
+          "type": "TIMESTAMP",
+          "description": "Date when the group was last updated."
+        },
+        {
+          "name": "date_delete",
+          "type": "TIMESTAMP",
+          "description": "Date when the group was deleted."
+        },
+        {
+          "name": "auto_type",
+          "type": "STRING",
+          "description": "The auto_type parameter can be admin for a Workspace Admins group, owner for a Workspace Owners group or null for a custom group."
+        },
+        {
+          "name": "created_by",
+          "type": "STRING",
+          "description": "User who created the group."
+        },
+        {
+          "name": "updated_by",
+          "type": "STRING",
+          "description": "User who last updated the group."
+        },
+        {
+          "name": "deleted_by",
+          "type": "STRING",
+          "description": "User who deleted the group."
+        },
+        {
+          "name": "prefs",
+          "type": "JSON",
+          "description": "The prefs parameter contains default channels and groups (private channels) that members of this group will be invited to upon joining."
+        },
+        {
+          "name": "user_count",
+          "type": "INT",
+          "description": "Number of users in the group."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "List of users (IDs) in the group."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_search",
+      "description": "Search slack for anything using a query.",
+      "columns": [
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "The search query."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the artifact matching the search."
+        },
+        {
+          "name": "channel",
+          "type": "JSON",
+          "description": "Channel or conversation where the search result was found."
+        },
+        {
+          "name": "permalink",
+          "type": "STRING",
+          "description": "URL for the search result."
+        },
+        {
+          "name": "user_name",
+          "type": "STRING",
+          "description": "Name of the user responsible for the matching text."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "Search result text, including query."
+        },
+        {
+          "name": "blocks",
+          "type": "JSON",
+          "description": "Block sections in the matching artifact."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the matching artifact."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the user responsible for the matching text."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "Attachments matching the query."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "slack_user",
+      "description": "Slack workspace users.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the user."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Indicates the display name that the user has chosen to identify themselves by in their workspace profile."
+        },
+        {
+          "name": "api_app_id",
+          "type": "STRING",
+          "description": "If an app user, then this is the unique identifier of the installed Slack application."
+        },
+        {
+          "name": "bot_id",
+          "type": "STRING",
+          "description": "If a bot user, this is the unique identifier of the bot."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Used in some clients to display a special username color."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the user has been deleted."
+        },
+        {
+          "name": "display_name_normalized",
+          "type": "STRING",
+          "description": "The display name, but with any non-Latin characters filtered out."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address of the user."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "First name of the user."
+        },
+        {
+          "name": "has_2fa",
+          "type": "BOOL",
+          "description": "True if two-factor authentication is enabled for the user."
+        },
+        {
+          "name": "image_24",
+          "type": "STRING",
+          "description": "URL of the user profile image, size 24x24 pixels."
+        },
+        {
+          "name": "image_32",
+          "type": "STRING",
+          "description": "URL of the user profile image, size 32x32 pixels."
+        },
+        {
+          "name": "image_48",
+          "type": "STRING",
+          "description": "URL of the user profile image, size 48x48 pixels."
+        },
+        {
+          "name": "image_72",
+          "type": "STRING",
+          "description": "URL of the user profile image, size 72x72 pixels."
+        },
+        {
+          "name": "image_192",
+          "type": "STRING",
+          "description": "URL of the user profile image, size 192x192 pixels."
+        },
+        {
+          "name": "image_512",
+          "type": "STRING",
+          "description": "URL of the user profile image, size 512x512 pixels."
+        },
+        {
+          "name": "image_original",
+          "type": "STRING",
+          "description": "URL of the user profile image, original size."
+        },
+        {
+          "name": "is_admin",
+          "type": "BOOL",
+          "description": "True if the user is an administrator of the current workspace."
+        },
+        {
+          "name": "is_app_user",
+          "type": "BOOL",
+          "description": "True if the user is an owner of the current workspace."
+        },
+        {
+          "name": "is_bot",
+          "type": "BOOL",
+          "description": "True if the user is a bot."
+        },
+        {
+          "name": "is_invited_user",
+          "type": "BOOL",
+          "description": "True if the user joined the workspace via an invite."
+        },
+        {
+          "name": "is_owner",
+          "type": "BOOL",
+          "description": "True if the user is an owner of the current workspace."
+        },
+        {
+          "name": "is_primary_owner",
+          "type": "BOOL",
+          "description": "True if the user is the primary owner of the current workspace."
+        },
+        {
+          "name": "is_restricted",
+          "type": "BOOL",
+          "description": "Indicates whether or not the user is a guest user. Use in combination with the is_ultra_restricted field to check if the user is a single-channel guest user."
+        },
+        {
+          "name": "is_stranger",
+          "type": "BOOL",
+          "description": "If true, this user belongs to a different workspace than the one associated with your app's token, and isn't in any shared channels visible to your app. If false (or this field is not present), the user is either from the same workspace as associated with your app's token, or they are from a different workspace, but are in a shared channel that your app has access to. Read our shared channels docs for more detail."
+        },
+        {
+          "name": "is_ultra_restricted",
+          "type": "BOOL",
+          "description": "Indicates whether or not the user is a single-channel guest."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "Last name of the user."
+        },
+        {
+          "name": "locale",
+          "type": "STRING",
+          "description": "IETF language code for the user's chosen display language."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "Job title of the user."
+        },
+        {
+          "name": "phone",
+          "type": "STRING",
+          "description": "Phone number of the user."
+        },
+        {
+          "name": "profile_fields",
+          "type": "JSON",
+          "description": "Custom fields for the profile."
+        },
+        {
+          "name": "real_name",
+          "type": "STRING",
+          "description": "The real name that the user specified in their workspace profile."
+        },
+        {
+          "name": "real_name_normalized",
+          "type": "STRING",
+          "description": "The real_name field, but with any non-Latin characters filtered out."
+        },
+        {
+          "name": "skype",
+          "type": "STRING",
+          "description": "Skype handle of the user."
+        },
+        {
+          "name": "status_emoji",
+          "type": "STRING",
+          "description": "Status emoji the user has set."
+        },
+        {
+          "name": "status_expiration",
+          "type": "TIMESTAMP",
+          "description": "Expiration for the user status."
+        },
+        {
+          "name": "status_text",
+          "type": "STRING",
+          "description": "Status text the user has set."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "The team workspace that the user is a member of."
+        },
+        {
+          "name": "tz",
+          "type": "STRING",
+          "description": "A human-readable string for the geographic timezone-related region this user has specified in their account."
+        },
+        {
+          "name": "tz_label",
+          "type": "STRING",
+          "description": "Describes the commonly used name of the timezone."
+        },
+        {
+          "name": "tz_offset",
+          "type": "INT",
+          "description": "Indicates the number of seconds to offset UTC time by for this user's timezone."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Time when the user was last updated."
+        },
+        {
+          "name": "workspace_domain",
+          "type": "STRING",
+          "description": "The domain name for the workspace."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "email",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "workspace_domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

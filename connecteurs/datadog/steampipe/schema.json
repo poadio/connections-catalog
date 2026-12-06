@@ -1,0 +1,1390 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "datadog_dashboard",
+      "description": "A dashboard is Datadog’s tool for visually tracking, analyzing, and displaying key performance metrics.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Dashboard identifier."
+        },
+        {
+          "name": "author_handle",
+          "type": "STRING",
+          "description": "Identifier of the dashboard author."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation date of the dashboard."
+        },
+        {
+          "name": "layout_type",
+          "type": "STRING",
+          "description": "Layout type of the dashboard. Can be on of \"free\" or \"ordered\"."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the dashboard."
+        },
+        {
+          "name": "is_read_only",
+          "type": "BOOL",
+          "description": "Indicates if the dashboard is read-only. If True, only the author and admins can make changes to it."
+        },
+        {
+          "name": "modified_at",
+          "type": "TIMESTAMP",
+          "description": "Modification time of the dashboard."
+        },
+        {
+          "name": "reflow_type",
+          "type": "STRING",
+          "description": "Reflow type for a new dashboard layout dashboard. If set to 'fixed', the dashboard expects all widgets to have a layout, and if it's set to 'auto', widgets should not have layouts."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the dashboard."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the dashboard."
+        },
+        {
+          "name": "restricted_roles",
+          "type": "JSON",
+          "description": "A list of role identifiers. Only the author and users associated with at least one of these roles can edit this dashboard. Overrides the `is_read_only` property if both are present."
+        },
+        {
+          "name": "template_variable_presets",
+          "type": "JSON",
+          "description": "List of template variables saved views."
+        },
+        {
+          "name": "template_variables",
+          "type": "JSON",
+          "description": "List of template variables for this dashboard."
+        },
+        {
+          "name": "widgets",
+          "type": "JSON",
+          "description": "List of widgets to display on the dashboard."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_host",
+      "description": "A host is any piece of infrastructure that runs an instance of the Datadog Agent such as a bare metal instance or a VM.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the host."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the host."
+        },
+        {
+          "name": "up",
+          "type": "BOOL",
+          "description": "Whether the expected metrics for the host are being received or not."
+        },
+        {
+          "name": "aws_name",
+          "type": "STRING",
+          "description": "AWS name of the host."
+        },
+        {
+          "name": "last_reported_time",
+          "type": "TIMESTAMP",
+          "description": "Last time the host reported a metric data point."
+        },
+        {
+          "name": "is_muted",
+          "type": "BOOL",
+          "description": "Whether or not the host is muted."
+        },
+        {
+          "name": "mute_timeout",
+          "type": "INT",
+          "description": "The timeout of the mute applied to the host."
+        },
+        {
+          "name": "aliases",
+          "type": "JSON",
+          "description": "An array of aliases that the host is known by such as AWS EC2 instance name, AWS internal IP address etc."
+        },
+        {
+          "name": "apps",
+          "type": "JSON",
+          "description": "An array containing host apps such as system services, containers and more."
+        },
+        {
+          "name": "meta",
+          "type": "JSON",
+          "description": "An object containing host metadata such as operating system and version."
+        },
+        {
+          "name": "metrics",
+          "type": "JSON",
+          "description": "An object containing host metrics such as CPU, iowait and load."
+        },
+        {
+          "name": "sources",
+          "type": "JSON",
+          "description": "An array containing the sources of the host metrics."
+        },
+        {
+          "name": "tags_by_source",
+          "type": "JSON",
+          "description": "An object containing tags for each data source such as AWS, Datadog Agent etc."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_integration_aws",
+      "description": "Datadog AWS integration resource.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Your AWS Account ID without dashes."
+        },
+        {
+          "name": "role_name",
+          "type": "STRING",
+          "description": "Your Datadog role delegation name."
+        },
+        {
+          "name": "access_key_id",
+          "type": "STRING",
+          "description": "Your AWS access key ID. Only required if your AWS account is a GovCloud or China account."
+        },
+        {
+          "name": "secret_access_key",
+          "type": "STRING",
+          "description": "Your AWS secret access key. Only required if your AWS account is a GovCloud or China account."
+        },
+        {
+          "name": "cspm_resource_collection_enabled",
+          "type": "BOOL",
+          "description": "Whether Datadog collects cloud security posture management resources from your AWS account. This includes additional resources not covered under the general `resource_collection`."
+        },
+        {
+          "name": "metrics_collection_enabled",
+          "type": "BOOL",
+          "description": "Whether Datadog collects metrics for this AWS account."
+        },
+        {
+          "name": "resource_collection_enabled",
+          "type": "BOOL",
+          "description": "Whether Datadog collects a standard set of resources from your AWS account."
+        },
+        {
+          "name": "account_specific_namespace_rules",
+          "type": "JSON",
+          "description": "An object, that enables or disables metric collection for specific AWS namespaces for this AWS account only."
+        },
+        {
+          "name": "excluded_regions",
+          "type": "JSON",
+          "description": "An array of AWS regions to exclude from metrics collection."
+        },
+        {
+          "name": "filter_tags",
+          "type": "JSON",
+          "description": "List of tags (in the form 'key:value') that define a filter which is used when collecting EC2 or Lambda resources. These key:value pairs can be used to both whitelist and blacklist tags."
+        },
+        {
+          "name": "host_tags",
+          "type": "JSON",
+          "description": "Array of tags (in the form `key:value`) to add to all hosts and metrics reporting through this integration."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "role_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "access_key_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_log_event",
+      "description": "Datadog log events are records of notable changes in your environments.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique ID of the Log."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of log."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Query for searching logs. Refer https://docs.datadoghq.com/logs/explorer/search_syntax"
+        },
+        {
+          "name": "service",
+          "type": "STRING",
+          "description": "The name of the application or service generating the log events."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the message associated with log."
+        },
+        {
+          "name": "host",
+          "type": "STRING",
+          "description": "Name of the machine from where the logs are being sent."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "The message of the log."
+        },
+        {
+          "name": "attributes",
+          "type": "JSON",
+          "description": "JSON object of attributes for log."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Array of tags associated with log."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "timestamp",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_logs_metric",
+      "description": "Log-based metrics are a cost-efficient way to summarize log data from the entire ingest stream.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The name of the log-based metric."
+        },
+        {
+          "name": "compute_aggregation_type",
+          "type": "STRING",
+          "description": "The type of aggregation to used for computing metric. Can be one of \"count\", \"distribution\"."
+        },
+        {
+          "name": "compute_path",
+          "type": "STRING",
+          "description": "The path to the value the log-based metric will aggregate on (only used if the aggregation type is a \"distribution\")."
+        },
+        {
+          "name": "filter_query",
+          "type": "STRING",
+          "description": "The search query - following the log search syntax to filter logs."
+        },
+        {
+          "name": "group_by",
+          "type": "JSON",
+          "description": "List of rules for the group by."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_monitor",
+      "description": "A monitor provides alerts and notifications if a specific metric is above or below a certain threshold.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the monitor."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the monitor."
+        },
+        {
+          "name": "creator_email",
+          "type": "STRING",
+          "description": "Email of the creator."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the monitor creation."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the monitor. For more information about type, see https://docs.datadoghq.com/monitors/guide/monitor_api_options/."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "Timestamp of the monitor creation."
+        },
+        {
+          "name": "modified_at",
+          "type": "TIMESTAMP",
+          "description": "Last timestamp when the monitor was edited."
+        },
+        {
+          "name": "multi",
+          "type": "BOOL",
+          "description": "Whether or not the monitor is broken down on different groups."
+        },
+        {
+          "name": "overall_state",
+          "type": "STRING",
+          "description": "Current state of the monitor. Possible states are \"Alert\", \"Ignored\", \"No Data\", \"OK\", \"Skipped\", \"Unknown\" and \"Warn\"."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Integer from 1 (high) to 5 (low) indicating alert severity."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "The monitor query."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "A list of role identifiers that can be pulled from the Roles API. Cannot be used with `locked` option."
+        },
+        {
+          "name": "restricted_roles",
+          "type": "JSON",
+          "description": "Relationships of the user object returned by the API."
+        },
+        {
+          "name": "group_states",
+          "type": "JSON",
+          "description": "Dictionary where the keys are groups (comma separated lists of tags) and the values are the list of groups your monitor is broken down on."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Tags associated to monitor."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_permission",
+      "description": "Permissions provide the base level of access for roles.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the permission."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Id of the permission."
+        },
+        {
+          "name": "restricted",
+          "type": "BOOL",
+          "description": "Whether or not the permission is restricted."
+        },
+        {
+          "name": "group_name",
+          "type": "STRING",
+          "description": "Name of the permission group."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation time of the permission."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the permission."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Displayed name for the permission."
+        },
+        {
+          "name": "display_type",
+          "type": "STRING",
+          "description": "Displayed type the permission."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_role",
+      "description": "Roles categorize users and define what account permissions those users have.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the role."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Id of the role."
+        },
+        {
+          "name": "user_count",
+          "type": "INT",
+          "description": "Number of users associated with the role."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation time of the role."
+        },
+        {
+          "name": "modified_at",
+          "type": "TIMESTAMP",
+          "description": "Time of last role modification."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "Set of objects containing the permission ID and the name of the permissions granted to this role."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "List of users emails attached to role."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_security_monitoring_rule",
+      "description": "Security monitoring rules define conditional logic that is applied to all ingested logs and cloud configurations.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the rule."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the rule."
+        },
+        {
+          "name": "created_at",
+          "type": "STRING",
+          "description": "When the rule was created, timestamp in milliseconds."
+        },
+        {
+          "name": "creation_author_id",
+          "type": "STRING",
+          "description": "User ID of the user who created the rule."
+        },
+        {
+          "name": "has_extended_title",
+          "type": "BOOL",
+          "description": "Whether the notifications include the triggering group-by values in their title."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "Whether the rule is included by default."
+        },
+        {
+          "name": "is_deleted",
+          "type": "BOOL",
+          "description": "Whether the rule has been deleted."
+        },
+        {
+          "name": "is_enabled",
+          "type": "BOOL",
+          "description": "Whether the rule is enabled."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "Message for generated signals."
+        },
+        {
+          "name": "queries",
+          "type": "STRING",
+          "description": "Queries for selecting logs which are part of the rule."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The security monitoring rule type."
+        },
+        {
+          "name": "update_author_id",
+          "type": "STRING",
+          "description": "User ID of the user who updated the rule."
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "description": "The version of the rule."
+        },
+        {
+          "name": "cases",
+          "type": "JSON",
+          "description": "Cases for generating signals."
+        },
+        {
+          "name": "filters",
+          "type": "JSON",
+          "description": "Additional queries to filter matched events before they are processed."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "Additional options for security monitoring rules."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Tags for generated signals."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_security_monitoring_signal",
+      "description": "Signals are threats detected based on a security monitoring rule.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the security signal."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "The message in the security signal defined by the rule that generated the signal."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of the security signal."
+        },
+        {
+          "name": "filter_query",
+          "type": "STRING",
+          "description": "The search query for security signals. For more information refer https://docs.datadoghq.com/security_platform/explorer/"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the security signal"
+        },
+        {
+          "name": "attributes",
+          "type": "JSON",
+          "description": "A JSON object of attributes in the security signal."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "An array of tags associated with the security signal."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "timestamp",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter_query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_service_level_objective",
+      "description": "An SLO(Service Level Objective) provides a target percentage of a specific metric over a certain period of time.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the SLO."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the SLO."
+        },
+        {
+          "name": "creator_email",
+          "type": "STRING",
+          "description": "Email of the creator."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the SLO creation."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the SLO. For more information about type, see https://docs.datadoghq.com/monitors/service_level_objectives/."
+        },
+        {
+          "name": "modified_at",
+          "type": "TIMESTAMP",
+          "description": "Last timestamp when the monitor was edited."
+        },
+        {
+          "name": "configured_alert_ids",
+          "type": "JSON",
+          "description": "Get the IDs of SLO monitors that reference this SLO."
+        },
+        {
+          "name": "description",
+          "type": "JSON",
+          "description": "Description of the SLO."
+        },
+        {
+          "name": "groups",
+          "type": "JSON",
+          "description": "A list of (up to 20) monitor groups that narrow the scope of a monitor service level objective."
+        },
+        {
+          "name": "monitor_ids",
+          "type": "JSON",
+          "description": "A list of monitor ids that defines the scope of a monitor service level objective."
+        },
+        {
+          "name": "query",
+          "type": "JSON",
+          "description": "The Metric based SLOs use queries to determine the state. Shows associated query."
+        },
+        {
+          "name": "monitor_tags",
+          "type": "JSON",
+          "description": "If monitors that are associated with SLO have tags they will show here."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Tags associated with SLO."
+        },
+        {
+          "name": "thresholds",
+          "type": "JSON",
+          "description": "Thresholds that are set for the SLOs."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "datadog_user",
+      "description": "A user belongs to an organization and can be assigned roles.",
+      "columns": [
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email of the user."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Id of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the user."
+        },
+        {
+          "name": "handle",
+          "type": "STRING",
+          "description": "Handle of the user."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation time of the user."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the user."
+        },
+        {
+          "name": "disabled",
+          "type": "BOOL",
+          "description": "Indicates if the user is disabled."
+        },
+        {
+          "name": "icon",
+          "type": "STRING",
+          "description": "URL of the user's icon."
+        },
+        {
+          "name": "modified_at",
+          "type": "TIMESTAMP",
+          "description": "Time that the user was last modified."
+        },
+        {
+          "name": "service_account",
+          "type": "BOOL",
+          "description": "Indicates if the user is a service account."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the user."
+        },
+        {
+          "name": "verified",
+          "type": "BOOL",
+          "description": "Indicates the verification status of the user."
+        },
+        {
+          "name": "role_ids",
+          "type": "JSON",
+          "description": "A list of role IDs attached to user."
+        },
+        {
+          "name": "relationships",
+          "type": "JSON",
+          "description": "Relationships of the user object returned by the API."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

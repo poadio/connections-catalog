@@ -1,0 +1,43 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-sentry v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: sentry
+name: "Sentry"
+family: infra
+description: "Tables de Sentry lues par le plugin Steampipe turbot/steampipe-plugin-sentry (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/sentry.svg"
+docs: "https://github.com/turbot/steampipe-plugin-sentry/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "sentry.io"
+fields:
+  - key: auth_token
+    label: "Jeton d'authentification"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: sentry
+  repo: turbot/steampipe-plugin-sentry
+  version: v1.3.0
+  commit: 4d035f56c3a5f4010501008195d411bbb023f946
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "0377f05d6f6a860543e49ad93c1e0703cac6291fa8fc063d7d0612910e599144"
+    linux_arm64: "cf1f1b2b1ea5af277ec63ae40f5a4476ad930bd791842187744d68dcbfa15779"
+  config:
+    auth_token: "{{auth_token}}"

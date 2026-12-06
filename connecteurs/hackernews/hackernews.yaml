@@ -1,0 +1,36 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-hackernews v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: hackernews
+name: "Hacker News"
+family: applications
+description: "Tables de Hacker News lues par le plugin Steampipe turbot/steampipe-plugin-hackernews (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-hackernews/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - content-files
+hosts:
+  - "hacker-news.firebaseio.com"
+fields: []
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: hackernews
+  repo: turbot/steampipe-plugin-hackernews
+  version: v1.3.0
+  commit: 36fa00897e0be843975acaed345e12c93cb44849
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "cce1401f0e0a22b99cb4c2d9bb40073e42814031e4bffb74735462d249e5e4aa"
+    linux_arm64: "c52f88ee69356d16779d17fe0926f8fc70c71faec36690170fb0dba68d8c6aad"
+  config: {}

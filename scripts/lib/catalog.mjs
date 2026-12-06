@@ -278,9 +278,12 @@ export function validateCatalog(root) {
 
 /** Règles portant sur le type une fois `extends` résolu. */
 function checkResolved(t, file, err) {
+  // Un type qui n'est lu que par son plugin Steampipe (auth « none », sans http) n'a pas de test HTTP
+  const pluginOnly = Boolean(t.steampipe) && t.auth?.type === 'none' && !t.provides?.includes('http');
   for (const key of ['fields', 'auth', 'test', 'provides']) {
-    if (t[key] === undefined) err(file, `/${key}`, `« ${key} » obligatoire (ici ou chez le parent)`);
+    if (t[key] === undefined && !(key === 'test' && pluginOnly)) err(file, `/${key}`, `« ${key} » obligatoire (ici ou chez le parent)`);
   }
+  if (t.steampipe && !t.hosts?.length) err(file, '/hosts', 'hosts obligatoire pour un plugin Steampipe : la sortie ne lui laisse joindre que ces hôtes');
   if (!t.fields || !t.auth) return;
   if (!t.auth.type) {
     err(file, '/auth/type', '« auth.type » obligatoire (ici ou chez le parent)');
@@ -426,7 +429,7 @@ function checkResolved(t, file, err) {
     }
   } else {
     if (t.base_url) err(file, '/base_url', `base_url sans objet pour auth.type « ${t.auth.type} »`);
-    if (t.hosts) err(file, '/hosts', `hosts sans objet pour auth.type « ${t.auth.type} »`);
+    if (t.hosts && !t.steampipe) err(file, '/hosts', `hosts sans objet pour auth.type « ${t.auth.type} »`);
   }
   const hosts = t.hosts ?? [];
   if (hosts.includes('base_url') && !editable) {

@@ -1,0 +1,43 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-linear v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: linear
+name: "Linear"
+family: infra
+description: "Tables de Linear lues par le plugin Steampipe turbot/steampipe-plugin-linear (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/linear.svg"
+docs: "https://github.com/turbot/steampipe-plugin-linear/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - productivity
+hosts:
+  - "api.linear.app"
+fields:
+  - key: token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: linear
+  repo: turbot/steampipe-plugin-linear
+  version: v1.3.0
+  commit: 38801e79c1d2166939cac48b9944dfd6ac8803eb
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "8a933aff0fd42e025a6b7cf23ebb04fd65a4cefdcf6df2c87ba35d15ad2435e6"
+    linux_arm64: "f2eceee59ec3a1582d654c55d42572f8f9d6fb2abc762322e53f184dc7dc8def"
+  config:
+    token: "{{token}}"

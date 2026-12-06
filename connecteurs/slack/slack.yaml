@@ -36,3 +36,17 @@ test:
   path: /auth.test
 provides:
   - http
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: slack
+  repo: turbot/steampipe-plugin-slack
+  version: v1.3.0
+  commit: ffe19fe8cf1fc3c5da460b7b15d0fd22fea9096b
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "6a4be1ae9a86e61bdaf9ef8ef652fc1883906d643f04e7287b6ae09c1db5d8a0"
+    linux_arm64: "3e69edd5814bcdcdb72ed5f4518d28dfe2557713ff84a893155a65bfe81129ed"
+  config:
+    token: "{{bot_token}}"

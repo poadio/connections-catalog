@@ -1,0 +1,1682 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "bitbucket_branch",
+      "description": "BitBucket Branch.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the branch."
+        },
+        {
+          "name": "repository_full_name",
+          "type": "STRING",
+          "description": "The repository full name."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The branch type."
+        },
+        {
+          "name": "default_merge_strategy",
+          "type": "STRING",
+          "description": "Branch default merge strategy."
+        },
+        {
+          "name": "heads",
+          "type": "JSON",
+          "description": "Branch head details."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "Branch link details."
+        },
+        {
+          "name": "merge_strategies",
+          "type": "JSON",
+          "description": "Branch merge strategies."
+        },
+        {
+          "name": "target",
+          "type": "JSON",
+          "description": "Branch target details."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_branch_restriction",
+      "description": "Branch restrictions allow you to control the actions users can perform on a single branch, branch type, or branch pattern within a repository.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The unique ID if the branch restriction."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "The URL to the branch restriction."
+        },
+        {
+          "name": "repository_full_name",
+          "type": "STRING",
+          "description": "The repository's full name."
+        },
+        {
+          "name": "branch_match_kind",
+          "type": "STRING",
+          "description": "The Branch match kind for the branch restriction."
+        },
+        {
+          "name": "branch_type",
+          "type": "STRING",
+          "description": "The type of branch selected while creating the branch restriction."
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "The type of restriction achieved using the branch restriction."
+        },
+        {
+          "name": "pattern",
+          "type": "STRING",
+          "description": "The branch name pattern specified while creating the branch restriction."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the branch operation."
+        },
+        {
+          "name": "value",
+          "type": "INT",
+          "description": "The value associated to the kind for the branch restriction."
+        },
+        {
+          "name": "groups",
+          "type": "JSON",
+          "description": "Details of the groups associated with the branch restriction."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "Details of the users associated with the branch restriction."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_commit",
+      "description": "A Bitbucket commit is an operation which sends the latest changes of the source code to the repository, making these changes part of the head revision of the repository.",
+      "columns": [
+        {
+          "name": "hash",
+          "type": "STRING",
+          "description": "The hash id of the commit."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "The message of the commit."
+        },
+        {
+          "name": "author_account_id",
+          "type": "STRING",
+          "description": "The account id of the author of the commit."
+        },
+        {
+          "name": "author_display_name",
+          "type": "STRING",
+          "description": "The display name of the author of the commit."
+        },
+        {
+          "name": "author_self_link",
+          "type": "STRING",
+          "description": "The self link of the author of the commit."
+        },
+        {
+          "name": "author_type",
+          "type": "STRING",
+          "description": "The type of the author of the commit."
+        },
+        {
+          "name": "author_uuid",
+          "type": "STRING",
+          "description": "The UUID of the author of the commit."
+        },
+        {
+          "name": "repository_full_name",
+          "type": "STRING",
+          "description": "The repository's full name."
+        },
+        {
+          "name": "repository_name",
+          "type": "STRING",
+          "description": "The repository's name (slug)."
+        },
+        {
+          "name": "repository_self_link",
+          "type": "STRING",
+          "description": "The self link of the repository that contains the commit."
+        },
+        {
+          "name": "repository_uuid",
+          "type": "STRING",
+          "description": "The UUID of the repository that contains the commit."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "The self link of the commit."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the resource."
+        },
+        {
+          "name": "parents",
+          "type": "JSON",
+          "description": "Details of parent commit (if any)."
+        },
+        {
+          "name": "summary",
+          "type": "JSON",
+          "description": "A brief summary of the commit."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "hash",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_issue",
+      "description": "Issues are used to track ideas, enhancements, tasks, or bugs for work on Bitbucket.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The issues's immutable id."
+        },
+        {
+          "name": "repository_full_name",
+          "type": "STRING",
+          "description": "The repository's full name."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when issue was created."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "A current state of the issue. Can we one of \"new\", \"open\", \"resolved\",\"on hold\", \"invalid\", \"duplicate\", \"wontfix\" and \"closed\"."
+        },
+        {
+          "name": "assignee_display_name",
+          "type": "STRING",
+          "description": "Display name of the assignee of this issue."
+        },
+        {
+          "name": "assignee_uuid",
+          "type": "STRING",
+          "description": "UUID of the assignee of this issue."
+        },
+        {
+          "name": "edited",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when project was last edited."
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "The kind of the issue. Can be one of \"bug\", \"enhancement\", \"proposal\", and \"task\"."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "The priority of the issue. Can be one of \"trivial\", \"minor\", \"major\", \"critical\", and \"blocker\"."
+        },
+        {
+          "name": "reporter_display_name",
+          "type": "STRING",
+          "description": "Display name of the user issue is reported."
+        },
+        {
+          "name": "reporter_uuid",
+          "type": "STRING",
+          "description": "UUID of the user issue is reported."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "A self link to this issue."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource. It will be always \"issue\"."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when issue was last updated."
+        },
+        {
+          "name": "votes",
+          "type": "INT",
+          "description": "Number of the upvotes on the issue."
+        },
+        {
+          "name": "watches",
+          "type": "INT",
+          "description": "No of the watchers on the issue."
+        },
+        {
+          "name": "component",
+          "type": "JSON",
+          "description": "Content object of the issue with the rendering type details."
+        },
+        {
+          "name": "content",
+          "type": "JSON",
+          "description": "Version is a point in project or product timeline."
+        },
+        {
+          "name": "milestone",
+          "type": "JSON",
+          "description": "A milestone is a subset of a version. It is a point that a development team works towards."
+        },
+        {
+          "name": "version",
+          "type": "JSON",
+          "description": "Version is a point in project or product timeline."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_my_project",
+      "description": "A Bitbucket project. Projects are used by teams to organize repositories.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The project's immutable id."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The project's key."
+        },
+        {
+          "name": "workspace_slug",
+          "type": "STRING",
+          "description": "Slug name of the workspace to which this project belongs."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when project was last updated."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A usefule description for thr project."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Indicates whether the project is publicly accessible, or whether it is private to the team and consequently only visible to team members. Note that private projects cannot contain public repositories."
+        },
+        {
+          "name": "owner_display_name",
+          "type": "STRING",
+          "description": "Display name of the owner of this project."
+        },
+        {
+          "name": "owner_type",
+          "type": "STRING",
+          "description": "Type of the owner of this project."
+        },
+        {
+          "name": "owner_uuid",
+          "type": "STRING",
+          "description": "UUID of the owner of this project."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "A self link to this project."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when project was last updated."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_my_repository",
+      "description": "BitBucket repositories that you are associated with. BitBucket Repositories contain all of your project's files and each file's revision history.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of repository."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The repository's immutable id. This can be used as a substitute for the slug segment in URLs. Doing this guarantees your URLs will survive renaming of the repository by its owner, or even transfer of the repository to a different user."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "A repository slug is a URL-friendly version of a repository name, automatically generated by Bitbucket for use in the URL."
+        },
+        {
+          "name": "full_name",
+          "type": "STRING",
+          "description": "The concatenation of the repository owner's username and the slugified name, e.g. \"turbot/steampipe-plugin-bitbucket\". This is the same string used in Bitbucket URLs."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the repository."
+        },
+        {
+          "name": "fork_policy",
+          "type": "STRING",
+          "description": "Controls the rules for forking this repository. \"allow_forks\": unrestricted forking, \"no_public_forks\": restrict forking to private forks (forks cannot be made public later) and \"no_forks\": deny all forking"
+        },
+        {
+          "name": "language",
+          "type": "STRING",
+          "description": "The type of markup language the raw content is to be interpreted in."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Indicates whether the repository is publicly accessible, or whether it is private to the team and consequently only visible to team members."
+        },
+        {
+          "name": "has_issues",
+          "type": "STRING",
+          "description": "To initialize or disable the new repo's issue tracker"
+        },
+        {
+          "name": "owner_account_id",
+          "type": "STRING",
+          "description": "Jira account id of the owner."
+        },
+        {
+          "name": "owner_display_name",
+          "type": "STRING",
+          "description": "Display name of the owner the repository."
+        },
+        {
+          "name": "owner_type",
+          "type": "STRING",
+          "description": "Type of the owner of the repository. Can be a user or team."
+        },
+        {
+          "name": "owner_uuid",
+          "type": "STRING",
+          "description": "Bitbucket UUID of the owner."
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "description": "Name of the project this repository belongs to."
+        },
+        {
+          "name": "project_key",
+          "type": "STRING",
+          "description": "Key of the project this repository belongs to."
+        },
+        {
+          "name": "project_uuid",
+          "type": "STRING",
+          "description": "UUID of the project this repository belongs to."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "Self link to this repository."
+        },
+        {
+          "name": "mainbranch",
+          "type": "JSON",
+          "description": "Details of the main branch of the repository."
+        },
+        {
+          "name": "default_reviewers",
+          "type": "JSON",
+          "description": "Details of the default reviewers of the repository."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_my_workspace",
+      "description": "Workspace is where you will create repositories, collaborate on your code, and organize different streams of work in your Bitbucket Cloud account.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the workspace."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The short label that identifies this workspace."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The workspace's immutable id."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Indicates whether the workspace is publicly accessible, or whether it is private to the members and consequently only visible to members. Note that private workspaces cannot contain public repositories."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_project",
+      "description": "A Bitbucket project. Projects are used by teams to organize repositories.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The project's immutable id."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The project's key."
+        },
+        {
+          "name": "workspace_slug",
+          "type": "STRING",
+          "description": "Slug name of the workspace to which this project belongs."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when project was last updated."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A usefule description for thr project."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Indicates whether the project is publicly accessible, or whether it is private to the team and consequently only visible to team members. Note that private projects cannot contain public repositories."
+        },
+        {
+          "name": "owner_display_name",
+          "type": "STRING",
+          "description": "Display name of the owner of this project."
+        },
+        {
+          "name": "owner_type",
+          "type": "STRING",
+          "description": "Type of the owner of this project."
+        },
+        {
+          "name": "owner_uuid",
+          "type": "STRING",
+          "description": "UUID of the owner of this project."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "A self link to this project."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when project was last updated."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "workspace_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_pull_request",
+      "description": "Issues are used to track ideas, enhancements, tasks, or bugs for work on Bitbucket.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The pull request's unique ID. Note that pull request IDs are only unique within their associated repository."
+        },
+        {
+          "name": "repository_full_name",
+          "type": "STRING",
+          "description": "The repository's full name."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when pull request was created."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "A current state of the pull request. Can be one of \"MERGED\", \"SUPERSEDED\", \"OPEN\" and \"DECLINED\"."
+        },
+        {
+          "name": "destination",
+          "type": "JSON",
+          "description": "Details of the target branch where the pull request is intended to be merged, including branch name, latest commit metadata, and destination repository information."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "Details of the source branch where the pull request originates from, including branch name, latest commit metadata, and source repository information."
+        },
+        {
+          "name": "author_display_name",
+          "type": "STRING",
+          "description": "Display name of the author of this pull request."
+        },
+        {
+          "name": "author_uuid",
+          "type": "STRING",
+          "description": "UUID of the author of this pull request."
+        },
+        {
+          "name": "source_branch_name",
+          "type": "STRING",
+          "description": "Name of the source branch for the pull request."
+        },
+        {
+          "name": "destination_branch_name",
+          "type": "STRING",
+          "description": "Name of the destination branch for the pull request."
+        },
+        {
+          "name": "comment_count",
+          "type": "INT",
+          "description": "The number of comments for a specific pull request."
+        },
+        {
+          "name": "closed_by_display_name",
+          "type": "STRING",
+          "description": "Display name of the user who closed this pull request."
+        },
+        {
+          "name": "closed_by_uuid",
+          "type": "STRING",
+          "description": "UUID of the user who closed of this pull request."
+        },
+        {
+          "name": "close_source_branch",
+          "type": "BOOL",
+          "description": "A boolean flag indicating if merging the pull request closes the source branch."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the pull request."
+        },
+        {
+          "name": "edited",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when pull request was last edited."
+        },
+        {
+          "name": "merge_commit",
+          "type": "STRING",
+          "description": "Merge commit hash details for pull request."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Summary details of the pull request."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "A self link to this pull request."
+        },
+        {
+          "name": "task_count",
+          "type": "INT",
+          "description": "The number of open tasks for a specific pull request."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource. It will be always \"pullrequest\"."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when pull request was last updated."
+        },
+        {
+          "name": "participants",
+          "type": "JSON",
+          "description": "List of collaborators on the pull request."
+        },
+        {
+          "name": "reviewers",
+          "type": "JSON",
+          "description": "List of reviewers of the pull request."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_repository",
+      "description": "BitBucket repositorie that you are associated with. BitBucket repositories contain all of your project's files and each file's revision history.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of repository."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The repository's immutable id. This can be used as a substitute for the slug segment in URLs. Doing this guarantees your URLs will survive renaming of the repository by its owner, or even transfer of the repository to a different user."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "A repository slug is a URL-friendly version of a repository name, automatically generated by Bitbucket for use in the URL."
+        },
+        {
+          "name": "full_name",
+          "type": "STRING",
+          "description": "The concatenation of the repository owner's username and the slugified name, e.g. \"turbot/steampipe-plugin-bitbucket\". This is the same string used in Bitbucket URLs."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the repository."
+        },
+        {
+          "name": "fork_policy",
+          "type": "STRING",
+          "description": "Controls the rules for forking this repository. \"allow_forks\": unrestricted forking, \"no_public_forks\": restrict forking to private forks (forks cannot be made public later) and \"no_forks\": deny all forking"
+        },
+        {
+          "name": "language",
+          "type": "STRING",
+          "description": "The type of markup language the raw content is to be interpreted in."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Indicates whether the repository is publicly accessible, or whether it is private to the team and consequently only visible to team members."
+        },
+        {
+          "name": "has_issues",
+          "type": "STRING",
+          "description": "To initialize or disable the new repo's issue tracker"
+        },
+        {
+          "name": "owner_account_id",
+          "type": "STRING",
+          "description": "Jira account id of the owner."
+        },
+        {
+          "name": "owner_display_name",
+          "type": "STRING",
+          "description": "Display name of the owner the repository."
+        },
+        {
+          "name": "owner_type",
+          "type": "STRING",
+          "description": "Type of the owner of the repository. Can be a user or team."
+        },
+        {
+          "name": "owner_uuid",
+          "type": "STRING",
+          "description": "Bitbucket UUID of the owner."
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "description": "Name of the project this repository belongs to."
+        },
+        {
+          "name": "project_key",
+          "type": "STRING",
+          "description": "Key of the project this repository belongs to."
+        },
+        {
+          "name": "project_uuid",
+          "type": "STRING",
+          "description": "UUID of the project this repository belongs to."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "Self link to this repository."
+        },
+        {
+          "name": "mainbranch",
+          "type": "JSON",
+          "description": "Details of the main branch of the repository."
+        },
+        {
+          "name": "default_reviewers",
+          "type": "JSON",
+          "description": "Details of the default reviewers of the repository."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_tag",
+      "description": "Bitbucket repository tags.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the ref."
+        },
+        {
+          "name": "repository_full_name",
+          "type": "STRING",
+          "description": "The concatenation of the repository owner's username and the slugified name, e.g. \"turbot/steampipe-plugin-bitbucket\". This is the same string used in Bitbucket URLs."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "A link to a resource related to this object."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource. It will be always \"tag\"."
+        },
+        {
+          "name": "target",
+          "type": "JSON",
+          "description": "Specifies details of target of the tag."
+        },
+        {
+          "name": "heads",
+          "type": "JSON",
+          "description": "The repository's full name."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_full_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_workspace",
+      "description": "Workspace is where you will create repositories, collaborate on your code, and organize different streams of work in your Bitbucket Cloud account.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the workspace."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The short label that identifies this workspace."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The workspace's immutable id."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Indicates whether the workspace is publicly accessible, or whether it is private to the members and consequently only visible to members. Note that private workspaces cannot contain public repositories."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the Bitbucket resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "bitbucket_workspace_member",
+      "description": "Bitbucket workspace members are bitbucket users having access to the workspace.",
+      "columns": [
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Display name of the member."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The member's immutable id."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Account id of the member."
+        },
+        {
+          "name": "account_status",
+          "type": "STRING",
+          "description": "Status of the user."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "Creation date of the user."
+        },
+        {
+          "name": "is_staff",
+          "type": "BOOL",
+          "description": "Is staff user."
+        },
+        {
+          "name": "nickname",
+          "type": "STRING",
+          "description": "Account name defined by the owner."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "Self link to the member."
+        },
+        {
+          "name": "member_type",
+          "type": "STRING",
+          "description": "Type of the member."
+        },
+        {
+          "name": "workspace_slug",
+          "type": "STRING",
+          "description": "Slug of the workspace to which this member belongs."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workspace_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

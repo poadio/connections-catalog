@@ -1,0 +1,281 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "ipinfo_asn",
+      "description": "Details about an Autonomous System Number (ASN).",
+      "columns": [
+        {
+          "name": "asn",
+          "type": "STRING",
+          "description": "Autonomous System Number (ASN) of the administrator for the IP, e.g. AS13335"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the ASN."
+        },
+        {
+          "name": "country_name",
+          "type": "STRING",
+          "description": "Country name of the ASN, e.g. United States"
+        },
+        {
+          "name": "num_ips",
+          "type": "INT",
+          "description": "Number of IPs in the ASN, e.g. 71224576"
+        },
+        {
+          "name": "allocated",
+          "type": "STRING",
+          "description": "Date when the ASN was allocated, e.g. 1997-02-14"
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Country code of the ASN, e.g. US"
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain of the ASN, e.g. comcast.com"
+        },
+        {
+          "name": "downstreams",
+          "type": "JSON",
+          "description": "Downstream information for the ASN."
+        },
+        {
+          "name": "peers",
+          "type": "JSON",
+          "description": "Peers for the ASN."
+        },
+        {
+          "name": "prefixes",
+          "type": "JSON",
+          "description": "List of objects representing IPv4 ranges for the ASN."
+        },
+        {
+          "name": "prefixes6",
+          "type": "JSON",
+          "description": "List of objects representing IPv6 ranges for the ASN."
+        },
+        {
+          "name": "registry",
+          "type": "STRING",
+          "description": "Registry for the ASN, e.g. arin"
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the ASN, e.g. isp"
+        },
+        {
+          "name": "upstreams",
+          "type": "JSON",
+          "description": "Upstream information for the ASN."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "asn",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ipinfo_ip",
+      "description": "Information about an IP address.",
+      "columns": [
+        {
+          "name": "ip",
+          "type": "INET",
+          "description": "IP address to query."
+        },
+        {
+          "name": "anycast",
+          "type": "BOOL",
+          "description": "True if this is an anycast IP."
+        },
+        {
+          "name": "asn",
+          "type": "JSON",
+          "description": "Autonomous System Number (ASN) of the administrator for the IP, e.g. AS13335"
+        },
+        {
+          "name": "bogon",
+          "type": "BOOL",
+          "description": "True if the IP is from a special use, non-public range. See https://ipinfo.io/bogon"
+        },
+        {
+          "name": "city",
+          "type": "STRING",
+          "description": "City of the location, e.g. Los Angeles"
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Country code of the location, e.g. US"
+        },
+        {
+          "name": "country_name",
+          "type": "STRING",
+          "description": "Country name of the location, e.g. United States"
+        },
+        {
+          "name": "hostname",
+          "type": "STRING"
+        },
+        {
+          "name": "is_eu",
+          "type": "BOOL",
+          "description": "True if the IP address is located in the European Union (EU)."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "Geocode location, e.g. 34.0522,-118.2437"
+        },
+        {
+          "name": "org",
+          "type": "STRING",
+          "description": "Name of the organization that manages the IP, e.g. AS13335 Cloudflare, Inc."
+        },
+        {
+          "name": "postal",
+          "type": "STRING",
+          "description": "Postal code of the location, e.g. 90076"
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the location, e.g. California"
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "Timezone of the location, e.g. America/Los_Angeles"
+        },
+        {
+          "name": "abuse",
+          "type": "JSON",
+          "description": "Abuse contact information. Paid plans only."
+        },
+        {
+          "name": "carrier",
+          "type": "JSON",
+          "description": "Carrier contact information. Paid plans only."
+        },
+        {
+          "name": "company",
+          "type": "JSON",
+          "description": "Company information. Paid plans only."
+        },
+        {
+          "name": "domains",
+          "type": "JSON",
+          "description": "Domains associated with the IP. Paid plans only."
+        },
+        {
+          "name": "privacy",
+          "type": "JSON",
+          "description": "Privacy data (e.g. VPC). Paid plans only."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "ip",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

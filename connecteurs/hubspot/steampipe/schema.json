@@ -1,0 +1,2477 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "hubspot_access_token",
+      "description": "Details about the private app access token in use, including its granted scopes.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "hub_id",
+          "type": "INT",
+          "description": "The ID of the HubSpot account the token belongs to."
+        },
+        {
+          "name": "app_id",
+          "type": "INT",
+          "description": "The ID of the private app the token belongs to."
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "description": "The ID of the user the token is associated with."
+        },
+        {
+          "name": "is_user_token",
+          "type": "BOOL",
+          "description": "Indicates whether the token is a user access token."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "The scopes granted to the access token."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_blog_post",
+      "description": "List of HubSpot BlogPosts.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the Blog Post."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The path of the this blog post. This field is appended to the domain to construct the url of this post."
+        },
+        {
+          "name": "content_group_id",
+          "type": "STRING",
+          "description": "The ID of the parent Blog this Blog Post is associated with."
+        },
+        {
+          "name": "campaign",
+          "type": "STRING",
+          "description": "The GUID of the marketing campaign this Blog Post is a part of."
+        },
+        {
+          "name": "category_id",
+          "type": "INT",
+          "description": "ID of the category."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "An ENUM describing the current state of this Blog Post."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The internal name of the Blog Post."
+        },
+        {
+          "name": "mab_experiment_id",
+          "type": "STRING",
+          "description": "The ID of the MAB (Multi-Armed Bandit) experiment this Blog Post is associated with."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates whether the blog post is archived or not."
+        },
+        {
+          "name": "author_name",
+          "type": "STRING",
+          "description": "The name of the user that updated this Blog Post."
+        },
+        {
+          "name": "ab_test_id",
+          "type": "STRING",
+          "description": "The ID of the A/B test this Blog Post is associated with."
+        },
+        {
+          "name": "created_by_id",
+          "type": "STRING",
+          "description": "The ID of the user that created this Blog Post."
+        },
+        {
+          "name": "updated_by_id",
+          "type": "STRING",
+          "description": "The ID of the user that updated this Blog Post."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The domain this Blog Post will resolve to. If null, the Blog Post will default to the domain of the ParentBlog."
+        },
+        {
+          "name": "ab_status",
+          "type": "STRING",
+          "description": "The AB status."
+        },
+        {
+          "name": "folder_id",
+          "type": "STRING",
+          "description": "The folder ID."
+        },
+        {
+          "name": "widget_containers",
+          "type": "JSON",
+          "description": "A data structure containing the data for all the modules inside the containers for this post. This will only be populated if the page has widget containers."
+        },
+        {
+          "name": "widgets",
+          "type": "JSON",
+          "description": "A data structure containing the data for all the modules for this page."
+        },
+        {
+          "name": "language",
+          "type": "STRING",
+          "description": "The explicitly defined ISO 639 language code of the Blog Post. If null, the Blog Post will default to the language of the ParentBlog."
+        },
+        {
+          "name": "translated_from_id",
+          "type": "STRING",
+          "description": "ID of the primary blog post this object was translated from."
+        },
+        {
+          "name": "translations",
+          "type": "JSON",
+          "description": "Map of translations for this Blog Post."
+        },
+        {
+          "name": "dynamic_page_data_source_type",
+          "type": "INT",
+          "description": "The type of dynamic data source for the page."
+        },
+        {
+          "name": "dynamic_page_data_source_id",
+          "type": "STRING",
+          "description": "The ID of the dynamic data source for the page."
+        },
+        {
+          "name": "blog_author_id",
+          "type": "STRING",
+          "description": "The ID of the Blog Author associated with this Blog Post."
+        },
+        {
+          "name": "tag_ids",
+          "type": "JSON",
+          "description": "List of IDs for the tags associated with this Blog Post."
+        },
+        {
+          "name": "html_title",
+          "type": "STRING",
+          "description": "The HTML title of this Blog Post."
+        },
+        {
+          "name": "enable_google_amp_output_override",
+          "type": "BOOL",
+          "description": "Boolean to allow overriding the AMP settings for the blog."
+        },
+        {
+          "name": "use_featured_image",
+          "type": "BOOL",
+          "description": "Boolean to determine if this post should use a featured image."
+        },
+        {
+          "name": "post_body",
+          "type": "STRING",
+          "description": "The HTML of the main post body."
+        },
+        {
+          "name": "post_summary",
+          "type": "STRING",
+          "description": "The summary of the blog post that will appear on the main listing page."
+        },
+        {
+          "name": "rss_body",
+          "type": "STRING",
+          "description": "The contents of the RSS body for this Blog Post."
+        },
+        {
+          "name": "rss_summary",
+          "type": "STRING",
+          "description": "The contents of the RSS summary for this Blog Post."
+        },
+        {
+          "name": "currently_published",
+          "type": "BOOL",
+          "description": "Indicates whether the blog post is currently published or not."
+        },
+        {
+          "name": "page_expiry_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the page expiry is enabled or not."
+        },
+        {
+          "name": "page_expiry_redirect_id",
+          "type": "INT",
+          "description": "The ID of the page to redirect to upon expiry."
+        },
+        {
+          "name": "page_expiry_redirect_url",
+          "type": "STRING",
+          "description": "The URL to redirect to upon expiry."
+        },
+        {
+          "name": "page_expiry_date",
+          "type": "INT",
+          "description": "The expiry date of the page."
+        },
+        {
+          "name": "include_default_custom_css",
+          "type": "BOOL",
+          "description": "Boolean to determine whether or not to apply the Primary CSS Files."
+        },
+        {
+          "name": "enable_layout_stylesheets",
+          "type": "BOOL",
+          "description": "Boolean to determine whether or not to apply the styles from the template."
+        },
+        {
+          "name": "enable_domain_stylesheets",
+          "type": "BOOL",
+          "description": "Boolean to determine whether or not to apply the styles from the template."
+        },
+        {
+          "name": "publish_immediately",
+          "type": "BOOL",
+          "description": "Set this to true if you want to be published immediately when the schedule publish endpoint is called, and to ignore the publish_date setting."
+        },
+        {
+          "name": "featured_image",
+          "type": "STRING",
+          "description": "The featured image of this Blog Post."
+        },
+        {
+          "name": "featured_image_alt_text",
+          "type": "STRING",
+          "description": "The alt text of the featured image."
+        },
+        {
+          "name": "link_rel_canonical_url",
+          "type": "STRING",
+          "description": "Optional override to set the URL to be used in the rel=canonical link tag on the page."
+        },
+        {
+          "name": "content_type_category",
+          "type": "INT",
+          "description": "An ENUM describing the type of this object. Should always be BLOG_POST."
+        },
+        {
+          "name": "attached_stylesheets",
+          "type": "JSON",
+          "description": "List of stylesheets to attach to this blog post. These stylesheets are attached to just this page."
+        },
+        {
+          "name": "meta_description",
+          "type": "STRING",
+          "description": "A description that goes in the \u003cmeta\u003e tag on the page."
+        },
+        {
+          "name": "head_html",
+          "type": "STRING",
+          "description": "Custom HTML for embed codes, javascript, etc. that goes in the \u003chead\u003e tag of the page."
+        },
+        {
+          "name": "footer_html",
+          "type": "STRING",
+          "description": "Custom HTML for embed codes, javascript that should be placed before the \u003c/body\u003e tag of the page."
+        },
+        {
+          "name": "archived_in_dashboard",
+          "type": "BOOL",
+          "description": "If true, the post will not show up in your dashboard, although the post could still be live."
+        },
+        {
+          "name": "public_access_rules_enabled",
+          "type": "BOOL",
+          "description": "Boolean to determine whether or not to respect public access rules."
+        },
+        {
+          "name": "public_access_rules",
+          "type": "JSON",
+          "description": "Rules for requiring member registration to access private content."
+        },
+        {
+          "name": "layout_sections",
+          "type": "JSON",
+          "description": "Map of layout sections for this Blog Post."
+        },
+        {
+          "name": "theme_settings_values",
+          "type": "JSON",
+          "description": "Map of theme settings values for this Blog Post."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The generated URL of this blog post."
+        },
+        {
+          "name": "password",
+          "type": "STRING",
+          "description": "Set this to create a password-protected page. Entering the password will be required to view the page."
+        },
+        {
+          "name": "current_state",
+          "type": "STRING",
+          "description": "A generated ENUM describing the current state of this Blog Post. Should always match the 'state' field."
+        },
+        {
+          "name": "publish_date",
+          "type": "TIMESTAMP",
+          "description": "The date and time the blog post is scheduled to be published."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when this Blog Post was created."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when this Blog Post was last updated."
+        },
+        {
+          "name": "deleted_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when this Blog Post was deleted."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_cms_audit_log",
+      "description": "History of CMS content changes (create, update, publish, delete) in the HubSpot account.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "object_id",
+          "type": "STRING",
+          "description": "The ID of the object that was changed."
+        },
+        {
+          "name": "object_name",
+          "type": "STRING",
+          "description": "The internal name of the object in HubSpot."
+        },
+        {
+          "name": "object_type",
+          "type": "STRING",
+          "description": "The type of the object (BLOG, LANDING_PAGE, DOMAIN, HUBDB_TABLE etc.)."
+        },
+        {
+          "name": "event",
+          "type": "STRING",
+          "description": "The type of event that took place (CREATED, UPDATED, PUBLISHED, DELETED, UNPUBLISHED, RESTORE)."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "The ID of the user who caused the event."
+        },
+        {
+          "name": "full_name",
+          "type": "STRING",
+          "description": "The name of the user who caused the event."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "The timestamp at which the event occurred."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "object_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "event",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_company",
+      "description": "List of HubSpot Companies.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the company."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the company was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the company was last updated."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates whether the company is archived or not."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the company was archived."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_contact",
+      "description": "List of HubSpot Contacts.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the contact."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the contact was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the contact was last updated."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates whether the contact is archived or not."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the contact was archived."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_deal",
+      "description": "List of HubSpot Deals.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the deal."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the deal was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the deal was last updated."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates whether the deal is archived or not."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the deal was archived."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_domain",
+      "description": "List of HubSpot Domains.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "INT",
+          "description": "The portal ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The domain ID."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "The last update timestamp."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The domain name."
+        },
+        {
+          "name": "primary_landing_page",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary landing page."
+        },
+        {
+          "name": "primary_email",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary email domain."
+        },
+        {
+          "name": "primary_blog",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary blog domain."
+        },
+        {
+          "name": "primary_blog_post",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary domain for blog posts."
+        },
+        {
+          "name": "primary_site_page",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary domain for site pages."
+        },
+        {
+          "name": "primary_knowledge",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary domain for knowledge content."
+        },
+        {
+          "name": "primary_legacy_page",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary domain for legacy pages."
+        },
+        {
+          "name": "primary_click_tracking",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary domain for click tracking."
+        },
+        {
+          "name": "full_category_key",
+          "type": "STRING",
+          "description": "The full category key."
+        },
+        {
+          "name": "secondary_to_domain",
+          "type": "STRING",
+          "description": "The secondary domain."
+        },
+        {
+          "name": "is_resolving",
+          "type": "BOOL",
+          "description": "Indicates if the domain is resolving."
+        },
+        {
+          "name": "is_dns_correct",
+          "type": "BOOL",
+          "description": "Indicates if the DNS is configured correctly for the domain."
+        },
+        {
+          "name": "manually_marked_as_resolving",
+          "type": "BOOL",
+          "description": "Indicates if the domain was manually marked as resolving."
+        },
+        {
+          "name": "consecutive_non_resolving_count",
+          "type": "INT",
+          "description": "The count of consecutive non-resolving attempts."
+        },
+        {
+          "name": "ssl_cname",
+          "type": "STRING",
+          "description": "The SSL CNAME."
+        },
+        {
+          "name": "is_ssl_enabled",
+          "type": "BOOL",
+          "description": "Indicates if SSL is enabled for the domain."
+        },
+        {
+          "name": "is_ssl_only",
+          "type": "BOOL",
+          "description": "Indicates if SSL is the only option for the domain."
+        },
+        {
+          "name": "certificate_id",
+          "type": "INT",
+          "description": "The certificate ID."
+        },
+        {
+          "name": "ssl_request_id",
+          "type": "INT",
+          "description": "The SSL request ID."
+        },
+        {
+          "name": "is_used_for_blog_post",
+          "type": "BOOL",
+          "description": "Indicates if the domain is used for blog posts."
+        },
+        {
+          "name": "is_used_for_site_page",
+          "type": "BOOL",
+          "description": "Indicates if the domain is used for site pages."
+        },
+        {
+          "name": "is_used_for_landing_page",
+          "type": "BOOL",
+          "description": "Indicates if the domain is used for landing pages."
+        },
+        {
+          "name": "is_used_for_email",
+          "type": "BOOL",
+          "description": "Indicates if the domain is used for email."
+        },
+        {
+          "name": "is_used_for_knowledge",
+          "type": "BOOL",
+          "description": "Indicates if the domain is used for knowledge content."
+        },
+        {
+          "name": "setup_task_id",
+          "type": "INT",
+          "description": "The setup task ID."
+        },
+        {
+          "name": "is_setup_complete",
+          "type": "BOOL",
+          "description": "Indicates if the setup is complete for the domain."
+        },
+        {
+          "name": "set_up_language",
+          "type": "STRING",
+          "description": "The setup language."
+        },
+        {
+          "name": "team_ids",
+          "type": "JSON",
+          "description": "The team IDs associated with the domain."
+        },
+        {
+          "name": "actual_cname",
+          "type": "STRING",
+          "description": "The actual CNAME."
+        },
+        {
+          "name": "correct_cname",
+          "type": "STRING",
+          "description": "The correct CNAME."
+        },
+        {
+          "name": "actual_ip",
+          "type": "STRING",
+          "description": "The actual IP address."
+        },
+        {
+          "name": "apex_resolution_status",
+          "type": "STRING",
+          "description": "The apex resolution status."
+        },
+        {
+          "name": "apex_domain",
+          "type": "STRING",
+          "description": "The apex domain."
+        },
+        {
+          "name": "public_suffix",
+          "type": "STRING",
+          "description": "The public suffix."
+        },
+        {
+          "name": "apex_ip_addresses",
+          "type": "JSON",
+          "description": "The IP addresses associated with the apex domain."
+        },
+        {
+          "name": "site_id",
+          "type": "INT",
+          "description": "The site ID."
+        },
+        {
+          "name": "brand_id",
+          "type": "INT",
+          "description": "The brand ID."
+        },
+        {
+          "name": "deletable",
+          "type": "BOOL",
+          "description": "Indicates if the domain is deletable."
+        },
+        {
+          "name": "domain_cdn_config",
+          "type": "JSON",
+          "description": "CDN configuration for the domain."
+        },
+        {
+          "name": "setup_info",
+          "type": "BOOL",
+          "description": "Setup information for the domain."
+        },
+        {
+          "name": "derived_brand_name",
+          "type": "STRING",
+          "description": "The derived brand name."
+        },
+        {
+          "name": "created_by_id",
+          "type": "INT",
+          "description": "The ID of the user who created the domain."
+        },
+        {
+          "name": "updated_by_id",
+          "type": "INT",
+          "description": "The ID of the user who last updated the domain."
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "description": "The label of the domain."
+        },
+        {
+          "name": "is_any_primary",
+          "type": "BOOL",
+          "description": "Indicates if the domain is the primary domain for any content type."
+        },
+        {
+          "name": "is_legacy_domain",
+          "type": "BOOL",
+          "description": "Indicates if the domain is a legacy domain."
+        },
+        {
+          "name": "is_internal_domain",
+          "type": "BOOL",
+          "description": "Indicates if the domain is an internal domain."
+        },
+        {
+          "name": "is_resolving_internal_property",
+          "type": "BOOL",
+          "description": "Indicates if the domain is resolving an internal property."
+        },
+        {
+          "name": "is_resolving_ignoring_manually_marked_as_resolving",
+          "type": "BOOL",
+          "description": "Indicates if the domain is resolving, ignoring the manually marked flag."
+        },
+        {
+          "name": "is_used_for_any_content_type",
+          "type": "BOOL",
+          "description": "Indicates if the domain is used for any content type."
+        },
+        {
+          "name": "is_legacy",
+          "type": "BOOL",
+          "description": "Indicates if the domain is a legacy domain."
+        },
+        {
+          "name": "author_at",
+          "type": "INT",
+          "description": "The timestamp of the author action."
+        },
+        {
+          "name": "cos_object_type",
+          "type": "STRING",
+          "description": "The COS object type."
+        },
+        {
+          "name": "cdn_purge_embargo_time",
+          "type": "INT",
+          "description": "The CDN purge embargo time."
+        },
+        {
+          "name": "is_staging_domain",
+          "type": "BOOL",
+          "description": "Indicates if the domain is a staging domain."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_hub_db",
+      "description": "List of HubSpot published HubDBs.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Id of the table."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the table."
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "description": "Label of the table."
+        },
+        {
+          "name": "columns",
+          "type": "JSON",
+          "description": "List of columns in the table."
+        },
+        {
+          "name": "published",
+          "type": "BOOL",
+          "description": "Specifies whether the table is published."
+        },
+        {
+          "name": "column_count",
+          "type": "INT",
+          "description": "Number of columns including deleted."
+        },
+        {
+          "name": "row_count",
+          "type": "INT",
+          "description": "Number of rows in the table."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "User who created the table."
+        },
+        {
+          "name": "updated_by",
+          "type": "JSON",
+          "description": "User who last updated the table."
+        },
+        {
+          "name": "published_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp at which the table was recently published."
+        },
+        {
+          "name": "dynamic_meta_tags",
+          "type": "JSON",
+          "description": "Specifies the key-value pairs of metadata fields with associated column IDs."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp at which the table was created."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Specifies whether the table is archived."
+        },
+        {
+          "name": "allow_public_api_access",
+          "type": "BOOL",
+          "description": "Specifies whether the table can be read by the public without authorization."
+        },
+        {
+          "name": "use_for_pages",
+          "type": "BOOL",
+          "description": "Specifies whether the table can be used for the creation of dynamic pages."
+        },
+        {
+          "name": "enable_child_table_pages",
+          "type": "BOOL",
+          "description": "Specifies the creation of multi-level dynamic pages using child tables."
+        },
+        {
+          "name": "allow_child_tables",
+          "type": "BOOL",
+          "description": "Specifies whether child tables can be created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp at which the table was recently updated."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_login_activity",
+      "description": "History of user login attempts (successful and unsuccessful) in the HubSpot account over the past 90 days.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the login event."
+        },
+        {
+          "name": "login_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when login was attempted."
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "description": "The ID of the user associated with the activity."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address of the user associated with the activity."
+        },
+        {
+          "name": "login_succeeded",
+          "type": "BOOL",
+          "description": "Whether the login attempt was successful."
+        },
+        {
+          "name": "ip_address",
+          "type": "STRING",
+          "description": "The IP address used for the login attempt."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "The location where the login was attempted."
+        },
+        {
+          "name": "user_agent",
+          "type": "STRING",
+          "description": "User agent information about the device used for login."
+        },
+        {
+          "name": "country_code",
+          "type": "STRING",
+          "description": "The country code of the location where the login was attempted."
+        },
+        {
+          "name": "region_code",
+          "type": "STRING",
+          "description": "The region code of the location where the login was attempted."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_owner",
+      "description": "List of HubSpot Owners.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the owner."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the owner was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the owner was last updated."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates whether the owner is archived or not."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address associated with the owner."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "The first name of the person."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "The last name of the person."
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "description": "The user ID associated with the owner."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "The teams associated with the owner."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_security_activity",
+      "description": "History of security-related user activity in the HubSpot account, such as adding admins, enabling SSO, and installing integrations.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the activity."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when the activity occurred."
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "description": "The ID of the user associated with the activity."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of activity (e.g. ADD_ADMIN_USER, ADD_SINGLE_SIGN_ON, INSTALL_INTEGRATION)."
+        },
+        {
+          "name": "acting_user",
+          "type": "STRING",
+          "description": "The email address of the user associated with the activity."
+        },
+        {
+          "name": "object_id",
+          "type": "STRING",
+          "description": "The ID of the object that the activity was performed on."
+        },
+        {
+          "name": "info_url",
+          "type": "STRING",
+          "description": "The URL of the page where the activity occurred."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "The location where the activity took place."
+        },
+        {
+          "name": "ip_address",
+          "type": "STRING",
+          "description": "The IP address where the activity originated."
+        },
+        {
+          "name": "country_code",
+          "type": "STRING",
+          "description": "The country code of the location where the activity took place."
+        },
+        {
+          "name": "region_code",
+          "type": "STRING",
+          "description": "The region code of the location where the activity took place."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_team",
+      "description": "List of teams defined in the HubSpot account, including their member users.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the team."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the team."
+        },
+        {
+          "name": "user_ids",
+          "type": "JSON",
+          "description": "The IDs of the users whose primary team is this team."
+        },
+        {
+          "name": "secondary_user_ids",
+          "type": "JSON",
+          "description": "The IDs of the users who have this team as a secondary team."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_ticket",
+      "description": "List of HubSpot Tickets.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the ticket."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the ticket was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the ticket was last updated."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates whether the ticket is archived or not."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the ticket was archived."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_user",
+      "description": "List of HubSpot account users, including their roles, teams, and super admin status.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address of the user."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "The first name of the user."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "The last name of the user."
+        },
+        {
+          "name": "super_admin",
+          "type": "BOOL",
+          "description": "Indicates whether the user is a super admin."
+        },
+        {
+          "name": "role_id",
+          "type": "STRING",
+          "description": "The ID of the primary role assigned to the user."
+        },
+        {
+          "name": "primary_team_id",
+          "type": "STRING",
+          "description": "The ID of the user's primary team."
+        },
+        {
+          "name": "role_ids",
+          "type": "JSON",
+          "description": "The IDs of all roles assigned to the user."
+        },
+        {
+          "name": "secondary_team_ids",
+          "type": "JSON",
+          "description": "The IDs of the user's secondary teams."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hubspot_user_role",
+      "description": "List of roles defined in the HubSpot account.",
+      "columns": [
+        {
+          "name": "portal_id",
+          "type": "STRING",
+          "description": "Unique identifier for the HubSpot portal or account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique ID of the role."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the role."
+        },
+        {
+          "name": "requires_billing_write",
+          "type": "BOOL",
+          "description": "Indicates whether the role requires billing write access."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "portal_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

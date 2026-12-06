@@ -53,3 +53,17 @@ actions:
     errors:
       - { status: 404, message: "Modèle inconnu pour cette clé.", message_en: "Unknown model for this key." }
       - { status: 400, message: "Requête refusée par le modèle (modèle, température ou longueur).", message_en: "Request refused by the model (model, temperature or length)." }
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: openai
+  repo: turbot/steampipe-plugin-openai
+  version: v1.3.0
+  commit: 705affb9331a9745a800b0285407c2391701c01b
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "c36dab73086eec7c248e17c68ddb4d53fb3daece0b09c5bd47e5dddc46dcbbc5"
+    linux_arm64: "19555ccc9ffa87ba2593922c72b98a2d16e3c1ff8a02e4da9f03df6478085b15"
+  config:
+    api_key: "{{api_key}}"

@@ -1,0 +1,49 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-tailscale v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: tailscale
+name: "Tailscale"
+family: applications
+description: "Tables de Tailscale lues par le plugin Steampipe turbot/steampipe-plugin-tailscale (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/tailscale.svg"
+docs: "https://github.com/turbot/steampipe-plugin-tailscale/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "api.tailscale.com"
+fields:
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+  - key: tailnet_name
+    label: "Tailnet"
+    kind: text
+    required: true
+    placeholder: "test@test.com"
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: tailscale
+  repo: turbot/steampipe-plugin-tailscale
+  version: v1.3.0
+  commit: 4e6ec1796f7bd6fa78cf043b0936a28c3430f704
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "a197283a4a1133401c30a940c31b50b3866dc455d5039628d49c6ede5582b9cd"
+    linux_arm64: "47e534a1968c1717a0d5e46f53690f7bac8cc02d231065ff6fe0b22dd14a4e8a"
+  config:
+    api_key: "{{api_key}}"
+    tailnet_name: "{{tailnet_name}}"

@@ -1,0 +1,53 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-twilio v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: twilio
+name: "Twilio"
+family: applications
+description: "Tables de Twilio lues par le plugin Steampipe turbot/steampipe-plugin-twilio (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-twilio/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - communication
+hosts:
+  - "*.twilio.com"
+fields:
+  - key: account_sid
+    label: "Account SID"
+    kind: text
+    required: true
+  - key: auth_token
+    label: "Jeton d'authentification"
+    kind: secret
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+  - key: api_secret
+    label: "Secret d'API"
+    kind: secret
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: twilio
+  repo: turbot/steampipe-plugin-twilio
+  version: v1.3.0
+  commit: 90a4e0ec4212a5b8da5ad4f0803d41593ae0ec93
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "107dd1f009b59869410ad7f488a2e63de3dd1610846d2eb553275df01f9bf0cf"
+    linux_arm64: "1bb0cb68384bf28cb528c702259a8c652260d21faf8a3ee2033f728ca8d1f719"
+  config:
+    account_sid: "{{account_sid}}"
+    auth_token: "{{auth_token}}"
+    api_key: "{{api_key}}"
+    api_secret: "{{api_secret}}"

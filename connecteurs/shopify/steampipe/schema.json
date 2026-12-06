@@ -1,0 +1,1873 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "shopify_collection_product",
+      "description": "Shopify collection product is a group of related items that are organized together on an online store for easy browsing and purchasing by customers.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "collection_id",
+          "type": "INT",
+          "description": "The ID of the custom collection."
+        },
+        {
+          "name": "collection_title",
+          "type": "STRING",
+          "description": "Title of the custom collection."
+        },
+        {
+          "name": "product_id",
+          "type": "INT",
+          "description": "Product ID."
+        },
+        {
+          "name": "product_title",
+          "type": "STRING",
+          "description": "Product title."
+        },
+        {
+          "name": "handle",
+          "type": "STRING",
+          "description": "Product handle."
+        },
+        {
+          "name": "vendor",
+          "type": "STRING",
+          "description": "The vendor of the shopify products."
+        },
+        {
+          "name": "product_type",
+          "type": "STRING",
+          "description": "The type of the products sold."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The product creation date."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time product was updated."
+        },
+        {
+          "name": "published_at",
+          "type": "TIMESTAMP",
+          "description": "The product publish time."
+        },
+        {
+          "name": "published_scope",
+          "type": "STRING",
+          "description": "The product publish scope."
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "description": "The product tags."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The product status."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "The product options."
+        },
+        {
+          "name": "variants",
+          "type": "JSON",
+          "description": "The product variants."
+        },
+        {
+          "name": "image",
+          "type": "JSON",
+          "description": "The product image."
+        },
+        {
+          "name": "images",
+          "type": "JSON",
+          "description": "List of images associated with the product."
+        },
+        {
+          "name": "template_suffix",
+          "type": "STRING",
+          "description": "The product template suffix."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_custom_collection",
+      "description": "Shopify custom collection is a group of products that a merchant can create to make their store easier to browse.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the custom collection."
+        },
+        {
+          "name": "custom_collection_title",
+          "type": "STRING",
+          "description": "Title of the custom collection."
+        },
+        {
+          "name": "handle",
+          "type": "STRING",
+          "description": "The handle of the custom collection."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the custom collection was last updated."
+        },
+        {
+          "name": "body_html",
+          "type": "STRING",
+          "description": "Body HTML of the custom collection."
+        },
+        {
+          "name": "sort_order",
+          "type": "STRING",
+          "description": "A specific sort order for the custom collection."
+        },
+        {
+          "name": "template_suffix",
+          "type": "STRING",
+          "description": "The template suffix of the custom collection."
+        },
+        {
+          "name": "image",
+          "type": "JSON",
+          "description": "The image of the custom collection."
+        },
+        {
+          "name": "published",
+          "type": "BOOL",
+          "description": "Whether the custom collection is published or not."
+        },
+        {
+          "name": "published_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the custom collection was published."
+        },
+        {
+          "name": "published_scope",
+          "type": "STRING",
+          "description": "Scope of the published custom collection."
+        },
+        {
+          "name": "metafields",
+          "type": "JSON",
+          "description": "Custom collection metafields."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_customer",
+      "description": "Shopify customer stores information about a shop's customers, such as their contact details, their order history, and whether they've agreed to receive email marketing.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The customer ID."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The Email ID of the customer."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "First name of the customer."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "Last name of the customer."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "Customer state."
+        },
+        {
+          "name": "note",
+          "type": "STRING",
+          "description": "A specific note related to the customer."
+        },
+        {
+          "name": "verified_email",
+          "type": "BOOL",
+          "description": "Whether the customer email is verified."
+        },
+        {
+          "name": "multipass_identifier",
+          "type": "STRING",
+          "description": "Customer multi-pass identifier."
+        },
+        {
+          "name": "orders_count",
+          "type": "INT",
+          "description": "The customer order count."
+        },
+        {
+          "name": "tax_exempt",
+          "type": "BOOL",
+          "description": "Whether the customer is tax exempted."
+        },
+        {
+          "name": "total_spent",
+          "type": "DOUBLE",
+          "description": "Total amount spent by the customer."
+        },
+        {
+          "name": "phone",
+          "type": "STRING",
+          "description": "Customer phone number."
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "description": "Tags attached to the customer."
+        },
+        {
+          "name": "last_order_id",
+          "type": "INT",
+          "description": "The last order ID of the customer."
+        },
+        {
+          "name": "last_order_name",
+          "type": "STRING",
+          "description": "The last order name of the customer."
+        },
+        {
+          "name": "accepts_marketing",
+          "type": "BOOL",
+          "description": "Whether the customer subscribed to email marketing campaign."
+        },
+        {
+          "name": "default_address",
+          "type": "JSON",
+          "description": "Customer default address."
+        },
+        {
+          "name": "addresses",
+          "type": "JSON",
+          "description": "Other addresses of the customer."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the customer created their account."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the customer last updated their account."
+        },
+        {
+          "name": "metafields",
+          "type": "JSON",
+          "description": "Customer metafields."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_draft_order",
+      "description": "A draft order is an order a merchant makes in the Shopify admin on behalf of a customer.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the Shopify product."
+        },
+        {
+          "name": "order_id",
+          "type": "INT",
+          "description": "The ID of the draft order."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the draft order."
+        },
+        {
+          "name": "customer",
+          "type": "JSON",
+          "description": "The customer associated with the draft order."
+        },
+        {
+          "name": "shipping_address",
+          "type": "JSON",
+          "description": "The shipping address for the draft order."
+        },
+        {
+          "name": "billing_address",
+          "type": "JSON",
+          "description": "The billing address for the draft order."
+        },
+        {
+          "name": "note",
+          "type": "STRING",
+          "description": "An optional note attached to the draft order."
+        },
+        {
+          "name": "note_attributes",
+          "type": "JSON",
+          "description": "Additional metadata about the draft order."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address associated with the draft order."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "The currency used for the draft order."
+        },
+        {
+          "name": "invoice_sent_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time the invoice was sent, if applicable."
+        },
+        {
+          "name": "invoice_url",
+          "type": "STRING",
+          "description": "The URL of the invoice, if applicable."
+        },
+        {
+          "name": "line_items",
+          "type": "JSON",
+          "description": "The line items in the draft order."
+        },
+        {
+          "name": "shipping_line",
+          "type": "JSON",
+          "description": "The shipping details for the draft order."
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "description": "Tags associated with the draft order."
+        },
+        {
+          "name": "tax_lines",
+          "type": "JSON",
+          "description": "The tax lines for the draft order."
+        },
+        {
+          "name": "applied_discount",
+          "type": "JSON",
+          "description": "Discounts applied to the draft order."
+        },
+        {
+          "name": "taxes_included",
+          "type": "BOOL",
+          "description": "Whether taxes are included in the product price."
+        },
+        {
+          "name": "total_tax",
+          "type": "STRING",
+          "description": "The total amount of tax charged for the draft order."
+        },
+        {
+          "name": "tax_exempt",
+          "type": "BOOL",
+          "description": "Whether the draft order is tax exempt."
+        },
+        {
+          "name": "total_price",
+          "type": "STRING",
+          "description": "The total price of the draft order."
+        },
+        {
+          "name": "subtotal_price",
+          "type": "DOUBLE",
+          "description": "The total price of all the draft order's line items, before taxes and discounts."
+        },
+        {
+          "name": "completed_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the draft order was completed."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the draft order was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the draft order was last updated."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the draft order."
+        },
+        {
+          "name": "use_customer_default_address",
+          "type": "BOOL",
+          "description": "Whether to use the customer's default address for shipping and/or billing."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_order",
+      "description": "Shopify orders are records of purchases made by customers through a Shopify-powered online store, containing information such as products ordered, customer details, and transaction details.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The order ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The order name."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email id of the customer who placed the order."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the order was placed."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the order was updated."
+        },
+        {
+          "name": "cancelled_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the order was cancelled."
+        },
+        {
+          "name": "closed_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the order was closed."
+        },
+        {
+          "name": "processed_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the order was processed."
+        },
+        {
+          "name": "customer",
+          "type": "JSON",
+          "description": "The details of the customer who placed the order."
+        },
+        {
+          "name": "billing_address",
+          "type": "JSON",
+          "description": "The billing address of the customer who placed the order."
+        },
+        {
+          "name": "shipping_address",
+          "type": "JSON",
+          "description": "The shipping address of the customer who placed the order."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "The currency used for a particular order."
+        },
+        {
+          "name": "total_price",
+          "type": "DOUBLE",
+          "description": "The total price of the order."
+        },
+        {
+          "name": "current_total_price",
+          "type": "DOUBLE",
+          "description": "The current total price of the order."
+        },
+        {
+          "name": "subtotal_price",
+          "type": "DOUBLE",
+          "description": "The subtotal price of the order."
+        },
+        {
+          "name": "total_discounts",
+          "type": "DOUBLE",
+          "description": "The total discounts on the order."
+        },
+        {
+          "name": "total_line_items_price",
+          "type": "DOUBLE",
+          "description": "The total line items price on the order."
+        },
+        {
+          "name": "taxes_included",
+          "type": "BOOL",
+          "description": "The taxes are included in the order or not."
+        },
+        {
+          "name": "total_tax",
+          "type": "DOUBLE",
+          "description": "The total tax in the order."
+        },
+        {
+          "name": "tax_lines",
+          "type": "JSON",
+          "description": "The tax lines in the order."
+        },
+        {
+          "name": "total_weight",
+          "type": "INT",
+          "description": "The total weight of the order placed."
+        },
+        {
+          "name": "financial_status",
+          "type": "STRING",
+          "description": "The financial status of the order."
+        },
+        {
+          "name": "fulfillments",
+          "type": "JSON",
+          "description": "The fulfillments of the order."
+        },
+        {
+          "name": "fulfillment_status",
+          "type": "STRING",
+          "description": "The fulfillment status of the order."
+        },
+        {
+          "name": "token",
+          "type": "STRING",
+          "description": "The order token."
+        },
+        {
+          "name": "cart_token",
+          "type": "STRING",
+          "description": "The cart token of the order."
+        },
+        {
+          "name": "number",
+          "type": "INT",
+          "description": "The number of orders."
+        },
+        {
+          "name": "order_number",
+          "type": "INT",
+          "description": "The order number."
+        },
+        {
+          "name": "note",
+          "type": "STRING",
+          "description": "The order note."
+        },
+        {
+          "name": "test",
+          "type": "STRING",
+          "description": "The test of the order."
+        },
+        {
+          "name": "browser_ip",
+          "type": "STRING",
+          "description": "The browser ip of the order."
+        },
+        {
+          "name": "buyer_accepts_marketing",
+          "type": "BOOL",
+          "description": "Whether the buyer accepts email marketing or not."
+        },
+        {
+          "name": "cancel_reason",
+          "type": "STRING",
+          "description": "The reason for the order cancellation."
+        },
+        {
+          "name": "note_attributes",
+          "type": "JSON",
+          "description": "Any notes associated with the order."
+        },
+        {
+          "name": "discount_codes",
+          "type": "JSON",
+          "description": "Any discount codes applied to the order."
+        },
+        {
+          "name": "line_items",
+          "type": "JSON",
+          "description": "The line items of the order."
+        },
+        {
+          "name": "shipping_lines",
+          "type": "JSON",
+          "description": "The shipping lines of the order."
+        },
+        {
+          "name": "transactions",
+          "type": "JSON",
+          "description": "The transactions in the order."
+        },
+        {
+          "name": "app_id",
+          "type": "INT",
+          "description": "The ID of the app that created the order."
+        },
+        {
+          "name": "customer_locale",
+          "type": "STRING",
+          "description": "The locale associated with the customer."
+        },
+        {
+          "name": "landing_site",
+          "type": "STRING",
+          "description": "The landing site of the order."
+        },
+        {
+          "name": "referring_site",
+          "type": "STRING",
+          "description": "The referring site of the order."
+        },
+        {
+          "name": "source_name",
+          "type": "STRING",
+          "description": "The source name of the order."
+        },
+        {
+          "name": "client_details",
+          "type": "JSON",
+          "description": "The details of the client who placed the order."
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "description": "The order tags."
+        },
+        {
+          "name": "location_id",
+          "type": "INT",
+          "description": "The location id of the order."
+        },
+        {
+          "name": "payment_gateway_names",
+          "type": "JSON",
+          "description": "The payment gateway names associated with the order."
+        },
+        {
+          "name": "processing_method",
+          "type": "STRING",
+          "description": "The processing method used for the order."
+        },
+        {
+          "name": "refunds",
+          "type": "JSON",
+          "description": "The refunds associated with the order."
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "description": "The user id of the users who placed the order."
+        },
+        {
+          "name": "order_status_url",
+          "type": "STRING",
+          "description": "The URL to check the status of the order."
+        },
+        {
+          "name": "gateway",
+          "type": "STRING",
+          "description": "The payment gateway used for the orders."
+        },
+        {
+          "name": "confirmed",
+          "type": "BOOL",
+          "description": "Whether the order has been confirmed."
+        },
+        {
+          "name": "total_price_usd",
+          "type": "JSON",
+          "description": "The total price of the order in USD."
+        },
+        {
+          "name": "checkout_token",
+          "type": "STRING",
+          "description": "The token for the checkout process."
+        },
+        {
+          "name": "reference",
+          "type": "STRING",
+          "description": "The reference number for the order."
+        },
+        {
+          "name": "source_identifier",
+          "type": "STRING",
+          "description": "The source identifier of the order."
+        },
+        {
+          "name": "source_url",
+          "type": "STRING",
+          "description": "The source URL of the order."
+        },
+        {
+          "name": "device_id",
+          "type": "INT",
+          "description": "The ID of the device used to place the order."
+        },
+        {
+          "name": "phone",
+          "type": "STRING",
+          "description": "The phone number associated with the order."
+        },
+        {
+          "name": "landing_site_ref",
+          "type": "STRING",
+          "description": "The reference number for the landing site of the order."
+        },
+        {
+          "name": "checkout_id",
+          "type": "INT",
+          "description": "The ID of the checkout associated with the order."
+        },
+        {
+          "name": "contact_email",
+          "type": "STRING",
+          "description": "The email address associated with the order."
+        },
+        {
+          "name": "send_receipt",
+          "type": "BOOL",
+          "description": "Whether or not a receipt was sent for the order."
+        },
+        {
+          "name": "send_fulfillment_receipt",
+          "type": "BOOL",
+          "description": "Whether or not a fulfillment receipt was sent for the order."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_product",
+      "description": "Shopify Products are the goods, digital downloads, services, and gift cards that are sold in Shopify.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The unique identifier for the shopify product."
+        },
+        {
+          "name": "product_title",
+          "type": "STRING",
+          "description": "The title of the product."
+        },
+        {
+          "name": "body_html",
+          "type": "STRING",
+          "description": "The HTML content for the product description."
+        },
+        {
+          "name": "vendor",
+          "type": "STRING",
+          "description": "The name of the vendor who supplies shopify products."
+        },
+        {
+          "name": "product_type",
+          "type": "STRING",
+          "description": "The type or category of the products sold."
+        },
+        {
+          "name": "handle",
+          "type": "STRING",
+          "description": "The unique URL for the product page."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the product was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the product was last updated."
+        },
+        {
+          "name": "published_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the product was published."
+        },
+        {
+          "name": "published_scope",
+          "type": "STRING",
+          "description": "The visibility of the product."
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "description": "The comma-separated list of tags assigned to the product."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The product status."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "The various options available for the product."
+        },
+        {
+          "name": "image",
+          "type": "JSON",
+          "description": "The primary image of the product."
+        },
+        {
+          "name": "images",
+          "type": "JSON",
+          "description": "Image objects representing additional images of the product."
+        },
+        {
+          "name": "template_suffix",
+          "type": "STRING",
+          "description": "The template used for the product page."
+        },
+        {
+          "name": "metafields_global_title_tag",
+          "type": "STRING",
+          "description": "The title tag used for the product page."
+        },
+        {
+          "name": "metafields_global_description_tag",
+          "type": "STRING",
+          "description": "The description tag used for the product page."
+        },
+        {
+          "name": "metafields",
+          "type": "JSON",
+          "description": "The additional metadata associated with the product."
+        },
+        {
+          "name": "admin_graphql_api_id",
+          "type": "STRING",
+          "description": "The unique identifier for the product used in the GraphQL Admin API."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_product_variant",
+      "description": "Shopify Products variant can be added to a Product resource to represent one version of a product with several options. The Product resource will have a variant for every possible combination of its options.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the shopify product."
+        },
+        {
+          "name": "product_id",
+          "type": "INT",
+          "description": "The ID of the product variant."
+        },
+        {
+          "name": "product_title",
+          "type": "STRING",
+          "description": "The title of the product."
+        },
+        {
+          "name": "sku",
+          "type": "STRING",
+          "description": "The Stock Keeping Unit (SKU) for the product variant."
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "description": "The position of the variant in the list of variants for the product."
+        },
+        {
+          "name": "grams",
+          "type": "INT",
+          "description": "The weight of the product variant in grams."
+        },
+        {
+          "name": "inventory_policy",
+          "type": "STRING",
+          "description": "The inventory policy of the product."
+        },
+        {
+          "name": "price",
+          "type": "DOUBLE",
+          "description": "The price of the product variant."
+        },
+        {
+          "name": "compare_at_price",
+          "type": "DOUBLE",
+          "description": "The compare at price of the product variant."
+        },
+        {
+          "name": "fulfillment_service",
+          "type": "STRING",
+          "description": "The fulfillment service of the product variant."
+        },
+        {
+          "name": "inventory_management",
+          "type": "STRING",
+          "description": "The inventory management of the product variant."
+        },
+        {
+          "name": "inventory_item_id",
+          "type": "INT",
+          "description": "The inventory policy for the product variant."
+        },
+        {
+          "name": "option1",
+          "type": "STRING",
+          "description": "The first option for the variant."
+        },
+        {
+          "name": "option2",
+          "type": "STRING",
+          "description": "The second option for the variant."
+        },
+        {
+          "name": "option3",
+          "type": "STRING",
+          "description": "The third option for the variant."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the product variant was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the product variant was last updated."
+        },
+        {
+          "name": "taxable",
+          "type": "BOOL",
+          "description": "Whether or not the product variant is taxable."
+        },
+        {
+          "name": "tax_code",
+          "type": "STRING",
+          "description": "The tax code of the product variant."
+        },
+        {
+          "name": "barcode",
+          "type": "STRING",
+          "description": "The barcode of the product variant."
+        },
+        {
+          "name": "image_id",
+          "type": "INT",
+          "description": "The ID for the image associated with the variant."
+        },
+        {
+          "name": "inventory_quantity",
+          "type": "INT",
+          "description": "The number of inventory items available for the product variant."
+        },
+        {
+          "name": "weight",
+          "type": "STRING",
+          "description": "The weight of the product variant."
+        },
+        {
+          "name": "weight_unit",
+          "type": "STRING",
+          "description": "The unit of measurement for the product variant weight."
+        },
+        {
+          "name": "old_inventory_quantity",
+          "type": "INT",
+          "description": "The old inventory quantity of the product variant."
+        },
+        {
+          "name": "requires_shipping",
+          "type": "BOOL",
+          "description": "Whether the product variant requires shipping."
+        },
+        {
+          "name": "admin_graphql_api_id",
+          "type": "STRING",
+          "description": "The admin graphql API ID of the product."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_smart_collection",
+      "description": "Shopify smart collection is a grouping of products defined by rules that are set by the merchant. Shopify automatically changes the contents of a smart collection based on the rules.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the smart collection."
+        },
+        {
+          "name": "smart_collection_title",
+          "type": "STRING",
+          "description": "Title of the smart collection."
+        },
+        {
+          "name": "handle",
+          "type": "STRING",
+          "description": "The handle of the smart collection"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the smart collection was last updated."
+        },
+        {
+          "name": "body_html",
+          "type": "STRING",
+          "description": "Body HTML of the smart collection."
+        },
+        {
+          "name": "sort_order",
+          "type": "STRING",
+          "description": "A specific sort order for the smart collection."
+        },
+        {
+          "name": "template_suffix",
+          "type": "STRING",
+          "description": "The template suffix of the smart collection."
+        },
+        {
+          "name": "image",
+          "type": "JSON",
+          "description": "The image of the smart collection."
+        },
+        {
+          "name": "published",
+          "type": "BOOL",
+          "description": "Whether the smart collection is published or not."
+        },
+        {
+          "name": "published_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the smart collection was published."
+        },
+        {
+          "name": "published_scope",
+          "type": "STRING",
+          "description": "Scope of the published smart collection."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "Smart collection rules."
+        },
+        {
+          "name": "disjunctive",
+          "type": "BOOL",
+          "description": "Whether the smart collection is disjunctive or not."
+        },
+        {
+          "name": "metafields",
+          "type": "JSON",
+          "description": "Smart collection metafields."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "shopify_theme",
+      "description": "Shopify themes are pre-designed website templates that allow you to easily customize the look and feel of your online store without requiring advanced web development skills.",
+      "columns": [
+        {
+          "name": "shop_name",
+          "type": "STRING",
+          "description": "The name of the shop."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the theme."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the theme."
+        },
+        {
+          "name": "previewable",
+          "type": "BOOL",
+          "description": "Whether the website is previewable."
+        },
+        {
+          "name": "processing",
+          "type": "BOOL",
+          "description": "Whether the website is processing."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The role of the theme."
+        },
+        {
+          "name": "theme_store_id",
+          "type": "INT",
+          "description": "The store ID of the theme."
+        },
+        {
+          "name": "admin_graphql_api_id",
+          "type": "STRING",
+          "description": "The admin graphql API ID."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The create time of the theme."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The update time of the theme."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "shop_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

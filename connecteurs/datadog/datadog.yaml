@@ -1,0 +1,64 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-datadog v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: datadog
+name: "Datadog"
+family: applications
+description: "Tables de Datadog lues par le plugin Steampipe turbot/steampipe-plugin-datadog (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/datadog.svg"
+docs: "https://github.com/turbot/steampipe-plugin-datadog/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "api.datadoghq.com"
+  - "api.datadoghq.eu"
+  - "api.us3.datadoghq.com"
+  - "api.us5.datadoghq.com"
+  - "api.ap1.datadoghq.com"
+  - "api.ddog-gov.com"
+fields:
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+  - key: app_key
+    label: "Clé d'application"
+    kind: secret
+  - key: api_url
+    label: "Adresse de l'API"
+    kind: select
+    default: "https://api.datadoghq.com/"
+    placeholder: "https://api.datadoghq.com/"
+    options:
+      - { value: "https://api.datadoghq.com/", label: "US1" }
+      - { value: "https://api.us3.datadoghq.com/", label: "US3" }
+      - { value: "https://api.us5.datadoghq.com/", label: "US5" }
+      - { value: "https://api.datadoghq.eu/", label: "EU1" }
+      - { value: "https://api.ap1.datadoghq.com/", label: "AP1" }
+      - { value: "https://api.ddog-gov.com/", label: "US1-FED" }
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: datadog
+  repo: turbot/steampipe-plugin-datadog
+  version: v1.3.0
+  commit: a974f574ff87a0adb0a59627c5404898e78594bc
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "0df91328dcc8cde43088560197960a0bc29b061231fc7876cd20c0731049420a"
+    linux_arm64: "039fd2804559e0f411cf942fd3dc568daab28500e756a8b51dfa704d8c434ae1"
+  config:
+    api_key: "{{api_key}}"
+    app_key: "{{app_key}}"
+    api_url: "{{api_url}}"

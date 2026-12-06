@@ -1,0 +1,1003 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "hackernews_ask_hn",
+      "description": "Latest 200 Ask HN stories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_best",
+      "description": "Best 500 stories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_item",
+      "description": "Stories, comments, jobs, Ask HNs and even polls are just items. This table includes the most recent items posted to Hacker News.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_job",
+      "description": "Latest 200 Job stories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_new",
+      "description": "Newest 500 stories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_show_hn",
+      "description": "Latest 200 Show HN stories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_top",
+      "description": "Top 500 stories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The item's unique id."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the story, poll or job. HTML."
+        },
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the item was created."
+        },
+        {
+          "name": "by",
+          "type": "STRING",
+          "description": "The username of the item's author."
+        },
+        {
+          "name": "score",
+          "type": "INT",
+          "description": "The story's score, or the votes for a pollopt."
+        },
+        {
+          "name": "dead",
+          "type": "BOOL",
+          "description": "True if the item is dead."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the item is deleted."
+        },
+        {
+          "name": "descendants",
+          "type": "INT",
+          "description": "In the case of stories or polls, the total comment count."
+        },
+        {
+          "name": "kids",
+          "type": "JSON",
+          "description": "The ids of the item's comments, in ranked display order."
+        },
+        {
+          "name": "parent",
+          "type": "INT",
+          "description": "The comment's parent: either another comment or the relevant story."
+        },
+        {
+          "name": "parts",
+          "type": "JSON",
+          "description": "A list of related pollopts, in display order."
+        },
+        {
+          "name": "poll",
+          "type": "INT",
+          "description": "The pollopt's associated poll."
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "description": "The comment, story or poll text. HTML."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of item. One of \"job\", \"story\", \"comment\", \"poll\", or \"pollopt\"."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the story."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "hackernews_user",
+      "description": "Information about Hacker News registered users who have public activity.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The user's unique username. Case-sensitive. Required."
+        },
+        {
+          "name": "created",
+          "type": "STRING",
+          "description": "Creation timestamp of the user."
+        },
+        {
+          "name": "karma",
+          "type": "INT",
+          "description": "The user's karma."
+        },
+        {
+          "name": "about",
+          "type": "STRING",
+          "description": "The user's optional self-description. HTML."
+        },
+        {
+          "name": "submitted",
+          "type": "JSON",
+          "description": "List of the user's stories, polls and comments."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

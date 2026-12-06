@@ -1,0 +1,355 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "openai_completion",
+      "description": "Completions available in OpenAI.",
+      "columns": [
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "The ID of the organization."
+        },
+        {
+          "name": "completion",
+          "type": "STRING",
+          "description": "Completions for a given text prompt."
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "description": "The index location of the result."
+        },
+        {
+          "name": "finish_reason",
+          "type": "STRING",
+          "description": "The reason for the execution to be terminated."
+        },
+        {
+          "name": "log_probs",
+          "type": "JSON",
+          "description": "Include the log probabilities on the logprobs most likely tokens, as well the chosen tokens."
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "description": "The prompt to generate completions for, encoded as a string."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings is a JSONB object that accepts any of the completion API request parameters."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "prompt",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "settings",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "org_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "org_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "openai_file",
+      "description": "Files uploaded to OpenAI for fine-tuning.",
+      "columns": [
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "The ID of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the file, e.g. davinci."
+        },
+        {
+          "name": "file_name",
+          "type": "STRING",
+          "description": "Name of the file."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the file was created."
+        },
+        {
+          "name": "bytes",
+          "type": "INT",
+          "description": "Size of the file in bytes"
+        },
+        {
+          "name": "object",
+          "type": "STRING",
+          "description": "The type of the uploaded document, e.g. file."
+        },
+        {
+          "name": "owner",
+          "type": "STRING",
+          "description": "Organization that owns the file, e.g. openai."
+        },
+        {
+          "name": "purpose",
+          "type": "STRING",
+          "description": "The intended purpose of the uploaded documents."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "org_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "org_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "openai_model",
+      "description": "Models available in OpenAI.",
+      "columns": [
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "The ID of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the model, e.g. davinci."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the model was created."
+        },
+        {
+          "name": "owned_by",
+          "type": "STRING",
+          "description": "Organization that owns the model, e.g. openai."
+        },
+        {
+          "name": "object",
+          "type": "STRING",
+          "description": "Type of the object, e.g. model."
+        },
+        {
+          "name": "root",
+          "type": "STRING",
+          "description": "Root of this model."
+        },
+        {
+          "name": "permission",
+          "type": "JSON",
+          "description": "Permissions for the model."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "org_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "org_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

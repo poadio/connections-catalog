@@ -1,0 +1,3139 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "okta_app_assigned_group",
+      "description": "Represents an application group assignment.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the group."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique key for the application."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when group was last updated."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the group"
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The link details of the group."
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "description": "The profile details of the group."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_app_assigned_user",
+      "description": "Represents all assigned users for applications.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the application user."
+        },
+        {
+          "name": "user_name",
+          "type": "STRING",
+          "description": "The username of the application user."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique key for the application."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when application user was last updated."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the application user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email of the application user."
+        },
+        {
+          "name": "external_id",
+          "type": "STRING",
+          "description": "The external ID of the application user."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "The first name of the application user."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "The last name of the application user."
+        },
+        {
+          "name": "last_sync",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when application user was last synced."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when application user was last updated."
+        },
+        {
+          "name": "password_changed",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when application user's password was last changed."
+        },
+        {
+          "name": "scope",
+          "type": "STRING",
+          "description": "The scope of the application user."
+        },
+        {
+          "name": "status_changed",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when application user's status was last changed."
+        },
+        {
+          "name": "sync_state",
+          "type": "STRING",
+          "description": "The sync state of the application user."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The link details of the application user."
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "description": "The profile details of the application user."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "first_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_application",
+      "description": "An Application holds information about the protocol in which it wants Okta to communicate, policies for accessing the application, and which users can use the application after identifying themselves.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Unique key for app definition."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for app."
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "description": "User-defined display name for app."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when user was created."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Filter string to [filter](https://developer.okta.com/docs/reference/api/users/#list-users-with-a-filter) users. Input filter query should not be encoded."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when app was last updated."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of app. Valid values are ACTIVE or INACTIVE."
+        },
+        {
+          "name": "sign_on_mode",
+          "type": "STRING",
+          "description": "Authentication mode of app. Can be one of AUTO_LOGIN, BASIC_AUTH, BOOKMARK, BROWSER_PLUGIN, Custom, OPENID_CONNECT, SAML_1_1, SAML_2_0, SECURE_PASSWORD_STORE and WS_FEDERATION."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings for app."
+        },
+        {
+          "name": "visibility",
+          "type": "JSON",
+          "description": "Visibility settings for app."
+        },
+        {
+          "name": "credentials",
+          "type": "JSON",
+          "description": "Credentials for the specified signOnMode."
+        },
+        {
+          "name": "accessibility",
+          "type": "JSON",
+          "description": "Access settings for app."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_auth_server",
+      "description": "Represents an Okta Authorization Server.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name for the authorization server."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the authorization server."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the authorization server was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A human-readable description of the authorization server."
+        },
+        {
+          "name": "issuer",
+          "type": "STRING",
+          "description": "The issuer URI of the authorization server."
+        },
+        {
+          "name": "issuer_mode",
+          "type": "STRING",
+          "description": "The issuer mode of the authorization server."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the authorization server was last updated."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the authorization server."
+        },
+        {
+          "name": "audiences",
+          "type": "JSON",
+          "description": "The audiences of the authorization server."
+        },
+        {
+          "name": "credentials",
+          "type": "JSON",
+          "description": "The authorization server credentials."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_authentication_policy",
+      "description": "Okta Authentication Policy controls the manner in which a user is authenticated, including MFA requirements.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the Policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the Policy."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the Policy."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the Policy: ACTIVE or INACTIVE."
+        },
+        {
+          "name": "system",
+          "type": "BOOL",
+          "description": "This is set to true on system policies, which cannot be deleted."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "Conditions for Policy."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "Each Policy may contain one or more Rules. Rules, like Policies, contain conditions that must be satisfied for the Rule to be applied."
+        },
+        {
+          "name": "resource_mapping",
+          "type": "JSON",
+          "description": "The resources that are mapped to the Policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_authenticator",
+      "description": "Represents an Okta Authenticator configured in the organization.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Display name of the authenticator."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the authenticator."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the authenticator (e.g., email, password, phone, security_key, security_question, etc.)."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "Key for the authenticator (e.g., okta_email, okta_password, phone_number)."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Lifecycle status of the authenticator (ACTIVE or INACTIVE)."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the authenticator was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the authenticator was last updated."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings for the authenticator."
+        },
+        {
+          "name": "provider",
+          "type": "JSON",
+          "description": "Provider configuration for app-type authenticators."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "HAL links related to the authenticator."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_device",
+      "description": "Okta’s device management is a crucial part of its broader suite of identity and access management solutions, helping organizations to secure their IT environments in an increasingly mobile and cloud-centric world.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Display name of the device."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the device."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when device was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the device record was last updated."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "Alternate key for the Id."
+        },
+        {
+          "name": "resource_type",
+          "type": "STRING",
+          "description": "The resource type."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The state object of the device."
+        },
+        {
+          "name": "platform",
+          "type": "STRING",
+          "description": "Platform of the device."
+        },
+        {
+          "name": "model",
+          "type": "STRING",
+          "description": "Model of the device."
+        },
+        {
+          "name": "os_version",
+          "type": "STRING",
+          "description": "Version of the device OS."
+        },
+        {
+          "name": "serial_number",
+          "type": "STRING",
+          "description": "Serial number of the device."
+        },
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "Windows Security identifier of the device."
+        },
+        {
+          "name": "udid",
+          "type": "STRING",
+          "description": "macOS Unique Device identifier of the device."
+        },
+        {
+          "name": "imei",
+          "type": "STRING",
+          "description": "International Mobile Equipment Identity (IMEI) of the device"
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "description": "The Device's Profile properties."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "JSON",
+          "description": "Display name of the device."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "Specifies link relations (see Web Linking) available for the current status of an application using the JSON Hypertext Application Language specification."
+        },
+        {
+          "name": "embedded",
+          "type": "JSON",
+          "description": "List of associated users for the device if the expand=user query parameter is specified in the request. Use expand=userSummary to get only a summary of each associated user for the device."
+        },
+        {
+          "name": "additional_properties",
+          "type": "JSON",
+          "description": "additional properties of the device."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "platform",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "model",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "os_version",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "serial_number",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "udid",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "imei",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_device_assurance_policy",
+      "description": "Device assurance policies define the device posture requirements (OS version, disk encryption, screen lock, and so on) that a device must meet to access resources protected by an authentication policy.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Display name of the device assurance policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the device assurance policy."
+        },
+        {
+          "name": "platform",
+          "type": "STRING",
+          "description": "Platform the policy applies to: ANDROID, CHROMEOS, IOS, MACOS, or WINDOWS."
+        },
+        {
+          "name": "created_by",
+          "type": "STRING",
+          "description": "Identifier of the user who created the policy."
+        },
+        {
+          "name": "created_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the policy was created."
+        },
+        {
+          "name": "jailbreak",
+          "type": "BOOL",
+          "description": "Indicates whether jailbroken or rooted devices are allowed. False means such devices do not meet the policy. Applies to ANDROID and IOS."
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the policy was last modified."
+        },
+        {
+          "name": "last_updated_by",
+          "type": "STRING",
+          "description": "Identifier of the user who last modified the policy."
+        },
+        {
+          "name": "secure_hardware_present",
+          "type": "BOOL",
+          "description": "Indicates whether a secure hardware module (for example a TPM or Secure Enclave) is required. Applies to ANDROID, MACOS, and WINDOWS."
+        },
+        {
+          "name": "disk_encryption_type",
+          "type": "JSON",
+          "description": "Disk encryption types the device must use, as an object with an `include` list. Applies to ANDROID, MACOS, and WINDOWS."
+        },
+        {
+          "name": "os_version",
+          "type": "JSON",
+          "description": "Operating system version required, as an object with either a fixed `minimum` value or a `dynamicVersionRequirement` (for example, latest major or minor versions)."
+        },
+        {
+          "name": "os_version_constraints",
+          "type": "JSON",
+          "description": "Per-major-version operating system constraints. Applies to WINDOWS."
+        },
+        {
+          "name": "screen_lock_type",
+          "type": "JSON",
+          "description": "Screen lock types the device must use, as an object with an `include` list (for example BIOMETRIC, PASSCODE)."
+        },
+        {
+          "name": "third_party_signal_providers",
+          "type": "JSON",
+          "description": "Third-party signal provider requirements (for example endpoint security integrations)."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_factor",
+      "description": "Represents an Okta Factor.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for Group."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "Unique key for Group."
+        },
+        {
+          "name": "user_name",
+          "type": "STRING",
+          "description": "Unique identifier for the user (username)."
+        },
+        {
+          "name": "factor_type",
+          "type": "STRING",
+          "description": "Description of the Group."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when Group was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the factor was last updated."
+        },
+        {
+          "name": "provider",
+          "type": "STRING",
+          "description": "The provider for the factor."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the factor."
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "description": "Specific attributes related to the Factor."
+        },
+        {
+          "name": "embedded",
+          "type": "JSON",
+          "description": "The Group's Profile properties."
+        },
+        {
+          "name": "verify",
+          "type": "JSON",
+          "description": "List of all users that are a member of this Group."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_group",
+      "description": "A Group is made up of users. Groups are useful for representing roles, relationships, and can even be used for subscription tiers.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Group."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for Group."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the Group."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when Group was created."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Filter string to [filter](https://developer.okta.com/docs/reference/api/users/#list-users-with-a-filter) users. Input filter query should not be encoded."
+        },
+        {
+          "name": "last_membership_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when Group's memberships were last updated."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when Group's profile was last updated."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Determines how a Group's Profile and memberships are managed. Can be one of OKTA_GROUP, APP_GROUP or BUILT_IN."
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "description": "The Group's Profile properties."
+        },
+        {
+          "name": "object_class",
+          "type": "JSON",
+          "description": "Determines the Group's profile."
+        },
+        {
+          "name": "group_members",
+          "type": "JSON",
+          "description": "List of all users that are a member of this Group."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "last_updated",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "last_membership_updated",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_group_owner",
+      "description": "An Okta Group owner is a designated individual responsible for managing and overseeing a specific group within the Okta identity and access management platform.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "group_id",
+          "type": "STRING",
+          "description": "Unique key for Group."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the group owner."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the group owner."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the group owner was last updated."
+        },
+        {
+          "name": "origin_id",
+          "type": "STRING",
+          "description": "The ID of the app instance if the originType is APPLICATION. This value is NULL if originType is OKTA_DIRECTORY."
+        },
+        {
+          "name": "origin_type",
+          "type": "STRING",
+          "description": "The source where group ownership is managed."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The entity type of the owner."
+        },
+        {
+          "name": "resolved",
+          "type": "BOOL",
+          "description": "If originType is APPLICATION, this parameter is set to FALSE until the owner’s originId is reconciled with an associated Okta ID."
+        },
+        {
+          "name": "additional_properties",
+          "type": "JSON",
+          "description": "The additional properties for the owner."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "group_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_group_rule",
+      "description": "Retrieve group rules for Okta. Group rules define conditions and actions for automating group membership.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of the group rule."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the group rule."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the group rule (e.g., ACTIVE, INACTIVE)."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the group rule was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the group rule was last updated."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "Conditions that trigger this group rule."
+        },
+        {
+          "name": "actions",
+          "type": "JSON",
+          "description": "Actions performed when the rule conditions are met."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the group rule."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_idp_discovery_policy",
+      "description": "The IdP Discovery Policy determines where to route Users when they are attempting to sign in to your org. Users can be routed to a variety of Identity Providers (SAML2, IWA, AgentlessDSSO, X509, FACEBOOK, GOOGLE, LINKEDIN, MICROSOFT, OIDC) based on multiple conditions.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the Policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the Policy."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the Policy."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the Policy: ACTIVE or INACTIVE."
+        },
+        {
+          "name": "system",
+          "type": "BOOL",
+          "description": "This is set to true on system policies, which cannot be deleted."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "Conditions for Policy."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "Each Policy may contain one or more Rules. Rules, like Policies, contain conditions that must be satisfied for the Rule to be applied."
+        },
+        {
+          "name": "resource_mapping",
+          "type": "JSON",
+          "description": "The resources that are mapped to the Policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_mfa_policy",
+      "description": "The Multifactor (MFA) Enrollment Policy controls which MFA methods are available for a User, as well as when a User may enroll in a particular Factor.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the Policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the Policy."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the Policy."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the Policy: ACTIVE or INACTIVE."
+        },
+        {
+          "name": "system",
+          "type": "BOOL",
+          "description": "This is set to true on system policies, which cannot be deleted."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "Conditions for Policy."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "Each Policy may contain one or more Rules. Rules, like Policies, contain conditions that must be satisfied for the Rule to be applied."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings of the password policy."
+        },
+        {
+          "name": "resource_mapping",
+          "type": "JSON",
+          "description": "The resources that are mapped to the Policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_network_zone",
+      "description": "The Okta Zones provides operations to manage Zones in your organization. There are two usage Zone types: Policy Network Zones and Block List Network Zones. Policy Network Zones are used to guide policy decisions. Block List Network Zones are used to deny access from certain IP addresses, locations, proxy types, or Autonomous System Numbers (ASNs) before policy evaluation.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Unique name for the zone."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the network zone."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the network zone was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the network zone was last modified."
+        },
+        {
+          "name": "proxy_type",
+          "type": "STRING",
+          "description": "One of: '' or null (when not specified), Any (meaning any proxy), Tor, NotTorAnonymizer."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the network zone: ACTIVE or INACTIVE."
+        },
+        {
+          "name": "system",
+          "type": "BOOL",
+          "description": "Indicates if this is a system network zone."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the network zone."
+        },
+        {
+          "name": "usage",
+          "type": "STRING",
+          "description": "Usage of Zone: POLICY, BLOCKLIST."
+        },
+        {
+          "name": "asns",
+          "type": "JSON",
+          "description": "Format of each array value: a string representation of an ASN numeric value."
+        },
+        {
+          "name": "gateways",
+          "type": "JSON",
+          "description": "IP addresses (range or CIDR form) of the zone."
+        },
+        {
+          "name": "locations",
+          "type": "JSON",
+          "description": "The geolocations of the zone."
+        },
+        {
+          "name": "proxies",
+          "type": "JSON",
+          "description": "IP addresses (range or CIDR form) that are allowed to forward a request from gateway addresses. These proxies are automatically trusted by Threat Insights. These proxies are used to identify the client IP of a request."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_password_policy",
+      "description": "The Password Policy determines the requirements for a user's password length and complexity, as well as the frequency with which a password must be changed. This Policy also governs the recovery operations that may be performed by the User, including change password, reset (forgot) password, and self-service password unlock.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the Policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the Policy."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the Policy."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the Policy: ACTIVE or INACTIVE."
+        },
+        {
+          "name": "system",
+          "type": "BOOL",
+          "description": "This is set to true on system policies, which cannot be deleted."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "Conditions for Policy."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "Each Policy may contain one or more Rules. Rules, like Policies, contain conditions that must be satisfied for the Rule to be applied."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings of the password policy."
+        },
+        {
+          "name": "resource_mapping",
+          "type": "JSON",
+          "description": "The resources that are mapped to the Policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_signon_policy",
+      "description": "Okta Sign On Policy controls the manner in which a user is allowed to sign on to Okta, including whether they are challenged for multifactor authentication (MFA) and how long they are allowed to remain signed in before re-authenticating.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the Policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the Policy."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was created."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the Policy was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the Policy."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the Policy: ACTIVE or INACTIVE."
+        },
+        {
+          "name": "system",
+          "type": "BOOL",
+          "description": "This is set to true on system policies, which cannot be deleted."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "Conditions for Policy."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "Each Policy may contain one or more Rules. Rules, like Policies, contain conditions that must be satisfied for the Rule to be applied."
+        },
+        {
+          "name": "resource_mapping",
+          "type": "JSON",
+          "description": "The resources that are mapped to the Policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_trusted_origin",
+      "description": "Trusted Origin is a security-based concept that combines the URI scheme, hostname, and port number of a page.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the trusted origin."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique key for the trusted origin."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the trusted origin was created."
+        },
+        {
+          "name": "created_by",
+          "type": "STRING",
+          "description": "The ID of the user who created the trusted origin."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the trusted origin was last updated."
+        },
+        {
+          "name": "last_updated_by",
+          "type": "STRING",
+          "description": "The ID of the user who last updated the trusted origin."
+        },
+        {
+          "name": "origin",
+          "type": "STRING",
+          "description": "The origin of the trusted origin."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of the trusted origin. Valid values are 'ACTIVE' or 'INACTIVE'."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "The scopes for the trusted origin. Valid values are 'CORS' or 'REDIRECT'."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_user",
+      "description": "Represents an Okta user account.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "login",
+          "type": "STRING",
+          "description": "Unique identifier for the user (username)."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Primary email address of user."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when user was created."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Filter string to [filter](https://developer.okta.com/docs/reference/api/users/#list-users-with-a-filter) users. Input filter query should not be encoded."
+        },
+        {
+          "name": "activated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when transition to ACTIVE status completed."
+        },
+        {
+          "name": "last_login",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last login."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when user was last updated."
+        },
+        {
+          "name": "password_changed",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when password last changed."
+        },
+        {
+          "name": "self_link",
+          "type": "STRING",
+          "description": "A self-referential link to this user."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of user. Can be one of the STAGED, PROVISIONED, ACTIVE, RECOVERY, LOCKED_OUT, PASSWORD_EXPIRED, SUSPENDED, or DEPROVISIONED."
+        },
+        {
+          "name": "status_changed",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when status last changed."
+        },
+        {
+          "name": "transitioning_to_status",
+          "type": "STRING",
+          "description": "Target status of an in-progress asynchronous status transition."
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "description": "User profile properties."
+        },
+        {
+          "name": "type",
+          "type": "JSON",
+          "description": "User type that determines the schema for the user's profile."
+        },
+        {
+          "name": "user_groups",
+          "type": "JSON",
+          "description": "List of groups of which the user is a member."
+        },
+        {
+          "name": "assigned_roles",
+          "type": "JSON",
+          "description": "List of roles assigned to user."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "login",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "last_updated",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "okta_user_type",
+      "description": "Represents an Okta user account.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The okta domain name."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name for the type."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the User Type."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the type."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the User Type was created."
+        },
+        {
+          "name": "created_by",
+          "type": "STRING",
+          "description": "The user ID of the creator of this type."
+        },
+        {
+          "name": "default",
+          "type": "BOOL",
+          "description": "Boolean to indicate if this type is the default."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A human-readable description of the type."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the User Type was last updated."
+        },
+        {
+          "name": "last_updated_by",
+          "type": "STRING",
+          "description": "The user ID of the last user to edit this type."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

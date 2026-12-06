@@ -1,0 +1,2953 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "digitalocean_account",
+      "description": "Retrieve information about your current account.",
+      "columns": [
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address used by the current user to register for DigitalOcean."
+        },
+        {
+          "name": "droplet_limit",
+          "type": "INT",
+          "description": "The total number of Droplets the current user or team may have at one time."
+        },
+        {
+          "name": "email_verified",
+          "type": "BOOL",
+          "description": "If true, the user has verified their account via email. False otherwise."
+        },
+        {
+          "name": "floating_ip_limit",
+          "type": "INT",
+          "description": "The total number of floating IPs the current user or team may have."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "This value is one of \"active\", \"warning\" or \"locked\"."
+        },
+        {
+          "name": "status_message",
+          "type": "STRING",
+          "description": "A human-readable message giving more details about the status of the account."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "The unique universal identifier for the current user."
+        },
+        {
+          "name": "volume_limit",
+          "type": "INT",
+          "description": "The total number of volumes the current user or team may have."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_action",
+      "description": "Actions are records of events that have occurred on the resources in your account. These can be things like rebooting a Action, or transferring an image to a new region.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "A unique numeric ID that can be used to identify and reference an action."
+        },
+        {
+          "name": "resource_id",
+          "type": "INT",
+          "description": "A unique identifier for the resource that the action is associated with."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "This is the type of action that the object represents.  For example, this could be \"transfer\" to represent the state of an image transfer action."
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "description": "Time when when the action was initiated."
+        },
+        {
+          "name": "completed_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the action was completed."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The region where the action occurred."
+        },
+        {
+          "name": "resource_type",
+          "type": "STRING",
+          "description": "The type of resource that the action is associated with."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the action.  This can be \"in-progress\", \"completed\", or \"errored\"."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_alert_policy",
+      "description": "DigitalOcean Alert Policy",
+      "columns": [
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "UUID of the alert policy."
+        },
+        {
+          "name": "compare",
+          "type": "STRING",
+          "description": "The compare parameter for the metric in alert policy."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Alert Policy enabled or not."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Alert Policy type."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the alert policy."
+        },
+        {
+          "name": "value",
+          "type": "INT",
+          "description": "The value of the metric threshold in alert policy."
+        },
+        {
+          "name": "interval",
+          "type": "STRING",
+          "description": "The interval time of the metric in alert policy."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the alert policy."
+        },
+        {
+          "name": "alerts",
+          "type": "JSON",
+          "description": "The notification details where alert details will be send."
+        },
+        {
+          "name": "entities",
+          "type": "JSON",
+          "description": "An array of entities of the alert policy."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "An array of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "uuid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_app",
+      "description": "DigitalOcean App",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The id of the app."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the app"
+        },
+        {
+          "name": "owner_uuid",
+          "type": "STRING",
+          "description": "OwnerUUID of the app."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the app was created."
+        },
+        {
+          "name": "last_deployment_created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the app last deployed."
+        },
+        {
+          "name": "live_url",
+          "type": "STRING",
+          "description": "The live URL of the app."
+        },
+        {
+          "name": "live_url_base",
+          "type": "STRING",
+          "description": "The live URL base of the app."
+        },
+        {
+          "name": "live_domain",
+          "type": "STRING",
+          "description": "The live domain of the app."
+        },
+        {
+          "name": "tier_slug",
+          "type": "STRING",
+          "description": "Tier slug of the app"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the app was updated."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the app."
+        },
+        {
+          "name": "active_deployment",
+          "type": "JSON",
+          "description": "The app's currently active deployment."
+        },
+        {
+          "name": "in_progress_deployment",
+          "type": "JSON",
+          "description": "In progress deployment of the app."
+        },
+        {
+          "name": "region",
+          "type": "JSON",
+          "description": "The DigitalOcean data center region hosting the app."
+        },
+        {
+          "name": "spec",
+          "type": "JSON",
+          "description": "A DigitalOcean App spec describing the app."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_balance",
+      "description": "Balance information for the current account.",
+      "columns": [
+        {
+          "name": "account_balance",
+          "type": "DOUBLE",
+          "description": "Current balance of the customer's most recent billing activity. Does not reflect month_to_date_usage."
+        },
+        {
+          "name": "generated_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which balances were most recently generated."
+        },
+        {
+          "name": "month_to_date_balance",
+          "type": "DOUBLE",
+          "description": "Balance as of the generated_at time. This value includes the account_balance and month_to_date_usage."
+        },
+        {
+          "name": "month_to_date_usage",
+          "type": "DOUBLE",
+          "description": "Amount used in the current billing period as of the generated_at time."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_bill",
+      "description": "Billing history is a record of billing events for your account. For example, entries may include events like payments made, invoices issued, or credits granted.",
+      "columns": [
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Time the billing history entry occured."
+        },
+        {
+          "name": "amount",
+          "type": "STRING",
+          "description": "Amount of the billing history entry."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the billing history entry."
+        },
+        {
+          "name": "invoice_id",
+          "type": "STRING",
+          "description": "ID of the invoice associated with the billing history entry, if applicable."
+        },
+        {
+          "name": "invoice_uuid",
+          "type": "STRING",
+          "description": "UUID of the invoice associated with the billing history entry, if applicable."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of billing history entry."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_container_registry",
+      "description": "DigitalOcean Container Registry",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A globally unique name for the container registry."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "A time value given in ISO8601 combined date and time format that represents when the registry was created."
+        },
+        {
+          "name": "storage_usage_bytes",
+          "type": "INT",
+          "description": "The amount of storage used in the registry in bytes."
+        },
+        {
+          "name": "storage_usage_bytes_updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not immediately reflect pushes to the registry."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the container registry."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_database",
+      "description": "DigitalOcean's managed database service simplifies the creation and management of highly available database clusters. Currently, it offers support for PostgreSQL, Redis, and MySQL.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique ID that can be used to identify and reference a database cluster."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A unique, human-readable name referring to a database cluster."
+        },
+        {
+          "name": "engine",
+          "type": "STRING",
+          "description": "A slug representing the database engine used for the cluster. The possible values are: \"pg\" for PostgreSQL, \"mysql\" for MySQL, and \"redis\" for Redis."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "A string representing the version of the database engine in use for the cluster."
+        },
+        {
+          "name": "connection_database",
+          "type": "STRING",
+          "description": "The name of the default database."
+        },
+        {
+          "name": "connection_host",
+          "type": "STRING",
+          "description": "A public FQDN pointing to the database cluster's current primary node."
+        },
+        {
+          "name": "connection_password",
+          "type": "STRING",
+          "description": "The randomly generated password for the default user."
+        },
+        {
+          "name": "connection_port",
+          "type": "INT",
+          "description": "The port on which the database cluster is listening."
+        },
+        {
+          "name": "connection_ssl",
+          "type": "BOOL",
+          "description": "A boolean value indicating if the connection should be made over SSL."
+        },
+        {
+          "name": "connection_uri",
+          "type": "STRING",
+          "description": "A connection string in the format accepted by the psql command. This is provided as a convenience and should be able to be constructed by the other attributes."
+        },
+        {
+          "name": "connection_user",
+          "type": "STRING",
+          "description": "The default user for the database."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the database was created."
+        },
+        {
+          "name": "db_names",
+          "type": "JSON",
+          "description": "An array of strings containing the names of databases created in the database cluster."
+        },
+        {
+          "name": "firewall_rules",
+          "type": "JSON",
+          "description": "A list of rules describing the inbound source to a database."
+        },
+        {
+          "name": "maintenance_window_day",
+          "type": "STRING",
+          "description": "The day of the week on which to apply maintenance updates (e.g. \"tuesday\")."
+        },
+        {
+          "name": "maintenance_window_description",
+          "type": "JSON",
+          "description": "A list of strings, each containing information about a pending maintenance update."
+        },
+        {
+          "name": "maintenance_window_hour",
+          "type": "STRING",
+          "description": "The hour in UTC at which maintenance updates will be applied in 24 hour format (e.g. \"16:00:00\")."
+        },
+        {
+          "name": "maintenance_window_pending",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether any maintenance is scheduled to be performed in the next window."
+        },
+        {
+          "name": "num_nodes",
+          "type": "INT",
+          "description": "The number of nodes in the database cluster."
+        },
+        {
+          "name": "private_connection_database",
+          "type": "STRING",
+          "description": "The name of the default database."
+        },
+        {
+          "name": "private_connection_host",
+          "type": "STRING",
+          "description": "The private FQDN pointing to the database cluster's current primary node."
+        },
+        {
+          "name": "private_connection_password",
+          "type": "STRING",
+          "description": "The randomly generated password for the default user."
+        },
+        {
+          "name": "private_connection_port",
+          "type": "INT",
+          "description": "The port on which the database cluster is listening."
+        },
+        {
+          "name": "private_connection_ssl",
+          "type": "BOOL",
+          "description": "A boolean value indicating if the connection should be made over SSL."
+        },
+        {
+          "name": "private_connection_uri",
+          "type": "STRING",
+          "description": "A connection string in the format accepted by the psql command. This is provided as a convenience and should be able to be constructed by the other attributes."
+        },
+        {
+          "name": "private_connection_user",
+          "type": "STRING",
+          "description": "The default user for the database."
+        },
+        {
+          "name": "private_network_uuid",
+          "type": "STRING",
+          "description": "A string specifying the UUID of the VPC to which the database cluster is assigned."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The unique slug identifier for the region the database is deployed in."
+        },
+        {
+          "name": "size_slug",
+          "type": "STRING",
+          "description": "The slug identifier representing the size of the nodes in the database cluster."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A string representing the current status of the database cluster. Possible values include creating, online, resizing, and migrating."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "An array of tags that have been applied to the database cluster."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the database."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "An array containing objects describing the database's users."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_domain",
+      "description": "DigitalOcean Domain",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The globally unique human-readable name for the domain."
+        },
+        {
+          "name": "ttl",
+          "type": "INT",
+          "description": "TTL value of domain."
+        },
+        {
+          "name": "zone_file",
+          "type": "STRING",
+          "description": "It contains the DNS record details."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the domain."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_droplet",
+      "description": "A Droplet is a DigitalOcean virtual machine.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "A unique identifier for each Droplet instance."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The human-readable name set for the Droplet instance."
+        },
+        {
+          "name": "backup_ids",
+          "type": "JSON",
+          "description": "An array of backup IDs of any backups that have been taken of the Droplet instance."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the Droplet was created."
+        },
+        {
+          "name": "disk",
+          "type": "INT",
+          "description": "The size of the Droplet's disk in gigabytes."
+        },
+        {
+          "name": "features",
+          "type": "JSON",
+          "description": "An array of features enabled on this Droplet."
+        },
+        {
+          "name": "image",
+          "type": "JSON",
+          "description": "Information about the base image used to create the Droplet instance."
+        },
+        {
+          "name": "kernel",
+          "type": "JSON",
+          "description": "The current kernel. This will initially be set to the kernel of the base image when the Droplet is created."
+        },
+        {
+          "name": "locked",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether the Droplet has been locked, preventing actions by users."
+        },
+        {
+          "name": "memory",
+          "type": "INT",
+          "description": "Memory of the Droplet in megabytes."
+        },
+        {
+          "name": "networks",
+          "type": "JSON",
+          "description": "The details of the network that are configured for the Droplet instance. This is an object that contains keys for IPv4 and IPv6. The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is."
+        },
+        {
+          "name": "next_backup_window_start",
+          "type": "STRING",
+          "description": "Start time of the window during which the backup will start."
+        },
+        {
+          "name": "next_backup_window_end",
+          "type": "STRING",
+          "description": "End time of the window during which the backup will start."
+        },
+        {
+          "name": "private_ipv4",
+          "type": "IPADDR",
+          "description": "Private IPv4 address of the Droplet."
+        },
+        {
+          "name": "public_ipv4",
+          "type": "IPADDR",
+          "description": "Public IPv4 address of the Droplet."
+        },
+        {
+          "name": "public_ipv6",
+          "type": "IPADDR",
+          "description": "Public IPv6 address of the Droplet."
+        },
+        {
+          "name": "region",
+          "type": "JSON",
+          "description": "Information about region that the Droplet instance is deployed in."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The unique slug identifier for the region the Droplet is deployed in."
+        },
+        {
+          "name": "size",
+          "type": "JSON",
+          "description": "Information about the size of the Droplet. Note: Due to resize operations, the disk column is more accurate than the disk field in this size data."
+        },
+        {
+          "name": "size_slug",
+          "type": "STRING",
+          "description": "The unique slug identifier for the size of this Droplet."
+        },
+        {
+          "name": "snapshot_ids",
+          "type": "JSON",
+          "description": "An array of snapshot IDs of any snapshots created from the Droplet instance."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A status string indicating the state of the Droplet instance.  This may be \"new\", \"active\", \"off\", or \"archive\"."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "An array of tags the Droplet has been tagged with."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the Droplet."
+        },
+        {
+          "name": "vcpus",
+          "type": "INT",
+          "description": "The number of virtual CPUs."
+        },
+        {
+          "name": "volume_ids",
+          "type": "JSON",
+          "description": "A flat array including the unique identifier for each Block Storage volume attached to the Droplet."
+        },
+        {
+          "name": "vpc_uuid",
+          "type": "STRING",
+          "description": "A string specifying the UUID of the VPC to which the Droplet is assigned."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_firewall",
+      "description": "DigitalOcean Cloud Firewalls are a network-based, stateful firewall service for Droplets provided at no additional cost. Cloud firewalls block all traffic that isn’t expressly permitted by a rule.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique universal identifier of this firewall."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the Firewall."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "A time value given in ISO8601 combined date and time format that represents when the Firewall was created."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A status string indicating the current state of the Firewall."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the Firewall."
+        },
+        {
+          "name": "droplet_ids",
+          "type": "JSON",
+          "description": "The list of the IDs of the Droplets assigned to the Firewall."
+        },
+        {
+          "name": "inbound_rules",
+          "type": "JSON",
+          "description": "The inbound access rule block for the Firewall."
+        },
+        {
+          "name": "outbound_rules",
+          "type": "JSON",
+          "description": "The outbound access rule block for the Firewall."
+        },
+        {
+          "name": "pending_changes",
+          "type": "JSON",
+          "description": "An list of object containing the fields, `droplet_id`, `removing`, and `status`. It is provided to detail exactly which Droplets are having their security policies updated. When empty, all changes have been successfully applied."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_floating_ip",
+      "description": "DigitalOcean Floating IPs are publicly-accessible static IP addresses that can be mapped to one of your Droplets. They can be used to create highly available setups or other configurations requiring movable addresses.",
+      "columns": [
+        {
+          "name": "ip",
+          "type": "IPADDR",
+          "description": "The public IP address of the floating IP. It also serves as its identifier."
+        },
+        {
+          "name": "droplet",
+          "type": "JSON",
+          "description": "The Droplet that the floating IP has been assigned to."
+        },
+        {
+          "name": "droplet_id",
+          "type": "INT",
+          "description": "ID of the Droplet that the floating IP has been assigned to."
+        },
+        {
+          "name": "region",
+          "type": "JSON",
+          "description": "The region that the floating IP is reserved to."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The slug of the region that the floating IP is reserved to."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the database."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "ip",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_image",
+      "description": "A DigitalOcean image can be used to create a Droplet and may come in a number of flavors. Currently, there are five types of images: snapshots, backups, applications, distributions, and custom images.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "A unique number that can be used to identify and reference a specific image."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The display name that has been given to an image. This is what is shown in the control panel and is generally a descriptive title for the image in question."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the image was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An optional free-form text field to describe an image."
+        },
+        {
+          "name": "distribution",
+          "type": "STRING",
+          "description": "This attribute describes the base distribution used for this image. For custom images, this is user defined."
+        },
+        {
+          "name": "error_message",
+          "type": "STRING",
+          "description": "A string containing information about errors that may occur when importing a custom image."
+        },
+        {
+          "name": "min_disk_size",
+          "type": "INT",
+          "description": "The minimum disk size in GB required for a Droplet to use this image."
+        },
+        {
+          "name": "public",
+          "type": "BOOL",
+          "description": "This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account."
+        },
+        {
+          "name": "regions",
+          "type": "JSON",
+          "description": "Array of region slugs where the image is available."
+        },
+        {
+          "name": "size_gigabytes",
+          "type": "INT",
+          "description": "The size of the image in gigabytes."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A status string indicating the state of a custom image. This may be \"NEW\", \"available\", \"pending\", or \"deleted\"."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "An array containing the names of the tags the image has been tagged with."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Describes the kind of image. It may be one of \"snapshot\", \"backup\", or \"custom\"."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the volume."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_key",
+      "description": "DigitalOcean allows you to add SSH public keys to the interface so that you can embed your public key into a Droplet at the time of creation. Only the public key is required to take advantage of this functionality.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "This is a unique identification number for the key."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The human-readable display name for the given SSH key."
+        },
+        {
+          "name": "fingerprint",
+          "type": "STRING",
+          "description": "The fingerprint value that is generated from the public key."
+        },
+        {
+          "name": "public_key",
+          "type": "STRING",
+          "description": "The entire public key string that was uploaded.  This is what is embedded into the root user's authorized_keys file if you choose to include this SSH key during Droplet creation."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "fingerprint",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_kubernetes_cluster",
+      "description": "DigitalOcean Kubernetes (DOKS) is a managed Kubernetes service that lets you deploy Kubernetes clusters without the complexities of handling the control plane and containerized infrastructure. Clusters are compatible with standard Kubernetes toolchains and integrate natively with DigitalOcean Load Balancers and block storage volumes.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique universal identifier of this cluster."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The globally unique human-readable name for the cluster."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A string indicating the current status of the cluster. Potential values include running, provisioning, and errored."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the Kubernetes cluster was created."
+        },
+        {
+          "name": "auto_upgrade",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window."
+        },
+        {
+          "name": "cluster_subnet",
+          "type": "STRING",
+          "description": "The range of IP addresses in the overlay network of the Kubernetes cluster."
+        },
+        {
+          "name": "endpoint",
+          "type": "STRING",
+          "description": "The base URL of the API server on the Kubernetes master node."
+        },
+        {
+          "name": "ipv4",
+          "type": "STRING",
+          "description": "The public IPv4 address of the Kubernetes master node."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The slug identifier for the region where the Kubernetes cluster will be created."
+        },
+        {
+          "name": "registry_enabled",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether cluster integrated with container registry."
+        },
+        {
+          "name": "service_subnet",
+          "type": "STRING",
+          "description": "The range of assignable IP addresses for services running in the Kubernetes cluster."
+        },
+        {
+          "name": "surge_upgrade",
+          "type": "BOOL",
+          "description": "Enable/disable surge upgrades for a cluster."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the Kubernetes cluster was last updated."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the cluster."
+        },
+        {
+          "name": "version_slug",
+          "type": "STRING",
+          "description": "The slug identifier for the version of Kubernetes used for the cluster."
+        },
+        {
+          "name": "vpc_uuid",
+          "type": "STRING",
+          "description": "The ID of the VPC where the Kubernetes cluster will be located."
+        },
+        {
+          "name": "maintenance_policy",
+          "type": "JSON",
+          "description": "A block representing the cluster's maintenance window."
+        },
+        {
+          "name": "node_pools",
+          "type": "JSON",
+          "description": "The cluster's default node pool."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_kubernetes_node_pool",
+      "description": "DigitalOcean Kubernetes Node Pool",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique universal identifier of this node pool."
+        },
+        {
+          "name": "cluster_id",
+          "type": "STRING",
+          "description": "The unique universal identifier of the associated cluster."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The globally unique human-readable name for the node pool."
+        },
+        {
+          "name": "auto_scale",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether the node pool has autoscaling enabled."
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "description": "The number of nodes in the node pool."
+        },
+        {
+          "name": "max_nodes",
+          "type": "INT",
+          "description": "The maximum number of nodes allowed in the node pool."
+        },
+        {
+          "name": "min_nodes",
+          "type": "INT",
+          "description": "The minimum number of nodes allowed in the node pool."
+        },
+        {
+          "name": "size",
+          "type": "STRING",
+          "description": "The size of the node pool."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the node pool."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "The labels for the node pool."
+        },
+        {
+          "name": "nodes",
+          "type": "JSON",
+          "description": "The nodes available in the node pool."
+        },
+        {
+          "name": "taints",
+          "type": "JSON",
+          "description": "The taints of the node pool."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "cluster_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_load_balancer",
+      "description": "DigitalOcean Load Balancers provide a way to distribute traffic across multiple Droplets.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique ID that can be used to identify and reference a load balancer."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A human-readable name for a load balancer instance."
+        },
+        {
+          "name": "algorithm",
+          "type": "STRING",
+          "description": "The load balancing algorithm used to determine which backend Droplet will be selected by a client. It must be either \"round_robin\" or \"least_connections\"."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the load balancer was created."
+        },
+        {
+          "name": "droplet_ids",
+          "type": "JSON",
+          "description": "An array containing the IDs of the Droplets assigned to the load balancer."
+        },
+        {
+          "name": "enable_backend_keepalive",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets."
+        },
+        {
+          "name": "enable_proxy_protocol",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether PROXY Protocol is in use."
+        },
+        {
+          "name": "forwarding_rules",
+          "type": "JSON",
+          "description": "An object specifying the forwarding rules for a load balancer."
+        },
+        {
+          "name": "health_check_healthy_threshold",
+          "type": "INT",
+          "description": "The number of times a health check must pass for a backend Droplet to be marked \"healthy\" and be re-added to the pool."
+        },
+        {
+          "name": "health_check_interval_seconds",
+          "type": "INT",
+          "description": "The number of seconds between between two consecutive health checks."
+        },
+        {
+          "name": "health_check_path",
+          "type": "STRING",
+          "description": "The path on the backend Droplets to which the load balancer instance will send a request."
+        },
+        {
+          "name": "health_check_port",
+          "type": "INT",
+          "description": "An integer representing the port on the backend Droplets on which the health check will attempt a connection."
+        },
+        {
+          "name": "health_check_protocol",
+          "type": "STRING",
+          "description": "The protocol used for health checks sent to the backend Droplets. The possible values are \"http\", \"https\", or \"tcp\"."
+        },
+        {
+          "name": "health_check_response_timeout_seconds",
+          "type": "INT",
+          "description": "The number of seconds the load balancer instance will wait for a response until marking a health check as failed."
+        },
+        {
+          "name": "health_check_unhealthy_threshold",
+          "type": "INT",
+          "description": "The number of times a health check must fail for a backend Droplet to be marked \"unhealthy\" and be removed from the pool."
+        },
+        {
+          "name": "ip",
+          "type": "IPADDR",
+          "description": "An attribute containing the public-facing IP address of the load balancer."
+        },
+        {
+          "name": "redirect_http_to_https",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The unique slug identifier for the region the load balancer is deployed in."
+        },
+        {
+          "name": "region_name",
+          "type": "STRING",
+          "description": "The name of the region the load balancer is deployed in."
+        },
+        {
+          "name": "size_slug",
+          "type": "STRING",
+          "description": "The size of the load balancer. The available sizes are \"lb-small\", \"lb-medium\", or \"lb-large\"."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A status string indicating the current state of the load balancer. This can be \"new\", \"active\", or \"errored\"."
+        },
+        {
+          "name": "sticky_sessions_cookie_name",
+          "type": "STRING",
+          "description": "The name of the cookie sent to the client. This attribute is only returned when using \"cookies\" for the sticky sessions type."
+        },
+        {
+          "name": "sticky_sessions_cookie_ttl_seconds",
+          "type": "INT",
+          "description": "The number of seconds until the cookie set by the load balancer expires. This attribute is only returned when using \"cookies\" for the sticky sessions type."
+        },
+        {
+          "name": "sticky_sessions_type",
+          "type": "STRING",
+          "description": "An attribute indicating how and if requests from a client will be persistently served by the same backend Droplet. The possible values are \"cookies\" or \"none\"."
+        },
+        {
+          "name": "tag",
+          "type": "STRING",
+          "description": "The name of a Droplet tag corresponding to Droplets assigned to the load balancer."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the load balancer."
+        },
+        {
+          "name": "vpc_uuid",
+          "type": "STRING",
+          "description": "A string specifying the UUID of the VPC to which the load balancer is assigned."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_project",
+      "description": "Projects allow you to organize your resources into groups that fit the way you work. You can group resources (like Droplets, Spaces, load balancers, domains, and floating IPs) in ways that align with the applications you host on DigitalOcean.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique universal identifier of this project."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The globally unique human-readable name for the project."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the project was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the project."
+        },
+        {
+          "name": "environment",
+          "type": "STRING",
+          "description": "The environment of the project's resources."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "If true, all resources will be added to this project if no project is specified."
+        },
+        {
+          "name": "owner_id",
+          "type": "INT",
+          "description": "The integer id of the project owner."
+        },
+        {
+          "name": "owner_uuid",
+          "type": "STRING",
+          "description": "The unique universal identifier of the project owner."
+        },
+        {
+          "name": "purpose",
+          "type": "STRING",
+          "description": "The purpose of the project."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the project was updated."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_region",
+      "description": "A region in DigitalOcean represents a datacenter where Droplets can be deployed and images can be transferred. Each region represents a specific datacenter in a geographic location. Some geographical locations may have multiple \"regions\" available. This means that there are multiple datacenters available within that area.",
+      "columns": [
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "A human-readable string that is used as a unique identifier for each region."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The display name of the region. This will be a full name that is used in the control panel and other interfaces."
+        },
+        {
+          "name": "available",
+          "type": "BOOL",
+          "description": "This is a boolean value that represents whether new Droplets can be created in this region."
+        },
+        {
+          "name": "features",
+          "type": "JSON",
+          "description": "This attribute is set to an array which contains features available in this region."
+        },
+        {
+          "name": "sizes",
+          "type": "JSON",
+          "description": "This attribute is set to an array which contains the identifying slugs for the sizes available in this region."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_size",
+      "description": "The sizes objects represent different packages of hardware resources that can be used for Droplets. This includes the amount of RAM, the number of virtual CPUs, disk space, and transfer. The size object also includes the pricing details and the regions that the size is available in.",
+      "columns": [
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "This is a boolean value that represents whether new Droplets can be created with this size."
+        },
+        {
+          "name": "available",
+          "type": "BOOL",
+          "description": "An array containing the region slugs where this size is available for Droplet creates."
+        },
+        {
+          "name": "disk",
+          "type": "INT",
+          "description": "The amount of disk space set aside for Droplets of this size. The value is represented in gigabytes."
+        },
+        {
+          "name": "memory",
+          "type": "INT",
+          "description": "The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes."
+        },
+        {
+          "name": "price_hourly",
+          "type": "DOUBLE",
+          "description": "This describes the price of the Droplet size as measured hourly. The value is measured in US dollars."
+        },
+        {
+          "name": "price_monthly",
+          "type": "DOUBLE",
+          "description": "This attribute describes the monthly cost of this Droplet size if the Droplet is kept for an entire month. The value is measured in US dollars."
+        },
+        {
+          "name": "regions",
+          "type": "JSON",
+          "description": "An array containing the region slugs where this size is available for Droplet creates."
+        },
+        {
+          "name": "transfer",
+          "type": "DOUBLE",
+          "description": "The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes."
+        },
+        {
+          "name": "vcpus",
+          "type": "INT",
+          "description": "The integer of number CPUs allocated to Droplets of this size."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_snapshot",
+      "description": "Snapshots are saved instances of a Droplet or a block storage volume.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the snapshot."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A human-readable name for the snapshot."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the block storage volume was created."
+        },
+        {
+          "name": "min_disk_size",
+          "type": "INT",
+          "description": "The minimum size in GB required for a volume or Droplet to use this snapshot."
+        },
+        {
+          "name": "regions",
+          "type": "JSON",
+          "description": "An array of regions the snapshot is available in. The region slug is used."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "A unique identifier for the resource that the action is associated with."
+        },
+        {
+          "name": "resource_type",
+          "type": "STRING",
+          "description": "The type of resource that the action is associated with."
+        },
+        {
+          "name": "size_gigabytes",
+          "type": "INT",
+          "description": "The billable size of the snapshot in gigabytes."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "An array of Tags the snapshot has been tagged with."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_tag",
+      "description": "A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and Database clusters) in order to better organize or facilitate the lookups and actions on it.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag."
+        },
+        {
+          "name": "resource_count",
+          "type": "INT",
+          "description": "The number of resources with this tag."
+        },
+        {
+          "name": "resources",
+          "type": "JSON",
+          "description": "An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a last_tagged_uri attribute set to the last resource tagged with the current tag."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_volume",
+      "description": "DigitalOcean Block Storage Volumes provide expanded storage capacity for your Droplets and can be moved between Droplets within a specific region. Volumes function as raw block devices, meaning they appear to the operating system as locally attached storage which can be formatted using any file system supported by the OS.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the block storage volume."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and \"-\", up to a limit of 64 characters. The name must begin with a letter."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the block storage volume was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An optional free-form text field to describe a block storage volume."
+        },
+        {
+          "name": "droplet_ids",
+          "type": "JSON",
+          "description": "An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only be attached to a single Droplet."
+        },
+        {
+          "name": "filesystem_label",
+          "type": "STRING",
+          "description": "The label currently applied to the filesystem."
+        },
+        {
+          "name": "filesystem_type",
+          "type": "STRING",
+          "description": "The type of filesystem currently in-use on the volume."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The unique slug identifier for the region the volume is deployed in."
+        },
+        {
+          "name": "region_name",
+          "type": "STRING",
+          "description": "The name of the region the volume is deployed in."
+        },
+        {
+          "name": "size_gigabytes",
+          "type": "INT",
+          "description": "The size of the block storage volume in GiB (1024^3)."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "An array of tags the volume has been tagged with"
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the volume."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "digitalocean_vpc",
+      "description": "VPCs (virtual private clouds) are virtual networks containing resources that can communicate with each other in full isolation using private IP addresses.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique ID that can be used to identify and reference the VPC."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "A time value given in ISO8601 combined date and time format."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A free-form text field for describing the VPC's purpose. It may be a maximum of 255 characters."
+        },
+        {
+          "name": "ip_range",
+          "type": "CIDR",
+          "description": "The range of IP addresses in the VPC in CIDR notation."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "A boolean value indicating whether or not the VPC is the default network for the region. All applicable resources are placed into the default VPC network unless otherwise specified during their creation. The `default` field cannot be unset from `true`. If you want to set a new default VPC network, update the `default` field of another VPC network in the same region. The previous network's `default` field will be set to `false` when a new default VPC has been defined."
+        },
+        {
+          "name": "region_slug",
+          "type": "STRING",
+          "description": "The slug identifier for the region where the VPC will be created."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "The uniform resource name (URN) for the VPC."
+        },
+        {
+          "name": "akas",
+          "type": "JSON",
+          "description": "Array of globally unique identifier strings (also known as) for the resource."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

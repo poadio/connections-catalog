@@ -1,0 +1,1949 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "pagerduty_escalation_policy",
+      "description": "An escalation policy determines what user or schedule will be notified first, second, and so on when an incident is triggered.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the escalation policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of an escalation policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A shortened description of escalation policy."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "An URL at which the entity is uniquely displayed in the Web app."
+        },
+        {
+          "name": "num_loops",
+          "type": "INT",
+          "description": "The number of times the escalation policy will repeat after reaching the end of its escalation."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "escalation_rules",
+          "type": "JSON",
+          "description": "A list of escalation rules."
+        },
+        {
+          "name": "services",
+          "type": "JSON",
+          "description": "A list of services associated with the policy."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "A list of teams associated with the policy."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags applied on escalation policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_incident",
+      "description": "An incident represents a problem or an issue that needs to be addressed and resolved.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of the incident."
+        },
+        {
+          "name": "incident_number",
+          "type": "INT",
+          "description": "The number of the incident. This is unique across your account."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the incident."
+        },
+        {
+          "name": "urgency",
+          "type": "STRING",
+          "description": "The current urgency of the incident."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date/time the incident was first triggered."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the incident."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "incident_key",
+          "type": "STRING",
+          "description": "The incident's de-duplication key."
+        },
+        {
+          "name": "is_mergeable",
+          "type": "BOOL",
+          "description": "Indicates whether the incident's alerts can be merged with another incident, or not."
+        },
+        {
+          "name": "last_status_change_at",
+          "type": "TIMESTAMP",
+          "description": "The time at which the status of the incident last changed."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "acknowledgements",
+          "type": "JSON",
+          "description": "A list of all acknowledgements for this incident. This list will be empty if the 'Incident.status' is resolved or triggered."
+        },
+        {
+          "name": "alert_counts",
+          "type": "JSON",
+          "description": "Describes the count of triggered and resolved alerts."
+        },
+        {
+          "name": "assignments",
+          "type": "JSON",
+          "description": "A list of all assignments for this incident. This list will be empty if the 'Incident.status' is resolved."
+        },
+        {
+          "name": "body",
+          "type": "JSON",
+          "description": "Describes the additional incident details."
+        },
+        {
+          "name": "conference_bridge",
+          "type": "JSON",
+          "description": "Specifies the contact information that allows responders to easily connect and collaborate during major incident response."
+        },
+        {
+          "name": "escalation_policy",
+          "type": "JSON",
+          "description": "Specifies the escalation policy assigned to this incident."
+        },
+        {
+          "name": "first_trigger_log_entry",
+          "type": "JSON",
+          "description": "Specifies the first log entry when the incident was triggered."
+        },
+        {
+          "name": "last_status_change_by",
+          "type": "JSON",
+          "description": "The agent (user, service or integration) that created or modified the incident log entry."
+        },
+        {
+          "name": "pending_actions",
+          "type": "JSON",
+          "description": "A list of pending_actions on the incident. A pending_action object contains a type of action which can be escalate, unacknowledge, resolve or urgency_change. A pending_action object contains at, the time at which the action will take place. An urgency_change pending_action will contain to, the urgency that the incident will change to."
+        },
+        {
+          "name": "priority",
+          "type": "JSON",
+          "description": "Specifies the priority set for this incident."
+        },
+        {
+          "name": "resolve_reason",
+          "type": "JSON",
+          "description": "Specifies the reason the incident was resolved."
+        },
+        {
+          "name": "service",
+          "type": "JSON",
+          "description": "Specifies the information about the impacted service."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "The teams involved in the incident's lifecycle."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_at",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "incident_key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "urgency",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_incident_log",
+      "description": "Records log entries for the specified incident.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of the log entry."
+        },
+        {
+          "name": "incident_id",
+          "type": "STRING",
+          "description": "An unique identifier of the queried incident."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time at which the log entry was created."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "acknowledgement_timeout",
+          "type": "INT",
+          "description": "Specifies the acknowledgement timeout (in seconds) for the incident."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "agent",
+          "type": "JSON",
+          "description": "The agent (user, service or integration) that created or modified the incident log entry."
+        },
+        {
+          "name": "channel",
+          "type": "JSON",
+          "description": "Polymorphic object representation of the means by which the action was channeled. Has different formats depending on type, indicated by channel[type]. Will be one of auto, email, api, nagios, or timeout if agent[type] is service. Will be one of email, sms, website, web_trigger, or note if agent[type] is user."
+        },
+        {
+          "name": "contexts",
+          "type": "JSON",
+          "description": "A list of contexts to be included with the trigger such as links to graphs, or images."
+        },
+        {
+          "name": "event_details",
+          "type": "JSON",
+          "description": "A list of information about the change events."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "A list of team references unless included."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "incident_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "created_at",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_on_call",
+      "description": "An on-call represents a contiguous unit of time for which a User will be on call for a given Escalation Policy and Escalation Rules.",
+      "columns": [
+        {
+          "name": "escalation_level",
+          "type": "INT",
+          "description": "The escalation level for the on-call."
+        },
+        {
+          "name": "start",
+          "type": "TIMESTAMP",
+          "description": "The start of the on-call. If null, the on-call is a permanent user on-call."
+        },
+        {
+          "name": "end",
+          "type": "TIMESTAMP",
+          "description": "The end of the on-call. If null, the user does not go off-call."
+        },
+        {
+          "name": "escalation_policy",
+          "type": "JSON",
+          "description": "The escalation_policy object."
+        },
+        {
+          "name": "schedule",
+          "type": "JSON",
+          "description": "The schedule object."
+        },
+        {
+          "name": "user_on_call",
+          "type": "JSON",
+          "description": "The user object."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_priority",
+      "description": "A priority is a label representing the importance and impact of an incident.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The user-provided short name of the priority."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the priority."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The user-provided description of the priority."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "An URL at which the entity is uniquely displayed in the Web app."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_ruleset",
+      "description": "Rulesets allow you to route events to an endpoint and create collections of event rules, which define sets of actions to take based on event content.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the ruleset."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of a ruleset."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the ruleset. Allowed values are: 'global' and 'default_global'."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "A set of information about the user who created the ruleset."
+        },
+        {
+          "name": "routing_keys",
+          "type": "JSON",
+          "description": "A list of routing keys for this ruleset."
+        },
+        {
+          "name": "team",
+          "type": "JSON",
+          "description": "A set of information about the team that owns the ruleset."
+        },
+        {
+          "name": "updater",
+          "type": "JSON",
+          "description": "A set information about the user that has updated the ruleset."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_ruleset_rule",
+      "description": "An event rule allows you to set actions that should be taken on events that meet your designated rule criteria.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the event rule."
+        },
+        {
+          "name": "ruleset_id",
+          "type": "STRING",
+          "description": "The ID of the ruleset."
+        },
+        {
+          "name": "disabled",
+          "type": "BOOL",
+          "description": "Indicates whether the Event Rule is disabled and would therefore not be evaluated."
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "description": "Position/index of the Event Rule in the Ruleset. Starting from position 0 (the first rule), rules are evaluated one-by-one until a matching rule is found."
+        },
+        {
+          "name": "catch_all",
+          "type": "BOOL",
+          "description": "Indicates whether the Event Rule is the last Event Rule of the Ruleset that serves as a catch-all. It has limited functionality compared to other rules and always matches."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "actions",
+          "type": "JSON",
+          "description": "A set of actions that defines when an event matches this rule, the actions that will be taken to change the resulting alert and incident."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "A set of information defined the conditions resulting alert and incident."
+        },
+        {
+          "name": "time_frame",
+          "type": "JSON",
+          "description": "Time-based conditions for limiting when the rule is active."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "ruleset_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_schedule",
+      "description": "A Schedule determines the time periods that users are On-Call.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the schedule."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of a schedule."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the schedule."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The time zone of the schedule."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "escalation_policies",
+          "type": "JSON",
+          "description": "A list of the escalation policies that uses this schedule."
+        },
+        {
+          "name": "final_schedule",
+          "type": "JSON",
+          "description": "Specifies the final schedule."
+        },
+        {
+          "name": "override_sub_schedule",
+          "type": "JSON",
+          "description": "Specifies schedule overrides for a given time range."
+        },
+        {
+          "name": "schedule_layers",
+          "type": "JSON",
+          "description": "A list of schedule layers."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "A list of the teams on the schedule."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "A list of the users on the schedule."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_schedule_user",
+      "description": "List users who are part of a PagerDuty schedule rotation.",
+      "columns": [
+        {
+          "name": "schedule_id",
+          "type": "STRING",
+          "description": "The ID of the schedule."
+        },
+        {
+          "name": "schedule_name",
+          "type": "STRING",
+          "description": "The name of the schedule."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The user's email address."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The user's role."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The user's job title."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The user's description."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The user's timezone."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The user's color preference."
+        },
+        {
+          "name": "avatar_url",
+          "type": "STRING",
+          "description": "URL of the user's avatar."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "URL at which the user can be viewed in the web app."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "schedule_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_service",
+      "description": "A service represents something you monitor (like a web service, email service, or database service).",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the service."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of a service."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current state of the service."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The user-provided description of the service."
+        },
+        {
+          "name": "auto_resolve_timeout",
+          "type": "INT",
+          "description": "Time in seconds that an incident is automatically resolved if left open for that long. Value is null if the feature is disabled."
+        },
+        {
+          "name": "acknowledgement_timeout",
+          "type": "INT",
+          "description": "Time in seconds that an incident changes to the Triggered State after being Acknowledged. Value is null if the feature is disabled."
+        },
+        {
+          "name": "alert_creation",
+          "type": "STRING",
+          "description": "Whether a service creates only incidents, or both alerts and incidents. A service must create alerts in order to enable incident merging."
+        },
+        {
+          "name": "create_at",
+          "type": "TIMESTAMP",
+          "description": "The date/time when this service was created."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "An URL at which the entity is uniquely displayed in the Web app."
+        },
+        {
+          "name": "last_incident_timestamp",
+          "type": "TIMESTAMP",
+          "description": "The date/time when the most recent incident was created for this service."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "alert_grouping_parameters",
+          "type": "JSON",
+          "description": "Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans."
+        },
+        {
+          "name": "escalation_policy",
+          "type": "JSON",
+          "description": "Escalation policy associated with the service."
+        },
+        {
+          "name": "incident_urgency_rule",
+          "type": "JSON",
+          "description": "A list of incident urgency rules."
+        },
+        {
+          "name": "integrations",
+          "type": "JSON",
+          "description": "An array containing integrations that belong to this service. If integrations is passed as an argument, these are full objects - otherwise, these are references."
+        },
+        {
+          "name": "scheduled_actions",
+          "type": "JSON",
+          "description": "An array containing scheduled actions for the service."
+        },
+        {
+          "name": "support_hours",
+          "type": "JSON",
+          "description": "Defines the service's support hours"
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "The set of teams associated with this service."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_service_integration",
+      "description": "A service integration is an integration that belongs to a Pagerduty service.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of this integration."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of the integration."
+        },
+        {
+          "name": "service_id",
+          "type": "STRING",
+          "description": "An unique identifier of the queried service."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date/time when this integration was created."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "An URL at which the entity is uniquely displayed in the Web app."
+        },
+        {
+          "name": "integration_key",
+          "type": "STRING",
+          "description": "Specify the integration key for the service integration."
+        },
+        {
+          "name": "integration_email",
+          "type": "STRING",
+          "description": "Specify for generic_email_inbound_integration. Must be set to an email address @your-subdomain.pagerduty.com."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "service",
+          "type": "JSON",
+          "description": "Describes the information about the queried service."
+        },
+        {
+          "name": "vendor",
+          "type": "JSON",
+          "description": "Describes the information about a specific type of integration."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "service_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "service_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_tag",
+      "description": "List all of your account's tags.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of a tag."
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "description": "The label of the tag."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "An URL at which the entity is uniquely displayed in the Web app."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "label",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_team",
+      "description": "Members of a PagerDuty account that have the ability to interact with incidents and other data on the account.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the team."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of a team."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the team."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "members",
+          "type": "JSON",
+          "description": "A list of members of a team."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags applied on team."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_user",
+      "description": "Members of a PagerDuty account that have the ability to interact with incidents and other data on the account.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the user."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of an user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The user's email address."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The user role. Account must have the 'read_only_users' ability to set a user as a 'read_only_user' or a 'read_only_limited_user', and must have advanced permissions abilities to set a user as 'observer' or 'restricted_access'."
+        },
+        {
+          "name": "invitation_sent",
+          "type": "BOOL",
+          "description": "If true, the user has an outstanding invitation."
+        },
+        {
+          "name": "avatar_url",
+          "type": "STRING",
+          "description": "The URL of the user's avatar."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The schedule color."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The user's bio."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "An URL at which the entity is uniquely displayed in the Web app."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The user's job title."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to 'name', though it is not intended to be an identifier."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The preferred time zone name. If null, the account's time zone will be used."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "contact_methods",
+          "type": "JSON",
+          "description": "A list of contact methods for the user."
+        },
+        {
+          "name": "notification_rules",
+          "type": "JSON",
+          "description": "A list of notification rules for the user."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags applied on user."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "A list of teams to which the user belongs. Account must have the teams ability to set this."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "pagerduty_vendor",
+      "description": "A PagerDuty Vendor represents a specific type of integration.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the vendor."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of the vendor."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the vendor."
+        },
+        {
+          "name": "long_name",
+          "type": "STRING",
+          "description": "The full name of the vendor."
+        },
+        {
+          "name": "website_url",
+          "type": "STRING",
+          "description": "The description of the vendor."
+        },
+        {
+          "name": "alert_creation_default",
+          "type": "STRING",
+          "description": "Specifies the default method for the alert creation."
+        },
+        {
+          "name": "alert_creation_editable",
+          "type": "BOOL",
+          "description": "Indicates whether the default alert creation method can be editable, or not."
+        },
+        {
+          "name": "generic_service_type",
+          "type": "STRING",
+          "description": "Specifies the generic service type."
+        },
+        {
+          "name": "html_url",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "integration_guide_url",
+          "type": "STRING",
+          "description": "Specifies the URL of an integration guide for this vendor."
+        },
+        {
+          "name": "is_pdcef",
+          "type": "BOOL",
+          "description": "Indicates the PagerDuty Common Event Format(PD-CEF)."
+        },
+        {
+          "name": "logo_url",
+          "type": "STRING",
+          "description": "Specifies the URL of a logo identifying the vendor."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The API show URL at which the object is accessible."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to name, though it is not intended to be an identifier."
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "STRING",
+          "description": "Specifies the URL of a small thumbnail image identifying the vendor."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of object being created."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}
