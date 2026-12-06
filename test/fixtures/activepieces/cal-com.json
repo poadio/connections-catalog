@@ -1,0 +1,678 @@
+{
+  "id": "cal-com",
+  "piece": "cal-com",
+  "version": "0.6.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "calcom_list_event_types",
+      "cases": [
+        {
+          "params": {
+            "username": "valeur-username",
+            "event_slug": "valeur-event-slug",
+            "org_slug": "valeur-org-slug"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/event-types",
+            "query": [
+              [
+                "eventSlug",
+                "valeur-event-slug"
+              ],
+              [
+                "orgSlug",
+                "valeur-org-slug"
+              ],
+              [
+                "username",
+                "valeur-username"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-06-12"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/event-types",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-06-12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_get_event_type",
+      "cases": [
+        {
+          "params": {
+            "event_type_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/event-types/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-06-12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_create_event_type",
+      "cases": [
+        {
+          "params": {
+            "additional_fields": {
+              "cle": "valeur"
+            },
+            "title": "valeur-title",
+            "slug": "valeur-slug",
+            "length_in_minutes": 42,
+            "description": "valeur-description",
+            "schedule_id": 42,
+            "hidden": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/event-types",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-06-12"
+            },
+            "body": {
+              "cle": "valeur",
+              "title": "valeur-title",
+              "slug": "valeur-slug",
+              "lengthInMinutes": 42,
+              "description": "valeur-description",
+              "scheduleId": 42,
+              "hidden": true
+            }
+          }
+        },
+        {
+          "params": {
+            "title": "valeur-title",
+            "slug": "valeur-slug",
+            "length_in_minutes": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/event-types",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-06-12"
+            },
+            "body": {
+              "title": "valeur-title",
+              "slug": "valeur-slug",
+              "lengthInMinutes": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_delete_event_type",
+      "cases": [
+        {
+          "params": {
+            "event_type_id": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/event-types/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-06-12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_get_booking",
+      "cases": [
+        {
+          "params": {
+            "booking_uid": "valeur-booking-uid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/bookings/valeur-booking-uid",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-02-25"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_create_booking",
+      "cases": [
+        {
+          "params": {
+            "event_type_id": 42,
+            "start": "valeur-start",
+            "attendee_name": "valeur-attendee-name",
+            "attendee_time_zone": "valeur-attendee-time-zone",
+            "attendee_email": "valeur-attendee-email",
+            "attendee_phone_number": "valeur-attendee-phone-number",
+            "guests": [
+              "un",
+              "deux"
+            ],
+            "length_in_minutes": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/bookings",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-02-25"
+            },
+            "body": {
+              "eventTypeId": 42,
+              "start": "valeur-start",
+              "attendee": {
+                "name": "valeur-attendee-name",
+                "timeZone": "valeur-attendee-time-zone",
+                "email": "valeur-attendee-email",
+                "phoneNumber": "valeur-attendee-phone-number"
+              },
+              "guests": [
+                "un",
+                "deux"
+              ],
+              "lengthInMinutes": 42
+            }
+          }
+        },
+        {
+          "params": {
+            "event_type_id": 42,
+            "start": "valeur-start",
+            "attendee_name": "valeur-attendee-name",
+            "attendee_time_zone": "valeur-attendee-time-zone"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/bookings",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-02-25"
+            },
+            "body": {
+              "eventTypeId": 42,
+              "start": "valeur-start",
+              "attendee": {
+                "name": "valeur-attendee-name",
+                "timeZone": "valeur-attendee-time-zone"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_reschedule_booking",
+      "cases": [
+        {
+          "params": {
+            "booking_uid": "valeur-booking-uid",
+            "start": "valeur-start",
+            "rescheduling_reason": "valeur-rescheduling-reason"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/bookings/valeur-booking-uid/reschedule",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-02-25"
+            },
+            "body": {
+              "start": "valeur-start",
+              "reschedulingReason": "valeur-rescheduling-reason"
+            }
+          }
+        },
+        {
+          "params": {
+            "booking_uid": "valeur-booking-uid",
+            "start": "valeur-start"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/bookings/valeur-booking-uid/reschedule",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2026-02-25"
+            },
+            "body": {
+              "start": "valeur-start"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_add_attendee",
+      "cases": [
+        {
+          "params": {
+            "booking_uid": "valeur-booking-uid",
+            "name": "valeur-name",
+            "email": "valeur-email",
+            "time_zone": "valeur-time-zone",
+            "phone_number": "valeur-phone-number"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/bookings/valeur-booking-uid/attendees",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-08-13"
+            },
+            "body": {
+              "name": "valeur-name",
+              "email": "valeur-email",
+              "timeZone": "valeur-time-zone",
+              "phoneNumber": "valeur-phone-number"
+            }
+          }
+        },
+        {
+          "params": {
+            "booking_uid": "valeur-booking-uid",
+            "name": "valeur-name",
+            "email": "valeur-email",
+            "time_zone": "valeur-time-zone"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/bookings/valeur-booking-uid/attendees",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-08-13"
+            },
+            "body": {
+              "name": "valeur-name",
+              "email": "valeur-email",
+              "timeZone": "valeur-time-zone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_get_available_slots",
+      "cases": [
+        {
+          "params": {
+            "event_type_id": 42,
+            "start": "valeur-start",
+            "end": "valeur-end",
+            "time_zone": "valeur-time-zone",
+            "duration": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/slots",
+            "query": [
+              [
+                "duration",
+                "42"
+              ],
+              [
+                "end",
+                "valeur-end"
+              ],
+              [
+                "eventTypeId",
+                "42"
+              ],
+              [
+                "start",
+                "valeur-start"
+              ],
+              [
+                "timeZone",
+                "valeur-time-zone"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-09-04"
+            }
+          }
+        },
+        {
+          "params": {
+            "event_type_id": 42,
+            "start": "valeur-start",
+            "end": "valeur-end"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/slots",
+            "query": [
+              [
+                "end",
+                "valeur-end"
+              ],
+              [
+                "eventTypeId",
+                "42"
+              ],
+              [
+                "start",
+                "valeur-start"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-09-04"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_list_schedules",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/schedules",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-06-11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_get_schedule",
+      "cases": [
+        {
+          "params": {
+            "schedule_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/schedules/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-06-11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_create_schedule",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "time_zone": "valeur-time-zone",
+            "is_default": true,
+            "availability": {
+              "cle": "valeur"
+            },
+            "overrides": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/schedules",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-06-11"
+            },
+            "body": {
+              "name": "valeur-name",
+              "timeZone": "valeur-time-zone",
+              "isDefault": true,
+              "availability": {
+                "cle": "valeur"
+              },
+              "overrides": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name",
+            "time_zone": "valeur-time-zone",
+            "is_default": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/schedules",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-06-11"
+            },
+            "body": {
+              "name": "valeur-name",
+              "timeZone": "valeur-time-zone",
+              "isDefault": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_delete_schedule",
+      "cases": [
+        {
+          "params": {
+            "schedule_id": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/schedules/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-06-11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_get_default_schedule",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/schedules/default",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "headers": {
+              "cal-api-version": "2024-06-11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_list_timezones",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/timezones",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/timezones",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_get_my_profile",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/me",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcom_list_teams",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/teams",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/cal-com/cal-com.yaml"
+}

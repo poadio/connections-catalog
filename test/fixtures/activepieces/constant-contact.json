@@ -1,0 +1,81 @@
+{
+  "id": "constant-contact",
+  "piece": "constant-contact",
+  "version": "0.3.3",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_or_update_contact",
+      "cases": [
+        {
+          "params": {
+            "email_address": "valeur-email-address",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "job_title": "valeur-job-title",
+            "company_name": "valeur-company-name",
+            "phoner_number": "valeur-phoner-number",
+            "list": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/contacts/sign_up_form",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "email_address": "valeur-email-address",
+              "first_name": "valeur-first-name",
+              "last_name": "valeur-last-name",
+              "job_title": "valeur-job-title",
+              "company_name": "valeur-company-name",
+              "phoner_number": "valeur-phoner-number",
+              "list_memberships": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "email_address": "valeur-email-address",
+            "list": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/contacts/sign_up_form",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "email_address": "valeur-email-address",
+              "list_memberships": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/constant-contact/constant-contact.yaml"
+}

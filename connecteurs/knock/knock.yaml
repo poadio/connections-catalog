@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « knock » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: knock
+name: Knock
+family: applications
+description: Infrastructure de notification pour les développeurs. Gérer les utilisateurs, déclencher les flux de travail et suivre les messages.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/knock
+source:
+  origin: activepieces
+  piece: knock
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://api.knock.app/v1
+base_url_editable: false
+hosts:
+  - api.knock.app
+fields:
+  - key: api_key
+    label: Knock Secret API Key
+    hint: Votre clé API secrète Knock (commence par sk_). Trouvé sous Développeur > Clés API dans le tableau de bord Knock.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /users?page_size=1
+provides:
+  - http

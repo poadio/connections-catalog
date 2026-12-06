@@ -1,0 +1,235 @@
+# Converti depuis la pièce Activepieces « sage-accounting » 0.0.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: sage-accounting
+name: Sage Accounting
+family: applications
+description: Comptabilité cloud pour les petites entreprises — gérez les contacts, les factures de vente, les factures d'achat et les paiements.
+extends: generique-oauth2
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://developer.sage.com/console/
+source:
+  origin: activepieces
+  piece: sage-accounting
+  version: 0.0.2
+  license: MIT
+verified: false
+categories:
+  - accounting
+base_url: https://api.accounting.sage.com/v3.1
+base_url_editable: false
+hosts:
+  - api.accounting.sage.com
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret client OAuth
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://www.sageone.com/oauth2/auth/central?filter=apiv3.1
+  token_url: https://oauth.accounting.sage.com/token
+  scopes:
+    - full_access
+  pkce: false
+test:
+  method: GET
+  path: /product_sales_price_types?attributes=all&items_per_page=100
+provides:
+  - http
+actions:
+  - id: find_contact
+    version: 1.0.0
+    label: Trouver un contact
+    label_en: Find Contact
+    description: Recherche des contacts client ou fournisseur dans Sage Accounting par nom ou référence.
+    description_en: Searches for customer or vendor contacts in Sage Accounting by name or reference.
+    method: GET
+    path: /contacts
+    query:
+      attributes: all
+      search: "{{search}}"
+      nested_attributes: all
+      items_per_page: "{{max_results}}"
+    params:
+      - key: search
+        label: Le nom ou la référence contient
+        label_en: Name or Reference contains
+        type: text
+        hint: Filtrer par nom ou référence du contact, par ex. "Acme".
+        hint_en: Filter by contact name or reference, e.g. "Acme".
+      - key: max_results
+        label: Résultats max
+        label_en: Max results
+        type: number
+        default: 10
+  - id: find_vendor
+    version: 1.0.0
+    label: Trouver un fournisseur
+    label_en: Find Vendor
+    description: Recherche des contacts fournisseur dans Sage Accounting par nom ou référence.
+    description_en: Searches for vendor contacts in Sage Accounting by name or reference.
+    method: GET
+    path: /contacts
+    query:
+      attributes: all
+      contact_type_id: VENDOR
+      search: "{{search}}"
+      nested_attributes: all
+      items_per_page: "{{max_results}}"
+    params:
+      - key: search
+        label: Le nom ou la référence contient
+        label_en: Name or Reference contains
+        type: text
+        hint: Filtrer par nom ou référence du fournisseur, par ex. "Acme".
+        hint_en: Filter by vendor name or reference, e.g. "Acme".
+      - key: max_results
+        label: Résultats max
+        label_en: Max results
+        type: number
+        default: 10
+  - id: find_product
+    version: 1.0.0
+    label: Trouver un produit
+    label_en: Find Product
+    description: Recherche des produits dans Sage Accounting par description ou code d'article.
+    description_en: Searches for products in Sage Accounting by description or item code.
+    method: GET
+    path: /products
+    query:
+      attributes: all
+      search: "{{search}}"
+      active: "{{active}}"
+      updated_or_created_since: "{{updated_or_created_since}}"
+      nested_attributes: all
+      items_per_page: "{{max_results}}"
+    params:
+      - key: search
+        label: La description ou le code d'article contient
+        label_en: Description or Item Code contains
+        type: text
+      - key: active
+        label: Actif uniquement
+        label_en: Active only
+        type: boolean
+      - key: updated_or_created_since
+        label: Mis à jour ou créé depuis
+        label_en: Updated or Created Since
+        type: datetime
+        hint: Ne renvoyer que les produits modifiés depuis cette date/heure.
+        hint_en: Only return products changed since this date/time.
+      - key: max_results
+        label: Résultats max
+        label_en: Max results
+        type: number
+        default: 10
+  - id: find_service
+    version: 1.0.0
+    label: Trouver un service
+    label_en: Find Service
+    description: Recherche des services dans Sage Accounting par description ou code d'article.
+    description_en: Searches for services in Sage Accounting by description or item code.
+    method: GET
+    path: /services
+    query:
+      attributes: all
+      search: "{{search}}"
+      active: "{{active}}"
+      updated_or_created_since: "{{updated_or_created_since}}"
+      nested_attributes: all
+      items_per_page: "{{max_results}}"
+    params:
+      - key: search
+        label: La description ou le code d'article contient
+        label_en: Description or Item Code contains
+        type: text
+      - key: active
+        label: Actif uniquement
+        label_en: Active only
+        type: boolean
+      - key: updated_or_created_since
+        label: Mis à jour ou créé depuis
+        label_en: Updated or Created Since
+        type: datetime
+        hint: Ne renvoyer que les services modifiés depuis cette date/heure.
+        hint_en: Only return services changed since this date/time.
+      - key: max_results
+        label: Résultats max
+        label_en: Max results
+        type: number
+        default: 10
+  - id: find_stock_item
+    version: 1.0.0
+    label: Trouver un article de stock
+    label_en: Find Stock Item
+    description: Recherche des articles de stock dans Sage Accounting par description ou code d'article.
+    description_en: Searches for stock items in Sage Accounting by description or item code.
+    method: GET
+    path: /stock_items
+    query:
+      attributes: all
+      search: "{{search}}"
+      active: "{{active}}"
+      updated_or_created_since: "{{updated_or_created_since}}"
+      nested_attributes: all
+      items_per_page: "{{max_results}}"
+    params:
+      - key: search
+        label: La description ou le code d'article contient
+        label_en: Description or Item Code contains
+        type: text
+      - key: active
+        label: Actif uniquement
+        label_en: Active only
+        type: boolean
+      - key: updated_or_created_since
+        label: Mis à jour ou créé depuis
+        label_en: Updated or Created Since
+        type: datetime
+        hint: Ne renvoyer que les articles de stock modifiés depuis cette date/heure.
+        hint_en: Only return stock items changed since this date/time.
+      - key: max_results
+        label: Résultats max
+        label_en: Max results
+        type: number
+        default: 10
+  - id: find_ledger_account
+    version: 1.0.0
+    label: Trouver un compte du grand livre
+    label_en: Find Ledger Account
+    description: Recherche des comptes du grand livre (plan comptable) dans Sage Accounting par code nominal ou nom d'affichage.
+    description_en: Searches for ledger accounts (chart of accounts) in Sage Accounting by nominal code or display name.
+    method: GET
+    path: /ledger_accounts
+    query:
+      attributes: all
+      search: "{{search}}"
+      updated_or_created_since: "{{updated_or_created_since}}"
+      items_per_page: "{{max_results}}"
+    params:
+      - key: search
+        label: Le code nominal ou le nom d'affichage contient
+        label_en: Nominal Code or Display Name contains
+        type: text
+      - key: updated_or_created_since
+        label: Mis à jour ou créé depuis
+        label_en: Updated or Created Since
+        type: datetime
+        hint: Ne renvoyer que les comptes du grand livre modifiés depuis cette date/heure.
+        hint_en: Only return ledger accounts changed since this date/time.
+      - key: max_results
+        label: Résultats max
+        label_en: Max results
+        type: number
+        default: 10

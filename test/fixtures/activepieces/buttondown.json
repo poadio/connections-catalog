@@ -1,0 +1,20 @@
+{
+  "id": "buttondown",
+  "piece": "buttondown",
+  "version": "0.0.10",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/newsletters",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Token faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/buttondown/buttondown.yaml"
+}

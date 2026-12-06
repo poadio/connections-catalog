@@ -1,0 +1,35 @@
+{
+  "id": "hootsuite",
+  "piece": "hootsuite",
+  "version": "0.1.2",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "delete_message",
+      "cases": [
+        {
+          "params": {
+            "message_id": "valeur-message-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/messages/valeur-message-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/hootsuite/hootsuite.yaml"
+}

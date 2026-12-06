@@ -11,3 +11,6 @@ paquets:
   - numero: 3
     nom: Productivité, formulaires et messagerie
     pieces: [emailoctopus, sendfox, getresponse, omnisend, typefully, feedhive, pushbullet, retable, softr, glide, ninox, clicksend, telnyx, everhour, motion, mem, savvycal, tidycal, fillout-forms, meistertask]
+  - numero: 4
+    nom: "Services connus : agenda, données, ventes et communication"
+    pieces: [cal-com, google-bigquery, surveymonkey, hootsuite, constant-contact, salesloft, aircall, webex, grok-xai, clay, smartlead, acuity-scheduling, sage-accounting, lokalise, missive, knock, vapi, buttondown, circle]

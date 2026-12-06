@@ -1,0 +1,178 @@
+# Converti depuis la pièce Activepieces « lokalise » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: lokalise
+name: Lokalise
+family: applications
+description: Lokalise est une plate-forme de traduction collaborative.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/lokalise
+source:
+  origin: activepieces
+  piece: lokalise
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - developer-tools
+base_url: https://api.lokalise.com/api2
+base_url_editable: false
+hosts:
+  - api.lokalise.com
+fields:
+  - key: api_key
+    label: API Token
+    hint: Lokalise API Token. Vous pouvez en générer un à partir de votre compte Lokalise.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Token
+test:
+  method: GET
+  path: /projects
+provides:
+  - http
+actions:
+  - id: create_comment
+    version: 1.0.0
+    label: Créer un commentaire
+    label_en: Create Comment
+    description: Ajouter des commentaires à une clé de votre projet Lokalise
+    description_en: Add comments to a key in your Lokalise project
+    method: POST
+    path: /projects/{{project_id}}/keys/{{key_id}}/comments
+    body:
+      comments:
+        - comment: "{{comment}}"
+    params:
+      - key: project_id
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Sélectionnez le projet Lokalise
+        hint_en: Select the Lokalise project
+        options_from:
+          path: /projects
+          items: projects
+          value: project_id
+          label: name
+      - key: key_id
+        label: Clé
+        label_en: Key
+        type: text
+        required: true
+        hint: Sélectionnez la clé
+        hint_en: Select the key
+        options_from:
+          path: /projects/{{project_id}}/keys
+          items: keys
+          value: key_id
+          label: key_name.other
+      - key: comment
+        label: Commenter
+        label_en: Comment
+        type: textarea
+        required: true
+        hint: Le texte du commentaire à ajouter à la clé
+        hint_en: The comment text to add to the key
+  - id: delete_key
+    version: 1.0.0
+    label: Supprimer la clé
+    label_en: Delete Key
+    description: Supprimer une clé de votre projet Lokalise (projets logiciels et marketing seulement)
+    description_en: Delete a key from your Lokalise project (software and marketing projects only)
+    method: DELETE
+    path: /projects/{{project_id}}/keys/{{key_id}}
+    params:
+      - key: project_id
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Sélectionnez le projet Lokalise
+        hint_en: Select the Lokalise project
+        options_from:
+          path: /projects
+          items: projects
+          value: project_id
+          label: name
+      - key: key_id
+        label: Clé
+        label_en: Key
+        type: text
+        required: true
+        hint: Sélectionnez la clé
+        hint_en: Select the key
+        options_from:
+          path: /projects/{{project_id}}/keys
+          items: keys
+          value: key_id
+          label: key_name.other
+  - id: retrieve_acomment
+    version: 1.0.0
+    label: Récupérer un commentaire
+    label_en: Retrieve a comment
+    description: Récupérer un commentaire spécifique sur une clé de votre projet Lokalise
+    description_en: Retrieve a specific comment on a key in your Lokalise project
+    method: GET
+    path: /projects/{{project_id}}/keys/{{key_id}}/comments/{{comment_id}}
+    params:
+      - key: project_id
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Sélectionnez le projet Lokalise
+        hint_en: Select the Lokalise project
+        options_from:
+          path: /projects
+          items: projects
+          value: project_id
+          label: name
+      - key: key_id
+        label: Clé
+        label_en: Key
+        type: text
+        required: true
+        hint: Sélectionnez la clé
+        hint_en: Select the key
+        options_from:
+          path: /projects/{{project_id}}/keys
+          items: keys
+          value: key_id
+          label: key_name.other
+      - key: comment_id
+        label: ID du commentaire
+        label_en: Comment ID
+        type: text
+        required: true
+        hint: Identifiant unique du commentaire
+        hint_en: Unique identifier of the comment
+  - id: retrieve_aproject
+    version: 1.0.0
+    label: Récupérer un projet
+    label_en: Retrieve a project
+    description: Récupérer des informations détaillées sur un projet Lokalise
+    description_en: Retrieve detailed information about a Lokalise project
+    method: GET
+    path: /projects/{{project_id}}
+    params:
+      - key: project_id
+        label: Votre compte
+        label_en: Project
+        type: text
+        required: true
+        hint: Sélectionnez le projet Lokalise
+        hint_en: Select the Lokalise project
+        options_from:
+          path: /projects
+          items: projects
+          value: project_id
+          label: name

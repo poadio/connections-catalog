@@ -1,0 +1,39 @@
+# Converti depuis la pièce Activepieces « missive » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: missive
+name: Missive
+family: applications
+description: Missive
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/missive
+source:
+  origin: activepieces
+  piece: missive
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - communication
+  - sales-crm
+base_url: https://public.missiveapp.com/v1
+base_url_editable: false
+hosts:
+  - public.missiveapp.com
+fields:
+  - key: api_key
+    label: API Token
+    hint: "To get your API token: 1. Go to your Missive preferences 2. Click the API tab 3. Click \"Create a new token\" 4. Copy the generated token (starts with 'missive_pat-') Note: You need to be part of an organization subscribed to the Productive plan to generate API tokens."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /contact_books
+provides:
+  - http

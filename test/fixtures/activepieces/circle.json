@@ -1,0 +1,148 @@
+{
+  "id": "circle",
+  "piece": "circle",
+  "version": "0.3.0",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_comment",
+      "cases": [
+        {
+          "params": {
+            "post_id": "valeur-post-id",
+            "body": "valeur-body",
+            "parent_comment_id": 42,
+            "skip_notifications": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/admin/v2/comments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "post_id": "valeur-post-id",
+              "body": "valeur-body",
+              "parent_comment_id": 42,
+              "skip_notifications": true
+            }
+          }
+        },
+        {
+          "params": {
+            "post_id": "valeur-post-id",
+            "body": "valeur-body",
+            "skip_notifications": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/admin/v2/comments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "post_id": "valeur-post-id",
+              "body": "valeur-body",
+              "skip_notifications": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_member_to_space",
+      "cases": [
+        {
+          "params": {
+            "space_id": "valeur-space-id",
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/admin/v2/space_members",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "space_id": "valeur-space-id",
+              "email": "valeur-email"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_member_by_email",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/admin/v2/community_members/search",
+            "query": [
+              [
+                "email",
+                "valeur-email"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_post_details",
+      "cases": [
+        {
+          "params": {
+            "post_id": "valeur-post-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/admin/v2/posts/valeur-post-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_member_details",
+      "cases": [
+        {
+          "params": {
+            "member_id": "valeur-member-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/admin/v2/community_members/valeur-member-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/circle/circle.yaml"
+}

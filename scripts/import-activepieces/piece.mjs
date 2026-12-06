@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import ts from 'typescript';
 import { SCHEMA_PATH } from '../lib/catalog.mjs';
 import { validateSchema } from '../lib/schema.mjs';
+import { coerceParams, renderAction } from '../../test/lib/render.mjs';
 import { AS_TEXT, AuthObj, AuthRef, Base64, Ext, Fn, Interpreter, Item, JsonOf, Mapped, Opaque, Param, Resp, RespBody, ThrowSignal, Tpl, Unsupported, keyParam } from './interp.mjs';
 
 export const CATEGORIES = {
@@ -932,7 +933,14 @@ function convertAction(ctx, def, used) {
     const expected = concreteRequest(ctx, def.run, values, props);
     // Activepieces enverrait un corps vide « {} » : poad retire un corps vidé, la requête ne serait pas la même
     if (expected.body !== undefined && typeof expected.body === 'object' && expected.body !== null && Object.keys(expected.body).length === 0) fail('corps_vide', 'corps « {} » quand les paramètres facultatifs manquent');
-    cases.push({ params: Object.fromEntries(Object.entries(values).map(([k, v]) => [snake(k), v])), expected });
+    const c = { params: Object.fromEntries(Object.entries(values).map(([k, v]) => [snake(k), v])), expected };
+    // Rendue comme poad la rend (gabarits : valeur absente retirée, objet vidé retiré…), l'action doit donner les mêmes
+    // paramètres d'URL et le même corps que le code d'Activepieces ; sinon elle est écartée, jamais publiée fausse
+    const got = renderAction(action, coerceParams(action, c.params));
+    const sortQ = (q) => JSON.stringify([...q].sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1])));
+    if (sortQ(got.query) !== sortQ(expected.query)) fail('rendu_different', 'paramètres d’URL différents de ceux d’Activepieces (valeur vide envoyée, par exemple)');
+    if (JSON.stringify(got.body) !== JSON.stringify(expected.body)) fail('rendu_different', 'corps différent de celui d’Activepieces (objet vide envoyé, élément de liste retiré, par exemple)');
+    cases.push(c);
   }
   if (JSON.stringify(cases[0]) === JSON.stringify(cases[1])) cases.pop();
   return { action, cases };
@@ -1169,7 +1177,7 @@ function buildType(ctx, out, actions, test, version) {
     id: null,
     name: clip(out.meta.displayName, 60),
     family: cats.includes('ai') ? 'ia' : 'applications',
-    description: clip(tr(out.meta.description) ?? out.meta.description ?? out.meta.displayName, 300),
+    description: clip(tr(out.meta.description) || out.meta.displayName, 300),
     extends: ctx.ext,
     icon: 'icon.svg',
     icon_source: null,

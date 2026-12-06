@@ -1,0 +1,101 @@
+{
+  "id": "lokalise",
+  "piece": "lokalise",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_comment",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "key_id": "valeur-key-id",
+            "comment": "valeur-comment"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api2/projects/valeur-project-id/keys/valeur-key-id/comments",
+            "query": [],
+            "auth": {
+              "header": "x-api-token",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "comments": [
+                {
+                  "comment": "valeur-comment"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_key",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "key_id": "valeur-key-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api2/projects/valeur-project-id/keys/valeur-key-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-token",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_acomment",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "key_id": "valeur-key-id",
+            "comment_id": "valeur-comment-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api2/projects/valeur-project-id/keys/valeur-key-id/comments/valeur-comment-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-token",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_aproject",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api2/projects/valeur-project-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-token",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/lokalise/lokalise.yaml"
+}

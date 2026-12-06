@@ -1,0 +1,23 @@
+{
+  "id": "surveymonkey",
+  "piece": "surveymonkey",
+  "version": "0.3.2",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v3/users/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-jeton-oauth-0123"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/surveymonkey/surveymonkey.yaml"
+}

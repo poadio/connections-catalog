@@ -1,0 +1,46 @@
+# Converti depuis la pièce Activepieces « aircall » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: aircall
+name: Aircall
+family: applications
+description: Aircall
+extends: generique-basic
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/aircall.svg
+docs: https://www.activepieces.com/pieces/aircall
+source:
+  origin: activepieces
+  piece: aircall
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+  - communication
+base_url: https://api.aircall.io/v1
+base_url_editable: false
+hosts:
+  - api.aircall.io
+fields:
+  - key: username
+    label: API ID
+    kind: text
+    required: true
+  - key: password
+    label: API Token
+    kind: secret
+    required: true
+auth:
+  type: basic
+  username: username
+  password: password
+test:
+  method: GET
+  path: /calls
+provides:
+  - http
