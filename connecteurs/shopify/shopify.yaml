@@ -13,11 +13,19 @@ icon_source:
   url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/shopify.svg"
 docs: "https://github.com/turbot/steampipe-plugin-shopify/blob/v1.3.0/docs/index.md"
 verified: false
-# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://maboutique.myshopify.com/admin/api/2025-01"
+base_url_editable: true
 auth:
-  type: none
+  type: "header"
+  header: "X-Shopify-Access-Token"
+  secret: "api_token"
+test:
+  method: GET
+  path: "/shop.json"
 provides:
-  - tabular
+  - http
 categories:
   - commerce
 hosts:

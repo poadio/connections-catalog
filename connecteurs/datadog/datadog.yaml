@@ -13,11 +13,18 @@ icon_source:
   url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/datadog.svg"
 docs: "https://github.com/turbot/steampipe-plugin-datadog/blob/v1.3.0/docs/index.md"
 verified: false
-# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "{{api_url}}api/v1"
 auth:
-  type: none
+  type: "header"
+  header: "DD-API-KEY"
+  secret: "api_key"
+test:
+  method: GET
+  path: "/validate"
 provides:
-  - tabular
+  - http
 categories:
   - developer-tools
 hosts:
