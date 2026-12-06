@@ -1,0 +1,51 @@
+# Écrite à la main après scripts/import-steampipe : le plugin lit chaque serveur par go-ovh, sans fmt.Sprintf lisible.
+name: dedicated_server
+version: 1.0.0
+description: "Serveurs dédiés OVHcloud du compte."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_dedicated_server.go
+  license: Apache-2.0
+  changed: "poad : lecture de chaque serveur (GET /dedicated/server/{name}) écrite à la main ; rescue_ssh_key écartée"
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_dedicated_server.go"
+key_columns:
+  - name: name
+list:
+  path: /dedicated/server
+  each:
+    path: /dedicated/server/{item}
+    max: 200
+get:
+  key_columns: [name]
+  path: /dedicated/server/{name}
+columns:
+  - { name: name, type: text, from: "@item", description: "The name/hostname of the dedicated server." }
+  - { name: server_id, type: bigint, from: "serverId", description: "The unique server ID." }
+  - { name: ip, type: inet, description: "The main IP address of the server." }
+  - { name: reverse, type: text, description: "The reverse DNS hostname for the IP." }
+  - { name: state, type: text, description: "The current state of the server (ok, error, etc.)." }
+  - { name: power_state, type: text, from: "powerState", description: "The power state of the server (poweron, poweroff, etc.)." }
+  - { name: monitoring, type: boolean, description: "Whether monitoring is enabled for this server." }
+  - { name: os, type: text, description: "The operating system installed on the server." }
+  - { name: datacenter, type: text, description: "The datacenter where the server is located." }
+  - { name: region, type: text, description: "The region where the server is located." }
+  - { name: availability_zone, type: text, from: "availabilityZone", description: "The availability zone of the server." }
+  - { name: rack, type: text, description: "The physical rack location of the server." }
+  - { name: commercial_range, type: text, from: "commercialRange", description: "The commercial range/model of the server." }
+  - { name: link_speed, type: bigint, from: "linkSpeed", description: "The network link speed in Mbps." }
+  - { name: support_level, type: text, from: "supportLevel", description: "The support level for this server." }
+  - { name: professional_use, type: boolean, from: "professionalUse", description: "Whether the server is for professional use." }
+  - { name: no_intervention, type: boolean, from: "noIntervention", description: "Whether interventions are disabled on this server." }
+  - { name: boot_id, type: bigint, from: "bootId", description: "The boot configuration ID." }
+  - { name: boot_script, type: text, from: "bootScript", description: "The boot script configuration." }
+  - { name: root_device, type: text, from: "rootDevice", description: "The root device configuration." }
+  - { name: rescue_mail, type: text, from: "rescueMail", description: "Email address for rescue notifications." }
+  - { name: new_upgrade_system, type: boolean, from: "newUpgradeSystem", description: "Whether the new upgrade system is enabled." }
+  - { name: efi_bootloader_path, type: text, from: "efiBootloaderPath", description: "The EFI bootloader path if configured." }
+  - { name: iam_display_name, type: text, from: "iam.displayName", description: "The IAM display name for the server." }
+  - { name: iam_id, type: text, from: "iam.id", description: "The IAM ID for the server." }
+  - { name: iam_urn, type: text, from: "iam.urn", description: "The IAM URN for the server." }
