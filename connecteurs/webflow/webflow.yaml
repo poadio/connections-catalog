@@ -1,0 +1,1527 @@
+# Converti depuis la pièce Activepieces « webflow » 0.4.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: webflow
+name: Webflow
+family: applications
+description: Concevoir, construire et lancer des sites Web réactifs visuellement
+extends: generique-oauth2
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/webflow.svg
+docs: https://www.activepieces.com/pieces/webflow
+source:
+  origin: activepieces
+  piece: webflow
+  version: 0.4.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.webflow.com
+base_url_editable: false
+hosts:
+  - api.webflow.com
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret client OAuth
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://webflow.com/oauth/authorize
+  token_url: https://api.webflow.com/oauth/access_token
+  scopes:
+    - forms:read
+    - forms:write
+    - authorized_user:read
+    - sites:read
+    - sites:write
+    - cms:read
+    - cms:write
+    - pages:read
+    - pages:write
+    - components:read
+    - components:write
+    - custom_code:read
+    - custom_code:write
+    - assets:read
+    - assets:write
+    - comments:read
+    - comments:write
+    - ecommerce:read
+    - ecommerce:write
+  pkce: false
+test:
+  method: GET
+  path: /v2/sites
+provides:
+  - http
+actions:
+  - id: delete_collection_item
+    version: 1.0.0
+    label: Supprimer un élément d'une collection
+    label_en: Delete an item in a collection
+    description: Supprimer l'élément de la collection
+    description_en: Delete collection item
+    method: DELETE
+    path: /v2/collections/{{collection_id}}/items/{{collection_item_id}}
+    params:
+      - key: collection_id
+        label: Collecte
+        label_en: Collection
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: collection_item_id
+        label: Élément de collection
+        label_en: Collection Item
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: get_collection_item
+    version: 1.0.0
+    label: Obtenir un élément de collection par ID
+    label_en: Get a Collection Item by ID
+    description: Obtenir un élément de collection dans une collection par ID
+    description_en: Get collection item in a collection by ID
+    method: GET
+    path: /v2/collections/{{collection_id}}/items/{{collection_item_id}}
+    params:
+      - key: collection_id
+        label: Collecte
+        label_en: Collection
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: collection_item_id
+        label: Élément de collection
+        label_en: Collection Item
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: unfulfill_order
+    version: 1.0.0
+    label: Ne pas remplir une commande
+    label_en: Unfulfill an order
+    description: Ne pas remplir la commande
+    description_en: Unfulfill order
+    method: POST
+    path: /v2/sites/{{site_id}}/orders/{{order_id}}/unfulfill
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        options_from:
+          path: /v2/sites
+          items: sites
+          value: id
+          label: displayName
+      - key: order_id
+        label: Commandes
+        label_en: Order
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: refund_order
+    version: 1.0.0
+    label: Rembourser une commande
+    label_en: Refund an order
+    description: Commande de remboursement
+    description_en: Refund order
+    method: POST
+    path: /v2/sites/{{site_id}}/orders/{{order_id}}/refund
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        options_from:
+          path: /v2/sites
+          items: sites
+          value: id
+          label: displayName
+      - key: order_id
+        label: Commandes
+        label_en: Order
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: find_order
+    version: 1.0.0
+    label: Trouver une commande
+    label_en: Find an order
+    description: Rechercher une commande
+    description_en: Find order
+    method: GET
+    path: /v2/sites/{{site_id}}/orders/{{order_id}}
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        options_from:
+          path: /v2/sites
+          items: sites
+          value: id
+          label: displayName
+      - key: order_id
+        label: Commandes
+        label_en: Order
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: publish_collection_item
+    version: 1.0.0
+    label: Publier un élément de collection
+    label_en: Publish a Collection Item
+    description: Publier l'élément de la collection
+    description_en: Publish collection item
+    method: POST
+    path: /v2/collections/{{collection_id}}/items/publish
+    body:
+      itemIds:
+        - "{{collection_item_id}}"
+    params:
+      - key: collection_id
+        label: Collecte
+        label_en: Collection
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: collection_item_id
+        label: Élément de collection
+        label_en: Collection Item
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: list_sites
+    version: 1.0.0
+    label: Lister les sites
+    label_en: List Sites
+    description: Lister tous les sites
+    description_en: List all sites
+    method: GET
+    path: /v2/sites
+  - id: list_collections
+    version: 1.0.0
+    label: Liste des collections
+    label_en: List Collections
+    description: Lister toutes les collections d'un site
+    description_en: List all collections in a site
+    method: GET
+    path: /v2/sites/{{site_id}}/collections
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        options_from:
+          path: /v2/sites
+          items: sites
+          value: id
+          label: displayName
+  - id: get_authorized_user
+    version: 1.0.0
+    label: Obtenir l’utilisateur autorisé
+    label_en: Get Authorized User
+    description: Renvoie l’utilisateur Webflow qui a autorisé cette connexion.
+    description_en: Gets the Webflow user who authorized this connection.
+    method: GET
+    path: /v2/token/authorized_by
+  - id: get_token_info
+    version: 1.0.0
+    label: Obtenir les informations du jeton
+    label_en: Get Token Info
+    description: Renvoie les espaces de travail, les sites et les étendues auxquels cette connexion peut accéder.
+    description_en: Gets the workspaces, sites and scopes this connection can access.
+    method: GET
+    path: /v2/token/introspect
+  - id: delete_google_tag
+    version: 1.0.0
+    label: Supprimer Google Tag
+    label_en: Delete Google Tag
+    description: Supprime un identifiant Google Tag d’un site.
+    description_en: Removes one Google Tag ID from a site.
+    method: DELETE
+    path: /v2/sites/{{site_id}}/integrations/google_tags/{{tag_id}}
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: tag_id
+        label: ID du tag
+        label_en: Tag ID
+        type: text
+        required: true
+        hint: ID du Google Tag à supprimer, par exemple "G-1234567890". Utilisez Lister les Google Tags pour le trouver.
+        hint_en: Google Tag ID to remove, e.g. "G-1234567890". Use List Google Tags to find it.
+  - id: delete_google_tags
+    version: 1.0.0
+    label: Supprimer tous les Google Tags
+    label_en: Delete All Google Tags
+    description: Supprime tous les identifiants Google Tag d’un site.
+    description_en: Removes every Google Tag ID from a site.
+    method: DELETE
+    path: /v2/sites/{{site_id}}/integrations/google_tags
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: get_site
+    version: 1.0.0
+    label: Obtenir le site
+    label_en: Get Site
+    description: Renvoie les détails d’un site Webflow.
+    description_en: Gets the details of a Webflow site.
+    method: GET
+    path: /v2/sites/{{site_id}}
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: list_custom_domains
+    version: 1.0.0
+    label: Lister les domaines personnalisés
+    label_en: List Custom Domains
+    description: Liste les domaines personnalisés d’un site.
+    description_en: Lists the custom domains of a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/custom_domains
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: list_google_tags
+    version: 1.0.0
+    label: Lister les Google Tags
+    label_en: List Google Tags
+    description: Liste les identifiants Google Tag configurés sur un site.
+    description_en: Lists the Google Tag IDs configured on a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/integrations/google_tags
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: delete_collection_field
+    version: 1.0.0
+    label: Supprimer le champ de collection
+    label_en: Delete Collection Field
+    description: Supprime un champ personnalisé d’une collection CMS.
+    description_en: Deletes a custom field from a CMS collection.
+    method: DELETE
+    path: /v2/collections/{{collection_id}}/fields/{{field_id}}
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+      - key: field_id
+        label: ID du champ
+        label_en: Field ID
+        type: text
+        required: true
+        hint: Champ à supprimer. Utilisez Obtenir la collection pour le trouver.
+        hint_en: Field to delete. Use Get Collection to find it.
+  - id: delete_collection
+    version: 1.0.0
+    label: Supprimer la collection
+    label_en: Delete Collection
+    description: Supprime une collection CMS et tous ses éléments.
+    description_en: Deletes a CMS collection and all of its items.
+    method: DELETE
+    path: /v2/collections/{{collection_id}}
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+  - id: get_collection
+    version: 1.0.0
+    label: Obtenir la collection
+    label_en: Get Collection
+    description: Obtient une collection CMS avec ses champs.
+    description_en: Gets a CMS collection with its fields.
+    method: GET
+    path: /v2/collections/{{collection_id}}
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+  - id: get_live_collection_item
+    version: 1.0.0
+    label: Obtenir l’élément de collection en direct
+    label_en: Get Live Collection Item
+    description: Obtient la version publiée d’un élément de collection CMS.
+    description_en: Gets the published version of a CMS collection item.
+    method: GET
+    path: /v2/collections/{{collection_id}}/items/{{item_id}}/live
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+      - key: item_id
+        label: Item ID
+        label_en: Item ID
+        type: text
+        required: true
+        hint: ID de l’élément de collection CMS. Utilisez Lister les éléments de collection pour le trouver.
+        hint_en: CMS collection item ID. Use List Collection Items to find it.
+  - id: list_collection_items
+    version: 1.0.0
+    label: Lister les éléments de collection
+    label_en: List Collection Items
+    description: Liste les éléments préparés (brouillon et publiés) d’une collection CMS.
+    description_en: Lists the staged (draft and published) items of a CMS collection.
+    method: GET
+    path: /v2/collections/{{collection_id}}/items
+    query:
+      name: "{{name}}"
+      slug: "{{slug}}"
+      sortBy: "{{sort_by}}"
+      sortOrder: "{{sort_order}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        hint: Ne renvoyer que les éléments dont le nom est exactement celui-ci.
+        hint_en: Return only items whose name is exactly this.
+      - key: slug
+        label: Limace
+        label_en: Slug
+        type: text
+        hint: Ne renvoyer que l’élément avec ce slug.
+        hint_en: Return only the item with this slug.
+      - key: sort_by
+        label: Trier par
+        label_en: Sort By
+        type: select
+        options:
+          - value: lastPublished
+            label: Dernière publication
+            label_en: Last Published
+          - value: name
+            label: Nom
+            label_en: Name
+          - value: slug
+            label: Limace
+            label_en: Slug
+        hint: Champ de tri. Par défaut, l’ordre renvoyé par Webflow.
+        hint_en: Field to sort by. Defaults to the order Webflow returns.
+      - key: sort_order
+        label: Ordre de tri
+        label_en: Sort Order
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: asc ou desc.
+        hint_en: asc or desc.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: list_live_collection_items
+    version: 1.0.0
+    label: Lister les éléments de collection en direct
+    label_en: List Live Collection Items
+    description: Liste les éléments publiés d’une collection CMS tels qu’ils apparaissent sur le site en production.
+    description_en: Lists the published items of a CMS collection as they appear on the live site.
+    method: GET
+    path: /v2/collections/{{collection_id}}/items/live
+    query:
+      name: "{{name}}"
+      slug: "{{slug}}"
+      sortBy: "{{sort_by}}"
+      sortOrder: "{{sort_order}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        hint: Ne renvoyer que les éléments dont le nom est exactement celui-ci.
+        hint_en: Return only items whose name is exactly this.
+      - key: slug
+        label: Limace
+        label_en: Slug
+        type: text
+        hint: Ne renvoyer que l’élément avec ce slug.
+        hint_en: Return only the item with this slug.
+      - key: sort_by
+        label: Trier par
+        label_en: Sort By
+        type: select
+        options:
+          - value: lastPublished
+            label: Dernière publication
+            label_en: Last Published
+          - value: name
+            label: Nom
+            label_en: Name
+          - value: slug
+            label: Limace
+            label_en: Slug
+        hint: Champ de tri. Par défaut, l’ordre renvoyé par Webflow.
+        hint_en: Field to sort by. Defaults to the order Webflow returns.
+      - key: sort_order
+        label: Ordre de tri
+        label_en: Sort Order
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: asc ou desc.
+        hint_en: asc or desc.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: unpublish_live_collection_item
+    version: 1.0.0
+    label: Dépublier l’élément de collection en direct
+    label_en: Unpublish Live Collection Item
+    description: Retire un élément du site en production et le conserve dans le CMS.
+    description_en: Removes an item from the live site and keeps it in the CMS.
+    method: DELETE
+    path: /v2/collections/{{collection_id}}/items/{{item_id}}/live
+    params:
+      - key: collection_id
+        label: ID de la collection
+        label_en: Collection ID
+        type: text
+        required: true
+        hint: ID de la collection CMS. Utilisez Lister les collections pour le trouver.
+        hint_en: CMS collection ID. Use List Collections to find it.
+      - key: item_id
+        label: Item ID
+        label_en: Item ID
+        type: text
+        required: true
+        hint: ID de l’élément de collection CMS. Utilisez Lister les éléments de collection pour le trouver.
+        hint_en: CMS collection item ID. Use List Collection Items to find it.
+  - id: create_comment_reply
+    version: 1.0.0
+    label: Créer une réponse à un commentaire
+    label_en: Create Comment Reply
+    description: Répond à un fil de commentaires.
+    description_en: Replies to a comment thread.
+    method: POST
+    path: /v2/sites/{{site_id}}/comments/{{comment_thread_id}}/replies
+    body:
+      content: "{{content}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: comment_thread_id
+        label: ID du fil de commentaires
+        label_en: Comment Thread ID
+        type: text
+        required: true
+        hint: ID du fil de commentaires. Utilisez Lister les fils de commentaires pour le trouver.
+        hint_en: Comment thread ID. Use List Comment Threads to find it.
+      - key: content
+        label: Contenu
+        label_en: Content
+        type: textarea
+        required: true
+        hint: Texte de la réponse, jusqu’à 2040 caractères. Pour @mentionner un utilisateur, incluez son identifiant utilisateur sous la forme [[userId]].
+        hint_en: Reply text, up to 2040 characters. To @mention a user, include their user ID as [[userId]].
+  - id: get_comment_thread
+    version: 1.0.0
+    label: Obtenir le fil de commentaires
+    label_en: Get Comment Thread
+    description: Obtient un fil de commentaires sur un site.
+    description_en: Gets one comment thread on a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/comments/{{comment_thread_id}}
+    query:
+      localeId: "{{locale_id}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: comment_thread_id
+        label: ID du fil de commentaires
+        label_en: Comment Thread ID
+        type: text
+        required: true
+        hint: ID du fil de commentaires. Utilisez Lister les fils de commentaires pour le trouver.
+        hint_en: Comment thread ID. Use List Comment Threads to find it.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue dans laquelle lire le fil. Laissez vide pour la langue principale.
+        hint_en: Locale ID to read the thread in. Leave empty for the primary locale.
+  - id: list_comment_replies
+    version: 1.0.0
+    label: Lister les réponses aux commentaires
+    label_en: List Comment Replies
+    description: Liste les réponses d’un fil de commentaires.
+    description_en: Lists the replies in a comment thread.
+    method: GET
+    path: /v2/sites/{{site_id}}/comments/{{comment_thread_id}}/replies
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      localeId: "{{locale_id}}"
+      sortBy: "{{sort_by}}"
+      sortOrder: "{{sort_order}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: comment_thread_id
+        label: ID du fil de commentaires
+        label_en: Comment Thread ID
+        type: text
+        required: true
+        hint: ID du fil de commentaires. Utilisez Lister les fils de commentaires pour le trouver.
+        hint_en: Comment thread ID. Use List Comment Threads to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue dans laquelle lire les réponses. Laissez vide pour la langue principale.
+        hint_en: Locale ID to read the replies in. Leave empty for the primary locale.
+      - key: sort_by
+        label: Trier par
+        label_en: Sort By
+        type: select
+        options:
+          - value: createdOn
+            label: Créé le
+            label_en: Created On
+          - value: lastUpdated
+            label: Dernière mise à jour
+            label_en: Last Updated
+        hint: Champ de tri. Nécessite Ordre de tri.
+        hint_en: Field to sort by. Needs Sort Order.
+      - key: sort_order
+        label: Ordre de tri
+        label_en: Sort Order
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: Direction du tri.
+        hint_en: Sort direction.
+  - id: list_comment_threads
+    version: 1.0.0
+    label: Lister les fils de commentaires
+    label_en: List Comment Threads
+    description: Liste les fils de commentaires sur un site.
+    description_en: Lists the comment threads on a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/comments
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: get_page_content
+    version: 1.0.0
+    label: Obtenir le contenu de la page
+    label_en: Get Page Content
+    description: Obtient les nœuds de contenu d’une page.
+    description_en: Gets the content nodes of a page.
+    method: GET
+    path: /v2/pages/{{page_id}}/dom
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      localeId: "{{locale_id}}"
+      translatable: "{{translatable}}"
+    params:
+      - key: page_id
+        label: ID de la page
+        label_en: Page ID
+        type: text
+        required: true
+        hint: ID de la page. Utilisez Lister les pages pour le trouver.
+        hint_en: Page ID. Use List Pages to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue à lire. Laissez vide pour la langue principale.
+        hint_en: Locale ID to read. Leave empty for the primary locale.
+      - key: translatable
+        label: ID de langue traduisible vers
+        label_en: Translatable Into Locale ID
+        type: text
+        hint: ID de langue secondaire vers laquelle vous traduisez. Renvoie uniquement le contenu non exclu de la traduction pour cette langue.
+        hint_en: Secondary locale ID you are translating into. Returns only content not excluded from translation for that locale.
+  - id: get_page
+    version: 1.0.0
+    label: Obtenir la page
+    label_en: Get Page
+    description: Obtient les métadonnées d’une page.
+    description_en: Gets the metadata of a page.
+    method: GET
+    path: /v2/pages/{{page_id}}
+    query:
+      localeId: "{{locale_id}}"
+      translatable: "{{translatable}}"
+    params:
+      - key: page_id
+        label: ID de la page
+        label_en: Page ID
+        type: text
+        required: true
+        hint: ID de la page. Utilisez Lister les pages pour le trouver.
+        hint_en: Page ID. Use List Pages to find it.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue à lire. Laissez vide pour la langue principale.
+        hint_en: Locale ID to read. Leave empty for the primary locale.
+      - key: translatable
+        label: ID de langue traduisible vers
+        label_en: Translatable Into Locale ID
+        type: text
+        hint: ID de langue secondaire vers laquelle vous traduisez. Renvoie uniquement le contenu non exclu de la traduction pour cette langue.
+        hint_en: Secondary locale ID you are translating into. Returns only content not excluded from translation for that locale.
+  - id: list_pages
+    version: 1.0.0
+    label: Lister les pages
+    label_en: List Pages
+    description: Liste les pages d’un site.
+    description_en: Lists the pages of a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/pages
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: get_component_content
+    version: 1.0.0
+    label: Obtenir le contenu du composant
+    label_en: Get Component Content
+    description: Obtient les nœuds de contenu d’un composant.
+    description_en: Gets the content nodes of a component.
+    method: GET
+    path: /v2/sites/{{site_id}}/components/{{component_id}}/dom
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      localeId: "{{locale_id}}"
+      translatable: "{{translatable}}"
+      branchId: "{{branch_id}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: component_id
+        label: ID du composant
+        label_en: Component ID
+        type: text
+        required: true
+        hint: ID du composant. Utilisez Lister les composants pour le trouver.
+        hint_en: Component ID. Use List Components to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue à lire. Laissez vide pour la langue principale.
+        hint_en: Locale ID to read. Leave empty for the primary locale.
+      - key: translatable
+        label: ID de langue traduisible vers
+        label_en: Translatable Into Locale ID
+        type: text
+        hint: ID de langue secondaire vers laquelle vous traduisez. Renvoie uniquement le contenu non exclu de la traduction pour cette langue.
+        hint_en: Secondary locale ID you are translating into. Returns only content not excluded from translation for that locale.
+      - key: branch_id
+        label: ID de branche
+        label_en: Branch ID
+        type: text
+        hint: ID de branche de page à partir duquel lire. Laissez vide pour le site principal.
+        hint_en: Page branch ID to read from. Leave empty for the main site.
+  - id: get_component_properties
+    version: 1.0.0
+    label: Obtenir les propriétés du composant
+    label_en: Get Component Properties
+    description: Obtient les propriétés d’un composant.
+    description_en: Gets the properties of a component.
+    method: GET
+    path: /v2/sites/{{site_id}}/components/{{component_id}}/properties
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      localeId: "{{locale_id}}"
+      translatable: "{{translatable}}"
+      branchId: "{{branch_id}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: component_id
+        label: ID du composant
+        label_en: Component ID
+        type: text
+        required: true
+        hint: ID du composant. Utilisez Lister les composants pour le trouver.
+        hint_en: Component ID. Use List Components to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue à lire. Laissez vide pour la langue principale.
+        hint_en: Locale ID to read. Leave empty for the primary locale.
+      - key: translatable
+        label: ID de langue traduisible vers
+        label_en: Translatable Into Locale ID
+        type: text
+        hint: ID de langue secondaire vers laquelle vous traduisez. Renvoie uniquement le contenu non exclu de la traduction pour cette langue.
+        hint_en: Secondary locale ID you are translating into. Returns only content not excluded from translation for that locale.
+      - key: branch_id
+        label: ID de branche
+        label_en: Branch ID
+        type: text
+        hint: ID de branche de page à partir duquel lire. Laissez vide pour le site principal.
+        hint_en: Page branch ID to read from. Leave empty for the main site.
+  - id: list_components
+    version: 1.0.0
+    label: Lister les composants
+    label_en: List Components
+    description: Liste les composants d’un site.
+    description_en: Lists the components of a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/components
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: delete_page_custom_code
+    version: 1.0.0
+    label: Supprimer le code personnalisé de la page
+    label_en: Delete Page Custom Code
+    description: Supprime tous les scripts que cette application a appliqués à une page.
+    description_en: Removes all scripts this app applied to a page.
+    method: DELETE
+    path: /v2/pages/{{page_id}}/custom_code
+    params:
+      - key: page_id
+        label: ID de la page
+        label_en: Page ID
+        type: text
+        required: true
+        hint: ID de la page. Utilisez Lister les pages pour le trouver.
+        hint_en: Page ID. Use List Pages to find it.
+  - id: delete_site_custom_code
+    version: 1.0.0
+    label: Supprimer le code personnalisé du site
+    label_en: Delete Site Custom Code
+    description: Supprime tous les scripts que cette application a appliqués à un site.
+    description_en: Removes all scripts this app applied to a site.
+    method: DELETE
+    path: /v2/sites/{{site_id}}/custom_code
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: get_page_custom_code
+    version: 1.0.0
+    label: Obtenir le code personnalisé de la page
+    label_en: Get Page Custom Code
+    description: Obtient les scripts enregistrés appliqués à une page.
+    description_en: Gets the registered scripts applied to a page.
+    method: GET
+    path: /v2/pages/{{page_id}}/custom_code
+    params:
+      - key: page_id
+        label: ID de la page
+        label_en: Page ID
+        type: text
+        required: true
+        hint: ID de la page. Utilisez Lister les pages pour le trouver.
+        hint_en: Page ID. Use List Pages to find it.
+  - id: get_site_custom_code
+    version: 1.0.0
+    label: Obtenir le code personnalisé du site
+    label_en: Get Site Custom Code
+    description: Obtient les scripts enregistrés appliqués à un site.
+    description_en: Gets the registered scripts applied to a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/custom_code
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: list_custom_code_blocks
+    version: 1.0.0
+    label: Lister les blocs de code personnalisé
+    label_en: List Custom Code Blocks
+    description: Liste les scripts appliqués à un site et à ses pages.
+    description_en: Lists the scripts applied to a site and its pages.
+    method: GET
+    path: /v2/sites/{{site_id}}/custom_code/blocks
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: list_registered_scripts
+    version: 1.0.0
+    label: Lister les scripts enregistrés
+    label_en: List Registered Scripts
+    description: Liste les scripts enregistrés sur un site.
+    description_en: Lists the scripts registered to a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/registered_scripts
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: delete_asset
+    version: 1.0.0
+    label: Supprimer l’asset
+    label_en: Delete Asset
+    description: Supprime définitivement un asset.
+    description_en: Permanently deletes an asset.
+    method: DELETE
+    path: /v2/assets/{{asset_id}}
+    params:
+      - key: asset_id
+        label: ID de l’asset
+        label_en: Asset ID
+        type: text
+        required: true
+        hint: ID de l’asset. Utilisez Lister les assets pour le trouver.
+        hint_en: Asset ID. Use List Assets to find it.
+  - id: get_asset
+    version: 1.0.0
+    label: Obtenir un bien
+    label_en: Get Asset
+    description: Obtient les détails d’un asset.
+    description_en: Gets the details of an asset.
+    method: GET
+    path: /v2/assets/{{asset_id}}
+    query:
+      localeId: "{{locale_id}}"
+    params:
+      - key: asset_id
+        label: ID de l’asset
+        label_en: Asset ID
+        type: text
+        required: true
+        hint: ID de l’asset. Utilisez Lister les assets pour le trouver.
+        hint_en: Asset ID. Use List Assets to find it.
+      - key: locale_id
+        label: ID de langue
+        label_en: Locale ID
+        type: text
+        hint: ID de langue pour lire le texte alternatif localisé. Obtenir le site renvoie les langues du site. La valeur par défaut est la langue principale.
+        hint_en: Locale ID to read the localized alt text for. Get Site returns the site locales. Defaults to the primary locale.
+  - id: list_assets
+    version: 1.0.0
+    label: Lister les assets
+    label_en: List Assets
+    description: Liste les assets d’un site.
+    description_en: Lists the assets of a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/assets
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: create_asset_folder
+    version: 1.0.0
+    label: Créer un dossier d’assets
+    label_en: Create Asset Folder
+    description: Crée un dossier d’assets sur un site.
+    description_en: Creates an asset folder on a site.
+    method: POST
+    path: /v2/sites/{{site_id}}/asset_folders
+    body:
+      displayName: "{{display_name}}"
+      parentFolder: "{{parent_folder}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: display_name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Nom du dossier, par exemple "Images de blog".
+        hint_en: Name of the folder, e.g. "Blog images".
+      - key: parent_folder
+        label: ID du dossier parent
+        label_en: Parent Folder ID
+        type: text
+        hint: Dossier d’assets dans lequel créer ce dossier. Utilisez Lister les dossiers d’assets pour le trouver. Par défaut la racine.
+        hint_en: Asset folder to create this folder in. Use List Asset Folders to find it. Defaults to the root.
+  - id: get_asset_folder
+    version: 1.0.0
+    label: Obtenir le dossier d’assets
+    label_en: Get Asset Folder
+    description: Obtient les détails d’un dossier d’assets.
+    description_en: Gets the details of an asset folder.
+    method: GET
+    path: /v2/asset_folders/{{asset_folder_id}}
+    params:
+      - key: asset_folder_id
+        label: ID du dossier d’assets
+        label_en: Asset Folder ID
+        type: text
+        required: true
+        hint: ID du dossier d’assets. Utilisez Lister les dossiers d’assets pour le trouver.
+        hint_en: Asset folder ID. Use List Asset Folders to find it.
+  - id: list_asset_folders
+    version: 1.0.0
+    label: Lister les dossiers d’assets
+    label_en: List Asset Folders
+    description: Liste les dossiers d’assets d’un site.
+    description_en: Lists the asset folders of a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/asset_folders
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+  - id: delete_custom_font
+    version: 1.0.0
+    label: Supprimer la police personnalisée
+    label_en: Delete Custom Font
+    description: Supprime définitivement une police personnalisée d’un site.
+    description_en: Permanently deletes a custom font from a site.
+    method: DELETE
+    path: /v2/sites/{{site_id}}/custom_fonts/{{font_id}}
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: font_id
+        label: ID de la police
+        label_en: Font ID
+        type: text
+        required: true
+        hint: ID de la police personnalisée. Utilisez Lister les polices personnalisées pour le trouver.
+        hint_en: Custom font ID. Use List Custom Fonts to find it.
+  - id: get_custom_font
+    version: 1.0.0
+    label: Obtenir la police personnalisée
+    label_en: Get Custom Font
+    description: Obtient une police personnalisée sur un site.
+    description_en: Gets one custom font on a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/custom_fonts/{{font_id}}
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: font_id
+        label: ID de la police
+        label_en: Font ID
+        type: text
+        required: true
+        hint: ID de la police personnalisée. Utilisez Lister les polices personnalisées pour le trouver.
+        hint_en: Custom font ID. Use List Custom Fonts to find it.
+  - id: list_custom_fonts
+    version: 1.0.0
+    label: Lister les polices personnalisées
+    label_en: List Custom Fonts
+    description: Liste les polices personnalisées téléversées sur un site.
+    description_en: Lists the custom fonts uploaded to a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/custom_fonts
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: delete_form_submission
+    version: 1.0.0
+    label: Supprimer la remise du formulaire
+    label_en: Delete Form Submission
+    description: Supprime définitivement une soumission de formulaire.
+    description_en: Permanently deletes a form submission.
+    method: DELETE
+    path: /v2/form_submissions/{{form_submission_id}}
+    params:
+      - key: form_submission_id
+        label: ID de la remise du formulaire
+        label_en: Form Submission ID
+        type: text
+        required: true
+        hint: ID de la soumission de formulaire. Utilisez Lister les soumissions de formulaires pour le trouver.
+        hint_en: Form submission ID. Use List Form Submissions to find it.
+  - id: get_form_submission
+    version: 1.0.0
+    label: Obtenir la soumission du formulaire
+    label_en: Get Form Submission
+    description: Obtient une soumission de formulaire.
+    description_en: Gets one form submission.
+    method: GET
+    path: /v2/form_submissions/{{form_submission_id}}
+    params:
+      - key: form_submission_id
+        label: ID de la remise du formulaire
+        label_en: Form Submission ID
+        type: text
+        required: true
+        hint: ID de la soumission de formulaire. Utilisez Lister les soumissions de formulaires pour le trouver.
+        hint_en: Form submission ID. Use List Form Submissions to find it.
+  - id: get_form
+    version: 1.0.0
+    label: Obtenir un formulaire
+    label_en: Get Form
+    description: Obtient le schéma d’un formulaire.
+    description_en: Gets the schema of a form.
+    method: GET
+    path: /v2/forms/{{form_id}}
+    params:
+      - key: form_id
+        label: ID du formulaire
+        label_en: Form ID
+        type: text
+        required: true
+        hint: ID du formulaire. Utilisez Lister les formulaires pour le trouver.
+        hint_en: Form ID. Use List Forms to find it.
+  - id: list_form_submissions
+    version: 1.0.0
+    label: Lister les soumissions de formulaires
+    label_en: List Form Submissions
+    description: Liste les soumissions d’un formulaire.
+    description_en: Lists the submissions of a form.
+    method: GET
+    path: /v2/forms/{{form_id}}/submissions
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: form_id
+        label: ID du formulaire
+        label_en: Form ID
+        type: text
+        required: true
+        hint: ID du formulaire. Utilisez Lister les formulaires pour le trouver.
+        hint_en: Form ID. Use List Forms to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: list_forms
+    version: 1.0.0
+    label: Lister les formulaires
+    label_en: List Forms
+    description: Liste les formulaires d’un site.
+    description_en: Lists the forms on a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/forms
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.
+  - id: list_site_form_submissions
+    version: 1.0.0
+    label: Lister les soumissions de formulaires du site
+    label_en: List Site Form Submissions
+    description: Liste les soumissions de formulaires d’un site.
+    description_en: Lists the form submissions of a site.
+    method: GET
+    path: /v2/sites/{{site_id}}/form_submissions
+    query:
+      elementId: "{{element_id}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: site_id
+        label: ID du site
+        label_en: Site ID
+        type: text
+        required: true
+        hint: ID du site Webflow, par exemple "580e63e98c9a982ac9b8b741". Utilisez Lister les sites pour le trouver.
+        hint_en: Webflow site ID, e.g. "580e63e98c9a982ac9b8b741". Use List Sites to find it.
+      - key: element_id
+        label: ID de l’élément de formulaire
+        label_en: Form Element ID
+        type: text
+        hint: "Ne renvoyer que les soumissions de cet élément de formulaire : le formElementId provenant de Lister les formulaires."
+        hint_en: "Only return submissions of this form element: the formElementId from List Forms."
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal d’enregistrements à renvoyer (1-100). Par défaut 100.
+        hint_en: Maximum number of records to return (1-100). Defaults to 100.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre d’enregistrements à ignorer, pour la pagination. Utilisez pagination.offset + limit de la réponse précédente. Par défaut 0.
+        hint_en: Number of records to skip, for paging. Use the previous response's pagination.offset + limit. Defaults to 0.

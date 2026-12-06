@@ -1,0 +1,201 @@
+# Converti depuis la pièce Activepieces « hubspot » 0.14.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: hubspot
+name: HubSpot
+family: applications
+description: CRM puissant qui offre des outils pour la vente, le service à la clientèle et l'automatisation du marketing.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/hubspot.svg
+docs: https://www.activepieces.com/pieces/hubspot
+source:
+  origin: activepieces
+  piece: hubspot
+  version: 0.14.2
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://api.hubapi.com
+base_url_editable: false
+hosts:
+  - api.hubapi.com
+fields:
+  - key: access_token
+    label: Private App Access Token
+    hint: The access token generated for your HubSpot private app.
+    kind: secret
+    required: true
+auth:
+  secret: access_token
+test:
+  method: GET
+  path: /account-info/v3/details
+provides:
+  - http
+actions:
+  - id: add_contact_to_list
+    version: 1.0.0
+    label: Ajouter un contact à la liste
+    label_en: Add Contact to List
+    description: Adds a contact to a static list by email.
+    description_en: Adds a contact to a static list by email.
+    method: POST
+    path: /contacts/v1/lists/{{list_id}}/add
+    body:
+      emails:
+        - "{{email}}"
+    params:
+      - key: list_id
+        label: Liste des contacts
+        label_en: Contact List
+        type: text
+        required: true
+        hint: Only static lists are shown. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Only static lists are shown. Identifier, as the API expects it.
+      - key: email
+        label: Courriel du contact
+        label_en: Contact Email
+        type: text
+        required: true
+  - id: add_contact_to_workflow
+    version: 1.0.0
+    label: Ajouter un contact au flux de travail
+    label_en: Add Contact to Workflow
+    description: Ajoute un contact à un workflow spécifié dans votre compte HubSpot.
+    description_en: Adds a contact to a specified workflow in your HubSpot account.
+    method: POST
+    path: /automation/v2/workflows/{{workflow_id}}/enrollments/contacts/{{email}}
+    params:
+      - key: workflow_id
+        label: Flux de travail
+        label_en: Workflow
+        type: text
+        required: true
+        hint: Only workflows that are turned on are listed. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Only workflows that are turned on are listed. Identifier, as the API expects it.
+      - key: email
+        label: Courriel du contact
+        label_en: Contact Email
+        type: text
+        required: true
+  - id: remove_email_subscription
+    version: 1.0.0
+    label: Supprimer l'abonnement par courriel
+    label_en: Remove Email Subscription
+    description: Unsubscribes an email address from all HubSpot email subscriptions.
+    description_en: Unsubscribes an email address from all HubSpot email subscriptions.
+    method: PUT
+    path: /email/public/v1/subscriptions/{{email}}
+    body:
+      unsubscribeFromAll: true
+    params:
+      - key: email
+        label: Courriel du contact
+        label_en: Contact Email
+        type: text
+        required: true
+  - id: list_pipelines
+    version: 1.0.0
+    label: List Pipelines
+    label_en: List Pipelines
+    description: Lists the pipelines defined for deals or tickets.
+    description_en: Lists the pipelines defined for deals or tickets.
+    method: GET
+    path: /crm/v3/pipelines/{{object_type}}
+    params:
+      - key: object_type
+        label: Type d'objet
+        label_en: Object Type
+        type: select
+        options:
+          - value: deals
+            label: Deals
+          - value: tickets
+            label: Billets
+            label_en: Tickets
+        required: true
+        default: deals
+        hint: Which kind of pipeline to list.
+  - id: list_pipeline_stages
+    version: 1.0.0
+    label: List Pipeline Stages
+    label_en: List Pipeline Stages
+    description: Lists the stages of one pipeline.
+    description_en: Lists the stages of one pipeline.
+    method: GET
+    path: /crm/v3/pipelines/{{object_type}}/{{pipeline_id}}/stages
+    params:
+      - key: object_type
+        label: Type d'objet
+        label_en: Object Type
+        type: select
+        options:
+          - value: deals
+            label: Deals
+          - value: tickets
+            label: Billets
+            label_en: Tickets
+        required: true
+        default: deals
+        hint: Which kind of pipeline the stages belong to.
+      - key: pipeline_id
+        label: ID du pipeline
+        label_en: Pipeline ID
+        type: text
+        required: true
+        hint: The pipeline id, as returned by List Pipelines.
+  - id: list_association_types
+    version: 1.0.0
+    label: List Association Types
+    label_en: List Association Types
+    description: Lists the association types available between two object types.
+    description_en: Lists the association types available between two object types.
+    method: GET
+    path: /crm/v4/associations/{{from_object_type}}/{{to_object_type}}/labels
+    params:
+      - key: from_object_type
+        label: Depuis le type d'objet
+        label_en: From Object Type
+        type: text
+        required: true
+        hint: The object type the association starts at, such as contact, company, deal or ticket.
+      - key: to_object_type
+        label: Vers le type d'objet
+        label_en: To Object Type
+        type: text
+        required: true
+        hint: The object type the association points at, such as company or deal.
+  - id: list_owners
+    version: 1.0.0
+    label: List Owners
+    label_en: List Owners
+    description: Lists the CRM owners in the account.
+    description_en: Lists the CRM owners in the account.
+    method: GET
+    path: /crm/v3/owners
+    query:
+      email: "{{email}}"
+      limit: "{{limit}}"
+      after: "{{after}}"
+    params:
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        hint: Return only the owner with this email. Omit to list all owners.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Maximum number of owners to return per page.
+      - key: after
+        label: After
+        label_en: After
+        type: text
+        hint: Paging cursor returned by a previous call; omit for the first page.

@@ -1,0 +1,50 @@
+# Converti depuis la pièce Activepieces « postmark » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: postmark
+name: Postmark
+family: applications
+description: Plateforme transactionnelle de messagerie pour envoyer des e-mails, des modèles et récupérer des informations de livraison et de rebondissement.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/postmark
+source:
+  origin: activepieces
+  piece: postmark
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - communication
+  - marketing
+base_url: https://api.postmarkapp.com
+base_url_editable: false
+hosts:
+  - api.postmarkapp.com
+fields:
+  - key: api_key
+    label: Server API Token
+    hint: Créez ou copiez un jeton d'API Postmark Server à partir de Serveurs → Jetons d'API dans Postmark.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Postmark-Server-Token
+test:
+  method: GET
+  path: /message-streams
+provides:
+  - http
+actions:
+  - id: get_delivery_stats
+    version: 1.0.0
+    label: Obtenir les statistiques de livraison
+    label_en: Get Delivery Stats
+    description: Récupérer les statistiques de livraison pour le serveur Postmark actuel.
+    description_en: Retrieve delivery statistics for the current Postmark server.
+    method: GET
+    path: /deliverystats

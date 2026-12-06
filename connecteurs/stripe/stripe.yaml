@@ -1,0 +1,400 @@
+# Converti depuis la pièce Activepieces « stripe » 0.9.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: stripe
+name: Stripe
+family: applications
+description: Traitement des paiements en ligne pour les entreprises en ligne
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/stripe.svg
+docs: https://stripe.com/docs/error-codes/card-declined
+source:
+  origin: activepieces
+  piece: stripe
+  version: 0.9.2
+  license: MIT
+verified: false
+categories:
+  - commerce
+  - payments
+base_url: https://api.stripe.com/v1
+base_url_editable: false
+hosts:
+  - api.stripe.com
+fields:
+  - key: api_key
+    label: Secret API Key
+    hint: Collez une clé secrète (sk_live_ ou sk_test_) ou une clé restreinte (rk_). 1. Dans le Dashboard Stripe, ouvrez Developers > API keys. 2. Copiez la clé secrète ou créez une clé restreinte. 3. Une clé restreinte nécessite un accès en lecture à Customers pour se connecter, et l'accès à tout ce qu'utilisent vos flux. 4. Collez-la ici.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /customers
+provides:
+  - http
+actions:
+  - id: retrieve_customer
+    version: 1.0.0
+    label: Récupérer le client
+    label_en: Retrieve Customer
+    description: Récupère les informations d'un client à partir de son ID.
+    description_en: Get a customer's details by their ID.
+    method: GET
+    path: /customers/{{id}}
+    params:
+      - key: id
+        label: ID du client
+        label_en: Customer ID
+        type: text
+        required: true
+        hint: Commence par cus_. Visible sur la page du client dans Stripe.
+        hint_en: Starts with cus_. Find it on the customer's page in Stripe.
+  - id: retrieve_invoice
+    version: 1.0.0
+    label: Récupérer une facture
+    label_en: Retrieve Invoice
+    description: Récupère tous les détails d'une facture.
+    description_en: Get the full details of an invoice.
+    method: GET
+    path: /invoices/{{invoice_id}}
+    params:
+      - key: invoice_id
+        label: Facture
+        label_en: Invoice
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: retrieve_payout
+    version: 1.0.0
+    label: Récupérer un virement
+    label_en: Retrieve Payout
+    description: Récupère le montant, le statut et la date d'arrivée d'un virement.
+    description_en: Get a payout's amount, status and arrival date.
+    method: GET
+    path: /payouts/{{payout_id}}
+    params:
+      - key: payout_id
+        label: Paiement
+        label_en: Payout
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: retrieve_payment_intent
+    version: 1.0.0
+    label: Récupérer un paiement
+    label_en: Retrieve Payment
+    description: Récupère les détails d'un paiement réussi.
+    description_en: Get the details of a successful payment.
+    method: GET
+    path: /payment_intents/{{payment_intent_id}}
+    params:
+      - key: payment_intent_id
+        label: Paiement
+        label_en: Payment
+        type: text
+        required: true
+        hint: Seuls les paiements réussis sont listés. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Only successful payments are listed. Identifier, as the API expects it.
+  - id: find_invoice
+    version: 1.0.0
+    label: Trouver une facture
+    label_en: Find Invoice
+    description: Recherche une facture et ses détails.
+    description_en: Look up an invoice and its details.
+    method: GET
+    path: /invoices/{{invoice_id}}
+    params:
+      - key: invoice_id
+        label: Facture
+        label_en: Invoice
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: get_customer
+    version: 1.0.0
+    label: Get Customer (Agent)
+    label_en: Get Customer (Agent)
+    description: Retrieve a Stripe customer by its ID.
+    description_en: Retrieve a Stripe customer by its ID.
+    method: GET
+    path: /customers/{{id}}
+    params:
+      - key: id
+        label: ID du client
+        label_en: Customer ID
+        type: text
+        required: true
+        hint: The Stripe customer ID (e.g., cus_...). Obtain it from Search Customers or List Customers.
+  - id: get_payment_intent
+    version: 1.0.0
+    label: Get Payment Intent (Agent)
+    label_en: Get Payment Intent (Agent)
+    description: Retrieve a payment by its PaymentIntent ID.
+    description_en: Retrieve a payment by its PaymentIntent ID.
+    method: GET
+    path: /payment_intents/{{payment_intent_id}}
+    params:
+      - key: payment_intent_id
+        label: ID d'intention de paiement
+        label_en: Payment Intent ID
+        type: text
+        required: true
+        hint: The PaymentIntent ID (e.g., pi_...). Obtain it from List Payment Intents or Search Payment Intents.
+  - id: get_invoice
+    version: 1.0.0
+    label: Get Invoice (Agent)
+    label_en: Get Invoice (Agent)
+    description: Retrieve a Stripe invoice by its ID.
+    description_en: Retrieve a Stripe invoice by its ID.
+    method: GET
+    path: /invoices/{{invoice_id}}
+    params:
+      - key: invoice_id
+        label: ID de la facture
+        label_en: Invoice ID
+        type: text
+        required: true
+        hint: The Stripe invoice ID (e.g., in_...). Obtain it from List Invoices or Search Invoices.
+  - id: get_payout
+    version: 1.0.0
+    label: Get Payout (Agent)
+    label_en: Get Payout (Agent)
+    description: Retrieve a Stripe payout by its ID.
+    description_en: Retrieve a Stripe payout by its ID.
+    method: GET
+    path: /payouts/{{payout_id}}
+    params:
+      - key: payout_id
+        label: ID du paiement
+        label_en: Payout ID
+        type: text
+        required: true
+        hint: The Stripe payout ID (e.g., po_...). Obtain it from List Payouts.
+  - id: retrieve_charge
+    version: 1.0.0
+    label: Retrieve Charge (Agent)
+    label_en: Retrieve Charge (Agent)
+    description: Retrieve a Stripe charge by its ID.
+    description_en: Retrieve a Stripe charge by its ID.
+    method: GET
+    path: /charges/{{charge_id}}
+    params:
+      - key: charge_id
+        label: ID de la charge
+        label_en: Charge ID
+        type: text
+        required: true
+        hint: The Stripe charge ID (e.g., ch_...). Obtain it from List Charges or Search Charges.
+  - id: get_refund
+    version: 1.0.0
+    label: Get Refund (Agent)
+    label_en: Get Refund (Agent)
+    description: Retrieve a Stripe refund by its ID.
+    description_en: Retrieve a Stripe refund by its ID.
+    method: GET
+    path: /refunds/{{refund_id}}
+    params:
+      - key: refund_id
+        label: Refund ID
+        label_en: Refund ID
+        type: text
+        required: true
+        hint: The Stripe refund ID (e.g., re_...). Obtain it from List Refunds.
+  - id: get_product
+    version: 1.0.0
+    label: Get Product (Agent)
+    label_en: Get Product (Agent)
+    description: Retrieve a Stripe product by its ID.
+    description_en: Retrieve a Stripe product by its ID.
+    method: GET
+    path: /products/{{product_id}}
+    params:
+      - key: product_id
+        label: ID du produit
+        label_en: Product ID
+        type: text
+        required: true
+        hint: The product ID (e.g., prod_...). Obtain it from List/Search Products.
+  - id: get_price
+    version: 1.0.0
+    label: Get Price (Agent)
+    label_en: Get Price (Agent)
+    description: Retrieve a Stripe price by its ID.
+    description_en: Retrieve a Stripe price by its ID.
+    method: GET
+    path: /prices/{{price_id}}
+    params:
+      - key: price_id
+        label: Price ID
+        label_en: Price ID
+        type: text
+        required: true
+        hint: The price ID (e.g., price_...). Obtain it from List/Search Prices.
+  - id: get_subscription
+    version: 1.0.0
+    label: Get Subscription (Agent)
+    label_en: Get Subscription (Agent)
+    description: Retrieve a Stripe subscription by its ID.
+    description_en: Retrieve a Stripe subscription by its ID.
+    method: GET
+    path: /subscriptions/{{subscription_id}}
+    params:
+      - key: subscription_id
+        label: ID de l'abonnement
+        label_en: Subscription ID
+        type: text
+        required: true
+        hint: The subscription ID (e.g., sub_...). Obtain it from List/Search Subscriptions.
+  - id: get_payment_link
+    version: 1.0.0
+    label: Get Payment Link (Agent)
+    label_en: Get Payment Link (Agent)
+    description: Retrieve a Stripe payment link by its ID.
+    description_en: Retrieve a Stripe payment link by its ID.
+    method: GET
+    path: /payment_links/{{payment_link_id}}
+    params:
+      - key: payment_link_id
+        label: Payment Link ID
+        label_en: Payment Link ID
+        type: text
+        required: true
+        hint: The payment link ID (e.g., plink_...). Obtain it from List Payment Links.
+  - id: get_checkout_session
+    version: 1.0.0
+    label: Get Checkout Session (Agent)
+    label_en: Get Checkout Session (Agent)
+    description: Retrieve a Stripe Checkout Session by its ID.
+    description_en: Retrieve a Stripe Checkout Session by its ID.
+    method: GET
+    path: /checkout/sessions/{{session_id}}
+    params:
+      - key: session_id
+        label: ID de session
+        label_en: Session ID
+        type: text
+        required: true
+        hint: The Checkout Session ID (e.g., cs_...). Obtain it from List Checkout Sessions.
+  - id: get_payment_method
+    version: 1.0.0
+    label: Get Payment Method (Agent)
+    label_en: Get Payment Method (Agent)
+    description: Retrieve a PaymentMethod by its ID.
+    description_en: Retrieve a PaymentMethod by its ID.
+    method: GET
+    path: /payment_methods/{{payment_method_id}}
+    params:
+      - key: payment_method_id
+        label: ID de la méthode de paiement
+        label_en: Payment Method ID
+        type: text
+        required: true
+        hint: The PaymentMethod ID (e.g., pm_...). Obtain it from List Customer Payment Methods.
+  - id: get_coupon
+    version: 1.0.0
+    label: Get Coupon (Agent)
+    label_en: Get Coupon (Agent)
+    description: Retrieve a coupon by its ID.
+    description_en: Retrieve a coupon by its ID.
+    method: GET
+    path: /coupons/{{coupon_id}}
+    params:
+      - key: coupon_id
+        label: Coupon ID
+        label_en: Coupon ID
+        type: text
+        required: true
+        hint: The coupon ID. Obtain it from List Coupons.
+  - id: get_promotion_code
+    version: 1.0.0
+    label: Get Promotion Code (Agent)
+    label_en: Get Promotion Code (Agent)
+    description: Retrieve a promotion code by its ID.
+    description_en: Retrieve a promotion code by its ID.
+    method: GET
+    path: /promotion_codes/{{promotion_code_id}}
+    params:
+      - key: promotion_code_id
+        label: Promotion Code ID
+        label_en: Promotion Code ID
+        type: text
+        required: true
+        hint: The promotion code ID (e.g., promo_...). Obtain it from List Promotion Codes.
+  - id: retrieve_balance
+    version: 1.0.0
+    label: Retrieve Balance (Agent)
+    label_en: Retrieve Balance (Agent)
+    description: Get the current Stripe account balance.
+    description_en: Get the current Stripe account balance.
+    method: GET
+    path: /balance
+  - id: get_tax_rate
+    version: 1.0.0
+    label: Get Tax Rate (Agent)
+    label_en: Get Tax Rate (Agent)
+    description: Retrieve a tax rate by its ID.
+    description_en: Retrieve a tax rate by its ID.
+    method: GET
+    path: /tax_rates/{{tax_rate_id}}
+    params:
+      - key: tax_rate_id
+        label: Tax Rate ID
+        label_en: Tax Rate ID
+        type: text
+        required: true
+        hint: The tax rate ID (e.g., txr_...). Obtain it from List Tax Rates.
+  - id: get_credit_note
+    version: 1.0.0
+    label: Get Credit Note (Agent)
+    label_en: Get Credit Note (Agent)
+    description: Retrieve a credit note by its ID.
+    description_en: Retrieve a credit note by its ID.
+    method: GET
+    path: /credit_notes/{{credit_note_id}}
+    params:
+      - key: credit_note_id
+        label: Credit Note ID
+        label_en: Credit Note ID
+        type: text
+        required: true
+        hint: The credit note ID (e.g., cn_...). Obtain it from List Credit Notes.
+  - id: get_event
+    version: 1.0.0
+    label: Get Event (Agent)
+    label_en: Get Event (Agent)
+    description: Retrieve a single Stripe event by its ID.
+    description_en: Retrieve a single Stripe event by its ID.
+    method: GET
+    path: /events/{{event_id}}
+    params:
+      - key: event_id
+        label: Identifiant de la réunion
+        label_en: Event ID
+        type: text
+        required: true
+        hint: The event ID (e.g., evt_...). Obtain it from List Events or a webhook payload.
+  - id: get_dispute
+    version: 1.0.0
+    label: Get Dispute (Agent)
+    label_en: Get Dispute (Agent)
+    description: Retrieve a dispute by its ID.
+    description_en: Retrieve a dispute by its ID.
+    method: GET
+    path: /disputes/{{dispute_id}}
+    params:
+      - key: dispute_id
+        label: Dispute ID
+        label_en: Dispute ID
+        type: text
+        required: true
+        hint: The dispute ID (e.g., dp_...). Obtain it from List Disputes.

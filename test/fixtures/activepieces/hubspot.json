@@ -1,0 +1,193 @@
+{
+  "id": "hubspot",
+  "piece": "hubspot",
+  "version": "0.14.2",
+  "auth": {},
+  "fields": {
+    "access_token": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/account-info/v3/details",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "add_contact_to_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": "valeur-list-id",
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/contacts/v1/lists/valeur-list-id/add",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "emails": [
+                "valeur-email"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_contact_to_workflow",
+      "cases": [
+        {
+          "params": {
+            "workflow_id": "valeur-workflow-id",
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/automation/v2/workflows/valeur-workflow-id/enrollments/contacts/valeur-email",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_email_subscription",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/email/public/v1/subscriptions/valeur-email",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "unsubscribeFromAll": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_pipelines",
+      "cases": [
+        {
+          "params": {
+            "object_type": "deals"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/crm/v3/pipelines/deals",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_pipeline_stages",
+      "cases": [
+        {
+          "params": {
+            "object_type": "deals",
+            "pipeline_id": "valeur-pipeline-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/crm/v3/pipelines/deals/valeur-pipeline-id/stages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_association_types",
+      "cases": [
+        {
+          "params": {
+            "from_object_type": "valeur-from-object-type",
+            "to_object_type": "valeur-to-object-type"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/crm/v4/associations/valeur-from-object-type/valeur-to-object-type/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_owners",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email",
+            "limit": 42,
+            "after": "valeur-after"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/crm/v3/owners",
+            "query": [
+              [
+                "after",
+                "valeur-after"
+              ],
+              [
+                "email",
+                "valeur-email"
+              ],
+              [
+                "limit",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/crm/v3/owners",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/hubspot/hubspot.yaml"
+}

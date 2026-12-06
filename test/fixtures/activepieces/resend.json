@@ -1,0 +1,980 @@
+{
+  "id": "resend",
+  "piece": "resend",
+  "version": "0.6.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api-keys",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_email_status",
+      "cases": [
+        {
+          "params": {
+            "email_id": "valeur-email-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/emails/valeur-email-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel_scheduled_email",
+      "cases": [
+        {
+          "params": {
+            "email_id": "valeur-email-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/emails/valeur-email-id/cancel",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reschedule_email",
+      "cases": [
+        {
+          "params": {
+            "email_id": "valeur-email-id",
+            "scheduled_at": "valeur-scheduled-at"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/emails/valeur-email-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "scheduled_at": "valeur-scheduled-at"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_contact",
+      "cases": [
+        {
+          "params": {
+            "audience_id": "valeur-audience-id",
+            "email": "valeur-email",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "unsubscribed": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/audiences/valeur-audience-id/contacts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email",
+              "first_name": "valeur-first-name",
+              "last_name": "valeur-last-name",
+              "unsubscribed": true
+            }
+          }
+        },
+        {
+          "params": {
+            "audience_id": "valeur-audience-id",
+            "email": "valeur-email",
+            "unsubscribed": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/audiences/valeur-audience-id/contacts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email",
+              "unsubscribed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_contact",
+      "cases": [
+        {
+          "params": {
+            "audience_id": "valeur-audience-id",
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/audiences/valeur-audience-id/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contacts",
+      "cases": [
+        {
+          "params": {
+            "audience_id": "valeur-audience-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/audiences/valeur-audience-id/contacts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_domains",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/domains",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_domain",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "region": "us-east-1"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/domains",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "region": "us-east-1"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/domains",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_domain",
+      "cases": [
+        {
+          "params": {
+            "domain_id": "valeur-domain-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/domains/valeur-domain-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "verify_domain",
+      "cases": [
+        {
+          "params": {
+            "domain_id": "valeur-domain-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/domains/valeur-domain-id/verify",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_audiences",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/audiences",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_audience",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/audiences",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_audience",
+      "cases": [
+        {
+          "params": {
+            "audience_id": "valeur-audience-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/audiences/valeur-audience-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_broadcasts",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/broadcasts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_broadcast",
+      "cases": [
+        {
+          "params": {
+            "broadcast_id": "valeur-broadcast-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/broadcasts/valeur-broadcast-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_broadcast",
+      "cases": [
+        {
+          "params": {
+            "broadcast_id": "valeur-broadcast-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/broadcasts/valeur-broadcast-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_identifier": "valeur-contact-identifier"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contacts/valeur-contact-identifier",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_contact_to_segment",
+      "cases": [
+        {
+          "params": {
+            "contact_identifier": "valeur-contact-identifier",
+            "segment_id": "valeur-segment-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/contacts/valeur-contact-identifier/segments/valeur-segment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_contact_from_segment",
+      "cases": [
+        {
+          "params": {
+            "contact_identifier": "valeur-contact-identifier",
+            "segment_id": "valeur-segment-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/contacts/valeur-contact-identifier/segments/valeur-segment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contact_segments",
+      "cases": [
+        {
+          "params": {
+            "contact_identifier": "valeur-contact-identifier"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contacts/valeur-contact-identifier/segments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contact_topics",
+      "cases": [
+        {
+          "params": {
+            "contact_identifier": "valeur-contact-identifier"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contacts/valeur-contact-identifier/topics",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_contact_property",
+      "cases": [
+        {
+          "params": {
+            "contact_property_id": "valeur-contact-property-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contact-properties/valeur-contact-property-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contact_properties",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/contact-properties",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_contact_property",
+      "cases": [
+        {
+          "params": {
+            "contact_property_id": "valeur-contact-property-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/contact-properties/valeur-contact-property-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_segment",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/segments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_segment",
+      "cases": [
+        {
+          "params": {
+            "segment_id": "valeur-segment-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/segments/valeur-segment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_segments",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/segments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_segment",
+      "cases": [
+        {
+          "params": {
+            "segment_id": "valeur-segment-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/segments/valeur-segment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_topic",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "default_subscription": "opt_in",
+            "description": "valeur-description",
+            "visibility": "public"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/topics",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "default_subscription": "opt_in",
+              "description": "valeur-description",
+              "visibility": "public"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name",
+            "default_subscription": "opt_in"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/topics",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "default_subscription": "opt_in"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_topic",
+      "cases": [
+        {
+          "params": {
+            "topic_id": "valeur-topic-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/topics/valeur-topic-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_topics",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/topics",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_topic",
+      "cases": [
+        {
+          "params": {
+            "topic_id": "valeur-topic-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/topics/valeur-topic-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_template",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "html": "valeur-html",
+            "alias": "valeur-alias",
+            "from": "valeur-from",
+            "subject": "valeur-subject",
+            "reply_to": "valeur-reply-to",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/templates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "html": "valeur-html",
+              "alias": "valeur-alias",
+              "from": "valeur-from",
+              "subject": "valeur-subject",
+              "reply_to": "valeur-reply-to",
+              "text": "valeur-text"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name",
+            "html": "valeur-html"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/templates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "html": "valeur-html"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/templates/valeur-template-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_templates",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/templates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/templates/valeur-template-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "publish_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/templates/valeur-template-id/publish",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/templates/valeur-template-id/duplicate",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_webhook",
+      "cases": [
+        {
+          "params": {
+            "endpoint": "valeur-endpoint",
+            "events": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/webhooks",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "endpoint": "valeur-endpoint",
+              "events": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_webhook",
+      "cases": [
+        {
+          "params": {
+            "webhook_id": "valeur-webhook-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/webhooks/valeur-webhook-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_webhooks",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/webhooks",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_webhook",
+      "cases": [
+        {
+          "params": {
+            "webhook_id": "valeur-webhook-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/webhooks/valeur-webhook-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_email_attachment",
+      "cases": [
+        {
+          "params": {
+            "email_id": "valeur-email-id",
+            "attachment_id": "valeur-attachment-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/emails/valeur-email-id/attachments/valeur-attachment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_email_attachments",
+      "cases": [
+        {
+          "params": {
+            "email_id": "valeur-email-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/emails/valeur-email-id/attachments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/resend/resend.yaml"
+}

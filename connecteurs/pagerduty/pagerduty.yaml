@@ -1,0 +1,45 @@
+# Converti depuis la pièce Activepieces « pagerduty » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: pagerduty
+name: PagerDuty
+family: applications
+description: Workflows de gestion des incidents pour PagerDuty REST API v2.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pagerduty.svg
+docs: https://www.activepieces.com/pieces/pagerduty
+source:
+  origin: activepieces
+  piece: pagerduty
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - developer-tools
+base_url: https://api.pagerduty.com
+base_url_editable: false
+hosts:
+  - api.pagerduty.com
+fields:
+  - key: api_key
+    label: PagerDuty API Key
+    hint: "PagerDuty jeton d'API REST depuis Intégrations > Clés d'accès API. Activepieces l'envoie en tant qu'Autorisation : Jeton de jeton =<API_KEY>."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: Token token=
+headers:
+  Accept: application/vnd.pagerduty+json;version=2
+test:
+  method: GET
+  path: /incidents?limit=1
+provides:
+  - http

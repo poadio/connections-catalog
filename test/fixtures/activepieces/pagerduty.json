@@ -1,0 +1,25 @@
+{
+  "id": "pagerduty",
+  "piece": "pagerduty",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/incidents",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Token token=faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/pagerduty/pagerduty.yaml"
+}

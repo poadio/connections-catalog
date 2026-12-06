@@ -1,0 +1,23 @@
+{
+  "id": "typeform",
+  "piece": "typeform",
+  "version": "0.7.2",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-jeton-oauth-0123"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/typeform/typeform.yaml"
+}

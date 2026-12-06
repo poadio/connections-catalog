@@ -1,0 +1,38 @@
+{
+  "id": "postmark",
+  "piece": "postmark",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/message-streams",
+    "query": [],
+    "auth": {
+      "header": "x-postmark-server-token",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_delivery_stats",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/deliverystats",
+            "query": [],
+            "auth": {
+              "header": "x-postmark-server-token",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/postmark/postmark.yaml"
+}

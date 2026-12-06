@@ -1,0 +1,141 @@
+{
+  "id": "airtable",
+  "piece": "airtable",
+  "version": "0.9.6",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v0/meta/bases",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_current_user",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v0/meta/whoami",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_field",
+      "cases": [
+        {
+          "params": {
+            "base_id": "valeur-base-id",
+            "table_id_or_name": "valeur-table-id-or-name",
+            "name": "valeur-name",
+            "type": "valeur-type",
+            "description": "valeur-description",
+            "options": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v0/meta/bases/valeur-base-id/tables/valeur-table-id-or-name/fields",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "type": "valeur-type",
+              "description": "valeur-description",
+              "options": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "base_id": "valeur-base-id",
+            "table_id_or_name": "valeur-table-id-or-name",
+            "name": "valeur-name",
+            "type": "valeur-type"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v0/meta/bases/valeur-base-id/tables/valeur-table-id-or-name/fields",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "type": "valeur-type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_record_comments",
+      "cases": [
+        {
+          "params": {
+            "base_id": "valeur-base-id",
+            "table_id_or_name": "valeur-table-id-or-name",
+            "record_id": "valeur-record-id",
+            "page_size": 42,
+            "offset": "valeur-offset"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v0/valeur-base-id/valeur-table-id-or-name/valeur-record-id/comments",
+            "query": [
+              [
+                "offset",
+                "valeur-offset"
+              ],
+              [
+                "pageSize",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "base_id": "valeur-base-id",
+            "table_id_or_name": "valeur-table-id-or-name",
+            "record_id": "valeur-record-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v0/valeur-base-id/valeur-table-id-or-name/valeur-record-id/comments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "scripts/import-activepieces/compare/airtable.yaml"
+}

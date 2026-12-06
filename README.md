@@ -257,6 +257,41 @@ acceptées par le schéma pour préparer OAuth 2 ; poad 0.70 ne les lit pas enco
 l'utilisateur qui déclenche (services personnels : Todoist, Google Sheets, Notion). La connexion peut choisir le
 compte du projet (`per_user: false`).
 
+## Connecteurs convertis
+
+Une partie du catalogue est convertie depuis les pièces communautaires
+d'[Activepieces](https://github.com/activepieces/activepieces) (licence MIT, voir `NOTICE`) par
+`scripts/import-activepieces`. Le convertisseur lit le code TypeScript des pièces avec le compilateur TypeScript et
+l'interprète sur un petit sous-ensemble du langage : **il ne l'exécute jamais**. Il en tire l'adresse de base,
+l'authentification (rattachée à un générique), l'appel de test et les actions dont la requête s'écrit sans perte en
+gabarits du catalogue.
+
+```sh
+node scripts/import-activepieces/index.mjs <activepieces>/packages/pieces/community             # analyse seule
+node scripts/import-activepieces/index.mjs <…>/community --write --simple-icons <simple-icons>   # écrit les paquets
+```
+
+Règles :
+
+- au moindre doute, la pièce ou l'action est **écartée**, jamais devinée : adresse de base calculée ou saisie, hôte
+  variable, plusieurs secrets, OAuth 2 aux adresses variables, licence autre que MIT, condition ou conversion que les
+  gabarits ne rendent pas à l'identique (un `0` ou un `false` omis par Activepieces mais envoyé par poad), corps vide,
+  requête vers un autre hôte que l'adresse de base, authentification différente de l'appel libre… ;
+- `hosts` vaut l'hôte de l'adresse de base, et lui seul ;
+- un connecteur fait main (sans `source.origin: activepieces`) n'est jamais écrasé : sa version convertie est écrite
+  dans `scripts/import-activepieces/compare/<id>.yaml`, pour relecture ;
+- un connecteur converti porte `source` (pièce, version, licence) et `verified: false` ; ses actions sont en version
+  `1.0.0` ;
+- icônes : simple-icons à la version épinglée, sur correspondance exacte du nom, sinon un monogramme neutre ; jamais
+  d'image d'Activepieces.
+
+Le convertisseur écrit aussi `scripts/import-activepieces/import-report.json` (chaque pièce et chaque action, avec la
+raison d'un écart), `PROGRESS.md` (le résumé) et `test/fixtures/activepieces/<id>.json` : pour chaque action, la
+requête qu'enverrait le code d'Activepieces avec des valeurs d'essai factices. `test/activepieces.test.mjs` rend
+chaque action comme poad la rend, l'envoie par une émulation de la sortie à un faux serveur HTTP local et compare
+méthode, chemin, paramètres d'URL, authentification, en-têtes et corps. Les pièces publiées sont choisies par paquets
+dans `scripts/import-activepieces/paquets.yaml`, un commit par paquet.
+
 ## Proposer un connecteur
 
 1. Créez `connecteurs/<id>/<id>.yaml`, en partant d'un générique (`extends`) quand c'est possible.
@@ -349,5 +384,6 @@ Seul le `GITHUB_TOKEN` du dépôt sert (permission `contents: write` pour le job
 
 ## Licence
 
-Code, schéma et descriptions YAML : MIT (voir `LICENSE`). Icônes : leur propre licence, notée dans `icon_source` et
+Code, schéma et descriptions YAML : MIT (voir `LICENSE`) ; les connecteurs convertis depuis Activepieces gardent
+la mention de leur origine (voir `NOTICE`). Icônes : leur propre licence, notée dans `icon_source` et
 dans `ICON.md`.
