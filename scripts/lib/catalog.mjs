@@ -16,7 +16,8 @@ export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
  * Version du format de dist/catalog.json lue par poad (`schema` du permalink). À monter seulement pour un
  * changement que les engines déjà publiés ne savent pas lire.
  */
-export const SCHEMA_VERSION = 1;
+// 2 : tables d'API (`tables` des types, lues à partir de l'engine 0.77)
+export const SCHEMA_VERSION = 2;
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
 const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql']);
