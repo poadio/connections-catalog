@@ -6,6 +6,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { validateSchema } from './schema.mjs';
+import { loadTables } from './tables.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 export const SCHEMA_PATH = join(HERE, '..', '..', 'schema', 'connection-type.schema.json');
@@ -247,6 +248,13 @@ export function validateCatalog(root) {
     }
     checkResolved(resolved, file, err);
   }
+
+  // 3. Tables d'API (connecteurs/<id>/tables/*.yaml, tables.mjs), rangées sous `tables` de leur type.
+  const resolvedById = new Map();
+  for (const [id, e] of byId) if (e.schemaOk) resolvedById.set(id, e.type.extends ? resolveType(id, byId) ?? e.type : e.type);
+  const tables = loadTables(root, resolvedById);
+  errors.push(...tables.errors);
+  for (const [id, list] of tables.byType) if (byId.has(id)) byId.get(id).tables = list;
 
   return { errors, entries };
 }

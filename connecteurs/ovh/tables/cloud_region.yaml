@@ -1,0 +1,35 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_region
+version: 1.0.0
+description: "Regions available for a cloud project."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_region.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_region.go"
+key_columns:
+  - name: project_id
+    required: true
+    options: { table: cloud_project, value: id, label: name }
+  - name: name
+list:
+  path: /cloud/project/{project_id}/region
+  each:
+    path: /cloud/project/{project_id}/region/{item}
+    max: 1000
+get:
+  key_columns: [project_id, name]
+  path: /cloud/project/{project_id}/region/{name}
+columns:
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
+  - { name: name, type: text, from: "@item", description: "Name of the region." }
+  - { name: continent_code, type: text, from: continentCode, description: "Region continent code." }
+  - { name: datacenter_location, type: text, from: datacenterLocation, description: "Location of the datacenter where the region is." }
+  - { name: ip_countries, type: jsonb, from: ipCountries, description: "Allowed countries for failover ip." }
+  - { name: services, type: jsonb, description: "Details about components status." }
+  - { name: status, type: text, description: "OpenStack region status." }
+  - { name: type, type: text, description: "Region type." }

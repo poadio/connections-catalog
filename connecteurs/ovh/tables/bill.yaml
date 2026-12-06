@@ -1,0 +1,46 @@
+# Repris à la main après scripts/import-steampipe : filtre de date transmis à l'API (date.from, date.to).
+# Notes de conversion :
+#   - url : colonne écartée (secret ou lien signé)
+#   - pdf_url : colonne écartée (secret ou lien signé)
+#   - password : colonne écartée (secret ou lien signé)
+name: bill
+version: 1.0.0
+description: "Bills of your account."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_bill.go
+  license: Apache-2.0
+  changed: "poad : colonne clé date (>=, <= → date.from, date.to de GET /me/bill) ; password, url et pdf_url écartés (lien signé de la facture)"
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_bill.go"
+key_columns:
+  - name: id
+  - name: date
+    operators: [">=", ">", "<=", "<"]
+    hint: "Filtrez sur la date : chaque facture coûte un appel (where date >= '2026-01-01')."
+    query:
+      ">=": { param: date.from, format: date }
+      ">": { param: date.from, format: date }
+      "<=": { param: date.to, format: date }
+      "<": { param: date.to, format: date }
+list:
+  path: /me/bill
+  each:
+    path: /me/bill/{item}
+    max: 1000
+limits:
+  max_calls: 300
+get:
+  key_columns: [id]
+  path: /me/bill/{id}
+columns:
+  - { name: id, type: text, from: "@item", description: "ID of the bill." }
+  - { name: date, type: timestamptz, description: "Date of the bill." }
+  - { name: order_id, type: bigint, from: orderId, description: "Order id." }
+  - { name: category, type: text, description: "Category of the bill (autorenew, earlyrenewal...)." }
+  - { name: price_with_tax, type: "double precision", from: priceWithTax.value, description: "Price with tax." }
+  - { name: price_without_tax, type: "double precision", from: priceWithoutTax.value, description: "Price without tax." }
+  - { name: tax, type: "double precision", from: tax.value, description: "Amount of the tax." }

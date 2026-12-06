@@ -1,0 +1,80 @@
+# Écrite à la main (le plugin passe par go-jira) : colonnes et colonnes clés reprises du plugin, appels REST de Jira Cloud.
+name: issues
+version: 1.0.0
+description: "Tickets Jira : les filtres deviennent une requête JQL (GET /rest/api/3/search/jql)."
+source:
+  origin: steampipe-plugin-jira
+  plugin: turbot/steampipe-plugin-jira
+  author: Turbot
+  version: v2.0.5
+  commit: 20063acd4a86671c5126a838e2f0f27f5f98cc27
+  file: jira/table_jira_issue.go
+  license: Apache-2.0
+  changed: "poad : API REST v3 (search/jql, pagination nextPageToken) au lieu de go-jira ; nom au pluriel ; filtres traduits en JQL ; colonnes work_log, changelog et fields non reprises (un appel de plus par ticket)"
+key_columns:
+  - name: key
+  - name: project_key
+    query: { "=": { param: jql, format: quoted, template: "project = {value}", join: " AND " } }
+  - name: status
+    query: { "=": { param: jql, format: quoted, template: "status = {value}", join: " AND " } }
+  - name: type
+    query: { "=": { param: jql, format: quoted, template: "issuetype = {value}", join: " AND " } }
+  - name: priority
+    query: { "=": { param: jql, format: quoted, template: "priority = {value}", join: " AND " } }
+  - name: assignee_account_id
+    query: { "=": { param: jql, format: quoted, template: "assignee = {value}", join: " AND " } }
+  - name: reporter_account_id
+    query: { "=": { param: jql, format: quoted, template: "reporter = {value}", join: " AND " } }
+  - name: created
+    operators: [">=", ">", "<=", "<"]
+    query:
+      ">=": { param: jql, format: date, template: "created >= \"{value}\"", join: " AND " }
+      ">": { param: jql, format: date, template: "created >= \"{value}\"", join: " AND " }
+      "<=": { param: jql, format: date, template: "created <= \"{value}\"", join: " AND " }
+      "<": { param: jql, format: date, template: "created <= \"{value}\"", join: " AND " }
+  - name: updated
+    operators: [">=", ">", "<=", "<"]
+    query:
+      ">=": { param: jql, format: date, template: "updated >= \"{value}\"", join: " AND " }
+      ">": { param: jql, format: date, template: "updated >= \"{value}\"", join: " AND " }
+      "<=": { param: jql, format: date, template: "updated <= \"{value}\"", join: " AND " }
+      "<": { param: jql, format: date, template: "updated <= \"{value}\"", join: " AND " }
+list:
+  path: /rest/api/3/search/jql
+  query:
+    jql: 'created >= "1970-01-01"'
+    maxResults: "100"
+    fields: "summary,description,status,issuetype,priority,project,assignee,reporter,creator,created,updated,duedate,resolutiondate,labels,components,parent"
+  items: issues
+  pagination: { type: cursor, param: nextPageToken, next: nextPageToken, stop: isLast }
+get:
+  key_columns: [key]
+  path: /rest/api/3/issue/{key}
+limits:
+  max_calls: 50
+columns:
+  - { name: id, type: text, description: "Identifiant du ticket." }
+  - { name: key, type: text, description: "Clé du ticket (PROJ-123)." }
+  - { name: self, type: text, description: "Adresse du ticket dans l'API." }
+  - { name: summary, type: text, from: fields.summary, description: "Résumé." }
+  - { name: description, type: jsonb, from: fields.description, description: "Description (Atlassian Document Format)." }
+  - { name: project_key, type: text, from: fields.project.key, description: "Clé du projet." }
+  - { name: project_id, type: text, from: fields.project.id, description: "Identifiant du projet." }
+  - { name: project_name, type: text, from: fields.project.name, description: "Nom du projet." }
+  - { name: status, type: text, from: fields.status.name, description: "État." }
+  - { name: status_category, type: text, from: fields.status.statusCategory.name, description: "Catégorie d'état (À faire, En cours, Terminé)." }
+  - { name: type, type: text, from: fields.issuetype.name, description: "Type de ticket." }
+  - { name: priority, type: text, from: fields.priority.name, description: "Priorité." }
+  - { name: assignee_account_id, type: text, from: fields.assignee.accountId, description: "Compte de la personne assignée." }
+  - { name: assignee_display_name, type: text, from: fields.assignee.displayName, description: "Nom de la personne assignée." }
+  - { name: reporter_account_id, type: text, from: fields.reporter.accountId, description: "Compte du rapporteur." }
+  - { name: reporter_display_name, type: text, from: fields.reporter.displayName, description: "Nom du rapporteur." }
+  - { name: creator_account_id, type: text, from: fields.creator.accountId, description: "Compte du créateur." }
+  - { name: creator_display_name, type: text, from: fields.creator.displayName, description: "Nom du créateur." }
+  - { name: epic_key, type: text, from: fields.parent.key, description: "Ticket parent (épopée)." }
+  - { name: labels, type: jsonb, from: fields.labels, description: "Étiquettes." }
+  - { name: components, type: jsonb, from: fields.components, description: "Composants." }
+  - { name: created, type: timestamptz, from: fields.created, description: "Date de création." }
+  - { name: updated, type: timestamptz, from: fields.updated, description: "Date de dernière modification." }
+  - { name: duedate, type: date, from: fields.duedate, description: "Échéance." }
+  - { name: resolution_date, type: timestamptz, from: fields.resolutiondate, description: "Date de résolution." }

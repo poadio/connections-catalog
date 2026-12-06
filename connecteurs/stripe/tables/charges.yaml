@@ -1,0 +1,59 @@
+# Écrite à la main (le plugin passe par stripe-go) : colonnes et colonnes clés reprises du plugin, appels REST de Stripe.
+name: charges
+version: 1.0.0
+description: "Paiements (charges) Stripe."
+source:
+  origin: steampipe-plugin-stripe
+  plugin: turbot/steampipe-plugin-stripe
+  author: Turbot
+  version: v1.3.0
+  commit: dee585d9e0d23b14b837721b43e0df1f77db5d86
+  file: stripe/table_stripe_charge.go
+  license: Apache-2.0
+  changed: "poad : API REST (GET /v1/charges) au lieu de stripe-go ; nom au pluriel ; dates en secondes Unix converties (transform unix)"
+key_columns:
+  - name: id
+  - name: created
+    operators: [">=", ">", "<=", "<"]
+    query:
+      ">=": { param: "created[gte]", format: unix }
+      ">": { param: "created[gt]", format: unix }
+      "<=": { param: "created[lte]", format: unix }
+      "<": { param: "created[lt]", format: unix }
+  - name: customer
+    query: { "=": customer }
+  - name: payment_intent
+    query: { "=": payment_intent }
+list:
+  path: /charges
+  query: { limit: "100" }
+  items: data
+  pagination: { type: cursor, param: starting_after, next_item: id, stop: "!has_more" }
+get:
+  key_columns: [id]
+  path: /charges/{id}
+limits:
+  max_calls: 100
+columns:
+  - { name: id, type: text, description: "Identifiant du paiement (ch_…)." }
+  - { name: amount, type: bigint, description: "Montant, en plus petite unité de la devise." }
+  - { name: amount_captured, type: bigint, description: "Montant capturé." }
+  - { name: amount_refunded, type: bigint, description: "Montant remboursé." }
+  - { name: currency, type: text, description: "Devise." }
+  - { name: customer, type: text, description: "Client (cus_…)." }
+  - { name: description, type: text, description: "Description." }
+  - { name: status, type: text, description: "État : succeeded, pending ou failed." }
+  - { name: paid, type: boolean, description: "Payé." }
+  - { name: captured, type: boolean, description: "Capturé." }
+  - { name: refunded, type: boolean, description: "Entièrement remboursé." }
+  - { name: disputed, type: boolean, description: "Contesté." }
+  - { name: failure_code, type: text, description: "Code d'échec." }
+  - { name: failure_message, type: text, description: "Message d'échec." }
+  - { name: invoice, type: text, description: "Facture liée." }
+  - { name: payment_intent, type: text, description: "PaymentIntent lié." }
+  - { name: payment_method_details, type: jsonb, description: "Moyen de paiement (sans numéro complet)." }
+  - { name: billing_details, type: jsonb, description: "Coordonnées de facturation." }
+  - { name: outcome, type: jsonb, description: "Résultat de l'analyse du paiement." }
+  - { name: livemode, type: boolean, description: "Mode réel (false : mode test)." }
+  - { name: metadata, type: jsonb, description: "Métadonnées." }
+  - { name: created, type: timestamptz, transform: unix, description: "Date de création." }

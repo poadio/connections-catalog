@@ -1,0 +1,35 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_project
+version: 1.0.0
+description: "A cloud project is a way to regroup instance, storage, database, ... under a name."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_project.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_project.go"
+key_columns:
+  - name: id
+list:
+  path: /cloud/project
+  each:
+    path: /cloud/project/{item}
+    max: 1000
+get:
+  key_columns: [id]
+  path: /cloud/project/{id}
+columns:
+  - { name: id, type: text, from: "@item", description: "Project ID." }
+  - { name: name, type: text, from: projectName, description: "Project name." }
+  - { name: description, type: text, description: "Project description." }
+  - { name: plan_code, type: text, from: planCode, description: "Order plan code." }
+  - { name: order_id, type: text, from: orderId, description: "Project order ID." }
+  - { name: status, type: text, description: "Project status (creating, deleted, deleting, ok, suspended)" }
+  - { name: unleash, type: boolean, description: "Project unleashed." }
+  - { name: manual_quota, type: boolean, from: manualQuota, description: "Manual quota prevent automatic quota upgrade." }
+  - { name: expiration_at, type: timestamptz, from: expiration, description: "Expiration date of your project. After this date, your project will be deleted." }
+  - { name: created_at, type: timestamptz, from: creationDate, description: "Project creation date." }
+  - { name: iam, type: jsonb, description: "IAM resource metadata." }

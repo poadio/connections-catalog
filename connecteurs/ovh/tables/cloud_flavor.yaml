@@ -1,0 +1,39 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_flavor
+version: 1.0.0
+description: "A flavor is the instance model defining its characteristics in terms of resources."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_flavor.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_flavor.go"
+key_columns:
+  - name: project_id
+    required: true
+    options: { table: cloud_project, value: id, label: name }
+  - name: id
+list:
+  path: /cloud/project/{project_id}/flavor
+get:
+  key_columns: [project_id, id]
+  path: /cloud/project/{project_id}/flavor/{id}
+columns:
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
+  - { name: id, type: text, description: "Flavor ID." }
+  - { name: name, type: text, description: "Flavor name." }
+  - { name: region, type: text, description: "Flavor region." }
+  - { name: ram, type: bigint, description: "Ram quantity (Gio)." }
+  - { name: disk, type: bigint, description: "Number of disk." }
+  - { name: vcpus, type: bigint, description: "Number of VCPUs." }
+  - { name: type, type: text, description: "Flavor type." }
+  - { name: os_type, type: text, from: osType, description: "OS to install on." }
+  - { name: inbound_bandwidth, type: bigint, from: inboundBandwidth, description: "Max capacity of inbound traffic in Mbit/s." }
+  - { name: outbound_bandwidth, type: bigint, from: outboundBandwidth, description: "Max capacity of outbound traffic in Mbit/s." }
+  - { name: available, type: boolean, description: "Available in stock." }
+  - { name: quota, type: bigint, description: "Number instance you can spawn with your actual quota." }
+  - { name: plan_codes_monthly, type: text, from: planCodes.monthly, description: "Plan code to order monthly instance" }
+  - { name: plan_codes_hourly, type: text, from: planCodes.hourly, description: "Plan code to order hourly instance" }
