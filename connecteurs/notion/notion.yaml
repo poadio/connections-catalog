@@ -28,7 +28,7 @@ test:
 rules:
   rate: 3/s
 # Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
-# que ce qui change. Une connexion enregistre son mode ; alias : l’ancien type (schéma 3), toujours reconnu.
+# que ce qui change. Une connexion enregistre son mode (auth_mode).
 auth_modes:
   - id: token
     label: Jeton
@@ -36,8 +36,6 @@ auth_modes:
   - id: oauth
     label: OAuth
     label_en: OAuth
-    alias: notion-oauth
-    name: Notion (OAuth)
     description: Bases de données Notion lues comme des tables, autorisées par OAuth 2 (intégration publique) ; en option, chaque utilisateur de l'application branche son propre espace Notion.
     docs: https://developers.notion.com/docs/authorization
     base_url: https://api.notion.com/v1

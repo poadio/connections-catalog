@@ -119,7 +119,6 @@ auth_modes:
   - id: oauth
     label: OAuth
     label_en: OAuth
-    alias: todoist-oauth                # l'ancien type, toujours reconnu par poad
     fields: [ { key: client_id, … }, { key: client_secret, kind: secret, … } ]
     per_user_default: true
     auth: { type: oauth2, … }
@@ -127,14 +126,13 @@ auth_modes:
 ```
 
 - Le premier mode ne donne que `id`, `label` et `label_en` : c'est le type lui-même.
-- Un autre mode ne donne que ce qui change parmi `name`, `description`, `docs`, `base_url`, `base_url_editable`,
+- Un autre mode ne donne que ce qui change parmi `description`, `docs`, `base_url`, `base_url_editable`,
   `hosts`, `fields`, `auth`, `headers`, `test`, `rules`, `per_user`, `per_user_default`, `webhooks` ; il se
   résout comme un `extends` du service (même fusion), et chaque mode résolu passe les mêmes règles qu'un type.
-- `alias` : l'id de l'ancien type séparé (`todoist-oauth`). Sans alias, le mode a l'id `<type>-<mode>`. Ni l'un ni
-  l'autre ne peut être l'id d'un autre type.
-- Les engines d'avant la 0.81 lisent le schéma 3 : `npm run build` écrit aussi `dist/catalog.json`, où chaque mode
-  redevient un type qui étend le service (`todoist-oauth`, `notion-oauth`, `google-sheets-oauth`), à l'identique
-  de ce qui était publié avant la fusion.
+- Jamais de fiche en double pour un même service : les anciens types `todoist-oauth`, `notion-oauth` et
+  `google-sheets-oauth` sont devenus le mode `oauth` de leur service, et ne sont plus reconnus.
+- Les engines d'avant la 0.81 refusent la clé `auth_modes` : le catalogue passe au schéma 4 (`min_engine` 0.81.0) ;
+  elles gardent le catalogue qu'elles ont.
 
 ### Hôtes autorisés : la règle de sécurité
 
@@ -488,11 +486,6 @@ est la plus petite version d'engine qui le lit, à reprendre dans le permalink (
 | 2 | 0.77.0 | tables d'API |
 | 3 | 0.78.0 | `mcp` : serveur MCP distant du service |
 | 4 | 0.81.0 | `auth_modes` : modes d'authentification d'un même service |
-
-`npm run build` écrit deux fichiers : `dist/catalog-schema-4.json` (schéma 4) et `dist/catalog.json` (schéma 3, pour
-les engines déjà déployées, sans `auth_modes`). Tant que la CI ne publie que `dist/catalog.json`, le schéma 4 n'est
-livré qu'embarqué dans l'engine 0.81 (`services/meta/connections-catalog/catalog.json`, construit au commit de
-`VERSION`) ; un engine 0.81 ne prend pas en ligne un catalogue d'un schéma plus ancien que celui qu'il embarque.
 
 ### Catalogue embarqué
 

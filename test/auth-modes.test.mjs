@@ -1,4 +1,4 @@
-// Modes d'authentification d'un même service (schéma 4, auth_modes) : validation et catalogue du schéma 3.
+// Modes d'authentification d'un même service (schéma 4, auth_modes) : validation et catalogue construit.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -15,7 +15,6 @@ after(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
 const OAUTH = `  - id: oauth
     label: OAuth
-    alias: demo-oauth
     fields:
       - { key: client_id, label: Client ID, kind: text, required: true }
       - { key: client_secret, label: Client secret, kind: secret, required: true }
@@ -64,15 +63,14 @@ const refused = (modes, re, extra) => {
 describe('auth_modes', () => {
   it('accepte un service à deux modes', () => assert.deepEqual(errorsOf(OAUTH), []));
 
-  it('id d’un mode : l’alias, sinon <type>-<mode> ; le premier mode est le type', () => {
-    const t = { id: 'demo', auth_modes: [{ id: 'token' }, { id: 'oauth', alias: 'demo-oauth' }, { id: 'cle' }] };
+  it('id interne d’un mode : <type>-<mode> ; le premier mode est le type', () => {
+    const t = { id: 'demo', auth_modes: [{ id: 'token' }, { id: 'oauth' }] };
     assert.equal(modeTypeId(t, t.auth_modes[0], 0), 'demo');
     assert.equal(modeTypeId(t, t.auth_modes[1], 1), 'demo-oauth');
-    assert.equal(modeTypeId(t, t.auth_modes[2], 2), 'demo-cle');
   });
 
-  it('un mode devient, pour le schéma 3, un type qui étend le service', () => {
-    const t = { id: 'demo', name: 'Démo', family: 'applications', auth_modes: [{ id: 'token', label: 'Jeton' }, { id: 'oauth', label: 'OAuth', alias: 'demo-oauth', description: 'Par OAuth.', auth: { type: 'oauth2' } }] };
+  it('un mode se résout comme un type qui étend le service', () => {
+    const t = { id: 'demo', name: 'Démo', family: 'applications', auth_modes: [{ id: 'token', label: 'Jeton' }, { id: 'oauth', label: 'OAuth', description: 'Par OAuth.', auth: { type: 'oauth2' } }] };
     assert.deepEqual(modeTypes(t), [{ id: 'demo-oauth', name: 'Démo (OAuth)', family: 'applications', description: 'Par OAuth.', extends: 'demo', auth: { type: 'oauth2' } }]);
   });
 
@@ -84,33 +82,22 @@ describe('auth_modes', () => {
     writeFileSync(file, readFileSync(file, 'utf8').replace('  - { id: token, label: Jeton }', '  - { id: token, label: Jeton, hosts: [x.fr] }'));
     assert.ok(validateCatalog(root).errors.some((e) => /premier mode est le type tel que décrit/.test(e.message)));
   });
-  it('refuse deux modes de même id', () => refused(`${OAUTH}${OAUTH.replace('alias: demo-oauth', 'alias: demo-oauth-2')}`, /mode « oauth » en double/));
-  it('refuse un alias qui est déjà un type', () => refused(OAUTH.replace('alias: demo-oauth', 'alias: autre'), /le type « autre » existe déjà/, { autre: demo('').replace('id: demo', 'id: autre').replace(/auth_modes:\n.*\n/, '') }));
+  it('refuse deux modes de même id', () => refused(`${OAUTH}${OAUTH}`, /mode « oauth » en double/));
+  it('refuse un mode qui masquerait un type existant (doublon)', () => refused(OAUTH, /le type « demo-oauth » existe déjà/, { 'demo-oauth': demo('').replace('id: demo', 'id: demo-oauth').replace(/auth_modes:\n.*\n/, '') }));
   it('contrôle chaque mode résolu (oauth2 sans token_url)', () => refused(OAUTH.replace('      token_url: https://api.demo.fr/oauth/token\n', ''), /\/auth_modes\/1\/auth\/token_url/));
   it('refuse per_user_default sur un mode qui n’est pas OAuth', () => refused(`  - id: cle\n    label: Clé\n    per_user_default: true\n    test: { method: GET, path: /ping }\n`, /\/auth_modes\/1\/per_user_default/));
   it('refuse un mode qui ne change rien', () => refused(`  - id: cle\n    label: Clé\n`, /change au moins une clé/));
 });
 
-describe('catalogues construits', () => {
-  it('le schéma 3 garde les anciens types, le schéma 4 un type par service', () => {
-    const out = mkdtempSync(join(tmpdir(), 'poad-build-'));
-    dirs.push(out);
+describe('catalogue construit', () => {
+  it('un seul type par service, ses modes dans auth_modes, schéma 4', () => {
     execFileSync('node', [join(REPO, 'scripts/build.mjs'), REPO], { stdio: 'ignore' });
-    const v3 = JSON.parse(readFileSync(join(REPO, 'dist/catalog.json'), 'utf8'));
-    const v4 = JSON.parse(readFileSync(join(REPO, 'dist/catalog-schema-4.json'), 'utf8'));
-    assert.equal(v3.schema_version, 3);
-    assert.equal(v4.schema_version, 4);
-    const ids3 = new Set(v3.types.map((t) => t.id));
-    const ids4 = new Set(v4.types.map((t) => t.id));
-    for (const id of ['todoist-oauth', 'notion-oauth', 'google-sheets-oauth']) {
-      assert.ok(ids3.has(id), `${id} reste au schéma 3`);
-      assert.ok(!ids4.has(id), `${id} n’est plus un type au schéma 4`);
-    }
-    assert.ok(v3.types.every((t) => t.auth_modes === undefined), 'aucun auth_modes au schéma 3');
-    assert.deepEqual(v4.types.find((t) => t.id === 'todoist').auth_modes.map((m) => m.id), ['token', 'oauth']);
-    const oauth = v3.types.find((t) => t.id === 'todoist-oauth');
-    assert.equal(oauth.extends, 'todoist');
-    assert.equal(oauth.name, 'Todoist (OAuth)');
-    assert.equal(oauth.auth.type, 'oauth2');
+    const doc = JSON.parse(readFileSync(join(REPO, 'dist/catalog.json'), 'utf8'));
+    assert.equal(doc.schema_version, 4);
+    assert.equal(doc.min_engine, '0.81.0');
+    const ids = new Set(doc.types.map((t) => t.id));
+    for (const id of ['todoist-oauth', 'notion-oauth', 'google-sheets-oauth']) assert.ok(!ids.has(id), `${id} : doublon retiré`);
+    assert.ok(!doc.types.some((t) => / \(OAuth\)$/.test(t.name)), 'aucune fiche « (OAuth) »');
+    for (const id of ['todoist', 'notion', 'google-sheets']) assert.deepEqual(doc.types.find((t) => t.id === id).auth_modes.map((m) => m.id).slice(-1), ['oauth'], id);
   });
 });

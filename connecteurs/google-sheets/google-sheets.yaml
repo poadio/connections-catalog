@@ -27,7 +27,7 @@ test:
   method: GET
   path: /spreadsheets/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms?fields=spreadsheetId
 # Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
-# que ce qui change. Une connexion enregistre son mode ; alias : l’ancien type (schéma 3), toujours reconnu.
+# que ce qui change. Une connexion enregistre son mode (auth_mode).
 auth_modes:
   - id: service-account
     label: Compte de service
@@ -35,8 +35,6 @@ auth_modes:
   - id: oauth
     label: OAuth
     label_en: OAuth
-    alias: google-sheets-oauth
-    name: Google Sheets (OAuth)
     description: Feuilles de calcul Google Sheets lues comme des tables, avec le compte Google autorisé par OAuth 2 (lecture seule) ; en option, chaque utilisateur de l'application branche son propre compte.
     docs: https://developers.google.com/identity/protocols/oauth2/web-server
     base_url: https://sheets.googleapis.com/v4
