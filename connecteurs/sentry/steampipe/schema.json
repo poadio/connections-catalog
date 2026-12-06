@@ -1,0 +1,1460 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "sentry_issue_alert",
+      "description": "Retrieve information about your issue alerts.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the issue alert."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The issue alert name."
+        },
+        {
+          "name": "owner",
+          "type": "STRING",
+          "description": "The owner of the issue alert."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the issue alert belongs to."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "The slug of the project the issue alert belongs to."
+        },
+        {
+          "name": "action_match",
+          "type": "STRING",
+          "description": "Trigger actions when an event is captured by Sentry and any or all of the specified conditions happen."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the issue alert."
+        },
+        {
+          "name": "environment",
+          "type": "STRING",
+          "description": "Perform issue alert in a specific environment."
+        },
+        {
+          "name": "filter_match",
+          "type": "STRING",
+          "description": "Trigger actions if all, any, or none of the specified filters match."
+        },
+        {
+          "name": "frequency",
+          "type": "INT",
+          "description": "Perform actions at most once every X minutes for this issue. Defaults to 30."
+        },
+        {
+          "name": "task_uuid",
+          "type": "STRING",
+          "description": "The UUID of the async task that can be spawned to create the issue alert."
+        },
+        {
+          "name": "actions",
+          "type": "JSON",
+          "description": "List of actions."
+        },
+        {
+          "name": "conditions",
+          "type": "JSON",
+          "description": "List of conditions."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "The rule creator who created the issue alert."
+        },
+        {
+          "name": "filters",
+          "type": "JSON",
+          "description": "List of filters."
+        },
+        {
+          "name": "projects",
+          "type": "JSON",
+          "description": "The projects for which the issue alert is created."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_key",
+      "description": "Retrieve information about your project keys.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the key."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the key."
+        },
+        {
+          "name": "is_active",
+          "type": "BOOL",
+          "description": "Flag indicating the key is active."
+        },
+        {
+          "name": "secret",
+          "type": "STRING",
+          "description": "Secret key portion of the client key."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "The slug of the project the key belongs to."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp for the key."
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "description": "The label of the key."
+        },
+        {
+          "name": "project_id",
+          "type": "INT",
+          "description": "The ID of the project the keys belongs to."
+        },
+        {
+          "name": "public",
+          "type": "STRING",
+          "description": "Public key portion of the client key."
+        },
+        {
+          "name": "dsn",
+          "type": "JSON",
+          "description": "DSN for the key."
+        },
+        {
+          "name": "rate_limit",
+          "type": "JSON",
+          "description": "Represents a project key's rate limit."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_metric_alert",
+      "description": "Retrieve information about your metric alerts.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of this metric alert."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The metric alert name."
+        },
+        {
+          "name": "owner",
+          "type": "STRING",
+          "description": "Specifies the owner ID of this metric alert rule."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the metric alert belongs to."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "The slug of the project the metric alert belongs to."
+        },
+        {
+          "name": "aggregate",
+          "type": "STRING",
+          "description": "The aggregation criteria to apply."
+        },
+        {
+          "name": "data_set",
+          "type": "STRING",
+          "description": "The Sentry metric alert category."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the metric alert."
+        },
+        {
+          "name": "environment",
+          "type": "STRING",
+          "description": "Perform metric alert rule in a specific environment."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "The query filter to apply."
+        },
+        {
+          "name": "resolve_threshold",
+          "type": "DOUBLE",
+          "description": "The value at which the metric alert rule resolves."
+        },
+        {
+          "name": "task_uuid",
+          "type": "STRING",
+          "description": "The UUID of the async task that can be spawned to create the metric alert."
+        },
+        {
+          "name": "threshold_type",
+          "type": "INT",
+          "description": "The type of threshold."
+        },
+        {
+          "name": "time_window",
+          "type": "DOUBLE",
+          "description": "The period to evaluate the metric alert rule in minutes."
+        },
+        {
+          "name": "event_types",
+          "type": "JSON",
+          "description": "The events type of dataset."
+        },
+        {
+          "name": "projects",
+          "type": "JSON",
+          "description": "The projects for which the metric alert is created."
+        },
+        {
+          "name": "triggers",
+          "type": "JSON",
+          "description": "Represents a metric alert trigger."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_organization",
+      "description": "Retrieve information about your organizations.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the organization."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "Check if the organization is the default."
+        },
+        {
+          "name": "require_2fa",
+          "type": "BOOL",
+          "description": "Check if the organization has 2FA enabled."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The organization role."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The slug of the organization."
+        },
+        {
+          "name": "alerts_member_write",
+          "type": "BOOL",
+          "description": "Check if the organization has alerts member write enabled."
+        },
+        {
+          "name": "allow_join_requests",
+          "type": "BOOL",
+          "description": "Check if the organization has allowed join requests."
+        },
+        {
+          "name": "allow_shared_issues",
+          "type": "BOOL",
+          "description": "Check if the organization has allowed shared issues."
+        },
+        {
+          "name": "attachments_role",
+          "type": "STRING",
+          "description": "The organization attachments role."
+        },
+        {
+          "name": "data_scrubber",
+          "type": "BOOL",
+          "description": "Check if the organization has data scrubber enabled."
+        },
+        {
+          "name": "data_scrubber_defaults",
+          "type": "BOOL",
+          "description": "Check if the organization has data scrubber defaults enabled."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the organization."
+        },
+        {
+          "name": "debug_files_role",
+          "type": "STRING",
+          "description": "The organization debug files role."
+        },
+        {
+          "name": "default_role",
+          "type": "STRING",
+          "description": "The default role of the organization."
+        },
+        {
+          "name": "enhanced_privacy",
+          "type": "BOOL",
+          "description": "Check if the organization has enhanced privacy enabled."
+        },
+        {
+          "name": "events_member_admin",
+          "type": "BOOL",
+          "description": "Check if the organization has events member admin access."
+        },
+        {
+          "name": "is_early_adopter",
+          "type": "BOOL",
+          "description": "Check if the organization has early adopter enabled."
+        },
+        {
+          "name": "open_membership",
+          "type": "BOOL",
+          "description": "Check if the organization has open membership enabled."
+        },
+        {
+          "name": "pending_access_request",
+          "type": "INT",
+          "description": "The number of the pending access requests."
+        },
+        {
+          "name": "relay_pii_config",
+          "type": "STRING",
+          "description": "The relay pii config."
+        },
+        {
+          "name": "require_email_verification",
+          "type": "BOOL",
+          "description": "Check if the organization requires email verification."
+        },
+        {
+          "name": "scrape_java_script",
+          "type": "BOOL",
+          "description": "Check if the organization scrapes java script."
+        },
+        {
+          "name": "scrub_ip_addresses",
+          "type": "BOOL",
+          "description": "Check if the organization scrubs IP addresses."
+        },
+        {
+          "name": "store_crash_reports",
+          "type": "STRING",
+          "description": "The store crash reports."
+        },
+        {
+          "name": "access",
+          "type": "JSON",
+          "description": "The organization access."
+        },
+        {
+          "name": "available_roles",
+          "type": "JSON",
+          "description": "Represents a Sentry organization's available role."
+        },
+        {
+          "name": "avatar",
+          "type": "JSON",
+          "description": "Represents a Sentry organization's avatar."
+        },
+        {
+          "name": "features",
+          "type": "JSON",
+          "description": "The organization features."
+        },
+        {
+          "name": "quota",
+          "type": "JSON",
+          "description": "Represents a Sentry organization's quota."
+        },
+        {
+          "name": "safe_fields",
+          "type": "JSON",
+          "description": "The organization safe fields."
+        },
+        {
+          "name": "sensitive_fields",
+          "type": "JSON",
+          "description": "The organization sensitive fields."
+        },
+        {
+          "name": "status",
+          "type": "JSON",
+          "description": "Represents a Sentry organization's status."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_organization_integration",
+      "description": "Retrieve information about your organization integrations.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the integration."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the integration."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the integration."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the integration belongs to."
+        },
+        {
+          "name": "account_type",
+          "type": "STRING",
+          "description": "The account type of the integration."
+        },
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The domain name of the integration."
+        },
+        {
+          "name": "external_id",
+          "type": "STRING",
+          "description": "The external id of the integration."
+        },
+        {
+          "name": "grace_period_end",
+          "type": "TIMESTAMP",
+          "description": "The grace period end timestamp."
+        },
+        {
+          "name": "icon",
+          "type": "STRING",
+          "description": "The icon of the integration."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "The organization ID."
+        },
+        {
+          "name": "organization_integration_status",
+          "type": "STRING",
+          "description": "The organization integration status."
+        },
+        {
+          "name": "provider_key",
+          "type": "STRING",
+          "description": "The integration provider key."
+        },
+        {
+          "name": "provider",
+          "type": "JSON",
+          "description": "The integration provider."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "The integration scopes."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "provider_key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_organization_member",
+      "description": "Retrieve information about your organization members.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of this member."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the member."
+        },
+        {
+          "name": "expired",
+          "type": "BOOL",
+          "description": "The invite has expired."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The role of the organization member."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the member belongs to."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the member."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email of the organization member."
+        },
+        {
+          "name": "invite_status",
+          "type": "STRING",
+          "description": "The status of the invite."
+        },
+        {
+          "name": "inviter_name",
+          "type": "STRING",
+          "description": "The inviter name who invited the member."
+        },
+        {
+          "name": "pending",
+          "type": "BOOL",
+          "description": "The invite is pending."
+        },
+        {
+          "name": "role_name",
+          "type": "STRING",
+          "description": "The role name of the organization member."
+        },
+        {
+          "name": "flags",
+          "type": "JSON",
+          "description": "The member flags"
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "The teams the organization member should be added to."
+        },
+        {
+          "name": "user",
+          "type": "JSON",
+          "description": "Represents a Sentry user."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_organization_repository",
+      "description": "Retrieve information about your organization repositories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of this repository."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the repository."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the repository."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the repository belongs to."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the repository."
+        },
+        {
+          "name": "external_slug",
+          "type": "STRING",
+          "description": "The slug of the repository."
+        },
+        {
+          "name": "integration_id",
+          "type": "STRING",
+          "description": "The organization integration ID for repository."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The url of the repository."
+        },
+        {
+          "name": "provider",
+          "type": "JSON",
+          "description": "The repository provider."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_project",
+      "description": "Retrieve information about your projects.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the project."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the project."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The slug of the project."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the project belongs to."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The project color."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the project."
+        },
+        {
+          "name": "data_scrubber",
+          "type": "STRING",
+          "description": "The project data scrubber."
+        },
+        {
+          "name": "data_scrubber_defaults",
+          "type": "STRING",
+          "description": "The project default data scrubber."
+        },
+        {
+          "name": "digest_min_delay",
+          "type": "INT",
+          "description": "The minimum amount of time (in seconds) to wait between scheduling digests for delivery after the initial scheduling."
+        },
+        {
+          "name": "digest_max_delay",
+          "type": "INT",
+          "description": "The maximum amount of time (in seconds) to wait between scheduling digests for delivery."
+        },
+        {
+          "name": "fingerprinting_rules",
+          "type": "STRING",
+          "description": "The fingerprinting rules of the project."
+        },
+        {
+          "name": "first_event",
+          "type": "TIMESTAMP",
+          "description": "The first event timestamp."
+        },
+        {
+          "name": "grouping_enhancements",
+          "type": "STRING",
+          "description": "The grouping enhancements of the project."
+        },
+        {
+          "name": "has_access",
+          "type": "BOOL",
+          "description": "Check if the project has access."
+        },
+        {
+          "name": "is_bookmarked",
+          "type": "BOOL",
+          "description": "Check if the project is bookmarked."
+        },
+        {
+          "name": "is_internal",
+          "type": "BOOL",
+          "description": "Check if the project is internal."
+        },
+        {
+          "name": "is_member",
+          "type": "BOOL",
+          "description": "Check if the project is member."
+        },
+        {
+          "name": "is_public",
+          "type": "BOOL",
+          "description": "Check if the project is public."
+        },
+        {
+          "name": "platform",
+          "type": "STRING",
+          "description": "The optional platform for this project."
+        },
+        {
+          "name": "processing_issues",
+          "type": "INT",
+          "description": "The number of processing issues of the project."
+        },
+        {
+          "name": "resolve_age",
+          "type": "INT",
+          "description": "Hours in which an issue is automatically resolve if not seen after this amount of time."
+        },
+        {
+          "name": "scrape_java_script",
+          "type": "BOOL",
+          "description": "Check if the project has scrape java script enabled."
+        },
+        {
+          "name": "scrub_ip_addresses",
+          "type": "BOOL",
+          "description": "Check if the project has scrub IP addresses enabled."
+        },
+        {
+          "name": "security_token",
+          "type": "STRING",
+          "description": "The security token of the project."
+        },
+        {
+          "name": "security_token_header",
+          "type": "STRING",
+          "description": "The security token header of the project."
+        },
+        {
+          "name": "subject_prefix",
+          "type": "STRING",
+          "description": "The subject prefix of the project."
+        },
+        {
+          "name": "subject_template",
+          "type": "STRING",
+          "description": "The subject template of the project."
+        },
+        {
+          "name": "verify_ssl",
+          "type": "BOOL",
+          "description": "Check if the project is verified with SSL."
+        },
+        {
+          "name": "allowed_domains",
+          "type": "JSON",
+          "description": "The allowed domains of the project."
+        },
+        {
+          "name": "avatar",
+          "type": "JSON",
+          "description": "Represents an avatar."
+        },
+        {
+          "name": "features",
+          "type": "JSON",
+          "description": "The features of the project."
+        },
+        {
+          "name": "filters",
+          "type": "JSON",
+          "description": "The project filters."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "The project options."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "The organization to which the project belongs to."
+        },
+        {
+          "name": "safe_fields",
+          "type": "JSON",
+          "description": "The project safe fields."
+        },
+        {
+          "name": "sensitive_fields",
+          "type": "JSON",
+          "description": "The project sensitive fields."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "The project teams."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "sentry_team",
+      "description": "Retrieve information about your teams.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the team."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the team."
+        },
+        {
+          "name": "has_access",
+          "type": "BOOL",
+          "description": "Check if the team has access."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The slug of the team."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "The slug of the organization the team belongs to."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The creation timestamp of the team."
+        },
+        {
+          "name": "is_member",
+          "type": "BOOL",
+          "description": "Check if the team is member."
+        },
+        {
+          "name": "is_pending",
+          "type": "BOOL",
+          "description": "Check if the team is pending."
+        },
+        {
+          "name": "member_count",
+          "type": "INT",
+          "description": "The total member count of the team."
+        },
+        {
+          "name": "team_role",
+          "type": "STRING",
+          "description": "The team role."
+        },
+        {
+          "name": "avatar",
+          "type": "JSON",
+          "description": "Represents an avatar."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

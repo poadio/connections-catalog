@@ -1,0 +1,53 @@
+# Cloudflare : l'API (actions HTTP, jeton porteur) et les tables du plugin Steampipe turbot/steampipe-plugin-cloudflare.
+# Mêmes champs que le type « cloudflare » d'avant le catalogue (account_id, api_token) : une connexion Cloudflare
+# existante garde ses valeurs. Le bloc steampipe est écrit par scripts/steampipe/import.mjs (paquets.yaml).
+id: cloudflare
+name: "Cloudflare"
+family: infra
+description: "API de Cloudflare (zones, DNS, Workers, R2…), et ses tables lues par le plugin Steampipe turbot/steampipe-plugin-cloudflare (Apache-2.0)."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/cloudflare.svg"
+docs: "https://developers.cloudflare.com/api/"
+verified: false
+categories:
+  - developer-tools
+base_url: https://api.cloudflare.com/client/v4
+base_url_editable: false
+hosts:
+  - api.cloudflare.com
+fields:
+  - key: account_id
+    label: "Identifiant du compte"
+    kind: text
+    required: true
+  - key: api_token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+    hint: "Un jeton d'API (pas la clé globale), avec les seuls droits de lecture utiles."
+auth:
+  type: bearer
+  secret: api_token
+test:
+  method: GET
+  path: /user/tokens/verify
+provides:
+  - http
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: cloudflare
+  repo: turbot/steampipe-plugin-cloudflare
+  version: v1.6.2
+  commit: a5dbbb5dcc95bf409a67eeadccb876d77b478faf
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "7add8af149107180f89900cc6f8fde23bb9cd46f0426aa37cf12bf64eb648720"
+    linux_arm64: "b8ce63f3f8cb17ae68a94d40c6d32e26e9a410df9f8bd3293e5555300ee42706"
+  config:
+    token: "{{api_token}}"

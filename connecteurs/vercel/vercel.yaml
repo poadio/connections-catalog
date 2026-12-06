@@ -1,0 +1,48 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-vercel v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: vercel
+name: "Vercel"
+family: applications
+description: "Tables de Vercel lues par le plugin Steampipe turbot/steampipe-plugin-vercel (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/vercel.svg"
+docs: "https://github.com/turbot/steampipe-plugin-vercel/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "api.vercel.com"
+fields:
+  - key: api_token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+  - key: team
+    label: "Équipe"
+    kind: text
+    placeholder: "mycompany"
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: vercel
+  repo: turbot/steampipe-plugin-vercel
+  version: v1.3.0
+  commit: df3e3a3b4b6cb15e48b700a31868099714f332a4
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "8a5c993d864becd8351fe2c07ff44de580bdb92db9540974cc1c7083e94aff70"
+    linux_arm64: "a8fbcafde5f0f501dd0edf01df8ea49bcbd5bf8490d39ce8aaa733791ee66f90"
+  config:
+    api_token: "{{api_token}}"
+    team: "{{team}}"

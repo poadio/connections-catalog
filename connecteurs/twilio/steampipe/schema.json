@@ -1,0 +1,2391 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "twilio_account",
+      "description": "Retrieve the current Twilio Account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "A human readable description of this account."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of this account."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of this account."
+        },
+        {
+          "name": "owner_account_sid",
+          "type": "STRING",
+          "description": "The unique string representing the parent of this account."
+        },
+        {
+          "name": "is_sub_account",
+          "type": "BOOL",
+          "description": "Indicates whether this account is a sub-account, or not."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI for this resource, relative to 'https://api.twilio.com'."
+        },
+        {
+          "name": "auth_token",
+          "type": "STRING",
+          "description": "The authorization token for this account."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the account was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the account was last updated."
+        },
+        {
+          "name": "sub_resource_uris",
+          "type": "JSON",
+          "description": "A list of account instance sub-resources."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_address",
+      "description": "Address represents your or your customer’s physical location within a country.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "customer_name",
+          "type": "STRING",
+          "description": "The name associated with the address."
+        },
+        {
+          "name": "verified",
+          "type": "BOOL",
+          "description": "Indicates whether the address has been verified to comply with regulation."
+        },
+        {
+          "name": "validated",
+          "type": "BOOL",
+          "description": "Indicates whether the address has been validated to comply with local regulation."
+        },
+        {
+          "name": "city",
+          "type": "STRING",
+          "description": "The city in which the address is located."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "emergency_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether emergency calling has been enabled on this number."
+        },
+        {
+          "name": "iso_country",
+          "type": "STRING",
+          "description": "The ISO country code of the address."
+        },
+        {
+          "name": "postal_code",
+          "type": "STRING",
+          "description": "The postal code of the address."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The state or region of the address."
+        },
+        {
+          "name": "street",
+          "type": "STRING",
+          "description": "The number and street address of the address."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI of the resource, relative to 'https://api.twilio.com'."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that is responsible for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "friendly_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "customer_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "iso_country",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_application",
+      "description": "Application that you have created with Twilio.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "sms_url",
+          "type": "STRING",
+          "description": "The URL we call when the phone number receives an incoming SMS message."
+        },
+        {
+          "name": "voice_url",
+          "type": "STRING",
+          "description": "The URL we call when the phone number receives a call."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "api_version",
+          "type": "STRING",
+          "description": "The API version used to start a new TwiML session."
+        },
+        {
+          "name": "message_status_callback",
+          "type": "STRING",
+          "description": "The URL to send message status information to your application."
+        },
+        {
+          "name": "sms_fallback_method",
+          "type": "STRING",
+          "description": "The HTTP method used with sms_fallback_url."
+        },
+        {
+          "name": "sms_fallback_url",
+          "type": "STRING",
+          "description": "The URL that we call when an error occurs while retrieving or executing the TwiML."
+        },
+        {
+          "name": "sms_method",
+          "type": "STRING",
+          "description": "The HTTP method to use with sms_url."
+        },
+        {
+          "name": "sms_status_callback",
+          "type": "STRING",
+          "description": "The URL to SMS send status information to your application."
+        },
+        {
+          "name": "status_callback",
+          "type": "STRING",
+          "description": "The URL to send status information to your application."
+        },
+        {
+          "name": "status_callback_method",
+          "type": "STRING",
+          "description": "The HTTP method we use to call status_callback."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI of the resource, relative to 'https://api.twilio.com'."
+        },
+        {
+          "name": "voice_caller_id_lookup",
+          "type": "BOOL",
+          "description": "Indicates whether to lookup the caller's name, or not."
+        },
+        {
+          "name": "voice_fallback_method",
+          "type": "STRING",
+          "description": "The HTTP method used with voice_fallback_url."
+        },
+        {
+          "name": "voice_fallback_url",
+          "type": "STRING",
+          "description": "The URL we call when a TwiML error occurs."
+        },
+        {
+          "name": "voice_method",
+          "type": "STRING",
+          "description": "The HTTP method used with the voice_url."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "friendly_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_balance",
+      "description": "Retrieve balance of the current Twilio Account",
+      "columns": [
+        {
+          "name": "balance",
+          "type": "STRING",
+          "description": "Balance of the account."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "Currency of this balance."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that is responsible for the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_bundle",
+      "description": "Bundle represents your or your customer’s Regulatory bundle",
+      "columns": [
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the Bundle resource."
+        },
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that we created to identify the Bundle resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the bundle was created."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The verification status of the Bundle resource."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the bundle was last updated."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address that will receive updates when the Bundle resource changes status."
+        },
+        {
+          "name": "regulation_sid",
+          "type": "STRING",
+          "description": "The unique string of a regulation that is associated to the Bundle resource."
+        },
+        {
+          "name": "status_callback",
+          "type": "STRING",
+          "description": "The URL we call to inform your application of status changes."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The absolute URL of the Bundle resource."
+        },
+        {
+          "name": "valid_until",
+          "type": "STRING",
+          "description": "The date and time when the resource will be valid until."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_call",
+      "description": "Messages in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "called_to",
+          "type": "STRING",
+          "description": "The phone number, SIP address or Client identifier that received this call."
+        },
+        {
+          "name": "called_from",
+          "type": "STRING",
+          "description": "The phone number, SIP address or Client identifier that made this call."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of this call."
+        },
+        {
+          "name": "direction",
+          "type": "STRING",
+          "description": "A string describing the direction of the call. `inbound` for inbound calls, `outbound-api` for calls initiated via the REST API or `outbound-dial` for calls initiated by a `Dial` verb."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "The start time of the call. Null if the call has not yet been dialed."
+        },
+        {
+          "name": "end_time",
+          "type": "TIMESTAMP",
+          "description": "The end time of the call. Null if the call did not complete successfully."
+        },
+        {
+          "name": "annotation",
+          "type": "STRING",
+          "description": "The annotation provided for the call."
+        },
+        {
+          "name": "answered_by",
+          "type": "STRING",
+          "description": "Either `human` or `machine` if this call was initiated with answering machine detection. Empty otherwise."
+        },
+        {
+          "name": "api_version",
+          "type": "STRING",
+          "description": "The API version used to process the message."
+        },
+        {
+          "name": "caller_name",
+          "type": "STRING",
+          "description": "The caller's name if this call was an incoming call to a phone number with caller ID Lookup enabled. Otherwise, empty."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "duration",
+          "type": "INT",
+          "description": "The length of the call in seconds."
+        },
+        {
+          "name": "forwarded_from",
+          "type": "STRING",
+          "description": "The forwarding phone number if this call was an incoming call forwarded from another number (depends on carrier supporting forwarding). Otherwise, empty."
+        },
+        {
+          "name": "from_formatted",
+          "type": "STRING",
+          "description": "The calling phone number, SIP address, or Client identifier formatted for display."
+        },
+        {
+          "name": "group_sid",
+          "type": "STRING",
+          "description": "The Group SID associated with this call. If no Group is associated with the call, the field is empty."
+        },
+        {
+          "name": "parent_call_sid",
+          "type": "STRING",
+          "description": "The SID that identifies the call that created this leg."
+        },
+        {
+          "name": "phone_number_sid",
+          "type": "STRING",
+          "description": "If the call was inbound, this is the SID of the IncomingPhoneNumber resource that received the call. If the call was outbound, it is the SID of the OutgoingCallerId resource from which the call was placed."
+        },
+        {
+          "name": "price",
+          "type": "DOUBLE",
+          "description": "The charge for this call, in the currency associated with the account. Populated after the call is completed. May not be immediately available."
+        },
+        {
+          "name": "price_unit",
+          "type": "STRING",
+          "description": "The currency in which 'price' is measured."
+        },
+        {
+          "name": "queue_time",
+          "type": "INT",
+          "description": "The wait time in milliseconds before the call is placed."
+        },
+        {
+          "name": "to_formatted",
+          "type": "STRING",
+          "description": "The phone number, SIP address or Client identifier that received this call. Formatted for display."
+        },
+        {
+          "name": "trunk_sid",
+          "type": "STRING",
+          "description": "The unique identifier of the trunk resource that was used for this call."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI of the resource, relative to 'https://api.twilio.com'."
+        },
+        {
+          "name": "sub_resource_uris",
+          "type": "JSON",
+          "description": "A list of related subresources identified by their relative URIs."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "start_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "end_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "called_from",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "called_to",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_incoming_phone_number",
+      "description": "Incoming phone numbers in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "phone_number",
+          "type": "STRING",
+          "description": "The phone number in E.164 format."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of this resource."
+        },
+        {
+          "name": "origin",
+          "type": "STRING",
+          "description": "The phone number's origin. Can be twilio or hosted."
+        },
+        {
+          "name": "address_requirements",
+          "type": "STRING",
+          "description": "Indicates whether the phone number requires an address registered with Twilio, or not."
+        },
+        {
+          "name": "address_sid",
+          "type": "STRING",
+          "description": "The SID of the Address resource associated with the phone number."
+        },
+        {
+          "name": "api_version",
+          "type": "STRING",
+          "description": "The API version used to start a new TwiML session."
+        },
+        {
+          "name": "beta",
+          "type": "BOOL",
+          "description": "Indicates whether the phone number is new to the Twilio platform, or not."
+        },
+        {
+          "name": "bundle_sid",
+          "type": "STRING",
+          "description": "The SID of the Bundle resource associated with number."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "emergency_address_sid",
+          "type": "STRING",
+          "description": "The emergency address configuration to use for emergency calling."
+        },
+        {
+          "name": "emergency_address_status",
+          "type": "STRING",
+          "description": "State of the emergency address configuration for the phone number."
+        },
+        {
+          "name": "emergency_status",
+          "type": "STRING",
+          "description": "Displays if emergency calling is enabled for this number."
+        },
+        {
+          "name": "identity_sid",
+          "type": "STRING",
+          "description": "The SID of the Identity resource associated with number."
+        },
+        {
+          "name": "sms_application_sid",
+          "type": "STRING",
+          "description": "The SID of the application that handles SMS messages sent to the phone number."
+        },
+        {
+          "name": "sms_fallback_method",
+          "type": "STRING",
+          "description": "The HTTP method used with sms_fallback_url."
+        },
+        {
+          "name": "sms_fallback_url",
+          "type": "STRING",
+          "description": "The URL that we call when an error occurs while retrieving or executing the TwiML."
+        },
+        {
+          "name": "sms_method",
+          "type": "STRING",
+          "description": "The HTTP method to use with sms_url."
+        },
+        {
+          "name": "sms_url",
+          "type": "STRING",
+          "description": "The URL we call when the phone number receives an incoming SMS message."
+        },
+        {
+          "name": "status_callback",
+          "type": "STRING",
+          "description": "The URL to send status information to your application."
+        },
+        {
+          "name": "status_callback_method",
+          "type": "STRING",
+          "description": "The HTTP method we use to call status_callback."
+        },
+        {
+          "name": "trunk_sid",
+          "type": "STRING",
+          "description": "The SID of the Trunk that handles calls to the phone number."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI of the resource, relative to 'https://api.twilio.com'."
+        },
+        {
+          "name": "voice_application_sid",
+          "type": "STRING",
+          "description": "The SID of the application that handles calls to the phone number."
+        },
+        {
+          "name": "voice_caller_id_lookup",
+          "type": "BOOL",
+          "description": "Indicates whether to lookup the caller's name, or not."
+        },
+        {
+          "name": "voice_fallback_method",
+          "type": "STRING",
+          "description": "The HTTP method used with voice_fallback_url."
+        },
+        {
+          "name": "voice_fallback_url",
+          "type": "STRING",
+          "description": "The URL we call when an error occurs in TwiML."
+        },
+        {
+          "name": "voice_method",
+          "type": "STRING",
+          "description": "The HTTP method used with the voice_url."
+        },
+        {
+          "name": "voice_receive_mode",
+          "type": "STRING",
+          "description": "The mode of the voice receive."
+        },
+        {
+          "name": "voice_url",
+          "type": "STRING",
+          "description": "The URL we call when the phone number receives a call."
+        },
+        {
+          "name": "capabilities",
+          "type": "JSON",
+          "description": "The set of Boolean properties that indicate whether a phone number can receive calls or messages."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "beta",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "friendly_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "origin",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "phone_number",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_key",
+      "description": "API keys in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_account_message",
+      "description": "Messages in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "sent_to",
+          "type": "STRING",
+          "description": "The phone number that received the message."
+        },
+        {
+          "name": "sent_from",
+          "type": "STRING",
+          "description": "The phone number that initiated the message."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the message."
+        },
+        {
+          "name": "api_version",
+          "type": "STRING",
+          "description": "The API version used to process the message."
+        },
+        {
+          "name": "body",
+          "type": "STRING",
+          "description": "The message text."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_sent",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the message was sent."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "direction",
+          "type": "STRING",
+          "description": "The direction of the message."
+        },
+        {
+          "name": "error_code",
+          "type": "INT",
+          "description": "The error code associated with the message."
+        },
+        {
+          "name": "error_message",
+          "type": "STRING",
+          "description": "The description of the error_code."
+        },
+        {
+          "name": "messaging_service_sid",
+          "type": "STRING",
+          "description": "The SID of the Messaging Service used with the message."
+        },
+        {
+          "name": "num_media",
+          "type": "STRING",
+          "description": "The number of media files associated with the message."
+        },
+        {
+          "name": "num_segments",
+          "type": "STRING",
+          "description": "The number of messages used to deliver the message body."
+        },
+        {
+          "name": "price",
+          "type": "STRING",
+          "description": "The amount billed for the message."
+        },
+        {
+          "name": "price_unit",
+          "type": "STRING",
+          "description": "The currency in which price is measured."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI of the resource, relative to 'https://api.twilio.com'."
+        },
+        {
+          "name": "sub_resource_uris",
+          "type": "JSON",
+          "description": "A list of related resources identified by their relative URIs."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "date_sent",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sent_from",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sent_to",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_chat_service",
+      "description": "Chat Services in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "default_channel_creator_role_sid",
+          "type": "STRING",
+          "description": "The channel role assigned to a channel creator when they join a new channel."
+        },
+        {
+          "name": "default_channel_role_sid",
+          "type": "STRING",
+          "description": "The channel role assigned to users when they are added to a channel."
+        },
+        {
+          "name": "default_service_role_sid",
+          "type": "STRING",
+          "description": "The service role assigned to users when they are added to the service."
+        },
+        {
+          "name": "post_webhook_retry_count",
+          "type": "INT",
+          "description": "The number of times calls to the 'post_webhook_url' will be retried."
+        },
+        {
+          "name": "post_webhook_url",
+          "type": "STRING",
+          "description": "The URL for post-event webhooks."
+        },
+        {
+          "name": "pre_webhook_retry_count",
+          "type": "INT",
+          "description": "Count of times webhook will be retried in case of timeout or 429/503/504 HTTP responses."
+        },
+        {
+          "name": "pre_webhook_url",
+          "type": "STRING",
+          "description": "The webhook URL for pre-event webhooks."
+        },
+        {
+          "name": "reachability_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the Reachability Indicator feature is enabled for this Service instance, or not."
+        },
+        {
+          "name": "read_status_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the Message Consumption Horizon feature is enabled, or not."
+        },
+        {
+          "name": "typing_indicator_timeout",
+          "type": "INT",
+          "description": "How long in seconds to wait before assuming the user is no longer typing."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The absolute URL of the Service resource."
+        },
+        {
+          "name": "webhook_method",
+          "type": "STRING",
+          "description": "The HTTP method  to use for both PRE and POST webhooks."
+        },
+        {
+          "name": "limits",
+          "type": "JSON",
+          "description": "An object that describes the limits of the service instance."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "A list of absolute URLs of the Service's Channels, Roles, and Users."
+        },
+        {
+          "name": "media",
+          "type": "JSON",
+          "description": "The properties of the media that the service supports."
+        },
+        {
+          "name": "notifications",
+          "type": "JSON",
+          "description": "The notification configuration for the Service instance."
+        },
+        {
+          "name": "webhook_filters",
+          "type": "JSON",
+          "description": "The list of webhook events that are enabled for this Service instance."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_chat_service_user",
+      "description": "Users within specified Chat Service in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "service_sid",
+          "type": "STRING",
+          "description": "The SID of the Service that the resource is associated with."
+        },
+        {
+          "name": "attributes",
+          "type": "STRING",
+          "description": "The JSON string that stores application-specific data."
+        },
+        {
+          "name": "identity",
+          "type": "STRING",
+          "description": "The string that identifies the resource's User."
+        },
+        {
+          "name": "is_notifiable",
+          "type": "BOOL",
+          "description": "Indicates whether the User has a potentially valid Push Notification registration for the Service instance, or not."
+        },
+        {
+          "name": "is_online",
+          "type": "BOOL",
+          "description": "Indicates whether the User is actively connected to the Service instance and online, or not."
+        },
+        {
+          "name": "joined_channels_count",
+          "type": "INT",
+          "description": "The number of Channels the User is a Member of."
+        },
+        {
+          "name": "role_sid",
+          "type": "STRING",
+          "description": "The SID of the Role assigned to the user."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The absolute URL of the Service resource."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "A list of absolute URLs of the Channel and Binding resources related to the user."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "service_sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "service_sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_messaging_service",
+      "description": "Messageing Services in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "area_code_geo_match",
+          "type": "BOOL",
+          "description": "Indicates whether to enable Area Code Geomatch on the Service Instance, or not."
+        },
+        {
+          "name": "fallback_method",
+          "type": "STRING",
+          "description": "The HTTP method we use to call fallback_url."
+        },
+        {
+          "name": "fallback_to_long_code",
+          "type": "BOOL",
+          "description": "Indicates whether to enable Fallback to Long Code for messages sent through the Service instance, or not."
+        },
+        {
+          "name": "fallback_url",
+          "type": "STRING",
+          "description": "The URL that we call using fallback_method if an error occurs while retrieving or executing the TwiML from the Inbound Request URL."
+        },
+        {
+          "name": "inbound_method",
+          "type": "STRING",
+          "description": "The HTTP method we use to call inbound_request_url."
+        },
+        {
+          "name": "inbound_request_url",
+          "type": "STRING",
+          "description": "The URL we call using inbound_method when a message is received by any phone number or short code in the Service."
+        },
+        {
+          "name": "mms_converter",
+          "type": "BOOL",
+          "description": "Indicates whether to enable the MMS Converter for messages sent through the Service instance, or not."
+        },
+        {
+          "name": "scan_message_content",
+          "type": "STRING",
+          "description": "The type of the scan message content."
+        },
+        {
+          "name": "smart_encoding",
+          "type": "BOOL",
+          "description": "Indicates whether to enable Encoding for messages sent through the Service instance, or not."
+        },
+        {
+          "name": "status_callback",
+          "type": "STRING",
+          "description": "The URL we call to pass status updates about message delivery."
+        },
+        {
+          "name": "sticky_sender",
+          "type": "BOOL",
+          "description": "Indicates whether to enable Sticky Sender on the Service instance, or not."
+        },
+        {
+          "name": "synchronous_validation",
+          "type": "BOOL",
+          "description": "Indicates whether to enable Synchronous Validation on the Service instance, or not."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The absolute URL of the Service resource."
+        },
+        {
+          "name": "use_inbound_webhook_on_number",
+          "type": "BOOL",
+          "description": "If enabled, the webhook url configured on the phone number will be used and will override the `inbound_request_url`/`fallback_url` url called when an inbound message is received."
+        },
+        {
+          "name": "validity_period",
+          "type": "INT",
+          "description": "How long, in seconds, messages sent from the Service are valid."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "A list of absolute URLs of related resources."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_serverless_service",
+      "description": "Serverless Services in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the resource."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the resource was last updated."
+        },
+        {
+          "name": "domain_base",
+          "type": "STRING",
+          "description": "The base domain name for this Service, which is a combination of the unique name and a randomly generated string."
+        },
+        {
+          "name": "include_credentials",
+          "type": "BOOL",
+          "description": "Indicates whether to inject Account credentials into a function invocation context, or not."
+        },
+        {
+          "name": "ui_editable",
+          "type": "BOOL",
+          "description": "Indicates whether the Service resource's properties and subresources can be edited via the UI, or not."
+        },
+        {
+          "name": "unique_name",
+          "type": "STRING",
+          "description": "An user-defined string that uniquely identifies the Service resource."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The absolute URL of the Service resource."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "A list of URLs of the Service's nested resources."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "twilio_serverless_service_function",
+      "description": "Serverless Functions in the Twilio account.",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "STRING",
+          "description": "The unique string that identifies the function resource."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The string that you assigned to describe the function resource."
+        },
+        {
+          "name": "service_sid",
+          "type": "STRING",
+          "description": "The SID of the Service that the Function resource is associated with."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the function resource was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time that the function resource was last updated."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The absolute URL of the function resource."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "A list of URLs of nested resources of the function resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_sid",
+          "type": "STRING",
+          "description": "The SID of the Account that created the function resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "service_sid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_sid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

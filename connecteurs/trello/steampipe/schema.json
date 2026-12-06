@@ -1,0 +1,1974 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "trello_board",
+      "description": "Get details of all the boards in your organization.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the board."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the board."
+        },
+        {
+          "name": "closed",
+          "type": "BOOL",
+          "description": "Indicates whether the board is closed."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description or summary of the board."
+        },
+        {
+          "name": "id_organization",
+          "type": "STRING",
+          "description": "The id of the organization associated with the board."
+        },
+        {
+          "name": "pinned",
+          "type": "BOOL",
+          "description": "Indicates whether the board is pinned."
+        },
+        {
+          "name": "short_url",
+          "type": "STRING",
+          "description": "The shortened URL of the board."
+        },
+        {
+          "name": "starred",
+          "type": "BOOL",
+          "description": "Indicates whether the board is starred."
+        },
+        {
+          "name": "subscribed",
+          "type": "BOOL",
+          "description": "Indicates whether the board has been subscribed."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the board."
+        },
+        {
+          "name": "custom_fields",
+          "type": "JSON",
+          "description": "The custom fields associated to the board."
+        },
+        {
+          "name": "label_names",
+          "type": "JSON",
+          "description": "The label names of the board."
+        },
+        {
+          "name": "prefs",
+          "type": "JSON",
+          "description": "Additional settings for the board."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the board."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id_organization",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_card",
+      "description": "Get details of all cards in a list.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the card."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the card."
+        },
+        {
+          "name": "closed",
+          "type": "BOOL",
+          "description": "Indicates whether the card is closed."
+        },
+        {
+          "name": "date_last_activity",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of the last activity on the card."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description or summary of the card."
+        },
+        {
+          "name": "due",
+          "type": "TIMESTAMP",
+          "description": "The due date of the card, if set."
+        },
+        {
+          "name": "due_complete",
+          "type": "BOOL",
+          "description": "Indicates whether the due date of the card is complete."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email id associated with the card."
+        },
+        {
+          "name": "id_attachment_cover",
+          "type": "STRING",
+          "description": "The id of the attachment used as the card cover."
+        },
+        {
+          "name": "id_board",
+          "type": "STRING",
+          "description": "The id of the board the card belongs to."
+        },
+        {
+          "name": "id_list",
+          "type": "STRING",
+          "description": "The id of the list the card belongs to."
+        },
+        {
+          "name": "id_short",
+          "type": "STRING",
+          "description": "The short id of the card."
+        },
+        {
+          "name": "manual_cover_attachment",
+          "type": "BOOL",
+          "description": "The manual cover attachment of the card."
+        },
+        {
+          "name": "pos",
+          "type": "INT",
+          "description": "The position of the card."
+        },
+        {
+          "name": "short_link",
+          "type": "STRING",
+          "description": "The shortened link of the card."
+        },
+        {
+          "name": "short_url",
+          "type": "STRING",
+          "description": "The shortened URL of the card."
+        },
+        {
+          "name": "start",
+          "type": "TIMESTAMP",
+          "description": "The start time of the card."
+        },
+        {
+          "name": "subscribed",
+          "type": "BOOL",
+          "description": "Indicates whether the card has been subscribed."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the card."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "The attachments of the card."
+        },
+        {
+          "name": "badges",
+          "type": "JSON",
+          "description": "The badges of the card."
+        },
+        {
+          "name": "check_item_states",
+          "type": "JSON",
+          "description": "The check item states of the card."
+        },
+        {
+          "name": "checklists",
+          "type": "JSON",
+          "description": "The checklists of the card."
+        },
+        {
+          "name": "custom_field_items",
+          "type": "JSON",
+          "description": "The custom field items of the card."
+        },
+        {
+          "name": "custom_field_map",
+          "type": "JSON",
+          "description": "The custom field map of the card."
+        },
+        {
+          "name": "id_check_lists",
+          "type": "JSON",
+          "description": "The ids of checklists attached to the card."
+        },
+        {
+          "name": "id_labels",
+          "type": "JSON",
+          "description": "The ids of labels attached to the card."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "The labels of the card."
+        },
+        {
+          "name": "id_members",
+          "type": "JSON",
+          "description": "The ids of members attached to the card."
+        },
+        {
+          "name": "id_members_voted",
+          "type": "JSON",
+          "description": "The ids of members who voted on the card."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the card."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id_list",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_list",
+      "description": "Get details of all the lists in a board.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the list."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the list."
+        },
+        {
+          "name": "closed",
+          "type": "BOOL",
+          "description": "Indicates whether the list is closed."
+        },
+        {
+          "name": "id_board",
+          "type": "STRING",
+          "description": "The id of the board the list belongs to."
+        },
+        {
+          "name": "pos",
+          "type": "DOUBLE",
+          "description": "The position of the list."
+        },
+        {
+          "name": "subscribed",
+          "type": "BOOL",
+          "description": "Indicates whether the list has been subscribed."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the list."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id_board",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_member",
+      "description": "Get details of all members in an organization.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The username of the member."
+        },
+        {
+          "name": "avatar_hash",
+          "type": "STRING",
+          "description": "The hash of the avatar of the member."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address of the member."
+        },
+        {
+          "name": "full_name",
+          "type": "STRING",
+          "description": "The full name of the member."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The initials of the member."
+        },
+        {
+          "name": "id_boards",
+          "type": "JSON",
+          "description": "An array of board IDs that the member is on."
+        },
+        {
+          "name": "id_organizations",
+          "type": "JSON",
+          "description": "An array of organization IDs that the member belongs to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the member."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "username",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_my_board",
+      "description": "Get details of the boards you have access to.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the board."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the board."
+        },
+        {
+          "name": "closed",
+          "type": "BOOL",
+          "description": "Indicates whether the board is closed."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description or summary of the board."
+        },
+        {
+          "name": "id_organization",
+          "type": "STRING",
+          "description": "The id of the organization associated with the board."
+        },
+        {
+          "name": "pinned",
+          "type": "BOOL",
+          "description": "Indicates whether the board is pinned."
+        },
+        {
+          "name": "short_url",
+          "type": "STRING",
+          "description": "The shortened URL of the board."
+        },
+        {
+          "name": "starred",
+          "type": "BOOL",
+          "description": "Indicates whether the board is starred."
+        },
+        {
+          "name": "subscribed",
+          "type": "BOOL",
+          "description": "Indicates whether the board has been subscribed."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the board."
+        },
+        {
+          "name": "custom_fields",
+          "type": "JSON",
+          "description": "The custom fields associated to the board."
+        },
+        {
+          "name": "label_names",
+          "type": "JSON",
+          "description": "The label names of the board."
+        },
+        {
+          "name": "prefs",
+          "type": "JSON",
+          "description": "Additional settings for the board."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the board."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_my_member",
+      "description": "Get details of your trello user.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The username of the member."
+        },
+        {
+          "name": "avatar_hash",
+          "type": "STRING",
+          "description": "The hash of the avatar of the member."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address of the member."
+        },
+        {
+          "name": "full_name",
+          "type": "STRING",
+          "description": "The full name of the member."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The initials of the member."
+        },
+        {
+          "name": "id_boards",
+          "type": "JSON",
+          "description": "An array of board IDs that the member is on."
+        },
+        {
+          "name": "id_organizations",
+          "type": "JSON",
+          "description": "An array of organization IDs that the member belongs to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the member."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_my_notification",
+      "description": "Get details of your notifications.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for notification."
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when the notification was created."
+        },
+        {
+          "name": "date_read",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when the notification was read."
+        },
+        {
+          "name": "id_member_creator",
+          "type": "STRING",
+          "description": "The id of the member who created the notification."
+        },
+        {
+          "name": "id_action",
+          "type": "STRING",
+          "description": "The id of the action of the notification."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of notification."
+        },
+        {
+          "name": "unread",
+          "type": "BOOL",
+          "description": "Indicates whether the notification is unread."
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "description": "Additional data related to the notification, which varies depending on the notification type."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the notification."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_my_organization",
+      "description": "Get details of my organizations you have access to.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the organization."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description or summary of the organization."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the organization."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the organization."
+        },
+        {
+          "name": "website",
+          "type": "STRING",
+          "description": "The website associated with the organization."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The organization tags."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the organization."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_organization",
+      "description": "Get details of the organization.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the organization."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description or summary of the organization."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the organization."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the organization."
+        },
+        {
+          "name": "website",
+          "type": "STRING",
+          "description": "The website associated with the organization."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The organization tags."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the organization."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_search_board",
+      "description": "Find boards you have access to that match search keywords.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the board."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the board."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "The query provided for the search."
+        },
+        {
+          "name": "closed",
+          "type": "BOOL",
+          "description": "Indicates whether the board is closed."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description or summary of the board."
+        },
+        {
+          "name": "id_organization",
+          "type": "STRING",
+          "description": "The id of the organization associated with the board."
+        },
+        {
+          "name": "pinned",
+          "type": "BOOL",
+          "description": "Indicates whether the board is pinned."
+        },
+        {
+          "name": "short_url",
+          "type": "STRING",
+          "description": "The shortened URL of the board."
+        },
+        {
+          "name": "starred",
+          "type": "BOOL",
+          "description": "Indicates whether the board is starred."
+        },
+        {
+          "name": "subscribed",
+          "type": "BOOL",
+          "description": "Indicates whether the board has been subscribed."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the board."
+        },
+        {
+          "name": "custom_fields",
+          "type": "JSON",
+          "description": "The custom fields associated to the board."
+        },
+        {
+          "name": "label_names",
+          "type": "JSON",
+          "description": "The label names of the board."
+        },
+        {
+          "name": "prefs",
+          "type": "JSON",
+          "description": "The preferences of the board."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the board."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_search_card",
+      "description": "Find cards you have access to that match search keywords.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the card."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the card."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "The query provided for the search."
+        },
+        {
+          "name": "closed",
+          "type": "BOOL",
+          "description": "Indicates whether the card is closed."
+        },
+        {
+          "name": "date_last_activity",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of the last activity on the card."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description or summary of the card."
+        },
+        {
+          "name": "due",
+          "type": "TIMESTAMP",
+          "description": "The due date of the card, if set."
+        },
+        {
+          "name": "due_complete",
+          "type": "BOOL",
+          "description": "Indicates whether the due date of the card is complete."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email id associated with the card."
+        },
+        {
+          "name": "id_attachment_cover",
+          "type": "STRING",
+          "description": "The id of the attachment used as the card cover."
+        },
+        {
+          "name": "id_board",
+          "type": "STRING",
+          "description": "The id of the board the card belongs to."
+        },
+        {
+          "name": "id_list",
+          "type": "STRING",
+          "description": "The id of the list the card belongs to."
+        },
+        {
+          "name": "id_short",
+          "type": "STRING",
+          "description": "The short id of the card."
+        },
+        {
+          "name": "manual_cover_attachment",
+          "type": "BOOL",
+          "description": "The manual cover attachment of the card."
+        },
+        {
+          "name": "pos",
+          "type": "INT",
+          "description": "The position of the card."
+        },
+        {
+          "name": "short_link",
+          "type": "STRING",
+          "description": "The shortened link of the card."
+        },
+        {
+          "name": "short_url",
+          "type": "STRING",
+          "description": "The shortened URL of the card."
+        },
+        {
+          "name": "start",
+          "type": "TIMESTAMP",
+          "description": "The start time of the card."
+        },
+        {
+          "name": "subscribed",
+          "type": "BOOL",
+          "description": "Indicates whether the card has been subscribed."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL of the card."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "The attachments of the card."
+        },
+        {
+          "name": "badges",
+          "type": "JSON",
+          "description": "The badges of the card."
+        },
+        {
+          "name": "check_item_states",
+          "type": "JSON",
+          "description": "The check item states of the card."
+        },
+        {
+          "name": "checklists",
+          "type": "JSON",
+          "description": "The checklists of the card."
+        },
+        {
+          "name": "custom_field_items",
+          "type": "JSON",
+          "description": "The custom field items of the card."
+        },
+        {
+          "name": "custom_field_map",
+          "type": "JSON",
+          "description": "The custom field map of the card."
+        },
+        {
+          "name": "id_check_lists",
+          "type": "JSON",
+          "description": "The ids of checklists attached to the card."
+        },
+        {
+          "name": "id_labels",
+          "type": "JSON",
+          "description": "The ids of labels attached to the card."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "The labels of the card."
+        },
+        {
+          "name": "id_members",
+          "type": "JSON",
+          "description": "The ids of members attached to the card."
+        },
+        {
+          "name": "id_members_voted",
+          "type": "JSON",
+          "description": "The ids of members who voted on the card."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the card."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_token",
+      "description": "Get details of the tokens.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the token."
+        },
+        {
+          "name": "id_member",
+          "type": "STRING",
+          "description": "The id of the member of the token."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when the token was created."
+        },
+        {
+          "name": "date_expires",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when the token expires."
+        },
+        {
+          "name": "identifier",
+          "type": "STRING",
+          "description": "The identifier of the token."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "The permissions of the token."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the token."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id_member",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "trello_webhook",
+      "description": "Get details of the webhooks.",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the webhook."
+        },
+        {
+          "name": "id_token",
+          "type": "STRING",
+          "description": "The id of the token the webhook belongs to."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Indicates whether the webhook is active."
+        },
+        {
+          "name": "callback_url",
+          "type": "STRING",
+          "description": "The callback url for the webhook."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the webhook."
+        },
+        {
+          "name": "id_model",
+          "type": "STRING",
+          "description": "The id of the model of the webhook."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the webhook."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id_token",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "member_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

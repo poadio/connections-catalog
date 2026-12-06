@@ -1,0 +1,50 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-shopify v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: shopify
+name: "Shopify"
+family: infra
+description: "Tables de Shopify lues par le plugin Steampipe turbot/steampipe-plugin-shopify (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/shopify.svg"
+docs: "https://github.com/turbot/steampipe-plugin-shopify/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - commerce
+hosts:
+  - "*.myshopify.com"
+fields:
+  - key: api_token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+  - key: shop_name
+    label: "Boutique"
+    kind: text
+    required: true
+    placeholder: "maboutique"
+    hint: "Le nom de maboutique.myshopify.com."
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: shopify
+  repo: turbot/steampipe-plugin-shopify
+  version: v1.3.0
+  commit: 2f667ff41200b5f99c0e6c6b68e2935f6361ad5d
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "050fc601d3e3853268bed57a28b394065a4a7e45cc2d6f4bdf73eb841766c245"
+    linux_arm64: "d1968a2334e83b1eab209389bc40be7d7d1d29bc3a41daa9747c0601be63dda8"
+  config:
+    api_token: "{{api_token}}"
+    shop_name: "{{shop_name}}"

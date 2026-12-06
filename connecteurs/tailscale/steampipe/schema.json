@@ -1,0 +1,793 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "tailscale_acl_auto_approver",
+      "description": "Tailscale ACL Auto Approvers.",
+      "columns": [
+        {
+          "name": "routes",
+          "type": "JSON",
+          "description": "Subnet router defined for a given tailnet."
+        },
+        {
+          "name": "exit_node",
+          "type": "JSON",
+          "description": "Device routing the traffic for a given tailnet."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "tailscale_acl_derp_map",
+      "description": "Tailscale ACL DERP Map.",
+      "columns": [
+        {
+          "name": "omit_default_regions",
+          "type": "BOOL",
+          "description": "If default regions should be omitted."
+        },
+        {
+          "name": "regions",
+          "type": "JSON",
+          "description": "List of regions."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "tailscale_acl_entry",
+      "description": "Tailscale ACL entry.",
+      "columns": [
+        {
+          "name": "action",
+          "type": "STRING",
+          "description": "Action defined for a device or a network."
+        },
+        {
+          "name": "ports",
+          "type": "JSON",
+          "description": "The list of ports to apply the action on."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "The list of users to apply an action on."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "The list of source IP addresses for the connection."
+        },
+        {
+          "name": "destination",
+          "type": "JSON",
+          "description": "The list of destination IP addresses for the connection."
+        },
+        {
+          "name": "protocol",
+          "type": "STRING",
+          "description": "The protocol of the connection."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "tailscale_acl_ssh",
+      "description": "Tailscale Acl SSH.",
+      "columns": [
+        {
+          "name": "action",
+          "type": "STRING",
+          "description": "Action defined for a device or a network."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "The list of users to apply an action on."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "The list of source IP addresses for the connection."
+        },
+        {
+          "name": "destination",
+          "type": "JSON",
+          "description": "The list of destination IP addresses for the connection."
+        },
+        {
+          "name": "check_period",
+          "type": "STRING",
+          "description": "The time period for which the connection remains in check mode."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "tailscale_device",
+      "description": "A Tailscale Device represents the devices under a tailnet.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the device."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of the device."
+        },
+        {
+          "name": "authorized",
+          "type": "BOOL",
+          "description": "Whether the device is authorized."
+        },
+        {
+          "name": "blocks_incoming_connections",
+          "type": "BOOL",
+          "description": "Whether the device blocks incoming connections."
+        },
+        {
+          "name": "client_version",
+          "type": "STRING",
+          "description": "Version of the client."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Device creation time."
+        },
+        {
+          "name": "expires",
+          "type": "TIMESTAMP",
+          "description": "Device expiry time."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "Name of the host."
+        },
+        {
+          "name": "is_external",
+          "type": "BOOL",
+          "description": "Whether the device is external."
+        },
+        {
+          "name": "key_expiry_disabled",
+          "type": "BOOL",
+          "description": "Whether the key expiration is disabled."
+        },
+        {
+          "name": "last_seen",
+          "type": "TIMESTAMP",
+          "description": "Device last active time."
+        },
+        {
+          "name": "machine_key",
+          "type": "STRING",
+          "description": "Machine key of the device."
+        },
+        {
+          "name": "node_key",
+          "type": "STRING",
+          "description": "Node key of the device."
+        },
+        {
+          "name": "os",
+          "type": "STRING",
+          "description": "OS information of the device."
+        },
+        {
+          "name": "update_available",
+          "type": "BOOL",
+          "description": "Whether an update is available."
+        },
+        {
+          "name": "user",
+          "type": "STRING",
+          "description": "Name of the owner of the device."
+        },
+        {
+          "name": "addresses",
+          "type": "JSON",
+          "description": "The list of device's IPs."
+        },
+        {
+          "name": "device_subnet_routes",
+          "type": "JSON",
+          "description": "A list of the device subnet routes."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The tags applied to the device."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "tailscale_tailnet",
+      "description": "Tailscale Tailnet.",
+      "columns": [
+        {
+          "name": "dns_nameservers",
+          "type": "JSON",
+          "description": "The list of DNS nameservers for a tailnet."
+        },
+        {
+          "name": "dns_preferences",
+          "type": "JSON",
+          "description": "The DNS preferences that are currently set for the given tailnet."
+        },
+        {
+          "name": "dns_search_paths",
+          "type": "JSON",
+          "description": "The list of DNS search paths that is currently set for the given tailnet."
+        },
+        {
+          "name": "acl_groups",
+          "type": "JSON",
+          "description": "The list of ACL groups that is currently set for the given tailnet."
+        },
+        {
+          "name": "acl_hosts",
+          "type": "JSON",
+          "description": "The list of ACL hosts that is currently set for the given tailnet."
+        },
+        {
+          "name": "acl_tag_owners",
+          "type": "JSON",
+          "description": "The list of ACL tag owners that is currently set for the given tailnet."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "tailscale_tailnet_key",
+      "description": "A Tailscale tailnet key represents the keys for a tailnet.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "An unique identifier of the tailnet key."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "Key information."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Device creation time."
+        },
+        {
+          "name": "expires",
+          "type": "TIMESTAMP",
+          "description": "Device expiry time."
+        },
+        {
+          "name": "capabilities",
+          "type": "JSON",
+          "description": "The list of device capabilities."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "tailnet_name",
+          "type": "STRING",
+          "description": "The name of your tailnet."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tailnet_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

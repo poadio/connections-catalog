@@ -1,0 +1,47 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-heroku v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: heroku
+name: "Heroku"
+family: infra
+description: "Tables de Heroku lues par le plugin Steampipe turbot/steampipe-plugin-heroku (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-heroku/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "api.heroku.com"
+fields:
+  - key: email
+    label: "Adresse e-mail"
+    kind: text
+    required: true
+    placeholder: "ryan@dundermifflin.com"
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: heroku
+  repo: turbot/steampipe-plugin-heroku
+  version: v1.3.0
+  commit: 8dc8b74016588edc685b307ba1fcb9d433a78540
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "7c0cf404ce17e6a36cb73d23ffdca55e54f96b2ffa2262185045fe872957fd54"
+    linux_arm64: "80ad8e9b0bf4d221d097848ddfd6523933f73f3c0a22a023988e726cedfeca81"
+  config:
+    email: "{{email}}"
+    api_key: "{{api_key}}"

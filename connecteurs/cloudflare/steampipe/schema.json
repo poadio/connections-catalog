@@ -1,0 +1,4645 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "cloudflare_access_application",
+      "description": "Access Applications are used to restrict access to a whole application using an authorisation gateway managed by Cloudflare.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Application API uuid."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Friendly name of the access application."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "ID of the account, access application belongs."
+        },
+        {
+          "name": "account_name",
+          "type": "STRING",
+          "description": "Name of the account, access application belongs."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The domain and path that access will block."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the application was created."
+        },
+        {
+          "name": "aud",
+          "type": "STRING",
+          "description": "Audience tag."
+        },
+        {
+          "name": "auto_redirect_to_identity",
+          "type": "BOOL",
+          "description": "Option to skip identity provider selection if only one is configured in allowed_idps. Defaults to false (disabled)."
+        },
+        {
+          "name": "custom_deny_message",
+          "type": "STRING",
+          "description": "Option that returns a custom error message when a user is denied access to the application."
+        },
+        {
+          "name": "custom_deny_url",
+          "type": "STRING",
+          "description": "Option that redirects to a custom URL when a user is denied access to the application."
+        },
+        {
+          "name": "enable_binding_cookie",
+          "type": "BOOL",
+          "description": "Option to provide increased security against compromised authorization tokens and CSRF attacks by requiring an additional \"binding\" cookie on requests. Defaults to false."
+        },
+        {
+          "name": "session_duration",
+          "type": "STRING",
+          "description": "How often a user will be forced to re-authorise. Must be in the format \"48h\" or \"2h45m\". Valid time units are ns, us (or µs), ms, s, m, h. Defaults to 24h."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the application was last modified."
+        },
+        {
+          "name": "allowed_idps",
+          "type": "JSON",
+          "description": "The identity providers selected for the application."
+        },
+        {
+          "name": "cors_headers",
+          "type": "JSON",
+          "description": "CORS configuration for the access application. See below for reference structure."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_access_group",
+      "description": "Access Groups allows to define a set of users to which an application policy can be applied.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the access group."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Friendly name of the access group."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "ID of the account, access group belongs."
+        },
+        {
+          "name": "account_name",
+          "type": "STRING",
+          "description": "Name of the account, access group belongs."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when access group was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "TImestamp when access group was last modified."
+        },
+        {
+          "name": "exclude",
+          "type": "JSON",
+          "description": "The exclude policy works like a NOT logical operator. The user must not satisfy all of the rules in exclude."
+        },
+        {
+          "name": "include",
+          "type": "JSON",
+          "description": "The include policy works like an OR logical operator. The user must satisfy one of the rules in includes."
+        },
+        {
+          "name": "require",
+          "type": "JSON",
+          "description": "The require policy works like a AND logical operator. The user must satisfy all of the rules in require."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_access_policy",
+      "description": "Access Policies define the users or groups who can, or cannot, reach the Application Resource.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Access policy unique API identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the policy. Only used in the UI."
+        },
+        {
+          "name": "application_id",
+          "type": "STRING",
+          "description": "The id of application to which policy belongs."
+        },
+        {
+          "name": "application_name",
+          "type": "STRING",
+          "description": "The name of application to which policy belongs."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The ID of account where application belongs."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when access policy was created."
+        },
+        {
+          "name": "decision",
+          "type": "STRING",
+          "description": "Defines the action Access will take if the policy matches the user. Allowed values: allow, deny, non_identity, bypass"
+        },
+        {
+          "name": "precedence",
+          "type": "INT",
+          "description": "The unique precedence for policies on a single application."
+        },
+        {
+          "name": "purpose_justification_prompt",
+          "type": "STRING",
+          "description": "The text the user will be prompted with when a purpose justification is required."
+        },
+        {
+          "name": "purpose_justification_required",
+          "type": "BOOL",
+          "description": "Defines whether or not the user is prompted for a justification when this policy is applied."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when access policy was last modified."
+        },
+        {
+          "name": "approval_groups",
+          "type": "JSON",
+          "description": "The list of approval groups that must approve the access request."
+        },
+        {
+          "name": "exclude",
+          "type": "JSON",
+          "description": "The exclude policy works like a NOT logical operator. The user must not satisfy all of the rules in exclude."
+        },
+        {
+          "name": "include",
+          "type": "JSON",
+          "description": "The include policy works like an OR logical operator. The user must satisfy one of the rules in includes."
+        },
+        {
+          "name": "require",
+          "type": "JSON",
+          "description": "The require policy works like a AND logical operator. The user must satisfy all of the rules in require."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "application_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_account",
+      "description": "Accounts the user has access to.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the account."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the account."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "The create time when account was created."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings for the account."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_account_member",
+      "description": "Cloudflare Account Member",
+      "columns": [
+        {
+          "name": "user_email",
+          "type": "STRING",
+          "description": "Specifies the user email."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the account membership identifier."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "A member's status in the account."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Specifies the account id, the member is associated with."
+        },
+        {
+          "name": "code",
+          "type": "STRING",
+          "description": "[DEPRECATED] The unique activation code for the account membership."
+        },
+        {
+          "name": "user",
+          "type": "JSON",
+          "description": "A set of information about the user."
+        },
+        {
+          "name": "roles",
+          "type": "JSON",
+          "description": "A list of permissions that a Member of an Account has."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_account_role",
+      "description": "A Role defines what permissions a Member of an Account has.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the Role identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Specifies the name of the role."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Specifies the account id where the role is created at."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description of the role."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "A list of permissions attached with the role."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_api_token",
+      "description": "API tokens for the user.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the API token."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the API token."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the API token."
+        },
+        {
+          "name": "condition",
+          "type": "JSON",
+          "description": "Conditions (e.g. client IP ranges) associated with the API token."
+        },
+        {
+          "name": "expires_on",
+          "type": "TIMESTAMP",
+          "description": "When the API token expires."
+        },
+        {
+          "name": "issued_on",
+          "type": "TIMESTAMP",
+          "description": "When the API token was issued."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the API token was last modified."
+        },
+        {
+          "name": "not_before",
+          "type": "TIMESTAMP",
+          "description": "When the API token becomes valid."
+        },
+        {
+          "name": "policies",
+          "type": "JSON",
+          "description": "Policies associated with this API token."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_custom_certificate",
+      "description": "Custom certificates are meant for Business and Enterprise customers who want to use their own SSL certificates.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Custom certificate identifier."
+        },
+        {
+          "name": "bundle_method",
+          "type": "STRING",
+          "description": "The method used to build the SSL certificate chain."
+        },
+        {
+          "name": "expires_on",
+          "type": "TIMESTAMP",
+          "description": "When the certificate from the authority expires."
+        },
+        {
+          "name": "hosts",
+          "type": "STRING",
+          "description": "The domain names covered by the custom certificate."
+        },
+        {
+          "name": "issuer",
+          "type": "STRING",
+          "description": "The certificate authority that issued the certificate."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the certificate was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "The order/priority in which the certificate will be used in a request."
+        },
+        {
+          "name": "signature",
+          "type": "STRING",
+          "description": "The type of hash used for the certificate."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the zone's custom SSL."
+        },
+        {
+          "name": "uploaded_on",
+          "type": "TIMESTAMP",
+          "description": "When the certificate was uploaded to Cloudflare."
+        },
+        {
+          "name": "geo_restrictions",
+          "type": "STRING",
+          "description": "Specify the region where your private key can be held locally for optimal TLS performance."
+        },
+        {
+          "name": "policy",
+          "type": "STRING",
+          "description": "Specify the policy that determines the region where your private key will be held locally."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The unique identifier of the zone where the custom certificate is provisioned."
+        },
+        {
+          "name": "keyless_server",
+          "type": "JSON",
+          "description": "Keyless certificate details."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_custom_page",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Custom page identifier."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Custom page description."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The custom page state."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL associated with the custom page."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the custom page was last modified."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "When the custom page was created."
+        },
+        {
+          "name": "preview_target",
+          "type": "STRING",
+          "description": "Preview action to apply."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The account ID to filter custom pages."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The zone ID to filter custom pages."
+        },
+        {
+          "name": "required_tokens",
+          "type": "JSON",
+          "description": "Error tokens are required by the custom page."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_dns_record",
+      "description": "DNS records for a zone.",
+      "columns": [
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "Zone where the record is defined."
+        },
+        {
+          "name": "zone_name",
+          "type": "STRING",
+          "description": "[Deprecated] Name of the zone where the record is defined."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the record."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the record (e.g. A, MX, CNAME)."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Domain name for the record (e.g. steampipe.io)."
+        },
+        {
+          "name": "content",
+          "type": "STRING",
+          "description": "Content or value of the record. Changes by type, including IP address for A records and domain for CNAME records."
+        },
+        {
+          "name": "ttl",
+          "type": "DOUBLE",
+          "description": "Time to live in seconds of the record."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "When the record was created."
+        },
+        {
+          "name": "locked",
+          "type": "BOOL",
+          "description": "[DEPRECATED] True if the record is locked."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the record was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority for this record, primarily used for MX records."
+        },
+        {
+          "name": "proxiable",
+          "type": "BOOL",
+          "description": "True if the record is eligible for Cloudflare's origin protection."
+        },
+        {
+          "name": "proxied",
+          "type": "BOOL",
+          "description": "True if the record has Cloudflare's origin protection."
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "description": "Map of attributes that constitute the record value. Primarily used for LOC and SRV record types."
+        },
+        {
+          "name": "meta",
+          "type": "JSON",
+          "description": "Cloudflare metadata for this record."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_firewall_rule",
+      "description": "[DEPRECATED] Cloudflare Firewall Rules is a flexible and intuitive framework for filtering HTTP requests.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the Firewall Rule identifier."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "Specifies the zone identifier."
+        },
+        {
+          "name": "paused",
+          "type": "BOOL",
+          "description": "Indicates whether the firewall rule is currently paused."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "The priority of the rule to allow control of processing order. A lower number indicates high priority. If not provided, any rules with a priority will be sequenced before those without."
+        },
+        {
+          "name": "action",
+          "type": "STRING",
+          "description": "The action to apply to a matched request."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "The time when the firewall rule is created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description of the rule to help identify it."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "The time when the firewall rule is updated."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "JSON",
+          "description": "A set of firewall properties."
+        },
+        {
+          "name": "products",
+          "type": "JSON",
+          "description": "A list of products to bypass for a request when the bypass action is used."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_healthcheck",
+      "description": "A Health Check is a service that runs on Cloudflare’s edge network to monitor whether an origin server is online.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Healthcheck identifier."
+        },
+        {
+          "name": "address",
+          "type": "STRING",
+          "description": "The hostname or IP address of the origin server to run health checks on."
+        },
+        {
+          "name": "consecutive_fails",
+          "type": "INT",
+          "description": "The number of consecutive fails required from a health check before changing the health to unhealthy."
+        },
+        {
+          "name": "consecutive_successes",
+          "type": "INT",
+          "description": "The number of consecutive successes required from a health check before changing the health to healthy."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "When the healthcheck was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A human-readable description of the health check."
+        },
+        {
+          "name": "failure_reason",
+          "type": "STRING",
+          "description": "The current failure reason if status is unhealthy."
+        },
+        {
+          "name": "interval",
+          "type": "INT",
+          "description": "The interval between each health check."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the healthcheck was last modified."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Healthcheck name."
+        },
+        {
+          "name": "retries",
+          "type": "INT",
+          "description": "The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the origin server according to the health check."
+        },
+        {
+          "name": "suspended",
+          "type": "BOOL",
+          "description": "If suspended, no health checks are sent to the origin."
+        },
+        {
+          "name": "timeout",
+          "type": "INT",
+          "description": "The timeout (in seconds) before marking the health check as failed."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The zone ID to filter healthchecks."
+        },
+        {
+          "name": "tcp_config",
+          "type": "JSON",
+          "description": "Parameters specific to TCP health check."
+        },
+        {
+          "name": "http_config",
+          "type": "JSON",
+          "description": "Parameters specific to an HTTP or HTTPS health check."
+        },
+        {
+          "name": "check_regions",
+          "type": "JSON",
+          "description": "A list of regions from which to run health checks. Null means Cloudflare will pick a default region."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_load_balancer",
+      "description": "Cloudflare Load balancers allows to distribute traffic across servers, which reduces server strain and latency and improves the experience for end users.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "API item identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The DNS hostname to associate with your Load Balancer."
+        },
+        {
+          "name": "zone_name",
+          "type": "STRING",
+          "description": "The zone name to which load balancer belongs."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The zone ID to which load balancer belongs."
+        },
+        {
+          "name": "ttl",
+          "type": "INT",
+          "description": "Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Whether to enable (the default) this load balancer."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "Load balancer creation time."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Load balancer description."
+        },
+        {
+          "name": "fallback_pool",
+          "type": "STRING",
+          "description": "The pool ID to use when all other pools are detected as unhealthy."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "Last modification time."
+        },
+        {
+          "name": "proxied",
+          "type": "BOOL",
+          "description": "Whether the hostname gets Cloudflare's origin protection. Defaults to false."
+        },
+        {
+          "name": "session_affinity",
+          "type": "STRING",
+          "description": "The session_affinity specifies the type of session affinity the loadbalancer should use unless specified as \"none\" or \"\"(default). The supported types are \"cookie\" and \"ip_cookie\"."
+        },
+        {
+          "name": "session_affinity_ttl",
+          "type": "INT",
+          "description": "Time, in seconds, until this load balancers session affinity cookie expires after being created."
+        },
+        {
+          "name": "steering_policy",
+          "type": "STRING",
+          "description": "Determine which method the load balancer uses to determine the fastest route to your origin. Valid values are: \"off\", \"geo\", \"dynamic_latency\", \"random\", \"proximity\" or \"\". Default is \"\"."
+        },
+        {
+          "name": "default_pools",
+          "type": "JSON",
+          "description": "A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region."
+        },
+        {
+          "name": "pop_pools",
+          "type": "JSON",
+          "description": "A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). This feature is only available to enterprise customers."
+        },
+        {
+          "name": "region_pools",
+          "type": "JSON",
+          "description": "A mapping of region/country codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools."
+        },
+        {
+          "name": "session_affinity_attributes",
+          "type": "JSON",
+          "description": "session affinity cookie attributes."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_load_balancer_monitor",
+      "description": "A monitor issues health checks at regular intervals to evaluate the health of an origin pool.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Load balancer monitor API item identifier."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the load balancer monitor was created."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the load balancer monitor was last modified."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The protocol to use for the healthcheck. Currently supported protocols are \"HTTP\", \"HTTPS\" and \"TCP\". Default: \"http\"."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Monitor description."
+        },
+        {
+          "name": "method",
+          "type": "STRING",
+          "description": "The method to use for the health check. Valid values are any valid HTTP verb if type is \"http\" or \"https\", or connection_established if type is \"tcp\". Default: \"GET\" if type is \"http\" or \"https\", or \"connection_established\" if type is \"tcp\" ."
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "description": "The endpoint path to health check against. Default: \"/\". Only valid if type is \"http\" or \"https\"."
+        },
+        {
+          "name": "header",
+          "type": "JSON",
+          "description": "The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. Fields documented below. Only valid if type is \"http\" or \"https\"."
+        },
+        {
+          "name": "timeout",
+          "type": "INT",
+          "description": "The timeout (in seconds) before marking the health check as failed. Default: 5."
+        },
+        {
+          "name": "retries",
+          "type": "INT",
+          "description": "The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. Default: 2."
+        },
+        {
+          "name": "interval",
+          "type": "INT",
+          "description": "The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. Default: 60."
+        },
+        {
+          "name": "port",
+          "type": "INT",
+          "description": "The port number to use for the healthcheck, required when creating a TCP monitor. Valid values are in the range 0-65535"
+        },
+        {
+          "name": "expected_body",
+          "type": "STRING",
+          "description": "A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. Only valid if type is \"http\" or \"https\". Default: \"\"."
+        },
+        {
+          "name": "expected_codes",
+          "type": "STRING",
+          "description": "The expected HTTP response code or code range of the health check. Eg 2xx. Only valid and required if type is \"http\" or \"https\"."
+        },
+        {
+          "name": "follow_redirects",
+          "type": "BOOL",
+          "description": "Follow redirects if returned by the origin. Only valid if type is \"http\" or \"https\"."
+        },
+        {
+          "name": "allow_insecure",
+          "type": "BOOL",
+          "description": "Do not validate the certificate when monitor use HTTPS. Only valid if type is \"http\" or \"https\"."
+        },
+        {
+          "name": "probe_zone",
+          "type": "STRING",
+          "description": "Assign this monitor to emulate the specified zone while probing. Only valid if type is \"http\" or \"https\"."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_load_balancer_pool",
+      "description": "A pool is a group of origin servers, with each origin identified by its IP address or hostname.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The API item identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A short name for the pool."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Status of this pool. Disabled pools will not receive traffic and are excluded from health checks."
+        },
+        {
+          "name": "monitor",
+          "type": "STRING",
+          "description": "The ID of the Monitor to use for health checking origins within this pool."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the pool was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description for the pool."
+        },
+        {
+          "name": "latitude",
+          "type": "STRING",
+          "description": "The latitude this pool is physically located at; used for proximity steering. Values should be between -90 and 90."
+        },
+        {
+          "name": "longitude",
+          "type": "STRING",
+          "description": "The longitude this pool is physically located at; used for proximity steering. Values should be between -180 and 180."
+        },
+        {
+          "name": "minimum_origins",
+          "type": "INT",
+          "description": "The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and we will failover to the next available pool. Default: 1."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the pool was last modified."
+        },
+        {
+          "name": "notification_email",
+          "type": "STRING",
+          "description": "The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list."
+        },
+        {
+          "name": "account_name",
+          "type": "STRING",
+          "description": "The name of the account associated with the load balancer pool."
+        },
+        {
+          "name": "check_regions",
+          "type": "JSON",
+          "description": "A list of regions (specified by region code) from which to run health checks."
+        },
+        {
+          "name": "load_shedding",
+          "type": "JSON",
+          "description": "Setting for controlling load shedding for this pool."
+        },
+        {
+          "name": "origins",
+          "type": "JSON",
+          "description": "The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy."
+        },
+        {
+          "name": "health",
+          "type": "JSON",
+          "description": "The Pool Health details."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_logpush_job",
+      "description": "Cloudflare Logpush job is a configuration that automatically ships log data from a specific zone or account to a chosen external destination in near real‑time batch delivery",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Logpush Job identifier."
+        },
+        {
+          "name": "dataset",
+          "type": "STRING",
+          "description": "Name of the dataset."
+        },
+        {
+          "name": "destination_conf",
+          "type": "STRING",
+          "description": "Uniquely identifies a resource (such as an s3 bucket) where data will be pushed."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Flag that indicates if the job is enabled."
+        },
+        {
+          "name": "error_message",
+          "type": "STRING",
+          "description": "If not null, the job is currently failing."
+        },
+        {
+          "name": "frequency",
+          "type": "STRING",
+          "description": "[DEPRECATED] The frequency at which Cloudflare sends batches of logs to your destination - Use `max_upload_*` parameters instead "
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset)."
+        },
+        {
+          "name": "last_complete",
+          "type": "TIMESTAMP",
+          "description": "Records the last time for which logs have been successfully pushed."
+        },
+        {
+          "name": "last_error",
+          "type": "TIMESTAMP",
+          "description": "Records the last time the job failed."
+        },
+        {
+          "name": "logpull_options",
+          "type": "STRING",
+          "description": "[DEPRECATED] It specifies things like requested fields and timestamp formats - Use `output_options` instead."
+        },
+        {
+          "name": "max_upload_bytes",
+          "type": "DOUBLE",
+          "description": "The maximum uncompressed file size of a batch of logs."
+        },
+        {
+          "name": "max_upload_interval_seconds",
+          "type": "DOUBLE",
+          "description": "The maximum interval in seconds for log batches."
+        },
+        {
+          "name": "max_upload_records",
+          "type": "DOUBLE",
+          "description": "The maximum number of log lines per batch."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Optional human readable job name."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The account ID to filter logpush jobs."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The zone ID to filter logpush jobs."
+        },
+        {
+          "name": "output_options",
+          "type": "JSON",
+          "description": "The structured replacement for `logpull_options`."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_managed_transform",
+      "description": "Managed Transforms allow you to perform common adjustments to HTTP request and response headers with the click of a button.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The human-readable identifier of the Managed Transform."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of Managed Transform: 'request_header' or 'response_header'."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Whether the Managed Transform is enabled."
+        },
+        {
+          "name": "has_conflict",
+          "type": "BOOL",
+          "description": "Whether the Managed Transform conflicts with the currently-enabled Managed Transforms."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The zone ID."
+        },
+        {
+          "name": "conflicts_with",
+          "type": "JSON",
+          "description": "The Managed Transforms that this Managed Transform conflicts with."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_notification_policy",
+      "description": "Cloudflare Notifications help you stay up to date with your Cloudflare account.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Notification policy identifier."
+        },
+        {
+          "name": "alert_interval",
+          "type": "STRING",
+          "description": "Specification of how often to re-alert from the same incident, not support on all alert types."
+        },
+        {
+          "name": "alert_type",
+          "type": "STRING",
+          "description": "Refers to which event will trigger a Notification dispatch."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "When the notification policy was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description for the Notification policy."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Whether or not the Notification policy is enabled."
+        },
+        {
+          "name": "modified",
+          "type": "TIMESTAMP",
+          "description": "When the notification policy was last modified."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the policy."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The account ID of the notification policy."
+        },
+        {
+          "name": "mechanisms",
+          "type": "JSON",
+          "description": "List of IDs that will be used when dispatching a notification."
+        },
+        {
+          "name": "filters",
+          "type": "JSON",
+          "description": "Filters that allow you to be alerted only on a subset of events for that alert type based on some criteria."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_page_rule",
+      "description": "Page Rules gives the ability to control how Cloudflare works on a URL or subdomain basis.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the Page Rule identifier."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Specifies the status of the page rule."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "Specifies the zone identifier."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "The time when the page rule is created."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "The time when the page rule was last modified."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "A number that indicates the preference for a page rule over another."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "actions",
+          "type": "JSON",
+          "description": "A list of actions to perform if the targets of this rule match the request. Actions can redirect the url to another url or override settings (but not both)."
+        },
+        {
+          "name": "targets",
+          "type": "JSON",
+          "description": "A list of targets to evaluate on a request."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_r2_bucket",
+      "description": "Cloudflare R2 Buckets",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The user friendly name of the bucket."
+        },
+        {
+          "name": "creation_date",
+          "type": "TIMESTAMP",
+          "description": "The date and time when bucket was created."
+        },
+        {
+          "name": "server_side_encryption_configuration",
+          "type": "JSON",
+          "description": "The default encryption configuration for the bucket."
+        },
+        {
+          "name": "cors",
+          "type": "JSON",
+          "description": "The CORS configuration for the bucket."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "ID of the account."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The date and time when bucket was created."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_r2_object",
+      "description": "List Cloudflare R2 Objects by bucket name",
+      "columns": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The name assigned to an object."
+        },
+        {
+          "name": "last_modified",
+          "type": "TIMESTAMP",
+          "description": "Specifies the time when the object is last modified."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "Size in bytes of the object"
+        },
+        {
+          "name": "storage_class",
+          "type": "STRING",
+          "description": "Provides storage class information of the object."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "A a hash of the object."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "Version of the object."
+        },
+        {
+          "name": "bucket_key_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the object uses an R2 Bucket Key for server-side encryption with Amazon Web Services KMS (SSE-KMS)."
+        },
+        {
+          "name": "content_encoding",
+          "type": "STRING",
+          "description": "Specifies what content encodings have been applied to the object."
+        },
+        {
+          "name": "content_type",
+          "type": "STRING",
+          "description": "A standard MIME type describing the format of the object data."
+        },
+        {
+          "name": "content_length",
+          "type": "INT",
+          "description": "Size of the body in bytes."
+        },
+        {
+          "name": "delete_marker",
+          "type": "BOOL",
+          "description": "Specifies whether the object retrieved was (true) or was not (false) a delete marker."
+        },
+        {
+          "name": "restore",
+          "type": "STRING",
+          "description": "Provides information about object restoration action and expiration time of the restored object copy."
+        },
+        {
+          "name": "server_side_encryption",
+          "type": "STRING",
+          "description": "The server-side encryption algorithm used when storing this object in Cloudflare R2."
+        },
+        {
+          "name": "website_redirection_location",
+          "type": "STRING",
+          "description": "If the bucket is configured as a website, redirects requests for this object  to another object in the same bucket or to an external URL."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "A map of metadata to store with the object in R2."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "The owner of the object"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "ID of the account."
+        },
+        {
+          "name": "bucket",
+          "type": "STRING",
+          "description": "The name of the container bucket of the object."
+        },
+        {
+          "name": "prefix",
+          "type": "STRING",
+          "description": "The prefix of the key of the object."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "bucket",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "prefix",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_r2_object_data",
+      "description": "List content of specific Cloudflare R2 objects by bucket name",
+      "columns": [
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The name assigned to an object."
+        },
+        {
+          "name": "last_modified",
+          "type": "TIMESTAMP",
+          "description": "Specifies the time when the object is last modified."
+        },
+        {
+          "name": "accept_ranges",
+          "type": "STRING",
+          "description": "Indicates that a range of bytes was specified."
+        },
+        {
+          "name": "bucket_key_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the object uses an S3 Bucket Key for server-side encryption with Amazon Web Services KMS (SSE-KMS)."
+        },
+        {
+          "name": "cache_control",
+          "type": "STRING",
+          "description": "Specifies caching behavior along the request/reply chain."
+        },
+        {
+          "name": "checksum_crc32",
+          "type": "STRING",
+          "description": "The base64-encoded, 32-bit CRC32 checksum of the object. This will only be present if it was uploaded with the object. With multipart uploads, this may not be a checksum value of the object."
+        },
+        {
+          "name": "checksum_crc32c",
+          "type": "STRING",
+          "description": "The base64-encoded, 32-bit CRC32C checksum of the object. This will only be present if it was uploaded with the object. With multipart uploads, this may not be a checksum value of the object."
+        },
+        {
+          "name": "checksum_sha1",
+          "type": "STRING",
+          "description": "The base64-encoded, 160-bit SHA-1 digest of the object. This will only be present if it was uploaded with the object. With multipart uploads, this may not be a checksum value of the object."
+        },
+        {
+          "name": "checksum_sha256",
+          "type": "STRING",
+          "description": "The base64-encoded, 256-bit SHA-256 digest of the object. This will only be present if it was uploaded with the object. With multipart uploads, this may not be a checksum value of the object."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "A a hash of the object."
+        },
+        {
+          "name": "content_encoding",
+          "type": "STRING",
+          "description": "Specifies what content encodings have been applied to the object."
+        },
+        {
+          "name": "content_disposition",
+          "type": "STRING",
+          "description": "Specifies presentational information for the object."
+        },
+        {
+          "name": "content_language",
+          "type": "STRING",
+          "description": "The language the content is in."
+        },
+        {
+          "name": "content_length",
+          "type": "INT",
+          "description": "Size of the body in bytes."
+        },
+        {
+          "name": "content_range",
+          "type": "STRING",
+          "description": "The portion of the object returned in the response."
+        },
+        {
+          "name": "content_type",
+          "type": "STRING",
+          "description": "A standard MIME type describing the format of the object data."
+        },
+        {
+          "name": "delete_marker",
+          "type": "BOOL",
+          "description": "Specifies whether the object retrieved was (true) or was not (false) a Delete Marker. If false, this response header does not appear in the response."
+        },
+        {
+          "name": "expiration",
+          "type": "STRING",
+          "description": "If the object expiration is configured (see PUT Bucket lifecycle), the response includes this header. It includes the expiry-date and rule-id key-value pairs providing object expiration information. The value of the rule-id is URL-encoded."
+        },
+        {
+          "name": "expires",
+          "type": "TIMESTAMP",
+          "description": "The date and time at which the object is no longer cacheable."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "A map of metadata to store with the object in S3."
+        },
+        {
+          "name": "missing_meta",
+          "type": "INT",
+          "description": "A map of metadata to store with the object in S3."
+        },
+        {
+          "name": "object_lock_legal_hold_status",
+          "type": "JSON",
+          "description": "Indicates whether this object has an active legal hold. This field is only returned if you have permission to view an object's legal hold status."
+        },
+        {
+          "name": "object_lock_mode",
+          "type": "JSON",
+          "description": "The Object Lock mode currently in place for this object."
+        },
+        {
+          "name": "object_lock_retain_until_date",
+          "type": "JSON",
+          "description": "The date and time when this object's Object Lock will expire."
+        },
+        {
+          "name": "parts_count",
+          "type": "INT",
+          "description": "The count of parts this object has. This value is only returned if you specify partNumber in your request and the object was uploaded as a multipart upload."
+        },
+        {
+          "name": "replication_status",
+          "type": "JSON",
+          "description": "Amazon S3 can return this if your request involves a bucket that is either a source or destination in a replication rule."
+        },
+        {
+          "name": "request_charged",
+          "type": "JSON",
+          "description": "If present, indicates that the requester was successfully charged for the request."
+        },
+        {
+          "name": "restore",
+          "type": "STRING",
+          "description": "Provides information about object restoration action and expiration time of the restored object copy."
+        },
+        {
+          "name": "sse_customer_algorithm",
+          "type": "STRING",
+          "description": "If server-side encryption with a customer-provided encryption key was requested, the response will include this header confirming the encryption algorithm used."
+        },
+        {
+          "name": "sse_customer_key_md5",
+          "type": "STRING",
+          "description": "If server-side encryption with a customer-provided encryption key was requested, the response will include this header to provide round-trip message integrity verification of the customer-provided encryption key."
+        },
+        {
+          "name": "sse_kms_key_id",
+          "type": "STRING",
+          "description": "If present, specifies the ID of the Amazon Web Services Key Management Service (Amazon Web Services KMS) symmetric customer managed key that was used for the object."
+        },
+        {
+          "name": "server_side_encryption",
+          "type": "JSON",
+          "description": "The server-side encryption algorithm used when storing this object in Amazon S3 (for example, AES256, aws:kms)."
+        },
+        {
+          "name": "storage_class",
+          "type": "JSON",
+          "description": "Provides storage class information of the object. Amazon S3 returns this header for all objects except for S3 Standard storage class objects."
+        },
+        {
+          "name": "tag_count",
+          "type": "INT",
+          "description": "The number of tags, if any, on the object."
+        },
+        {
+          "name": "version_id",
+          "type": "STRING",
+          "description": "Version of the object."
+        },
+        {
+          "name": "website_redirection_loaction",
+          "type": "STRING",
+          "description": "If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata."
+        },
+        {
+          "name": "result_metadata",
+          "type": "JSON",
+          "description": "Metadata pertaining to the operation's result."
+        },
+        {
+          "name": "data",
+          "type": "STRING",
+          "description": "The raw bytes of the object as a string. An UTF8 encoded string is sent, if the bytes entirely consists of valid UTF8 runes, an UTF8 is sent otherwise the bas64 encoding of the bytes is sent."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "ID of the account."
+        },
+        {
+          "name": "bucket",
+          "type": "STRING",
+          "description": "The name of the container bucket of the object."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "bucket",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_ruleset",
+      "description": "Cloudflare Rulesets provide a powerful framework for configuring rules to process HTTP requests.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Ruleset identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The human-readable name of the ruleset."
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "The kind of the ruleset (managed, custom, root, or zone)."
+        },
+        {
+          "name": "phase",
+          "type": "STRING",
+          "description": "The phase of the ruleset."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The account ID to filter rulesets."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "The zone ID to filter rulesets."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An informative description of the ruleset."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the ruleset was last updated."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The version of the ruleset."
+        },
+        {
+          "name": "rules",
+          "type": "JSON",
+          "description": "The list of rules in the ruleset."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_user",
+      "description": "Information about the current user making the request.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email of the user."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username (actually often in ID style) of the user."
+        },
+        {
+          "name": "telephone",
+          "type": "STRING",
+          "description": "Telephone number of the user."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "First name of the user."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "Last name of the user."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Country of the user."
+        },
+        {
+          "name": "zipcode",
+          "type": "STRING",
+          "description": "Zipcode of the user."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "When the user was created."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the user was last modified."
+        },
+        {
+          "name": "api_key",
+          "type": "STRING",
+          "description": "[DEPRECATED] API Key for the user."
+        },
+        {
+          "name": "two_factor_authentication_enabled",
+          "type": "BOOL",
+          "description": "True if two factor authentication is enabled for this user."
+        },
+        {
+          "name": "betas",
+          "type": "JSON",
+          "description": "Beta feature flags associated with the user."
+        },
+        {
+          "name": "organizations",
+          "type": "JSON",
+          "description": "Organizations the user is a member of."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_user_audit_log",
+      "description": "Cloudflare User Audit Logs",
+      "columns": [
+        {
+          "name": "actor_email",
+          "type": "STRING",
+          "description": "Email of the actor."
+        },
+        {
+          "name": "actor_id",
+          "type": "STRING",
+          "description": "Unique identifier of the actor in Cloudflare's system."
+        },
+        {
+          "name": "actor_ip",
+          "type": "STRING",
+          "description": "Physical network address of the actor."
+        },
+        {
+          "name": "actor_type",
+          "type": "STRING",
+          "description": "Type of user that started the audit trail."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of an audit log."
+        },
+        {
+          "name": "new_value",
+          "type": "STRING",
+          "description": "Contains the new value for the audited item."
+        },
+        {
+          "name": "old_value",
+          "type": "STRING",
+          "description": "Contains the old value for the audited item."
+        },
+        {
+          "name": "owner_id",
+          "type": "STRING",
+          "description": "The identifier of the user that was acting or was acted on behalf of. If a user did the action themselves, this value will be the same as the ActorID."
+        },
+        {
+          "name": "when",
+          "type": "TIMESTAMP",
+          "description": "When the change happened."
+        },
+        {
+          "name": "action",
+          "type": "JSON",
+          "description": "The action that was taken."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Additional audit log-specific information. Metadata is organized in key:value pairs. Key and Value formats can vary by ResourceType."
+        },
+        {
+          "name": "new_value_json",
+          "type": "JSON",
+          "description": "Contains the new value for the audited item in JSON format."
+        },
+        {
+          "name": "old_value_json",
+          "type": "JSON",
+          "description": "Contains the old value for the audited item in JSON format."
+        },
+        {
+          "name": "resource",
+          "type": "JSON",
+          "description": "Target resource the action was performed on."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "when",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "actor_ip",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "actor_email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_worker_route",
+      "description": "Routes are basic patterns used to enable or disable workers that match requests.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "API item identifier tag."
+        },
+        {
+          "name": "zone_name",
+          "type": "STRING",
+          "description": "Specifies the zone name."
+        },
+        {
+          "name": "pattern",
+          "type": "STRING",
+          "description": "Patterns decide what (if any) script is matched based on the URL of that request."
+        },
+        {
+          "name": "script",
+          "type": "STRING",
+          "description": "Name of the script to apply when the route is matched. The route is skipped when this is blank/missing."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "Specifies the zone identifier."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_worker_script",
+      "description": "Cloudflare Worker Scripts host custom serverless code executed at Cloudflare’s edge for enhanced logic, routing, and performance optimizations.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The id of the script in the Workers system. Usually the script name."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "When the script was created."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "Hashed script content, can be used in a If-None-Match header when updating."
+        },
+        {
+          "name": "has_assets",
+          "type": "BOOL",
+          "description": "Whether a Worker contains assets."
+        },
+        {
+          "name": "has_modules",
+          "type": "BOOL",
+          "description": "Whether a Worker contains modules."
+        },
+        {
+          "name": "logpush",
+          "type": "BOOL",
+          "description": "Whether Logpush is turned on for the Worker."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the script was last modified."
+        },
+        {
+          "name": "usage_model",
+          "type": "STRING",
+          "description": "Usage model for the Worker invocations."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The account ID to filter Worker scripts."
+        },
+        {
+          "name": "subdomain",
+          "type": "JSON",
+          "description": "Whether the Worker is available on the workers.dev subdomain."
+        },
+        {
+          "name": "tail_consumers",
+          "type": "JSON",
+          "description": "List of Workers that will consume logs from the attached Worker."
+        },
+        {
+          "name": "placement",
+          "type": "JSON",
+          "description": "Configuration for Smart Placement."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_zone",
+      "description": "A Zone is a domain name along with its subdomains and other identities.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Zone identifier tag."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The domain name."
+        },
+        {
+          "name": "account",
+          "type": "JSON",
+          "description": "Account information for the zone."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "When the zone was created."
+        },
+        {
+          "name": "development_mode",
+          "type": "INT",
+          "description": "The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is 0."
+        },
+        {
+          "name": "dnssec",
+          "type": "JSON",
+          "description": "DNSSEC settings for the zone."
+        },
+        {
+          "name": "meta",
+          "type": "JSON",
+          "description": "Metadata associated with the zone."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the zone was last modified."
+        },
+        {
+          "name": "name_servers",
+          "type": "JSON",
+          "description": "Cloudflare-assigned name servers. This is only populated for zones that use Cloudflare DNS."
+        },
+        {
+          "name": "original_dnshost",
+          "type": "STRING",
+          "description": "DNS host at the time of switching to Cloudflare."
+        },
+        {
+          "name": "original_name_servers",
+          "type": "JSON",
+          "description": "Original name servers before moving to Cloudflare."
+        },
+        {
+          "name": "original_registrar",
+          "type": "STRING",
+          "description": "Registrar for the domain at the time of switching to Cloudflare."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Information about the user or organization that owns the zone."
+        },
+        {
+          "name": "paused",
+          "type": "BOOL",
+          "description": "Indicates if the zone is only using Cloudflare DNS services. A true value means the zone will not receive security or performance benefits."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "Available permissions on the zone for the current user requesting the item."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "[DEPRECATED] Simple key value map of zone settings like advanced_ddos = on. Use cloudflare_zone_setting table instead."
+        },
+        {
+          "name": "plan",
+          "type": "JSON",
+          "description": "Available plans the zone can subscribe to."
+        },
+        {
+          "name": "plan_pending",
+          "type": "JSON",
+          "description": "[DEPRECATED] Pending plan change associated with the zone."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the zone."
+        },
+        {
+          "name": "subscription",
+          "type": "JSON",
+          "description": "Zone subscription details."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup."
+        },
+        {
+          "name": "vanity_name_servers",
+          "type": "JSON",
+          "description": "Custom name servers for the zone."
+        },
+        {
+          "name": "smart_tiered_cache",
+          "type": "JSON",
+          "description": "Smart Tiered Cache settings for the zone."
+        },
+        {
+          "name": "regional_tiered_cache",
+          "type": "JSON",
+          "description": "Regional Tiered Cache settings for the zone."
+        },
+        {
+          "name": "argo_tiered_caching",
+          "type": "JSON",
+          "description": "Argo Tiered Caching settings for the zone."
+        },
+        {
+          "name": "argo_smart_routing",
+          "type": "JSON",
+          "description": "Argo Smart Routing settings for the zone."
+        },
+        {
+          "name": "bot_management",
+          "type": "JSON",
+          "description": "Bot management settings for the zone."
+        },
+        {
+          "name": "security_txt",
+          "type": "JSON",
+          "description": "Security.txt configuration for the zone."
+        },
+        {
+          "name": "leaked_credential_check_enabled",
+          "type": "BOOL",
+          "description": "Whether Leaked Credential Check is enabled."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "cloudflare_zone_setting",
+      "description": "Individual zone settings that control various Cloudflare features for a zone.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the zone setting."
+        },
+        {
+          "name": "zone_id",
+          "type": "STRING",
+          "description": "Zone identifier."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "The current value of the zone setting."
+        },
+        {
+          "name": "editable",
+          "type": "BOOL",
+          "description": "Whether the setting is editable."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "SSL-recommender enrollment setting."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "When the setting was last modified."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the current user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "zone_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

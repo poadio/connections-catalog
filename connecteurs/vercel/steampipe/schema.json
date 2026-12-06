@@ -1,0 +1,1110 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "vercel_deployment",
+      "description": "Deployments in the Vercel account.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the deployment."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the deployment."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "One of: BUILDING, ERROR, INITIALIZING, QUEUED, READY, CANCELED."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the deployment was created."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "Creator of the deployment."
+        },
+        {
+          "name": "building_at",
+          "type": "TIMESTAMP",
+          "description": "Time when deployment started to build."
+        },
+        {
+          "name": "ready",
+          "type": "TIMESTAMP",
+          "description": "Time when deployment is ready to view."
+        },
+        {
+          "name": "meta",
+          "type": "JSON",
+          "description": "GitHub metadata associated with the deployment."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_at",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "vercel_dns_record",
+      "description": "DNS records in the Vercel account.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "Domain name the record belongs to."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the DNS record."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the DNS record."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "Type of the DNS record."
+        },
+        {
+          "name": "ttl",
+          "type": "INT",
+          "description": "Time To Live of the DNS record."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the DNS record was created."
+        },
+        {
+          "name": "creator",
+          "type": "STRING",
+          "description": "Creator of the DNS record."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the DNS record."
+        },
+        {
+          "name": "mx_priority",
+          "type": "INT",
+          "description": "MX priority of the DNS record."
+        },
+        {
+          "name": "priority",
+          "type": "INT",
+          "description": "Priority of the DNS record."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "Slug of the DNS record."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the DNS record was created."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "vercel_domain",
+      "description": "Domains in the Vercel account.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the domain."
+        },
+        {
+          "name": "bought_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the domain was bought."
+        },
+        {
+          "name": "config_verified_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the domain configuration was verified."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the domain was created."
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the domain expires."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the domain."
+        },
+        {
+          "name": "ns_verified_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the name server was verified."
+        },
+        {
+          "name": "service_type",
+          "type": "STRING",
+          "description": "Service provided by the domain, e.g. external."
+        },
+        {
+          "name": "transferred_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the domain was created."
+        },
+        {
+          "name": "txt_verified_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the domain was created."
+        },
+        {
+          "name": "verification_record",
+          "type": "STRING",
+          "description": "Verification record for the domain."
+        },
+        {
+          "name": "cdn_enabled",
+          "type": "BOOL",
+          "description": "If true, then the Content Delivery Network is enabled for this domain."
+        },
+        {
+          "name": "verified",
+          "type": "BOOL",
+          "description": "True if the domain is verified."
+        },
+        {
+          "name": "name_servers",
+          "type": "JSON",
+          "description": "Name servers for the domain."
+        },
+        {
+          "name": "renew",
+          "type": "BOOL",
+          "description": "True if the domain should auto-renew."
+        },
+        {
+          "name": "intended_name_servers",
+          "type": "JSON",
+          "description": "Intended name servers for the domain."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "Creator of the domain."
+        },
+        {
+          "name": "zone",
+          "type": "BOOL",
+          "description": "Zone of the domain."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "vercel_project",
+      "description": "Projects in the Vercel account.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the project."
+        },
+        {
+          "name": "accountid",
+          "type": "STRING",
+          "description": "Account ID for the project."
+        },
+        {
+          "name": "alias",
+          "type": "JSON"
+        },
+        {
+          "name": "analytics",
+          "type": "JSON",
+          "description": "Analytics information, if enabled for the project."
+        },
+        {
+          "name": "auto_expose_system_envs",
+          "type": "BOOL",
+          "description": "If true then system environment variables are exposed for use."
+        },
+        {
+          "name": "build_command",
+          "type": "STRING",
+          "description": "The build command for this project."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the project was created."
+        },
+        {
+          "name": "dev_command",
+          "type": "STRING",
+          "description": "The dev command for this project."
+        },
+        {
+          "name": "directory_listing",
+          "type": "BOOL",
+          "description": "If true then the project is listed in the Vercel directory."
+        },
+        {
+          "name": "env",
+          "type": "JSON",
+          "description": "Environment variables for the project."
+        },
+        {
+          "name": "framework",
+          "type": "STRING",
+          "description": "Framework used in the project, e.g. nextjs."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the project."
+        },
+        {
+          "name": "install_command",
+          "type": "STRING",
+          "description": "The install command for this project."
+        },
+        {
+          "name": "latest_deployments",
+          "type": "JSON",
+          "description": "Information about the latest deployments of the project."
+        },
+        {
+          "name": "link",
+          "type": "JSON",
+          "description": "Details of the link from this project to a source code repository."
+        },
+        {
+          "name": "live",
+          "type": "BOOL",
+          "description": "If true, the project is live."
+        },
+        {
+          "name": "node_version",
+          "type": "STRING",
+          "description": "Node version used by the project, e.g. 16.x."
+        },
+        {
+          "name": "output_directory",
+          "type": "STRING",
+          "description": "Directory where output of the build will go."
+        },
+        {
+          "name": "password_protection",
+          "type": "JSON",
+          "description": "Password protection information, if enabled."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "Permissions settings."
+        },
+        {
+          "name": "public_source",
+          "type": "BOOL",
+          "description": "If true, the project is linked to a public source."
+        },
+        {
+          "name": "root_directory",
+          "type": "STRING",
+          "description": "Root directory for the build process."
+        },
+        {
+          "name": "serverless_function_region",
+          "type": "STRING",
+          "description": "Region where serverless functions will be deployed."
+        },
+        {
+          "name": "source_files_outside_root_directory",
+          "type": "BOOL",
+          "description": "If true then source files are outside the root directory."
+        },
+        {
+          "name": "sso_protection",
+          "type": "JSON",
+          "description": "SSO protection information, if enabled."
+        },
+        {
+          "name": "targets",
+          "type": "JSON",
+          "description": "Targets of the build."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the project was last updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "vercel_secret",
+      "description": "Secrets in the Vercel account.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the secret."
+        },
+        {
+          "name": "uid",
+          "type": "STRING",
+          "description": "Unique identifier of the secret."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the secret was created."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "Unique identifier of the team the secret was created for."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "Unique identifier of the user who created the secret."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the project the secret belongs to."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "Value of the secret."
+        },
+        {
+          "name": "decryptable",
+          "type": "BOOL",
+          "description": "True if the secret value can be decrypted after it is created."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "uid",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "vercel_team",
+      "description": "Teams in the Vercel account.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of the team."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "Slug of the team."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the team."
+        },
+        {
+          "name": "description",
+          "type": "STRING"
+        },
+        {
+          "name": "allow_project_transfers",
+          "type": "BOOL"
+        },
+        {
+          "name": "avatar",
+          "type": "STRING",
+          "description": "Avatar for the team."
+        },
+        {
+          "name": "billing",
+          "type": "JSON"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time when the team was created."
+        },
+        {
+          "name": "creator_id",
+          "type": "STRING",
+          "description": "ID of the user who created the team."
+        },
+        {
+          "name": "invite_code",
+          "type": "STRING"
+        },
+        {
+          "name": "membership",
+          "type": "JSON",
+          "description": "Membership of the team."
+        },
+        {
+          "name": "platform_version",
+          "type": "STRING"
+        },
+        {
+          "name": "preview_deployment_suffix",
+          "type": "JSON"
+        },
+        {
+          "name": "profiles",
+          "type": "JSON"
+        },
+        {
+          "name": "resource_config",
+          "type": "JSON"
+        },
+        {
+          "name": "soft_block",
+          "type": "JSON"
+        },
+        {
+          "name": "staging_prefix",
+          "type": "STRING"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Time when the team was last updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "vercel_user",
+      "description": "The currently authenticated user making the request.",
+      "columns": [
+        {
+          "name": "user_uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the user."
+        },
+        {
+          "name": "uid",
+          "type": "STRING",
+          "description": "Unique identifier of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address of the user."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username of the user."
+        },
+        {
+          "name": "staging_prefix",
+          "type": "STRING",
+          "description": "Username of the user."
+        },
+        {
+          "name": "platform_version",
+          "type": "INT"
+        },
+        {
+          "name": "bio",
+          "type": "STRING"
+        },
+        {
+          "name": "website",
+          "type": "STRING"
+        },
+        {
+          "name": "billing",
+          "type": "JSON"
+        },
+        {
+          "name": "profiles",
+          "type": "JSON"
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Date when the user was created."
+        },
+        {
+          "name": "soft_block",
+          "type": "JSON"
+        },
+        {
+          "name": "remote_caching",
+          "type": "JSON"
+        },
+        {
+          "name": "resource_config",
+          "type": "JSON"
+        },
+        {
+          "name": "has_trial_available",
+          "type": "BOOL"
+        },
+        {
+          "name": "import_flow_git_namespace",
+          "type": "STRING"
+        },
+        {
+          "name": "import_flow_git_namespace_id",
+          "type": "STRING"
+        },
+        {
+          "name": "import_flow_git_provider",
+          "type": "STRING"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_uid",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

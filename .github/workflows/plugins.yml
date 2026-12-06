@@ -1,36 +1,46 @@
 name: Plugins Steampipe
 
 # Compile les plugins Steampipe épinglés par les types (steampipe: dans connecteurs/<id>/<id>.yaml), tels que publiés
-# par leurs auteurs (Apache-2.0), pour linux amd64 et arm64 (scripts/steampipe/build.sh : image Go épinglée,
-# compilation reproductible), vérifie que chaque binaire a le sha256 épinglé, puis dépose les binaires compressés sur
-# la branche « plugins » sous <plugin>/<version>/ : c'est là que poad-files les télécharge (par la sortie de l'engine,
-# raw.githubusercontent.com/poadio/connections-catalog/), avant de vérifier leur sha256 à son tour. Un binaire déjà
-# déposé n'est jamais remplacé (jamais de force-push). Seul le GITHUB_TOKEN sert.
+# par leurs auteurs (licences permissives, voir NOTICE), pour linux amd64 et arm64 (scripts/steampipe/build.sh : image
+# Go épinglée, compilation reproductible), vérifie que chaque binaire a le sha256 épinglé et que le schéma rangé dans
+# le dépôt est le sien, puis dépose les binaires compressés sur la branche « plugins » sous <plugin>/<version>/ : c'est
+# là que poad-files les télécharge (par la sortie de l'engine, raw.githubusercontent.com/poadio/connections-catalog/),
+# avant de vérifier leur sha256 à son tour. Un binaire déjà déposé n'est jamais remplacé (jamais de force-push) ni
+# recompilé : seuls les plugins dont <plugin>/<version>/ manque sur la branche sont compilés, en parallèle. Seul le
+# GITHUB_TOKEN sert.
 
 on:
   push:
     branches: [main]
     paths:
       - 'connecteurs/*/*.yaml'
+      - 'connecteurs/*/steampipe/schema.json'
       - 'scripts/steampipe/**'
       - '.github/workflows/plugins.yml'
   pull_request:
     paths:
       - 'connecteurs/*/*.yaml'
+      - 'connecteurs/*/steampipe/schema.json'
       - 'scripts/steampipe/**'
   workflow_dispatch:
+    inputs:
+      all:
+        description: Recompiler aussi les plugins déjà déposés (vérification de reproductibilité, rien n'est redéposé)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: plugins-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  plugins:
+  list:
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    concurrency:
-      group: plugins
-      cancel-in-progress: false
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,21 +50,85 @@ jobs:
           node-version: 22.20.0
           cache: npm
       - run: npm ci
-      - name: Compiler, vérifier les sha256, comparer les schémas
+      - id: ids
+        name: Plugins à compiler (absents de la branche plugins)
+        env:
+          ALL: ${{ inputs.all && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          for f in connecteurs/*/*.yaml; do
-            id=$(basename "$f" .yaml)
-            [ "$(dirname "$f")" = "connecteurs/$id" ] || continue
-            grep -q '^steampipe:' "$f" || continue
-            echo "::group::$id"
-            scripts/steampipe/build.sh "$id" --check
-            # Le schéma rangé dans le dépôt doit être celui du binaire épinglé
-            git diff --exit-code -- "connecteurs/$id/steampipe/schema.json"
-            echo "::endgroup::"
-          done
+          published=""
+          if git ls-remote --exit-code --heads origin plugins >/dev/null; then
+            git fetch --depth=1 --filter=blob:none origin plugins
+            published=$(git ls-tree -r --name-only FETCH_HEAD)
+          fi
+          ids=$(PUBLISHED="$published" node --input-type=module -e '
+            import { readdirSync, readFileSync, existsSync } from "node:fs"; import { parse } from "yaml";
+            const pub = new Set(process.env.PUBLISHED.split("\n").filter(Boolean));
+            const out = [];
+            for (const id of readdirSync("connecteurs")) {
+              const f = `connecteurs/${id}/${id}.yaml`;
+              if (!existsSync(f)) continue;
+              const s = parse(readFileSync(f, "utf8"))?.steampipe;
+              if (!s) continue;
+              const gz = `${s.plugin}/${s.version}/steampipe-plugin-${s.plugin}_linux_amd64.gz`;
+              if (process.env.ALL === "true" || !pub.has(gz)) out.push(id);
+            }
+            console.log(JSON.stringify(out.sort()));
+          ')
+          echo "À compiler : $ids"
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: list
+    if: needs.list.outputs.ids != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        id: ${{ fromJSON(needs.list.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: npm
+      - run: npm ci
+      - name: Compiler, vérifier les sha256 et le schéma
+        run: |
+          set -euo pipefail
+          scripts/steampipe/build.sh "${{ matrix.id }}" --check
+          # Le schéma rangé dans le dépôt doit être celui du binaire épinglé
+          git diff --exit-code -- "connecteurs/${{ matrix.id }}/steampipe/schema.json"
+          # Un fichier de plus de 100 Mo ne se dépose pas sur une branche GitHub
+          find build/plugins -name '*.gz' -size +95M | grep . && { echo "binaire compressé trop gros pour la branche plugins" >&2; exit 1; } || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-${{ matrix.id }}
+          path: build/plugins/*/*/*.gz
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: plugins-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plugin-*
+          path: build/plugins
+          merge-multiple: true
       - name: Déposer sur la branche plugins
-        if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           test -d build/plugins || { echo "aucun plugin"; exit 0; }

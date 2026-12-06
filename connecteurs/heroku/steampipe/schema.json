@@ -1,0 +1,1796 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "heroku_account",
+      "description": "An account represents an individual signed up to use the Heroku platform.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Full name of the account owner."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Unique email address of account."
+        },
+        {
+          "name": "acknowledged_msa",
+          "type": "BOOL",
+          "description": "Whether account has acknowledged the MSA terms of service."
+        },
+        {
+          "name": "acknowledged_msa_at",
+          "type": "TIMESTAMP",
+          "description": "When account has acknowledged the MSA terms of service."
+        },
+        {
+          "name": "allow_tracking",
+          "type": "BOOL",
+          "description": "Whether to allow third party web activity tracking."
+        },
+        {
+          "name": "beta",
+          "type": "BOOL",
+          "description": "Whether allowed to utilize beta Heroku features."
+        },
+        {
+          "name": "country_of_residence",
+          "type": "STRING",
+          "description": "Country where account owner resides."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When account was created."
+        },
+        {
+          "name": "default_organization",
+          "type": "JSON",
+          "description": "Team selected by default."
+        },
+        {
+          "name": "default_team",
+          "type": "JSON",
+          "description": "Team selected by default."
+        },
+        {
+          "name": "delinquent_at",
+          "type": "TIMESTAMP",
+          "description": "When account became delinquent."
+        },
+        {
+          "name": "federated",
+          "type": "BOOL",
+          "description": "Whether the user is federated and belongs to an Identity Provider."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "identity_provider",
+          "type": "JSON",
+          "description": "Identity Provider details for federated users."
+        },
+        {
+          "name": "italian_customer_terms",
+          "type": "STRING",
+          "description": "Whether account has acknowledged the Italian customer terms of service."
+        },
+        {
+          "name": "italian_partner_terms",
+          "type": "STRING",
+          "description": "Whether account has acknowledged the Italian provider terms of service."
+        },
+        {
+          "name": "last_login",
+          "type": "TIMESTAMP",
+          "description": "When account last authorized with Heroku."
+        },
+        {
+          "name": "sms_number",
+          "type": "STRING",
+          "description": "SMS number of account."
+        },
+        {
+          "name": "suspended_at",
+          "type": "TIMESTAMP",
+          "description": "When account was suspended."
+        },
+        {
+          "name": "two_factor_authentication",
+          "type": "BOOL",
+          "description": "Whether two-factor auth is enabled on the account."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When account was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_addon",
+      "description": "Add-ons are components, services, or pieces of infrastructure that are fully maintained for you, either by a third-party provider or by Heroku.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Globally unique name of the add-on."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of add-on."
+        },
+        {
+          "name": "addon_service",
+          "type": "JSON",
+          "description": "Identity of add-on service."
+        },
+        {
+          "name": "actions",
+          "type": "JSON",
+          "description": "Provider actions for this specific add-on."
+        },
+        {
+          "name": "provider_id",
+          "type": "STRING",
+          "description": "Id of this add-on with its provider."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When add-on was created."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "State in the add-on's lifecycle."
+        },
+        {
+          "name": "app",
+          "type": "JSON",
+          "description": "Billing application associated with this add-on."
+        },
+        {
+          "name": "billed_price",
+          "type": "JSON",
+          "description": "Billed price."
+        },
+        {
+          "name": "billing_entity",
+          "type": "JSON",
+          "description": "Billing entity associated with this add-on."
+        },
+        {
+          "name": "config_vars",
+          "type": "JSON",
+          "description": "Config vars exposed to the owning app by this add-on."
+        },
+        {
+          "name": "plan",
+          "type": "JSON",
+          "description": "Identity of add-on plan."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When add-on was updated."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL for logging into web interface of add-on (e.g. a dashboard)."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_app",
+      "description": "An app represents the program that you would like to deploy and run on Heroku.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Unique name of app."
+        },
+        {
+          "name": "acm",
+          "type": "STRING",
+          "description": "ACM status of this app."
+        },
+        {
+          "name": "archived_at",
+          "type": "TIMESTAMP",
+          "description": "When app was archived."
+        },
+        {
+          "name": "build_stack",
+          "type": "JSON",
+          "description": "Identity of the stack that will be used for new builds."
+        },
+        {
+          "name": "buildpack_provided_description",
+          "type": "STRING",
+          "description": "Description from buildpack of app."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When app was created."
+        },
+        {
+          "name": "git_url",
+          "type": "STRING",
+          "description": "Git repo URL of app."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of app."
+        },
+        {
+          "name": "internal_routing",
+          "type": "BOOL",
+          "description": "Describes whether a Private Spaces app is externally routable or not."
+        },
+        {
+          "name": "maintenance",
+          "type": "BOOL",
+          "description": "Maintenance status of app."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "Identity of team."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Identity of app owner."
+        },
+        {
+          "name": "region",
+          "type": "JSON",
+          "description": "Identity of app region."
+        },
+        {
+          "name": "released_at",
+          "type": "TIMESTAMP",
+          "description": "When app was released."
+        },
+        {
+          "name": "repo_size",
+          "type": "INT",
+          "description": "Git repo size in bytes of app."
+        },
+        {
+          "name": "slug_size",
+          "type": "INT",
+          "description": "Slug size in bytes of app."
+        },
+        {
+          "name": "space",
+          "type": "JSON",
+          "description": "Identity of space."
+        },
+        {
+          "name": "stack",
+          "type": "JSON",
+          "description": "Identity of app stack."
+        },
+        {
+          "name": "team",
+          "type": "JSON",
+          "description": "identity of team."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When app was updated."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "Web URL of app."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_app_release",
+      "description": "A release represents a combination of code, config vars and add-ons for an app on Heroku.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of release."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of the release."
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "description": "Unique version assigned to the release."
+        },
+        {
+          "name": "is_current",
+          "type": "BOOL",
+          "description": "Indicates this release as being the current one for the app."
+        },
+        {
+          "name": "addon_plan_names",
+          "type": "JSON",
+          "description": "Add-on plans installed on the app for this release."
+        },
+        {
+          "name": "app_name",
+          "type": "STRING",
+          "description": "ACM status of this app."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When release was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of changes in this release"
+        },
+        {
+          "name": "output_stream_url",
+          "type": "STRING",
+          "description": "Release command output will be available from this URL as a stream."
+        },
+        {
+          "name": "slug",
+          "type": "JSON",
+          "description": "Slug running in this release."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When release was updated."
+        },
+        {
+          "name": "user",
+          "type": "JSON",
+          "description": "User that created the release."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "version",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_app_webhook",
+      "description": "Webhooks define what web routes should be routed to an app on Heroku.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The webhook's unique identifier."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL where the webhook's notification requests are sent."
+        },
+        {
+          "name": "app",
+          "type": "JSON",
+          "description": "Identity of app. Only used for customer webhooks."
+        },
+        {
+          "name": "app_name",
+          "type": "STRING",
+          "description": "The app name ."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When the webhook was created."
+        },
+        {
+          "name": "include",
+          "type": "JSON",
+          "description": "The entities that the subscription provides notifications for."
+        },
+        {
+          "name": "level",
+          "type": "STRING",
+          "description": "If `notify`, Heroku makes a single, fire-and-forget delivery attempt."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When the webhook was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_domain",
+      "description": "Domains define what web routes should be routed to an app on Heroku.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of this domain."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of the release."
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "Type of domain name."
+        },
+        {
+          "name": "acm_status",
+          "type": "STRING",
+          "description": "status of this record's ACM."
+        },
+        {
+          "name": "acm_status_reason",
+          "type": "STRING",
+          "description": "Reason for the status of this record's ACM."
+        },
+        {
+          "name": "app",
+          "type": "JSON",
+          "description": "App that owns the domain."
+        },
+        {
+          "name": "app_name",
+          "type": "STRING",
+          "description": "ACM status of this app."
+        },
+        {
+          "name": "cname",
+          "type": "STRING",
+          "description": "Canonical name record, the address to point a domain at."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When release was created."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "Full hostname."
+        },
+        {
+          "name": "sni_endpoint",
+          "type": "JSON",
+          "description": "SNI endpoint the domain is associated with."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When release was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_dyno",
+      "description": "Dynos encapsulate running processes of an app on Heroku.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of this dyno."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of this process on this dyno."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of process."
+        },
+        {
+          "name": "app",
+          "type": "JSON",
+          "description": "App formation belongs to."
+        },
+        {
+          "name": "app_name",
+          "type": "STRING",
+          "description": "App name formation belongs to."
+        },
+        {
+          "name": "attach_url",
+          "type": "STRING",
+          "description": "A URL to stream output from for attached processes or null for."
+        },
+        {
+          "name": "command",
+          "type": "STRING",
+          "description": "Command used to start this process."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When dyno was created."
+        },
+        {
+          "name": "release",
+          "type": "JSON",
+          "description": "App release of the dyno."
+        },
+        {
+          "name": "size",
+          "type": "STRING",
+          "description": "Dyno size (default: standard-1X)."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "Current status of process (either: crashed, down, idle, starting, or up)"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When process last changed state."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_key",
+      "description": "Keys represent public SSH keys associated with an account and are used to authorize accounts as they are performing git operations.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "comment",
+          "type": "STRING",
+          "description": "Comment on the key."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When key was created."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Deprecated. Please refer to 'comment' instead."
+        },
+        {
+          "name": "fingerprint",
+          "type": "STRING",
+          "description": "A unique identifying string based on contents."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of this key."
+        },
+        {
+          "name": "public_key",
+          "type": "STRING",
+          "description": "Full public_key as uploaded."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When key was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_pipeline",
+      "description": "A pipeline allows grouping of apps into different stages.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of pipeline."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When pipeline was created."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of pipeline."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Owner of a pipeline."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When pipeline was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_region",
+      "description": "A region represents a geographic location in which your application may run.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Unique name of region."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Country where the region exists."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When region was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of region."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of region."
+        },
+        {
+          "name": "locale",
+          "type": "STRING",
+          "description": "Area in the country where the region exists."
+        },
+        {
+          "name": "private_capable",
+          "type": "BOOL",
+          "description": "Whether or not region is available for creating a Private Space."
+        },
+        {
+          "name": "provider",
+          "type": "JSON",
+          "description": "Provider of underlying substrate."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When region was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_team",
+      "description": "Teams allow you to manage access to a shared group of applications and other resources.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Unique name of team."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When the team was created."
+        },
+        {
+          "name": "credit_card_collections",
+          "type": "BOOL",
+          "description": "Whether charges incurred by the team are paid by credit card."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "Whether to use this team when none is specified."
+        },
+        {
+          "name": "enterprise_account",
+          "type": "JSON",
+          "description": "Enterprise Account associated with the team."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of team."
+        },
+        {
+          "name": "identity_provider",
+          "type": "JSON",
+          "description": "Identity Provider associated with the team."
+        },
+        {
+          "name": "membership_limit",
+          "type": "DOUBLE",
+          "description": "Upper limit of members allowed in a team."
+        },
+        {
+          "name": "provisioned_licenses",
+          "type": "BOOL",
+          "description": "Whether the team is provisioned licenses by salesforce."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "Role in the team."
+        },
+        {
+          "name": "team_type",
+          "type": "STRING",
+          "description": "Type of team."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When the team was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "heroku_team_member",
+      "description": "A team member is an individual with access to a team.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Unique identifier of an account."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address of the team member."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "When the team was created."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of the team member."
+        },
+        {
+          "name": "identity_provider",
+          "type": "JSON",
+          "description": "Identity Provider information the member is federated with."
+        },
+        {
+          "name": "is_federated",
+          "type": "BOOL",
+          "description": "Whether the user is federated and belongs to an Identity Provider."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "Role in the team."
+        },
+        {
+          "name": "team_name",
+          "type": "STRING",
+          "description": "Role in the team."
+        },
+        {
+          "name": "two_factor_authentication",
+          "type": "BOOL",
+          "description": "Whether the enterprise team member has two factor authentication."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "When the membership record was updated."
+        },
+        {
+          "name": "user",
+          "type": "JSON",
+          "description": "User information for the membership."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "team_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

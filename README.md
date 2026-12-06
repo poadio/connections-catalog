@@ -338,8 +338,10 @@ steampipe:
 - `scripts/steampipe/build.sh <id>` compile le plugin de façon reproductible (image Go épinglée, `-trimpath`, sans
   buildid), écrit son schéma (`connecteurs/<id>/steampipe/schema.json`, d'après `GetSchema`) et affiche les sha256 à
   épingler. `--check` échoue si un sha256 diffère.
-- Le workflow `plugins.yml` recompile chaque plugin, vérifie les sha256 et le schéma, et dépose le binaire compressé
-  sur la branche `plugins` (`<plugin>/<version>/steampipe-plugin-<plugin>_linux_<arch>.gz`), jamais remplacé.
+- Le workflow `plugins.yml` compile, en parallèle, chaque plugin dont `<plugin>/<version>/` manque encore sur la
+  branche `plugins`, vérifie les sha256 et le schéma, et y dépose le binaire compressé
+  (`<plugin>/<version>/steampipe-plugin-<plugin>_linux_<arch>.gz`), jamais remplacé ni recompilé (lancement manuel
+  `all` : vérification de reproductibilité de tous les plugins).
   poad-files le télécharge par la sortie à la première lecture et revérifie le sha256 à chaque lancement.
 - `npm run build` tire les tables du schéma : nom sans le préfixe du plugin, au pluriel (`github_issue` →
   `github.issues`), colonnes typées, colonnes clés et colonnes obligatoires du plugin. Les traductions relues sont
@@ -347,6 +349,29 @@ steampipe:
 - Le bloc `steampipe` fait partie de la partie sensible du type : une mise à jour en ligne qui change de binaire ou de
   configuration attend l'accord du projet, comme un changement d'hôte.
 - Un type ne peut pas avoir à la fois `steampipe:` et des tables écrites à la main.
+
+#### Empaquetage en masse (`scripts/steampipe/paquets.yaml`)
+
+Les plugins sont publiés par paquets. `scripts/steampipe/paquets.yaml` ne porte, par plugin, que ce qui demande un
+jugement : l'étiquette épinglée et son commit, les hôtes que la sortie laissera joindre au plugin, le type existant du
+même service s'il y en a un (le plugin s'y ajoute : une connexion, des actions et des tables), et au besoin un réglage
+de champ. `node scripts/steampipe/import.mjs --paquet N --simple-icons <simple-icons 16.39.0 déballé>` fait le reste :
+
+- clone de l'étiquette (commit vérifié, ou relevé puis écrit dans `paquets.yaml`), licence reconnue (Apache-2.0, MIT,
+  BSD) ;
+- lecture du code sans l'exécuter (`scripts/steampipe/inspect`) : champs de la configuration (structure à étiquettes
+  `hcl`/`cty` de `ConnectionConfigSchema`), hôtes des adresses littérales du plugin et de ses bibliothèques clientes ;
+  exemples de `config/<plugin>.spc`, nom et catégorie de `docs/index.md` ;
+- contrôle des hôtes : chaque hôte déclaré (ou le suffixe d'un joker) doit figurer parmi les hôtes relevés, sinon
+  `hosts_evidence` dit d'où il vient ; un plugin aux hôtes incertains est écarté (`excluded`, avec la raison) ;
+- champs : secret ou non d'après le nom, réglages internes (délais, essais, tailles de page), chemins de fichiers et
+  listes jamais proposés ; configuration HCL `clé = "{{clé}}"` ;
+- type neuf lu seulement par le plugin (`auth: none`, `provides: [tabular]`, `hosts`, sans test HTTP) ou bloc
+  `steampipe` seul pour un type existant ; icône simple-icons (CC0) ou monogramme poad ; NOTICE ;
+- compilation (`build.sh`) : sha256 épinglés, `schema.json` ; un plugin sans table sans configuration (schéma
+  dynamique) ou dont le binaire compressé dépasse 95 Mo (limite d'un fichier GitHub) est écarté.
+
+Le résultat de chaque paquet est dans `scripts/steampipe/PAQUETS.md`.
 
 ### Tables décrites appel par appel (`tables/`)
 

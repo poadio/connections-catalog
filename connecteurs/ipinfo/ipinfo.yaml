@@ -1,0 +1,42 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-ipinfo v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: ipinfo
+name: "ipinfo.io"
+family: applications
+description: "Tables de ipinfo.io lues par le plugin Steampipe turbot/steampipe-plugin-ipinfo (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-ipinfo/blob/v1.3.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "ipinfo.io"
+  - "api.ipinfo.io"
+fields:
+  - key: token
+    label: "Jeton d'API"
+    kind: secret
+    hint: "Facultatif : sans jeton, les informations de base avec un quota réduit."
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: ipinfo
+  repo: turbot/steampipe-plugin-ipinfo
+  version: v1.3.0
+  commit: 49fd0af15bcbfaf3b8087262f523ed23a17d5aee
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "f52ea8a72a0840b7488c8559ce8b4122a0de9576bbc42ac6e94dc53c471be2ea"
+    linux_arm64: "be61f961dc707d3a6a7e51ea16f92db7d0466d8e8074637f1b22b255ad575c4f"
+  config:
+    token: "{{token}}"

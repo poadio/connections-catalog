@@ -1,0 +1,49 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-bitbucket v1.4.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: bitbucket
+name: "Bitbucket"
+family: infra
+description: "Tables de Bitbucket lues par le plugin Steampipe turbot/steampipe-plugin-bitbucket (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/bitbucket.svg"
+docs: "https://github.com/turbot/steampipe-plugin-bitbucket/blob/v1.4.0/docs/index.md"
+verified: false
+# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+auth:
+  type: none
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "api.bitbucket.org"
+fields:
+  - key: username
+    label: "Identifiant"
+    kind: text
+    required: true
+    placeholder: "MyUsername"
+  - key: password
+    label: "Mot de passe"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: bitbucket
+  repo: turbot/steampipe-plugin-bitbucket
+  version: v1.4.0
+  commit: a79af7c60f96118d26a2ea6928b63e0de5af3687
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "d8c310548a2c97927688f764d720d882a7dc8b31612c026f71e6c5f575fb87a0"
+    linux_arm64: "ff68d70207b5fce13dffb70e233787f7610cc58b089ce2bf6ce0f770c4b37712"
+  config:
+    username: "{{username}}"
+    password: "{{password}}"
