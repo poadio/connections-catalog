@@ -1,0 +1,81 @@
+# Converti depuis la pièce Activepieces « beamer » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: beamer
+name: Beamer
+family: applications
+description: Engagez les utilisateurs avec les annonces ciblées
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/beamer
+source:
+  origin: activepieces
+  piece: beamer
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.getbeamer.com/v0
+base_url_editable: false
+hosts:
+  - api.getbeamer.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Clé API acquise dans les paramètres de votre Beamer
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Beamer-Api-Key
+test:
+  method: GET
+  path: /ping
+provides:
+  - http
+actions:
+  - id: create_new_comment
+    version: 1.0.0
+    label: Créer un nouveau commentaire
+    label_en: Create a new comment
+    description: Créer un nouveau commentaire pour une demande de fonctionnalité
+    description_en: Create a new comment for a Feature request
+    method: POST
+    path: /requests/{{feature_request_id}}/comments
+    body:
+      text: "{{text}}"
+      userId: "{{user_id}}"
+      userEmail: "{{user_email}}"
+      visible: "true"
+    params:
+      - key: feature_request_id
+        label: ID
+        label_en: ID
+        type: number
+        required: true
+        hint: ID de la demande de fonctionnalité
+        hint_en: ID of the feature request
+      - key: text
+        label: Texte du texte
+        label_en: Text
+        type: textarea
+        required: true
+        hint: Contenu de votre commentaire
+        hint_en: Content of your comment
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: number
+        hint: id de l'utilisateur faisant le commentaire
+        hint_en: id of the user making the comment
+      - key: user_email
+        label: E-mail de l'utilisateur
+        label_en: User Email
+        type: text
+        hint: Fonctionnalité demandée par..
+        hint_en: Feature requested by..

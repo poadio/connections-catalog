@@ -1,0 +1,84 @@
+# Converti depuis la pièce Activepieces « woodpecker » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: woodpecker
+name: Woodpecker
+family: applications
+description: Outil d'automatisation des e-mails froids pour les équipes commerciales pour envoyer des campagnes de sensibilisation personnalisées
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/woodpecker
+source:
+  origin: activepieces
+  piece: woodpecker
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://api.woodpecker.co/rest
+base_url_editable: false
+hosts:
+  - api.woodpecker.co
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your API key: 1. Log into your Woodpecker account 2. Go to Marketplace (top-right) → Integrations → API keys 3. Click **Create a key** 4. Copy the key and paste it here"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /v2/users
+provides:
+  - http
+actions:
+  - id: blacklist_domain
+    version: 1.0.0
+    label: Liste noire du domaine
+    label_en: Blacklist Domain
+    description: Ajouter un domaine à la liste noire pour bloquer l'envoi à tous les prospects dans ce domaine
+    description_en: Add a domain to the blacklist to block sending to all prospects within that domain
+    method: POST
+    path: /v2/blacklist/domains
+    body:
+      domains:
+        - "{{domain}}"
+    params:
+      - key: domain
+        label: Domaine
+        label_en: Domain
+        type: text
+        required: true
+        hint: Domaine à mettre en liste noire (par exemple exemple.com)
+        hint_en: Domain to blacklist (e.g. example.com)
+  - id: get_prospect_responses
+    version: 1.0.0
+    label: Obtenir des réponses probantes
+    label_en: Get Prospect Responses
+    description: Récupérer toutes les réponses d'un prospect spécifique
+    description_en: Fetch all responses from a specified prospect
+    method: GET
+    path: /v2/prospects/{{prospect_id}}/responses
+    query:
+      campaign_id: "{{campaign_id}}"
+    params:
+      - key: prospect_id
+        label: ID du prospect
+        label_en: Prospect ID
+        type: number
+        required: true
+        hint: L'ID unique du prospect
+        hint_en: The unique ID of the prospect
+      - key: campaign_id
+        label: Campagnes
+        label_en: Campaign
+        type: text
+        hint: Filtrer les réponses par campagne (facultatif) Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Filter responses by campaign (optional) Identifier, as the API expects it.

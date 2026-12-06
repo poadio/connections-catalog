@@ -1,0 +1,152 @@
+# Converti depuis la pièce Activepieces « fathom-analytics » 0.1.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: fathom-analytics
+name: Fathom Analytics
+family: applications
+description: Analyses de sites Web axées sur la protection de la vie privée. Interrogez le trafic de votre site, gérez les sites et les événements et générez des rapports personnalisés.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/fathom-analytics
+source:
+  origin: activepieces
+  piece: fathom-analytics
+  version: 0.1.4
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - business-intelligence
+base_url: https://api.usefathom.com/v1
+base_url_editable: false
+hosts:
+  - api.usefathom.com
+fields:
+  - key: api_key
+    label: API Token
+    hint: "To create an API token: 1. Go to [https://app.usefathom.com/api](https://app.usefathom.com/api) 2. Click **Create new** 3. Give your token a name and set permissions (Admin, Read Only, or site-specific) 4. Click **Save changes** 5. Copy your API token — you won't be able to retrieve it again after navigating away"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /account
+provides:
+  - http
+actions:
+  - id: list_sites
+    version: 1.0.0
+    label: Lister les sites
+    label_en: List Sites
+    description: Renvoie une liste de tous les sites auxquels cette clé API a accès.
+    description_en: Return a list of all sites this API key has access to.
+    method: GET
+    path: /sites
+    query:
+      limit: "{{limit}}"
+      starting_after: "{{starting_after}}"
+      ending_before: "{{ending_before}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: Nombre de sites à retourner (1–100). La valeur par défaut est 10.
+        hint_en: Number of sites to return (1–100). Default is 10.
+      - key: starting_after
+        label: Commencer après (Cursor)
+        label_en: Starting After (Cursor)
+        type: text
+        hint: Curseur pour la pagination directe — le dernier identifiant du site de la page précédente.
+        hint_en: Cursor for forward pagination — the last site ID from the previous page.
+      - key: ending_before
+        label: Terminer avant (courant)
+        label_en: Ending Before (Cursor)
+        type: text
+        hint: Curseur pour la pagination ascendante — le premier identifiant du site de la page précédente.
+        hint_en: Cursor for backward pagination — the first site ID from the previous page.
+  - id: get_site
+    version: 1.0.0
+    label: Obtenir le site
+    label_en: Get Site
+    description: Récupérer les détails d'un site spécifique par son ID.
+    description_en: Retrieve details for a specific site by its ID.
+    method: GET
+    path: /sites/{{site_id}}
+    params:
+      - key: site_id
+        label: Site ID
+        label_en: Site ID
+        type: text
+        required: true
+        hint: L'identifiant unique pour le site Fathom (par exemple, CDBUGS).
+        hint_en: The unique identifier for the Fathom site (e.g., CDBUGS).
+  - id: create_event
+    version: 1.0.0
+    label: Créer un événement
+    label_en: Create Event
+    description: Créer un événement personnalisé (objectif) pour un site spécifique.
+    description_en: Create a custom event (goal) for a specific site.
+    method: POST
+    path: /sites/{{site_id}}/events
+    body:
+      name: "{{name}}"
+    params:
+      - key: site_id
+        label: Site ID
+        label_en: Site ID
+        type: text
+        required: true
+        hint: L'identifiant unique du site Fathom.
+        hint_en: The unique identifier for the Fathom site.
+      - key: name
+        label: Nom de l'événement
+        label_en: Event Name
+        type: text
+        required: true
+        hint: Le nom de l'événement/objectif (par exemple, "Inscription", "Achat").
+        hint_en: The name of the event/goal (e.g., "Signup", "Purchase").
+  - id: list_events
+    version: 1.0.0
+    label: Liste des événements
+    label_en: List Events
+    description: Lister tous les événements personnalisés (objectifs) pour un site spécifique.
+    description_en: List all custom events (goals) for a specific site.
+    method: GET
+    path: /sites/{{site_id}}/events
+    query:
+      limit: "{{limit}}"
+      starting_after: "{{starting_after}}"
+      ending_before: "{{ending_before}}"
+    params:
+      - key: site_id
+        label: Site ID
+        label_en: Site ID
+        type: text
+        required: true
+        hint: L'identifiant unique du site Fathom.
+        hint_en: The unique identifier for the Fathom site.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: Nombre d'événements à retourner (1–100). La valeur par défaut est 10.
+        hint_en: Number of events to return (1–100). Default is 10.
+      - key: starting_after
+        label: Commencer après (Cursor)
+        label_en: Starting After (Cursor)
+        type: text
+        hint: Curseur pour la pagination directe — le dernier ID d'événement de la page précédente.
+        hint_en: Cursor for forward pagination — the last event ID from the previous page.
+      - key: ending_before
+        label: Terminer avant (courant)
+        label_en: Ending Before (Cursor)
+        type: text
+        hint: Curseur pour la pagination arrière, le premier ID d'événement de la page précédente.
+        hint_en: Cursor for backward pagination — the first event ID from the previous page.

@@ -1,0 +1,40 @@
+{
+  "id": "plunk",
+  "piece": "plunk",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "secret_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/contacts",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/plunk/plunk.yaml"
+}

@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « granola » 0.1.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: granola
+name: Granola
+family: applications
+description: Notes de réunion propulsées par l'IA — capture et résume automatiquement vos réunions.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/granola
+source:
+  origin: activepieces
+  piece: granola
+  version: 0.1.4
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://public-api.granola.ai/v1
+base_url_editable: false
+hosts:
+  - public-api.granola.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API : 1. Ouvrez l'**application Granola**. 2. Allez dans **Settings > API**. 3. Cliquez sur **Create API Key**. 4. Copiez la clé et collez-la ici. **Remarque :** un abonnement Business ou Enterprise est nécessaire pour utiliser les clés API."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /notes?page_size=1
+provides:
+  - http

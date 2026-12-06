@@ -1,0 +1,58 @@
+# Converti depuis la pièce Activepieces « tapfiliate » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: tapfiliate
+name: Tapfiliate
+family: applications
+description: Plateforme de suivi et de gestion de la conversion des affiliés.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/tapfiliate
+source:
+  origin: activepieces
+  piece: tapfiliate
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - sales-crm
+base_url: https://api.tapfiliate.com/1.6
+base_url_editable: false
+hosts:
+  - api.tapfiliate.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your API key: 1. Log in to your Tapfiliate account. 2. Open your account settings. 3. Find the API key section. 4. Copy the API key and paste it here."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Key
+test:
+  method: GET
+  path: /affiliates/
+provides:
+  - http
+actions:
+  - id: get_affiliate
+    version: 1.0.0
+    label: Obtenir un affilié
+    label_en: Get Affiliate
+    description: Récupère un affilié Tapfiliate par ID.
+    description_en: Retrieves a Tapfiliate affiliate by ID.
+    method: GET
+    path: /affiliates/{{affiliate_id}}/
+    params:
+      - key: affiliate_id
+        label: ID de l'affilié
+        label_en: Affiliate ID
+        type: text
+        required: true
+        hint: L'ID unique de l'affilié Tapfiliate. Trouvez-le sur la page de détails d'affiliation dans votre tableau de bord Tapfiliate.
+        hint_en: The unique Tapfiliate affiliate ID. Find it on the affiliate detail page in your Tapfiliate dashboard.

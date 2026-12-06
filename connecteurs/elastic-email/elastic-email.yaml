@@ -1,0 +1,124 @@
+# Converti depuis la pièce Activepieces « elastic-email » 0.3.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: elastic-email
+name: Elastic Email
+family: applications
+description: Plateforme de livraison et de marketing de courriels pour l'envoi d'e-mails, la gestion des contacts, des campagnes et des segments.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/elastic-email
+source:
+  origin: activepieces
+  piece: elastic-email
+  version: 0.3.4
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.elasticemail.com/v4
+base_url_editable: false
+hosts:
+  - api.elasticemail.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your Elastic Email API key: 1. Log in to your Elastic Email account 2. Navigate to **Settings → Manage API Keys** 3. Click **Create API Key** 4. Ensure the key has the required permissions (Contacts, Campaigns, Emails, Segments) 5. Copy the key and paste it here"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-ElasticEmail-ApiKey
+test:
+  method: GET
+  path: /lists?limit=100
+provides:
+  - http
+actions:
+  - id: create_segment
+    version: 1.0.0
+    label: Créer un segment
+    label_en: Create Segment
+    description: Créer un nouveau segment de contact dans Elastic Email en utilisant une règle de type SQL.
+    description_en: Create a new contact segment in Elastic Email using a SQL-like rule.
+    method: POST
+    path: /segments
+    body:
+      Name: "{{name}}"
+      Rule: "{{rule}}"
+    params:
+      - key: name
+        label: Nom du segment
+        label_en: Segment Name
+        type: text
+        required: true
+      - key: rule
+        label: Règle
+        label_en: Rule
+        type: text
+        required: true
+        hint: Règle de type SQL pour déterminer quels contacts appartiennent à ce segment. Voir https://help.elasticemail.com/en/articles/5162182-segment-rules
+        hint_en: SQL-like rule to determine which contacts belong to this segment. See https://help.elasticemail.com/en/articles/5162182-segment-rules
+  - id: list_campaigns
+    version: 1.0.0
+    label: Lister les campagnes
+    label_en: List Campaigns
+    description: Récupérer une liste paginée de campagnes depuis Elastic Email.
+    description_en: Fetch a paginated list of campaigns from Elastic Email.
+    method: GET
+    path: /campaigns
+    query:
+      search: "{{search}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: search
+        label: Rechercher
+        label_en: Search
+        type: text
+        hint: Filtrer les campagnes par nom.
+        hint_en: Filter campaigns by name.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximum de campagnes à retourner (max 100).
+        hint_en: Maximum number of campaigns to return (max 100).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre de campagnes à ignorer.
+        hint_en: Number of campaigns to skip.
+  - id: list_contacts
+    version: 1.0.0
+    label: Lister les contacts
+    label_en: List Contacts
+    description: Récupérer une liste paginée de contacts depuis Elastic Email.
+    description_en: Fetch a paginated list of contacts from Elastic Email.
+    method: GET
+    path: /contacts
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximum de contacts à retourner (max 100).
+        hint_en: Maximum number of contacts to return (max 100).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre de contacts à ignorer.
+        hint_en: Number of contacts to skip.

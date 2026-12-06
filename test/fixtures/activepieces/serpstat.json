@@ -1,0 +1,22 @@
+{
+  "id": "serpstat",
+  "piece": "serpstat",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v4/",
+    "query": [],
+    "auth": {
+      "query": [
+        "token",
+        "faux-secret-0123456789"
+      ]
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/serpstat/serpstat.yaml"
+}

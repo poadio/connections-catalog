@@ -1,0 +1,108 @@
+{
+  "id": "zeplin",
+  "piece": "zeplin",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/projects",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_note",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "screen_id": "valeur-screen-id",
+            "content": "valeur-content",
+            "x": 42,
+            "y": 42,
+            "x_start": 42,
+            "y_start": 42,
+            "color": "orange"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/projects/valeur-project-id/screens/valeur-screen-id/notes",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "content": "valeur-content",
+              "position": {
+                "x": 42,
+                "y": 42,
+                "x_start": 42,
+                "y_start": 42
+              },
+              "color": "orange"
+            }
+          }
+        },
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "screen_id": "valeur-screen-id",
+            "content": "valeur-content",
+            "x": 42,
+            "y": 42,
+            "color": "orange"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/projects/valeur-project-id/screens/valeur-screen-id/notes",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "content": "valeur-content",
+              "position": {
+                "x": 42,
+                "y": 42
+              },
+              "color": "orange"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_screen",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "screen_id": "valeur-screen-id",
+            "description": "valeur-description"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/v1/projects/valeur-project-id/screens/valeur-screen-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "description": "valeur-description"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/zeplin/zeplin.yaml"
+}

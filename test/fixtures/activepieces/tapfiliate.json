@@ -1,0 +1,40 @@
+{
+  "id": "tapfiliate",
+  "piece": "tapfiliate",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/1.6/affiliates/",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_affiliate",
+      "cases": [
+        {
+          "params": {
+            "affiliate_id": "valeur-affiliate-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/1.6/affiliates/valeur-affiliate-id/",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/tapfiliate/tapfiliate.yaml"
+}

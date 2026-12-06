@@ -1,0 +1,61 @@
+{
+  "id": "reachinbox",
+  "piece": "reachinbox",
+  "version": "0.3.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "enable_warmup",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/account/warmup/enable",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "ids": [
+                "valeur-account-id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause_warmup",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/account/warmup/pause",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "ids": [
+                "valeur-account-id"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/reachinbox/reachinbox.yaml"
+}

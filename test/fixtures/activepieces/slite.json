@@ -1,0 +1,20 @@
+{
+  "id": "slite",
+  "piece": "slite",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/me",
+    "query": [],
+    "auth": {
+      "header": "x-slite-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/slite/slite.yaml"
+}

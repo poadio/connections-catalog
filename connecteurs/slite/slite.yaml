@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « slite » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: slite
+name: Slite
+family: applications
+description: Slite is a modern knowledge base. Create, search, update, and ask questions about your team docs.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/slite
+source:
+  origin: activepieces
+  piece: slite
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.slite.com/v1
+base_url_editable: false
+hosts:
+  - api.slite.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "**Authenticate with your Slite API key.** 1. Open your organization menu at the top-left of the Slite app. 2. Go to **Settings → API**. 3. Click **Create a new key** and follow the steps. 4. Copy the key (it is shown only once) and paste it here."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-slite-api-key
+test:
+  method: GET
+  path: /me
+provides:
+  - http

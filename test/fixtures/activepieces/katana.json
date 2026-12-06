@@ -1,0 +1,112 @@
+{
+  "id": "katana",
+  "piece": "katana",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/products",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "find_customer",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "company": "valeur-company",
+            "email": "valeur-email",
+            "phone": "valeur-phone",
+            "currency": "valeur-currency",
+            "reference_id": "valeur-reference-id",
+            "category": "valeur-category",
+            "include_deleted": true,
+            "limit": 42,
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/customers",
+            "query": [
+              [
+                "category",
+                "valeur-category"
+              ],
+              [
+                "company",
+                "valeur-company"
+              ],
+              [
+                "currency",
+                "valeur-currency"
+              ],
+              [
+                "email",
+                "valeur-email"
+              ],
+              [
+                "first_name",
+                "valeur-first-name"
+              ],
+              [
+                "include_deleted",
+                "true"
+              ],
+              [
+                "last_name",
+                "valeur-last-name"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "name",
+                "valeur-name"
+              ],
+              [
+                "page",
+                "42"
+              ],
+              [
+                "phone",
+                "valeur-phone"
+              ],
+              [
+                "reference_id",
+                "valeur-reference-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/customers",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/katana/katana.yaml"
+}
