@@ -1,0 +1,59 @@
+# Converti depuis la pièce Activepieces « fliqr-ai » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: fliqr-ai
+name: Fliqr AI
+family: applications
+description: Omnichannel AI chatbot améliorant les interactions clients à travers WhatsApp, Facebook, Instagram, Telegram, et 6 autres plateformes.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/fliqr-ai
+source:
+  origin: activepieces
+  piece: fliqr-ai
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - communication
+  - customer-support
+  - marketing
+base_url: https://app.fliqr.ai/api
+base_url_editable: false
+hosts:
+  - app.fliqr.ai
+fields:
+  - key: api_key
+    label: Fliqr API Access Token
+    hint: 'To obtain your Fliqr API access token, follow these steps: 1. Log in to your Fliqr account. 2. Navigate to Fliqr API Access Token Settings. 3. Under the Integrations section, find the Fliqr API Access Token. 4. Click on Copy Token to copy your existing token or click on Generate Token to create a new one. 5. Copy the token and paste it below in "Fliqr API Access Token".'
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-ACCESS-TOKEN
+test:
+  method: GET
+  path: /accounts/me
+provides:
+  - http
+actions:
+  - id: get_fliqr_account_details
+    version: 1.0.0
+    label: Obtenir les coordonnées du compte professionnel
+    label_en: Get Business Account details
+    description: Obtenir les informations de base du compte professionnel
+    description_en: Get basic account details of business
+    method: GET
+    path: /accounts/me
+  - id: get_fliqr_account_flows
+    version: 1.0.0
+    label: Recevoir des flux de compte
+    label_en: Get Account Flows
+    description: Obtenir tous les flux depuis le compte
+    description_en: Get all flows from the account
+    method: GET
+    path: /accounts/flows

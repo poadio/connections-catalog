@@ -1,0 +1,70 @@
+# Converti depuis la pièce Activepieces « chatnode » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: chatnode
+name: ChatNode
+family: ia
+description: ChatNode
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/chatnode
+source:
+  origin: activepieces
+  piece: chatnode
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - ai
+  - productivity
+base_url: https://api.public.chatnode.ai/v1
+base_url_editable: false
+hosts:
+  - api.public.chatnode.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Pour générer une clé d'API, allez dans les paramètres de l'équipe et accédez à l'onglet Accès API. Là, vous trouverez l’option de générer une nouvelle clé API.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /auth_me
+provides:
+  - http
+actions:
+  - id: ask_chatbot
+    version: 1.0.0
+    label: Demander à Chatbot
+    label_en: Ask Chatbot
+    description: Envoie un message à votre bot et récupère une réponse.
+    description_en: Sends a message to your bot and get back an answer.
+    method: POST
+    path: /{{bot_id}}
+    body:
+      message: "{{message}}"
+      chat_session_id: "{{chat_session_id}}"
+    params:
+      - key: bot_id
+        label: Bot ID
+        label_en: Bot ID
+        type: text
+        required: true
+        hint: Vous pouvez obtenir l'ID du Bot à partir du menu des paramètres du bot.
+        hint_en: You can obtain Bot ID from bot's settings menu.
+      - key: message
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+      - key: chat_session_id
+        label: ID de session de chat
+        label_en: Chat Session ID
+        type: text
+        hint: L'identifiant de la session de chat pour garder une trace d'une conversation unique. S'il n'est pas fourni, il sera par défaut de générer un nouveau à chaque fois. Vous pouvez l'obtenir à partir d'URL après /chats/.
+        hint_en: The chat session id to keep track of a unique conversation. If not provided, it will default to generate a new one each time.You can obtain it from URL after /chats/.

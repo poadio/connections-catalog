@@ -175,7 +175,30 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | sendr | `connecteurs/sendr` | SecretText | 5 | 13 | 4 |
 | promotekit | `connecteurs/promotekit` | SecretText | 12 | 1 | 3 |
 
-126 pièces publiées en 7 paquets.
+### Paquet 8 : Assistants IA et agents
+
+| Pièce | Connecteur | Authentification | Actions converties | Actions écartées | Déclencheurs |
+|---|---|---|---|---|---|
+| air-ops | `connecteurs/air-ops` | SecretText | 0 | 3 | 0 |
+| chatling | `connecteurs/chatling` | SecretText | 1 | 1 | 2 |
+| chatnode | `connecteurs/chatnode` | SecretText | 1 | 0 | 0 |
+| chatsistant | `connecteurs/chatsistant` | SecretText | 0 | 1 | 1 |
+| chaindesk | `connecteurs/chaindesk` | SecretText | 2 | 1 | 0 |
+| aidbase | `connecteurs/aidbase` | SecretText | 0 | 6 | 8 |
+| guidelite | `connecteurs/guidelite` | SecretText | 1 | 0 | 1 |
+| raia-ai | `connecteurs/raia-ai` | SecretText | 1 | 1 | 0 |
+| swarmnode | `connecteurs/swarmnode` | SecretText | 1 | 1 | 0 |
+| cody | `connecteurs/cody` | SecretText | 21 | 4 | 0 |
+| promptmate | `connecteurs/promptmate` | SecretText | 8 | 0 | 1 |
+| prompthub | `connecteurs/prompthub` | SecretText | 0 | 4 | 0 |
+| openmic-ai | `connecteurs/openmic-ai` | SecretText | 3 | 2 | 1 |
+| fliqr-ai | `connecteurs/fliqr-ai` | SecretText | 2 | 0 | 0 |
+| sofya | `connecteurs/sofya` | SecretText | 3 | 1 | 0 |
+| strale | `connecteurs/strale` | SecretText | 0 | 4 | 0 |
+| lobstermail | `connecteurs/lobstermail` | SecretText | 5 | 4 | 5 |
+| fragment | `connecteurs/fragment` | SecretText | 3 | 2 | 2 |
+
+144 pièces publiées en 8 paquets.
 
 ## Connecteurs faits main : versions comparées
 
@@ -285,6 +308,6 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 ## À faire
 
-- 36 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, cody, whatsscale, pubrio, linkupapi, produktly, promptmate, lobstermail, quizell, fragment, openmic-ai, socialkit, sofya, chaindesk, fliqr-ai, sardis, tidely, chatling, chatnode, guidelite, raia-ai, sessions-us, swarmnode, aidbase, air-ops, chatsistant, floqer, gender-api, peekshot, prompthub, saastic, strale, time-ops, uxsniff, validatedmails, xquik.
+- 18 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, whatsscale, pubrio, linkupapi, produktly, quizell, socialkit, sardis, tidely, sessions-us, floqer, gender-api, peekshot, saastic, time-ops, uxsniff, validatedmails, xquik.
 - Déclencheurs (webhooks entrants, sondage) : lot suivant, listés par pièce dans `import-report.json`.
 - Pièces écartées : voir les raisons ci-dessus et le détail de chaque pièce dans `import-report.json`.

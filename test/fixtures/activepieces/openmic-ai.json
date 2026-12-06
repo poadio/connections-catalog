@@ -1,0 +1,114 @@
+{
+  "id": "openmic-ai",
+  "piece": "openmic-ai",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/calls",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_phone_call",
+      "cases": [
+        {
+          "params": {
+            "from_number": "valeur-from-number",
+            "to_number": "valeur-to-number",
+            "override_agent_id": "valeur-override-agent-id",
+            "customer_id": "valeur-customer-id",
+            "dynamic_variables": {
+              "cle": "valeur"
+            },
+            "callback_url": "valeur-callback-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/create-phone-call",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "from_number": "valeur-from-number",
+              "to_number": "valeur-to-number",
+              "override_agent_id": "valeur-override-agent-id",
+              "customer_id": "valeur-customer-id",
+              "dynamic_variables": {
+                "cle": "valeur"
+              },
+              "callback_url": "valeur-callback-url"
+            }
+          }
+        },
+        {
+          "params": {
+            "from_number": "valeur-from-number",
+            "to_number": "valeur-to-number"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/create-phone-call",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "from_number": "valeur-from-number",
+              "to_number": "valeur-to-number"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_bot",
+      "cases": [
+        {
+          "params": {
+            "uid": "valeur-uid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/bots/valeur-uid",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_call",
+      "cases": [
+        {
+          "params": {
+            "call_id": "valeur-call-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/call/valeur-call-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/openmic-ai/openmic-ai.yaml"
+}

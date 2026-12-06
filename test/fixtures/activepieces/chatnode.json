@@ -1,0 +1,64 @@
+{
+  "id": "chatnode",
+  "piece": "chatnode",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/auth_me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "ask_chatbot",
+      "cases": [
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "message": "valeur-message",
+            "chat_session_id": "valeur-chat-session-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/valeur-bot-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "message": "valeur-message",
+              "chat_session_id": "valeur-chat-session-id"
+            }
+          }
+        },
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "message": "valeur-message"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/valeur-bot-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "message": "valeur-message"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/chatnode/chatnode.yaml"
+}

@@ -1,0 +1,110 @@
+# Converti depuis la pièce Activepieces « lobstermail » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: lobstermail
+name: LobsterMail
+family: applications
+description: Infrastructure de courriel pour les agents IA — créez des boîtes de réception, envoyez et recevez des courriels, des recherches, des fils de discussion et des webhooks.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://lobstermail.ai/docs
+source:
+  origin: activepieces
+  piece: lobstermail
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://api.lobstermail.ai
+base_url_editable: false
+hosts:
+  - api.lobstermail.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé d'API LobsterMail : 1. Inscrivez-vous ou connectez-vous à **https://lobstermail.ai** 2. Allez dans **Paramètres → Clés API** 3. Cliquez sur **Créer une nouvelle clé** 4. Copiez la clé — elle commence par `lm_sk_test_` (sandbox) ou `lm_sk_live_` (production) Besoin d'aide ? Consultez https://lobstermail.ai/docs"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /v1/inboxes
+provides:
+  - http
+actions:
+  - id: get_inbox
+    version: 1.0.0
+    label: Get Inbox
+    label_en: Get Inbox
+    description: Obtenir les détails d'une seule boîte de réception incluant son adresse, son statut et ses paramètres.
+    description_en: Get details for a single inbox including its address, status, and settings.
+    method: GET
+    path: /v1/inboxes/{{inbox_id}}
+    params:
+      - key: inbox_id
+        label: Boîte de réception
+        label_en: Inbox
+        type: text
+        required: true
+        hint: Sélectionnez la boîte de réception à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the inbox to use. Identifier, as the API expects it.
+  - id: delete_inbox
+    version: 1.0.0
+    label: Supprimer la boîte de réception
+    label_en: Delete Inbox
+    description: Supprimer définitivement une boîte de réception et libérer son adresse. Cette action ne peut pas être annulée.
+    description_en: Permanently delete an inbox and release its address. This action cannot be undone.
+    method: DELETE
+    path: /v1/inboxes/{{inbox_id}}
+    params:
+      - key: inbox_id
+        label: Boîte de réception
+        label_en: Inbox
+        type: text
+        required: true
+        hint: Sélectionnez la boîte de réception à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the inbox to use. Identifier, as the API expects it.
+  - id: list_inboxes
+    version: 1.0.0
+    label: Lister les boîtes de réception
+    label_en: List Inboxes
+    description: Lister toutes les boîtes de réception de courriel sur le compte.
+    description_en: List all email inboxes on the account.
+    method: GET
+    path: /v1/inboxes
+  - id: get_email
+    version: 1.0.0
+    label: Obtenir un e-mail
+    label_en: Get Email
+    description: Recevez un seul email avec le contenu complet du corps.
+    description_en: Get a single email with full body content.
+    method: GET
+    path: /v1/inboxes/{{inbox_id}}/emails/{{email_id}}
+    params:
+      - key: inbox_id
+        label: Boîte de réception
+        label_en: Inbox
+        type: text
+        required: true
+        hint: Sélectionnez la boîte de réception à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the inbox to use. Identifier, as the API expects it.
+      - key: email_id
+        label: Email ID
+        label_en: Email ID
+        type: text
+        required: true
+        hint: L'ID de l'e-mail à récupérer (commence par eml_). Vous pouvez obtenir cela à partir de l'action "Lister les e-mails" ou de la sortie du déclencheur "Nouvel e-mail reçu".
+        hint_en: The ID of the email to retrieve (starts with eml_). You can get this from the "List Emails" action or the "New Email Received" trigger output.
+  - id: get_account
+    version: 1.0.0
+    label: Obtenir un compte
+    label_en: Get Account
+    description: Obtenez les détails du compte, y compris le niveau d'abonnement, l'utilisation et les limites d'envoi.
+    description_en: Get account details including subscription tier, usage, and sending limits.
+    method: GET
+    path: /v1/account

@@ -1,0 +1,39 @@
+# Converti depuis la pièce Activepieces « aidbase » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: aidbase
+name: Aidbase
+family: applications
+description: Aidbase
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/aidbase
+source:
+  origin: activepieces
+  piece: aidbase
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - customer-support
+  - communication
+base_url: https://api.aidbase.ai/v1
+base_url_editable: false
+hosts:
+  - api.aidbase.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API Key: 1. Log in to your Aidbase dashboard. 2. Navigate to **Settings** in the sidebar. 3. Click on the **API** section. 4. Generate and copy your new API Key."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /knowledge
+provides:
+  - http

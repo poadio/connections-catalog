@@ -1,0 +1,55 @@
+# Converti depuis la pièce Activepieces « raia-ai » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: raia-ai
+name: raia
+family: applications
+description: raia
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/raia-ai
+source:
+  origin: activepieces
+  piece: raia-ai
+  version: 0.2.2
+  license: MIT
+verified: false
+base_url: https://api.raia2.com/external
+base_url_editable: false
+hosts:
+  - api.raia2.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: 1. Open your agent in raiaAI Launch Pad and go to Agent → Skills. 2. Add/enable “API Skill” (toggle it Active). 3. In the API Skill settings, click “Generate Secret Key” (your agent’s API key).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Agent-Secret-Key
+test:
+  method: GET
+  path: /agents/by-api-key
+provides:
+  - http
+actions:
+  - id: prompt_agent
+    version: 1.0.0
+    label: Prompt Agent
+    label_en: Prompt Agent
+    description: Envoie une invitation à un agent de Raia.
+    description_en: Sends a prompt to a Raia Agent.
+    method: POST
+    path: /prompts
+    body:
+      prompt: "{{prompt}}"
+    params:
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        required: true

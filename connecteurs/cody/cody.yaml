@@ -1,0 +1,570 @@
+# Converti depuis la pièce Activepieces « cody » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: cody
+name: Cody
+family: applications
+description: Cody
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/cody
+source:
+  origin: activepieces
+  piece: cody
+  version: 0.3.3
+  license: MIT
+verified: false
+base_url: https://getcody.ai/api/v1
+base_url_editable: false
+hosts:
+  - getcody.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Visitez votre page Cody AI API Keys pour récupérer la clé API.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /bots
+provides:
+  - http
+actions:
+  - id: create_document_from_text
+    version: 1.0.0
+    label: Créer un document à partir d'un texte
+    label_en: Create Document From Text
+    description: Téléchargez du contenu texte pour créer un nouveau document dans la base de connaissances de Cody.
+    description_en: Upload text content to create a new document within the Cody knowledge base.
+    method: POST
+    path: /documents
+    body:
+      name: "{{name}}"
+      folder_id: "{{folder_id}}"
+      content: "{{content}}"
+    params:
+      - key: name
+        label: Nom du document
+        label_en: Document Name
+        type: text
+        required: true
+        hint: Le nom ou le titre du nouveau document.
+        hint_en: The name or title of the new document.
+      - key: folder_id
+        label: Dossier
+        label_en: Folder
+        type: text
+        required: true
+        options_from:
+          path: /folders
+          items: data
+          value: id
+          label: name
+      - key: content
+        label: Contenus
+        label_en: Content
+        type: textarea
+        required: true
+        hint: Le texte ou le contenu HTML à ajouter au document. Maximum 768 KB.
+        hint_en: The text or HTML content to be added to the document. Max 768 KB.
+  - id: send_message
+    version: 1.0.0
+    label: Envoyer un message
+    label_en: Send Message
+    description: Envoyez votre message et recevez la réponse générée par l'IA.
+    description_en: Send your message and receive the AI-generated response.
+    method: POST
+    path: /messages
+    body:
+      conversation_id: "{{conversation_id}}"
+      content: "{{content}}"
+    params:
+      - key: conversation_id
+        label: Conversation
+        label_en: Conversation
+        type: text
+        required: true
+        options_from:
+          path: /conversations
+          items: data
+          value: id
+          label: name
+      - key: content
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le message à envoyer à la conversation. (Max 2000 caractères)
+        hint_en: The message to send to the conversation. (Max 2000 characters)
+  - id: create_conversation
+    version: 1.0.0
+    label: Créer une conversation
+    label_en: Create Conversation
+    description: Crée une nouvelle conversation avec un bot.
+    description_en: Creates a new conversation with a bot.
+    method: POST
+    path: /conversations
+    body:
+      bot_id: "{{bot_id}}"
+      name: "{{name}}"
+      document_ids: "{{document_ids}}"
+    params:
+      - key: bot_id
+        label: Bot
+        label_en: Bot
+        type: text
+        required: true
+        options_from:
+          path: /bots
+          items: data
+          value: id
+          label: name
+      - key: name
+        label: Nom de la conversation
+        label_en: Conversation Name
+        type: text
+        required: true
+        hint: Le nom de la nouvelle conversation.
+        hint_en: The name for the new conversation.
+      - key: document_ids
+        label: IDs de document (Mode ocus)
+        label_en: Document IDs (Focus Mode)
+        type: list
+        items: text
+        hint: Une liste d'ID de document pour limiter la base de connaissances du bot pour cette conversation.
+        hint_en: A list of document IDs to limit the bot's knowledge base for this conversation.
+  - id: list_bots
+    version: 1.0.0
+    label: List Bots
+    label_en: List Bots
+    description: List or search the bots in the Cody workspace.
+    description_en: List or search the bots in the Cody workspace.
+    method: GET
+    path: /bots
+    query:
+      keyword: "{{keyword}}"
+    params:
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+        hint: Optional name keyword to filter bots by (case-insensitive partial match). Omit to list all bots.
+  - id: create_conversation_ai
+    version: 1.0.0
+    label: Create Conversation (AI)
+    label_en: Create Conversation (AI)
+    description: Start a new conversation thread with a Cody bot.
+    description_en: Start a new conversation thread with a Cody bot.
+    method: POST
+    path: /conversations
+    body:
+      bot_id: "{{bot_id}}"
+      name: "{{name}}"
+      document_ids: "{{document_ids}}"
+    params:
+      - key: bot_id
+        label: Bot ID
+        label_en: Bot ID
+        type: text
+        required: true
+        hint: The ID of the bot to converse with. Resolve via List Bots.
+      - key: name
+        label: Nom de la conversation
+        label_en: Conversation Name
+        type: text
+        required: true
+        hint: Le nom de la nouvelle conversation.
+        hint_en: The name for the new conversation.
+      - key: document_ids
+        label: IDs de document (Mode ocus)
+        label_en: Document IDs (Focus Mode)
+        type: list
+        items: text
+        hint: A list of document IDs to limit the bot's knowledge base for this conversation (focus mode, max 1000). Resolve via List Documents. Omit to use the bot's full knowledge base.
+  - id: send_message_ai
+    version: 1.0.0
+    label: Send Message (AI)
+    label_en: Send Message (AI)
+    description: Send a message to a Cody conversation and get the bot reply.
+    description_en: Send a message to a Cody conversation and get the bot reply.
+    method: POST
+    path: /messages
+    body:
+      conversation_id: "{{conversation_id}}"
+      content: "{{content}}"
+    params:
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        required: true
+        hint: The ID of the conversation to post into. Resolve via List Conversations or Create Conversation.
+      - key: content
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: The message to send to the conversation. Max 2000 characters.
+  - id: list_conversations
+    version: 1.0.0
+    label: List Conversations
+    label_en: List Conversations
+    description: List or search conversations in the Cody workspace.
+    description_en: List or search conversations in the Cody workspace.
+    method: GET
+    path: /conversations
+    query:
+      bot_id: "{{bot_id}}"
+      keyword: "{{keyword}}"
+    params:
+      - key: bot_id
+        label: Bot ID
+        label_en: Bot ID
+        type: text
+        hint: Optional bot ID to list conversations for. Resolve via List Bots. Omit to list across all bots.
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+        hint: Optional name keyword to filter conversations by (partial match). Omit to list all.
+  - id: create_text_document
+    version: 1.0.0
+    label: Create Text Document
+    label_en: Create Text Document
+    description: Create a Cody knowledge-base document from raw text or HTML.
+    description_en: Create a Cody knowledge-base document from raw text or HTML.
+    method: POST
+    path: /documents
+    body:
+      name: "{{name}}"
+      folder_id: "{{folder_id}}"
+      content: "{{content}}"
+    params:
+      - key: name
+        label: Nom du document
+        label_en: Document Name
+        type: text
+        required: true
+        hint: Le nom ou le titre du nouveau document.
+        hint_en: The name or title of the new document.
+      - key: folder_id
+        label: ID du dossier
+        label_en: Folder ID
+        type: text
+        required: true
+        hint: The ID of the folder to create the document in. Resolve via List Folders.
+      - key: content
+        label: Contenus
+        label_en: Content
+        type: textarea
+        required: true
+        hint: Le texte ou le contenu HTML à ajouter au document. Maximum 768 KB.
+        hint_en: The text or HTML content to be added to the document. Max 768 KB.
+  - id: get_conversation
+    version: 1.0.0
+    label: Get Conversation
+    label_en: Get Conversation
+    description: Retrieve a single Cody conversation by its ID.
+    description_en: Retrieve a single Cody conversation by its ID.
+    method: GET
+    path: /conversations/{{conversation_id}}
+    query:
+      includes: "{{includes}}"
+    params:
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        required: true
+        hint: The ID of the conversation to retrieve. Resolve via List Conversations.
+      - key: includes
+        label: Includes
+        label_en: Includes
+        type: text
+        hint: "Optional comma-separated related data to embed in the response. One or more of: 'document_ids', 'messages'."
+  - id: update_conversation
+    version: 1.0.0
+    label: Update Conversation
+    label_en: Update Conversation
+    description: Update a Cody conversation (full replace of name, bot, and focus documents).
+    description_en: Update a Cody conversation (full replace of name, bot, and focus documents).
+    method: POST
+    path: /conversations/{{conversation_id}}
+    body:
+      name: "{{name}}"
+      bot_id: "{{bot_id}}"
+      document_ids: "{{document_ids}}"
+    params:
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        required: true
+        hint: The ID of the conversation to update. Resolve via List Conversations.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: "The conversation name. Required (full replace): re-send the current name if you only want to change the bot."
+      - key: bot_id
+        label: Bot ID
+        label_en: Bot ID
+        type: text
+        required: true
+        hint: "The bot ID for the conversation. Required (full replace): re-send the current bot ID if you only want to rename. Resolve via List Bots."
+      - key: document_ids
+        label: IDs de document (Mode ocus)
+        label_en: Document IDs (Focus Mode)
+        type: list
+        items: text
+        hint: Optional list of document IDs to set as the focus-mode documents for this conversation (full replace). Re-send the current focus documents (from Get Conversation) to keep them; omitting may clear focus mode. Resolve via List Documents.
+  - id: delete_conversation
+    version: 1.0.0
+    label: Delete Conversation
+    label_en: Delete Conversation
+    description: Permanently delete a Cody conversation by its ID.
+    description_en: Permanently delete a Cody conversation by its ID.
+    method: DELETE
+    path: /conversations/{{conversation_id}}
+    params:
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        required: true
+        hint: The ID of the conversation to permanently delete. Resolve via List Conversations.
+  - id: list_messages
+    version: 1.0.0
+    label: Lister les messages
+    label_en: List Messages
+    description: List the messages in a Cody conversation.
+    description_en: List the messages in a Cody conversation.
+    method: GET
+    path: /messages
+    query:
+      conversation_id: "{{conversation_id}}"
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+    params:
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        required: true
+        hint: The ID of the conversation whose messages to list. Resolve via List Conversations.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Optional 1-based page number for pagination.
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        hint: Optional number of messages to return per page.
+  - id: get_message
+    version: 1.0.0
+    label: Get Message
+    label_en: Get Message
+    description: Retrieve a single Cody message by its ID.
+    description_en: Retrieve a single Cody message by its ID.
+    method: GET
+    path: /messages/{{message_id}}
+    query:
+      includes: "{{includes}}"
+    params:
+      - key: message_id
+        label: ID du message
+        label_en: Message ID
+        type: text
+        required: true
+        hint: The ID of the message to retrieve. Resolve via List Messages.
+      - key: includes
+        label: Includes
+        label_en: Includes
+        type: text
+        hint: Optional comma-separated related data to embed in the response.
+  - id: list_folders
+    version: 1.0.0
+    label: Lister les dossiers
+    label_en: List Folders
+    description: List or search the knowledge-base folders in the Cody workspace.
+    description_en: List or search the knowledge-base folders in the Cody workspace.
+    method: GET
+    path: /folders
+    query:
+      keyword: "{{keyword}}"
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+    params:
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+        hint: Optional name keyword to filter folders by (partial match). Omit to list all folders.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Optional 1-based page number for pagination.
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        hint: Optional number of folders to return per page.
+  - id: get_folder
+    version: 1.0.0
+    label: Récupérer le dossier
+    label_en: Get Folder
+    description: Retrieve a single Cody knowledge-base folder by its ID.
+    description_en: Retrieve a single Cody knowledge-base folder by its ID.
+    method: GET
+    path: /folders/{{folder_id}}
+    params:
+      - key: folder_id
+        label: ID du dossier
+        label_en: Folder ID
+        type: text
+        required: true
+        hint: The ID of the folder to retrieve. Resolve via List Folders.
+  - id: create_folder
+    version: 1.0.0
+    label: Créer un dossier
+    label_en: Create Folder
+    description: Create a Cody knowledge-base folder.
+    description_en: Create a Cody knowledge-base folder.
+    method: POST
+    path: /folders
+    body:
+      name: "{{name}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nom du nouveau dossier.
+        hint_en: The name of the new folder.
+  - id: rename_folder
+    version: 1.0.0
+    label: Renommer dossier
+    label_en: Rename Folder
+    description: Rename a Cody knowledge-base folder.
+    description_en: Rename a Cody knowledge-base folder.
+    method: POST
+    path: /folders/{{folder_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: folder_id
+        label: ID du dossier
+        label_en: Folder ID
+        type: text
+        required: true
+        hint: The ID of the folder to rename. Resolve via List Folders.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: The new name for the folder.
+  - id: list_documents
+    version: 1.0.0
+    label: List Documents
+    label_en: List Documents
+    description: List or search documents in the Cody knowledge base.
+    description_en: List or search documents in the Cody knowledge base.
+    method: GET
+    path: /documents
+    query:
+      folder_id: "{{folder_id}}"
+      conversation_id: "{{conversation_id}}"
+      keyword: "{{keyword}}"
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+    params:
+      - key: folder_id
+        label: ID du dossier
+        label_en: Folder ID
+        type: text
+        hint: Optional folder ID to list documents from. Resolve via List Folders. Omit to list across all folders.
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        hint: Optional conversation ID to list the focus-mode documents of. Resolve via List Conversations.
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+        hint: Optional name keyword to filter documents by (partial match).
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        hint: Optional 1-based page number for pagination.
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        hint: Optional number of documents to return per page.
+  - id: create_document_from_webpage
+    version: 1.0.0
+    label: Create Document From Webpage
+    label_en: Create Document From Webpage
+    description: Scrape a web page URL into a new Cody knowledge-base document.
+    description_en: Scrape a web page URL into a new Cody knowledge-base document.
+    method: POST
+    path: /documents/webpage
+    body:
+      url: "{{url}}"
+      folder_id: "{{folder_id}}"
+    params:
+      - key: url
+        label: URL
+        label_en: URL
+        type: text
+        required: true
+        hint: The full URL of the web page to scrape, including protocol, e.g. 'https://example.com/page'.
+      - key: folder_id
+        label: ID du dossier
+        label_en: Folder ID
+        type: text
+        required: true
+        hint: The ID of the folder to create the document in. Resolve via List Folders.
+  - id: get_document
+    version: 1.0.0
+    label: Obtenir un document
+    label_en: Get Document
+    description: Retrieve a single Cody knowledge-base document by its ID.
+    description_en: Retrieve a single Cody knowledge-base document by its ID.
+    method: GET
+    path: /documents/{{document_id}}
+    params:
+      - key: document_id
+        label: ID du document
+        label_en: Document ID
+        type: text
+        required: true
+        hint: The ID of the document to retrieve. Resolve via List Documents.
+  - id: delete_document
+    version: 1.0.0
+    label: Supprimer le document
+    label_en: Delete Document
+    description: Permanently delete a document from the Cody knowledge base.
+    description_en: Permanently delete a document from the Cody knowledge base.
+    method: DELETE
+    path: /documents/{{document_id}}
+    params:
+      - key: document_id
+        label: ID du document
+        label_en: Document ID
+        type: text
+        required: true
+        hint: The ID of the document to permanently delete. Resolve via List Documents.

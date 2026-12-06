@@ -1,0 +1,76 @@
+# Converti depuis la pièce Activepieces « guidelite » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: guidelite
+name: GuideLite
+family: ia
+description: GuideLite est une plateforme qui aide les organisations à construire et à utiliser des assistants AI
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.guidelite.ai/reference/quickstart
+source:
+  origin: activepieces
+  piece: guidelite
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.guidelite.ai/external-api/v1
+base_url_editable: false
+hosts:
+  - api.guidelite.ai
+fields:
+  - key: api_key
+    label: Guidelite API Key
+    hint: "To get your API key: 1. Sign in to your GuideLite dashboard 2. Click on your account in the left panel 3. Select \"Profile\" from the dropdown menu 4. Navigate to the API Keys tab and click \"Generate API Key\" 5. Copy your unique API key (you won't be able to view it again unless you delete and create a new one) For more information, visit: https://docs.guidelite.ai/reference/quickstart"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /assistant/list
+provides:
+  - http
+actions:
+  - id: send_aprompt
+    version: 1.0.0
+    label: Envoyer une invitation
+    label_en: Send a Prompt
+    description: Envoyer un message à un assistant de guide
+    description_en: Send a message to a Guidelite Assistant
+    method: POST
+    path: /interface-assistant/chat
+    body:
+      assistantId: "{{assistant_id}}"
+      message: "{{message}}"
+      conversationId: "{{conversation_id}}"
+    params:
+      - key: assistant_id
+        label: Assistant
+        label_en: Assistant
+        type: text
+        required: true
+        hint: Veuillez sélectionner l'assistant
+        hint_en: Please select assistant
+        options_from:
+          path: /assistant/list
+          value: assistantId
+          label: assistantName
+      - key: message
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le message d'entrée à traiter par l'assistant
+        hint_en: The input message to be processed by the assistant
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        hint: L'ID de la conversation précédente. Si vide, une nouvelle conversation sera créée
+        hint_en: The Conversation ID of the previous conversation. If empty, a new conversation will be created

@@ -1,0 +1,62 @@
+{
+  "id": "chatling",
+  "piece": "chatling",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/project/settings",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_chatbot",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/chatbots",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "template_id": "valeur-template-id"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/chatbots",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/chatling/chatling.yaml"
+}

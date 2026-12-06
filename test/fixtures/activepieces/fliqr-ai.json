@@ -1,0 +1,55 @@
+{
+  "id": "fliqr-ai",
+  "piece": "fliqr-ai",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/accounts/me",
+    "query": [],
+    "auth": {
+      "header": "x-access-token",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_fliqr_account_details",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/accounts/me",
+            "query": [],
+            "auth": {
+              "header": "x-access-token",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_fliqr_account_flows",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/accounts/flows",
+            "query": [],
+            "auth": {
+              "header": "x-access-token",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/fliqr-ai/fliqr-ai.yaml"
+}

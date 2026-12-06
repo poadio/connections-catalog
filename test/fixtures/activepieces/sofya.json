@@ -1,0 +1,149 @@
+{
+  "id": "sofya",
+  "piece": "sofya",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/auth/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "fetch",
+      "cases": [
+        {
+          "params": {
+            "urls": [
+              "un",
+              "deux"
+            ],
+            "include_raw_html": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/fetch",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "urls": [
+                "un",
+                "deux"
+              ],
+              "include_raw_html": true
+            }
+          }
+        },
+        {
+          "params": {
+            "urls": [
+              "un",
+              "deux"
+            ],
+            "include_raw_html": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/fetch",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "urls": [
+                "un",
+                "deux"
+              ],
+              "include_raw_html": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "prompt": "valeur-prompt"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/extract",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "prompt": "valeur-prompt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "topic": "general",
+            "max_sources": 42,
+            "freshness": "valeur-freshness"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/research",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "topic": "general",
+              "max_sources": 42,
+              "freshness": "valeur-freshness"
+            }
+          }
+        },
+        {
+          "params": {
+            "query": "valeur-query",
+            "topic": "general",
+            "max_sources": 20
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/research",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "topic": "general",
+              "max_sources": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sofya/sofya.yaml"
+}

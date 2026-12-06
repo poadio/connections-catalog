@@ -1,0 +1,234 @@
+# Converti depuis la pièce Activepieces « promptmate » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: promptmate
+name: PromptMate
+family: ia
+description: Plateforme d'automatisation alimentée par l'IA
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/promptmate
+source:
+  origin: activepieces
+  piece: promptmate
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.promptmate.io/v1
+base_url_editable: false
+hosts:
+  - api.promptmate.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: Votre clé API PromptMate
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /apps
+provides:
+  - http
+actions:
+  - id: list_apps
+    version: 1.0.0
+    label: Lister les applications
+    label_en: List Apps
+    description: Récupérer une liste des applications disponibles
+    description_en: Retrieve a list of available apps
+    method: GET
+    path: /apps
+  - id: run_app
+    version: 1.0.0
+    label: Lancer l'application PromptMate
+    label_en: Run PromptMate App
+    description: Exécute une application PromptMate avec les données spécifiées
+    description_en: Runs a PromptMate app with the specified data
+    method: POST
+    path: /app-jobs
+    body:
+      appId: "{{app_id}}"
+      data: "{{data}}"
+      callBackUrl: "{{call_back_url}}"
+      noMailOnFinish: "{{no_mail_on_finish}}"
+      config: "{{config}}"
+    params:
+      - key: app_id
+        label: Application
+        label_en: App
+        type: text
+        required: true
+        hint: Sélectionnez l'application PromptMate à exécuter
+        hint_en: Select the PromptMate app to run
+        options_from:
+          path: /apps
+          value: appId
+          label: appName
+      - key: data
+        label: Donnée
+        label_en: Data
+        type: list
+        items: text
+        required: true
+        hint: Tableau des objets de données à traiter. Chaque objet doit contenir les champs de données requis pour l'application sélectionnée.
+        hint_en: Array of data objects to process. Each object must contain the required data fields for the selected app.
+      - key: call_back_url
+        label: Callback URL
+        label_en: Callback URL
+        type: text
+        hint: URL à laquelle le résultat de la tâche sera envoyé (facultatif)
+        hint_en: URL to which the result of the job will be sent (optional)
+      - key: no_mail_on_finish
+        label: Désactiver la notification par e-mail
+        label_en: Disable Email Notification
+        type: boolean
+        default: true
+        hint: Envoyer un email à l'utilisateur lorsque la tâche est terminée
+        hint_en: Send an email to the user when the job has finished
+      - key: config
+        label: Configuration
+        label_en: Configuration
+        type: object
+        hint: Paramètres de configuration pour la tâche (langue, pays, etc.)
+        hint_en: Configuration settings for the job (language, country, etc.)
+  - id: get_job_status
+    version: 1.0.0
+    label: Obtenir le statut et le résultat de la tâche
+    label_en: Get Job Status and Result
+    description: Récupérer le statut et les résultats d'une tâche de l'application PromptMate
+    description_en: Retrieve the status and results of a PromptMate app job
+    method: GET
+    path: /app-jobs
+    query:
+      appId: "{{app_id}}"
+      jobId: "{{job_id}}"
+      onlyDefaultResultFields: "{{only_default_result_fields}}"
+    params:
+      - key: app_id
+        label: Application
+        label_en: App
+        type: text
+        required: true
+        hint: Sélectionnez l'application pour laquelle obtenir le statut de poste
+        hint_en: Select the app for which to get job status
+        options_from:
+          path: /apps
+          value: appId
+          label: appName
+      - key: job_id
+        label: ID de la tâche
+        label_en: Job ID
+        type: text
+        required: true
+        hint: L'ID de la tâche à vérifier
+        hint_en: The ID of the job to check
+      - key: only_default_result_fields
+        label: Seuls les champs de résultat par défaut
+        label_en: Only Default Result Fields
+        type: boolean
+        default: true
+        hint: Renvoyer uniquement les champs de résultat par défaut
+        hint_en: Return only the default result fields
+  - id: get_app_details
+    version: 1.0.0
+    label: Obtenir les détails de l'application
+    label_en: Get App Details
+    description: Récupérer des informations détaillées sur une application PromptMate spécifique
+    description_en: Retrieve detailed information about a specific PromptMate app
+    method: GET
+    path: /app
+    query:
+      appId: "{{app_id}}"
+    params:
+      - key: app_id
+        label: Application
+        label_en: App
+        type: text
+        required: true
+        hint: Sélectionnez l'application pour obtenir les détails pour
+        hint_en: Select the app to get details for
+        options_from:
+          path: /apps
+          value: appId
+          label: appName
+  - id: get_last_results
+    version: 1.0.0
+    label: Obtenir les dernières lignes de résultats
+    label_en: Get Last Result Rows
+    description: Récupérer les dernières lignes de résultats d'une application PromptMate pour des exemples ou des tests
+    description_en: Retrieve the last result rows of a PromptMate app for examples or testing
+    method: GET
+    path: /app-results
+    query:
+      appId: "{{app_id}}"
+      onlyDefaultResultFields: "{{only_default_result_fields}}"
+      limit: "{{limit}}"
+    params:
+      - key: app_id
+        label: Application
+        label_en: App
+        type: text
+        required: true
+        hint: Sélectionnez l'application pour obtenir les derniers résultats pour
+        hint_en: Select the app to get last results for
+        options_from:
+          path: /apps
+          value: appId
+          label: appName
+      - key: only_default_result_fields
+        label: Seuls les champs de résultat par défaut
+        label_en: Only Default Result Fields
+        type: boolean
+        default: true
+        hint: Renvoyer uniquement les champs de résultat par défaut
+        hint_en: Return only the default result fields
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 20
+        hint: Nombre maximum de lignes de résultat à retourner
+        hint_en: Maximum number of result rows to return
+  - id: use_template
+    version: 1.0.0
+    label: Use Template
+    label_en: Use Template
+    description: Créer une application à partir d'un modèle PromptMate spécifique
+    description_en: Create an app from a specific PromptMate template
+    method: POST
+    path: /templates/use
+    body:
+      templateId: "{{template_id}}"
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: L'ID du modèle à utiliser
+        hint_en: The ID of the template to use
+  - id: get_user_info
+    version: 1.0.0
+    label: Obtenir les informations de l'utilisateur
+    label_en: Get User Information
+    description: Récupérer les informations utilisateur associées à la clé API
+    description_en: Retrieve user information associated with the API key
+    method: GET
+    path: /userInfo
+  - id: list_projects
+    version: 1.0.0
+    label: Lister les projets
+    label_en: List Projects
+    description: Récupérer une liste des projets PromptMate disponibles
+    description_en: Retrieve a list of available PromptMate projects
+    method: GET
+    path: /projects

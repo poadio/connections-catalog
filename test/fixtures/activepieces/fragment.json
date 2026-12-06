@@ -1,0 +1,117 @@
+{
+  "id": "fragment",
+  "piece": "fragment",
+  "version": "0.1.10",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_task",
+      "cases": [
+        {
+          "params": {
+            "task_uid": "valeur-task-uid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/tasks/valeur-task-uid",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tasks",
+      "cases": [
+        {
+          "params": {
+            "status": "TODO",
+            "assignee": "valeur-assignee",
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/tasks",
+            "query": [
+              [
+                "assignee_uid",
+                "valeur-assignee"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "status",
+                "TODO"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/tasks",
+            "query": [
+              [
+                "limit",
+                "50"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_task",
+      "cases": [
+        {
+          "params": {
+            "task_uid": "valeur-task-uid"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/tasks/valeur-task-uid",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/fragment/fragment.yaml"
+}
