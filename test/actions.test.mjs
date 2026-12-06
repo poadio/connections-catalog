@@ -90,7 +90,7 @@ describe('actions', () => {
     const oauth = modeTypes(byId.get('todoist').type)[0];
     assert.equal(oauth?.extends, 'todoist', 'le mode oauth étend todoist');
     for (const id of ['openai', 'anthropic', 'mistral', 'gemini']) assert.ok(ids(id).includes('generate_text'), id);
-    for (const id of ['notion', 'airtable', 'nocodb', 'google-sheets', 'calendly']) assert.ok(ids(id).length >= 2, id);
+    for (const id of ['notion', 'airtable', 'nocodb', 'google', 'calendly']) assert.ok(ids(id).length >= 2, id);
   });
 
   it('accepte une action simple et hérite de l’appel libre du générique', () => {

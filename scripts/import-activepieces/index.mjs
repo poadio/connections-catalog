@@ -31,7 +31,11 @@ export const EXISTING = {
   'mistral-ai': 'mistral',
   notion: 'notion',
   airtable: 'airtable',
-  'google-sheets': 'google-sheets',
+  // google-sheets, gmail, google-calendar, google-bigquery : produits du type google écrit à la main (06/12/2026)
+  'google-sheets': 'google',
+  gmail: 'google',
+  'google-calendar': 'google',
+  'google-bigquery': 'google',
   todoist: 'todoist',
   calendly: 'calendly',
   openai: 'openai',

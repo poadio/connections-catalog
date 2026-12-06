@@ -1,0 +1,788 @@
+# Écrit à la main (06/12/2026, engine 0.84.0) : un seul type pour Google, qui remplace gmail, google-calendar,
+# google-sheets, google-bigquery et googleworkspace (retirés pour de bon, sans alias). Les produits (Gmail, Docs,
+# Drive…) se cochent à la création de la connexion ; elle ne demande que leurs portées (scope_groups). Les tables
+# viennent du plugin Steampipe turbot/steampipe-plugin-googleworkspace (Apache-2.0, voir NOTICE), en mode « Compte de
+# service » seulement : il ne sait lire qu'avec la clé d'un compte de service, pas avec un jeton OAuth.
+# Non vérifié contre le service (verified: false) : essayé contre un faux fournisseur OAuth et de fausses API.
+id: google
+name: Google
+family: applications
+description: Gmail, Docs, Drive, Agenda, Sheets, Slides, Tasks, Contacts et BigQuery par un seul compte Google ; on coche les produits utiles, la connexion ne demande que leurs autorisations.
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/google.svg
+docs: https://developers.google.com/identity/protocols/oauth2/web-server
+verified: false
+categories:
+  - productivity
+  - communication
+# Adresse de base : Sheets (lecture des feuilles en tables, tabular) ; chaque autre API a son adresse nommée (apis)
+base_url: https://sheets.googleapis.com/v4
+hosts:
+  - "*.googleapis.com"
+apis:
+  gmail: https://gmail.googleapis.com/gmail/v1
+  docs: https://docs.googleapis.com/v1
+  drive: https://www.googleapis.com/drive/v3
+  drive_upload: https://www.googleapis.com/upload/drive/v3
+  calendar: https://www.googleapis.com/calendar/v3
+  slides: https://slides.googleapis.com/v1
+  tasks: https://tasks.googleapis.com/tasks/v1
+  people: https://people.googleapis.com/v1
+  bigquery: https://bigquery.googleapis.com/bigquery/v2
+  openid: https://openidconnect.googleapis.com/v1
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: Google Cloud › API et services › Identifiants › ID client OAuth (application Web) ; déclarez l’adresse de rappel montrée par poad et activez l’API de chaque produit coché.
+  - key: client_secret
+    label: Code secret du client
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  revoke_url: https://oauth2.googleapis.com/revoke
+  # Identité seulement ; les portées des produits cochés s’ajoutent (scope_groups)
+  scopes: [openid, email]
+  authorize_params:
+    access_type: offline
+    prompt: consent
+    include_granted_scopes: "true"
+  pkce: true
+test:
+  kind: http
+  api: openid
+  method: GET
+  path: /userinfo
+# Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
+# que ce qui change. Une connexion enregistre son mode (auth_mode).
+auth_modes:
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+  - id: service-account
+    label: Compte de service
+    label_en: Service account
+    description: Google Workspace par un compte de service à délégation sur tout le domaine, au nom d’un utilisateur du domaine ; seul mode où les tables Gmail, Drive et Agenda (plugin) se lisent.
+    docs: https://developers.google.com/identity/protocols/oauth2/service-account#delegatingauthority
+    fields:
+      - key: service_account
+        label: Clé du compte de service (JSON)
+        kind: secret_textarea
+        required: true
+        placeholder: '{ "type": "service_account", … }'
+        hint: Google Cloud › Comptes de service › Clés › Ajouter une clé (JSON). Dans la console d’administration Google Workspace, autorisez son identifiant client pour les portées des produits cochés (délégation sur tout le domaine).
+      - key: impersonated_user_email
+        label: Utilisateur du domaine (délégation)
+        kind: text
+        required: true
+        placeholder: prenom.nom@exemple.fr
+        hint: Le compte au nom duquel poad agit et lit (ses mails, son Drive, son agenda).
+    auth:
+      type: signature
+      signature: google-service-account
+      service_account: service_account
+      subject: impersonated_user_email
+    test:
+      kind: plugin
+      table: googleworkspace_drive_my_file
+# Le plugin ne lit qu'avec la clé d'un compte de service : pas de tables Gmail, Drive, Agenda en OAuth (propre à ce
+# premier mode, engine 0.84.0 ; le mode Compte de service les lit)
+plugin_unavailable: les tables Gmail, Drive et Agenda (plugin googleworkspace) demandent le mode Compte de service ; une connexion OAuth sert aux actions et aux feuilles Sheets
+provides: [http, tabular]
+# Produits à cocher (engine 0.84.0) : la connexion ne demande que les portées des produits cochés ; un produit à
+# niveaux prend par défaut le premier, le moins sensible. Une action citée ici n’est servie que si son produit l’est.
+scope_groups:
+  notice: >-
+    Chez Google, lire et modifier Gmail, et le Drive complet, sont des portées « restreintes ». Pour votre propre
+    usage ou un test, votre client OAuth suffit, jusqu’à 100 utilisateurs déclarés. Une application publique demande
+    la vérification de Google et un audit de sécurité CASA, à la charge de son éditeur. Préférez les portées les moins
+    sensibles quand elles suffisent : Gmail « Envoi seul » (gmail.send), Drive « Fichiers créés ou ouverts par poad »
+    (drive.file).
+  notice_en: >-
+    At Google, reading and changing Gmail, and full Drive, are "restricted" scopes. For your own use or a test, your
+    own OAuth client is enough, up to 100 declared users. A public app needs Google verification and a CASA security
+    assessment, at its publisher's expense. Prefer the least sensitive scopes when they are enough: Gmail "Send only"
+    (gmail.send), Drive "Files created or opened by poad" (drive.file).
+  groups:
+    - id: gmail
+      label: Gmail
+      label_en: Gmail
+      levels:
+        - id: send
+          label: Envoi seul
+          label_en: Send only
+          description: Envoyer et répondre dans un fil ; rien n’est lu.
+          description_en: Send and reply in a thread; nothing is read.
+          scopes: [https://www.googleapis.com/auth/gmail.send]
+          actions: [gmail_send, gmail_reply]
+        - id: full
+          label: Lecture et écriture
+          label_en: Read and write
+          description: Tout Gmail sauf la suppression définitive (brouillons, libellés, recherche). Portée restreinte.
+          description_en: All of Gmail except permanent deletion (drafts, labels, search). Restricted scope.
+          scopes: [https://www.googleapis.com/auth/gmail.modify]
+          restricted: true
+          actions: [gmail_send, gmail_reply, gmail_create_draft, gmail_modify_labels, gmail_list_messages, gmail_get_message]
+    - id: docs
+      label: Docs
+      label_en: Docs
+      description: Créer depuis un modèle, compléter, lire et exporter en PDF les documents.
+      description_en: Create from a template, append to, read and export documents to PDF.
+      scopes: [https://www.googleapis.com/auth/documents, https://www.googleapis.com/auth/drive.file]
+      actions: [docs_create_from_template, docs_append_text, docs_read, docs_export_pdf]
+    - id: drive
+      label: Drive
+      label_en: Drive
+      levels:
+        - id: file
+          label: Fichiers créés ou ouverts par poad
+          label_en: Files created or opened by poad
+          scopes: [https://www.googleapis.com/auth/drive.file]
+          actions: [drive_upload, drive_move, drive_share, drive_list, drive_download]
+        - id: full
+          label: Drive complet
+          label_en: Full Drive
+          description: Tous les fichiers du compte. Portée restreinte.
+          description_en: Every file of the account. Restricted scope.
+          scopes: [https://www.googleapis.com/auth/drive]
+          restricted: true
+          actions: [drive_upload, drive_move, drive_share, drive_list, drive_download]
+    - id: calendar
+      label: Agenda
+      label_en: Calendar
+      scopes: [https://www.googleapis.com/auth/calendar.events]
+      actions: [calendar_create_event, calendar_move_event, calendar_delete_event, calendar_list_events]
+    - id: sheets
+      label: Sheets
+      label_en: Sheets
+      scopes: [https://www.googleapis.com/auth/spreadsheets]
+      actions: [append_row, read_range, sheets_update_range, sheets_add_sheet]
+    - id: slides
+      label: Slides
+      label_en: Slides
+      scopes: [https://www.googleapis.com/auth/presentations]
+      actions: [slides_create]
+    - id: tasks
+      label: Tasks
+      label_en: Tasks
+      scopes: [https://www.googleapis.com/auth/tasks]
+      actions: [tasks_create, tasks_complete, tasks_list]
+    - id: contacts
+      label: Contacts
+      label_en: Contacts
+      description: Lecture seule.
+      description_en: Read only.
+      scopes: [https://www.googleapis.com/auth/contacts.readonly]
+      actions: [contacts_list, contacts_search]
+    - id: bigquery
+      label: BigQuery
+      label_en: BigQuery
+      scopes: [https://www.googleapis.com/auth/bigquery]
+      actions: [bigquery_query]
+tabular:
+  objects:
+    - id: spreadsheet
+      label: Feuille de calcul
+      input: true
+      hint: L'identifiant de la feuille, pris dans son adresse (docs.google.com/spreadsheets/d/<identifiant>/edit).
+    - id: sheet
+      label: Onglet
+      list:
+        path: "/spreadsheets/{spreadsheet}?fields=sheets.properties"
+        items: sheets
+        value: properties.title
+        label: properties.title
+  records:
+    method: GET
+    path: "/spreadsheets/{spreadsheet}/values/{sheet}"
+    items: values
+    shape: rows
+    pagination: { type: none }
+actions:
+  # --- Gmail ---------------------------------------------------------------------------------------------------
+  - id: gmail_send
+    label: "Gmail : envoyer un e-mail"
+    label_en: "Gmail: send an email"
+    description: Envoie un e-mail (texte et/ou HTML), pièces jointes prises dans le Stockage du projet.
+    description_en: Sends an email (text and/or HTML), attachments taken from the project Storage.
+    docs: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send
+    api: gmail
+    method: POST
+    path: /users/me/messages/send
+    params:
+      - { key: to, label: Destinataires, label_en: Recipients, type: list, items: text, required: true, hint: "Adresses séparées par des virgules.", hint_en: "Comma-separated addresses." }
+      - { key: cc, label: Copie, label_en: Cc, type: list, items: text }
+      - { key: bcc, label: Copie cachée, label_en: Bcc, type: list, items: text }
+      - { key: subject, label: Objet, label_en: Subject, type: text, required: true }
+      - { key: text, label: Texte, label_en: Text, type: textarea }
+      - { key: html, label: HTML, label_en: HTML, type: textarea }
+      - { key: attachments, label: Pièces jointes, label_en: Attachments, type: list, items: file, hint: "Objets du Stockage (bucket/chemin), 25 Mio chacun, 35 Mio en tout.", hint_en: "Storage objects (bucket/path), 25 MiB each, 35 MiB in all." }
+    message: { to: "{{to}}", cc: "{{cc}}", bcc: "{{bcc}}", subject: "{{subject}}", text: "{{text}}", html: "{{html}}", attachments: "{{attachments}}" }
+    body: { raw: "{{$message}}" }
+    output:
+      type: object
+      fields: { id: id, thread_id: threadId }
+      sample: { id: "18c1f0a2b3c4d5e6", thread_id: "18c1f0a2b3c4d5e6" }
+    errors:
+      - { status: 403, message: "Gmail refuse : l’API Gmail n’est pas activée ou la portée manque (autorisez de nouveau).", message_en: "Gmail refuses: the Gmail API is off or the scope is missing (authorize again)." }
+  - id: gmail_reply
+    label: "Gmail : répondre dans un fil"
+    label_en: "Gmail: reply in a thread"
+    description: Envoie une réponse rangée dans le fil d’origine (In-Reply-To, References).
+    description_en: Sends a reply filed in the original thread (In-Reply-To, References).
+    docs: https://developers.google.com/workspace/gmail/api/guides/threads
+    api: gmail
+    method: POST
+    path: /users/me/messages/send
+    params:
+      - { key: thread_id, label: Fil, label_en: Thread, type: text, required: true }
+      - { key: message_id, label: Message-ID d’origine, label_en: Original Message-ID, type: text, required: true, placeholder: "<CAF…@mail.gmail.com>", hint: "En-tête Message-ID du message auquel on répond (Lire un message).", hint_en: "Message-ID header of the message replied to (Get a message)." }
+      - { key: to, label: Destinataires, label_en: Recipients, type: list, items: text, required: true }
+      - { key: subject, label: Objet, label_en: Subject, type: text, required: true, placeholder: "Re: …" }
+      - { key: text, label: Texte, label_en: Text, type: textarea }
+      - { key: html, label: HTML, label_en: HTML, type: textarea }
+      - { key: attachments, label: Pièces jointes, label_en: Attachments, type: list, items: file }
+    message: { to: "{{to}}", subject: "{{subject}}", text: "{{text}}", html: "{{html}}", attachments: "{{attachments}}", in_reply_to: "{{message_id}}" }
+    body: { raw: "{{$message}}", threadId: "{{thread_id}}" }
+    output:
+      type: object
+      fields: { id: id, thread_id: threadId }
+  - id: gmail_create_draft
+    label: "Gmail : créer un brouillon"
+    label_en: "Gmail: create a draft"
+    docs: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/create
+    api: gmail
+    method: POST
+    path: /users/me/drafts
+    params:
+      - { key: to, label: Destinataires, label_en: Recipients, type: list, items: text }
+      - { key: subject, label: Objet, label_en: Subject, type: text }
+      - { key: text, label: Texte, label_en: Text, type: textarea }
+      - { key: html, label: HTML, label_en: HTML, type: textarea }
+      - { key: attachments, label: Pièces jointes, label_en: Attachments, type: list, items: file }
+      - { key: thread_id, label: Fil, label_en: Thread, type: text }
+    message: { to: "{{to}}", subject: "{{subject}}", text: "{{text}}", html: "{{html}}", attachments: "{{attachments}}" }
+    body: { message: { raw: "{{$message}}", threadId: "{{thread_id}}" } }
+    output:
+      type: object
+      fields: { draft_id: id, message_id: message.id }
+  - id: gmail_modify_labels
+    label: "Gmail : ajouter ou retirer des libellés"
+    label_en: "Gmail: add or remove labels"
+    description: Libellés par identifiant (INBOX, UNREAD, STARRED, ou Label_… pour un libellé créé).
+    description_en: Labels by id (INBOX, UNREAD, STARRED, or Label_… for a created label).
+    docs: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/modify
+    api: gmail
+    method: POST
+    path: /users/me/messages/{{message}}/modify
+    params:
+      - { key: message, label: Message, label_en: Message, type: text, required: true }
+      - { key: add, label: Libellés à ajouter, label_en: Labels to add, type: list, items: text }
+      - { key: remove, label: Libellés à retirer, label_en: Labels to remove, type: list, items: text }
+    body: { addLabelIds: "{{add}}", removeLabelIds: "{{remove}}" }
+    output:
+      type: object
+      fields: { id: id, labels: labelIds }
+  - id: gmail_list_messages
+    label: "Gmail : lister et chercher"
+    label_en: "Gmail: list and search"
+    description: Messages qui répondent à une recherche Gmail (from:, subject:, has:attachment, newer_than:…).
+    description_en: Messages matching a Gmail search (from:, subject:, has:attachment, newer_than:…).
+    docs: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list
+    api: gmail
+    method: GET
+    path: /users/me/messages
+    query: { q: "{{query}}", labelIds: "{{label}}" }
+    params:
+      - { key: query, label: Recherche, label_en: Search, type: text, placeholder: "from:client@exemple.fr newer_than:7d" }
+      - { key: label, label: Libellé, label_en: Label, type: text, placeholder: INBOX }
+    pagination: { type: cursor, param: pageToken, next: nextPageToken, size_param: maxResults, size: 50, max_pages: 4 }
+    output:
+      type: list
+      items: messages
+      fields: { id: id, thread_id: threadId }
+  - id: gmail_get_message
+    label: "Gmail : lire un message"
+    label_en: "Gmail: get a message"
+    docs: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get
+    api: gmail
+    method: GET
+    path: /users/me/messages/{{message}}
+    query: { format: "{{format}}" }
+    params:
+      - { key: message, label: Message, label_en: Message, type: text, required: true }
+      - key: format
+        label: Forme
+        label_en: Format
+        type: select
+        default: metadata
+        options:
+          - { value: metadata, label: En-têtes, label_en: Headers }
+          - { value: full, label: Complet, label_en: Full }
+    output:
+      type: object
+      fields: { id: id, thread_id: threadId, snippet: snippet, labels: labelIds, headers: payload.headers }
+  # --- Docs ----------------------------------------------------------------------------------------------------
+  - id: docs_create_from_template
+    label: "Docs : créer depuis un modèle"
+    label_en: "Docs: create from a template"
+    description: Copie un document modèle puis remplace chaque {{champ}} par sa valeur. Le modèle doit être lisible par la connexion (ouvert par poad, ou Drive complet).
+    description_en: Copies a template document then replaces each {{field}} with its value. The template must be readable by the connection (opened by poad, or full Drive).
+    docs: https://developers.google.com/workspace/docs/api/how-tos/merge
+    api: drive
+    method: POST
+    path: /files/{{template_id}}/copy
+    params:
+      - { key: template_id, label: Modèle, label_en: Template, type: text, required: true, hint: "Identifiant pris dans l’adresse (…/document/d/<identifiant>/edit).", hint_en: "Id taken from the URL (…/document/d/<id>/edit)." }
+      - { key: name, label: Nom du nouveau document, label_en: New document name, type: text, required: true }
+      - { key: fields, label: Champs, label_en: Fields, type: object, required: true, hint: "{ \"nom\": \"Marie\", \"date\": \"6 décembre\" } remplace {{nom}} et {{date}}.", hint_en: "{ \"name\": \"Marie\" } replaces {{name}}." }
+    body: { name: "{{name}}" }
+    then:
+      api: docs
+      method: POST
+      path: /documents/{{$prev.id}}:batchUpdate
+      body:
+        requests:
+          $each: "{{fields}}"
+          item: { replaceAllText: { containsText: { text: "{{$field}}", matchCase: true }, replaceText: "{{$value}}" } }
+    output:
+      type: object
+      fields: { document_id: documentId }
+      sample: { document_id: "1AbC…" }
+  - id: docs_append_text
+    label: "Docs : ajouter du texte"
+    label_en: "Docs: append text"
+    docs: https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request#inserttextrequest
+    api: docs
+    method: POST
+    path: /documents/{{document_id}}:batchUpdate
+    params:
+      - { key: document_id, label: Document, label_en: Document, type: text, required: true }
+      - { key: text, label: Texte, label_en: Text, type: textarea, required: true }
+    body: { requests: [{ insertText: { endOfSegmentLocation: { segmentId: "" }, text: "{{text}}" } }] }
+    output:
+      type: object
+      fields: { document_id: documentId }
+  - id: docs_read
+    label: "Docs : lire un document"
+    label_en: "Docs: read a document"
+    docs: https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/get
+    api: docs
+    method: GET
+    path: /documents/{{document_id}}
+    params:
+      - { key: document_id, label: Document, label_en: Document, type: text, required: true }
+    output:
+      type: object
+      fields: { document_id: documentId, title: title }
+  - id: docs_export_pdf
+    label: "Docs : exporter en PDF dans le Stockage"
+    label_en: "Docs: export to PDF in Storage"
+    docs: https://developers.google.com/workspace/drive/api/reference/rest/v3/files/export
+    api: drive
+    method: GET
+    path: /files/{{document_id}}/export
+    query: { mimeType: application/pdf }
+    params:
+      - { key: document_id, label: Document, label_en: Document, type: text, required: true }
+      - { key: to, label: Fichier PDF (Stockage), label_en: PDF file (Storage), type: file, required: true, placeholder: "documents/contrat.pdf" }
+    download: { to: to }
+    output:
+      type: object
+  # --- Drive ---------------------------------------------------------------------------------------------------
+  - id: drive_upload
+    label: "Drive : déposer un fichier"
+    label_en: "Drive: upload a file"
+    description: Dépose un fichier du Stockage du projet dans Drive (25 Mio au plus).
+    description_en: Uploads a file of the project Storage to Drive (25 MiB at most).
+    docs: https://developers.google.com/workspace/drive/api/guides/manage-uploads#multipart
+    api: drive_upload
+    method: POST
+    path: /files
+    query: { uploadType: multipart, fields: "id,name,webViewLink" }
+    params:
+      - { key: file, label: Fichier (Stockage), label_en: File (Storage), type: file, required: true }
+      - { key: name, label: Nom dans Drive, label_en: Name in Drive, type: text, required: true }
+      - { key: folder_id, label: Dossier, label_en: Folder, type: text, hint: "Identifiant du dossier (…/folders/<identifiant>) ; vide : racine.", hint_en: "Folder id (…/folders/<id>); empty: root." }
+    upload: { file: file, as: multipart }
+    body: { name: "{{name}}", parents: ["{{folder_id}}"] }
+    output:
+      type: object
+      fields: { id: id, name: name, url: webViewLink }
+  - id: drive_move
+    label: "Drive : déplacer un fichier"
+    label_en: "Drive: move a file"
+    docs: https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update
+    api: drive
+    method: PATCH
+    path: /files/{{file_id}}
+    query: { addParents: "{{to_folder}}", removeParents: "{{from_folder}}", fields: "id,parents" }
+    params:
+      - { key: file_id, label: Fichier, label_en: File, type: text, required: true }
+      - { key: to_folder, label: Dossier d’arrivée, label_en: Target folder, type: text, required: true }
+      - { key: from_folder, label: Dossier de départ, label_en: Source folder, type: text, hint: "À retirer des parents du fichier.", hint_en: "Removed from the file parents." }
+    body: {}
+    output:
+      type: object
+      fields: { id: id, parents: parents }
+  - id: drive_share
+    label: "Drive : partager un fichier"
+    label_en: "Drive: share a file"
+    docs: https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions/create
+    api: drive
+    method: POST
+    path: /files/{{file_id}}/permissions
+    query: { sendNotificationEmail: "{{notify}}" }
+    params:
+      - { key: file_id, label: Fichier, label_en: File, type: text, required: true }
+      - { key: email, label: Adresse, label_en: Address, type: text, required: true }
+      - key: role
+        label: Rôle
+        label_en: Role
+        type: select
+        default: reader
+        options:
+          - { value: reader, label: Lecture, label_en: Reader }
+          - { value: commenter, label: Commentaire, label_en: Commenter }
+          - { value: writer, label: Modification, label_en: Writer }
+      - { key: notify, label: Prévenir par e-mail, label_en: Notify by email, type: boolean, default: true }
+    body: { type: user, role: "{{role}}", emailAddress: "{{email}}" }
+    output:
+      type: object
+      fields: { permission_id: id, role: role }
+  - id: drive_list
+    label: "Drive : lister et chercher"
+    label_en: "Drive: list and search"
+    docs: https://developers.google.com/workspace/drive/api/guides/search-files
+    api: drive
+    method: GET
+    path: /files
+    query: { q: "{{query}}", fields: "nextPageToken,files(id,name,mimeType,modifiedTime,webViewLink)" }
+    params:
+      - { key: query, label: Recherche, label_en: Search, type: text, placeholder: "name contains 'devis' and trashed = false" }
+    pagination: { type: cursor, param: pageToken, next: nextPageToken, size_param: pageSize, size: 100, max_pages: 5 }
+    output:
+      type: list
+      items: files
+      fields: { id: id, name: name, type: mimeType, modified: modifiedTime, url: webViewLink }
+  - id: drive_download
+    label: "Drive : télécharger dans le Stockage"
+    label_en: "Drive: download to Storage"
+    description: "Écrit le contenu d’un fichier Drive dans le Stockage du projet (50 Mio au plus ; un document Google s’exporte avec « Docs : exporter en PDF »)."
+    description_en: 'Writes a Drive file content to the project Storage (50 MiB at most; a Google document is exported with "Docs: export to PDF").'
+    docs: https://developers.google.com/workspace/drive/api/guides/manage-downloads
+    api: drive
+    method: GET
+    path: /files/{{file_id}}
+    query: { alt: media }
+    params:
+      - { key: file_id, label: Fichier, label_en: File, type: text, required: true }
+      - { key: to, label: Destination (Stockage), label_en: Destination (Storage), type: file, required: true }
+    download: { to: to }
+    output:
+      type: object
+  # --- Agenda --------------------------------------------------------------------------------------------------
+  - id: calendar_create_event
+    label: "Agenda : créer un événement"
+    label_en: "Calendar: create an event"
+    docs: https://developers.google.com/workspace/calendar/api/v3/reference/events/insert
+    api: calendar
+    method: POST
+    path: /calendars/{{calendar}}/events
+    query: { sendUpdates: "{{notify}}" }
+    params:
+      - { key: calendar, label: Agenda, label_en: Calendar, type: text, required: true, default: primary }
+      - { key: title, label: Titre, label_en: Title, type: text, required: true }
+      - { key: start, label: Début, label_en: Start, type: datetime, required: true }
+      - { key: end, label: Fin, label_en: End, type: datetime, required: true }
+      - { key: time_zone, label: Fuseau horaire, label_en: Time zone, type: text, default: Europe/Paris }
+      - { key: description, label: Description, label_en: Description, type: textarea }
+      - { key: location, label: Lieu, label_en: Location, type: text }
+      - { key: attendees, label: Invités, label_en: Attendees, type: list, items: text, shape: { email: "{{$item}}" } }
+      - key: notify
+        label: Prévenir les invités
+        label_en: Notify attendees
+        type: select
+        default: none
+        options:
+          - { value: none, label: Non, label_en: No }
+          - { value: all, label: Oui, label_en: Yes }
+    body:
+      summary: "{{title}}"
+      description: "{{description}}"
+      location: "{{location}}"
+      start: { dateTime: "{{start}}", timeZone: "{{time_zone}}" }
+      end: { dateTime: "{{end}}", timeZone: "{{time_zone}}" }
+      attendees: "{{attendees}}"
+    output:
+      type: object
+      fields: { id: id, url: htmlLink }
+  - id: calendar_move_event
+    label: "Agenda : déplacer un événement"
+    label_en: "Calendar: move an event"
+    docs: https://developers.google.com/workspace/calendar/api/v3/reference/events/patch
+    api: calendar
+    method: PATCH
+    path: /calendars/{{calendar}}/events/{{event_id}}
+    params:
+      - { key: calendar, label: Agenda, label_en: Calendar, type: text, required: true, default: primary }
+      - { key: event_id, label: Événement, label_en: Event, type: text, required: true }
+      - { key: start, label: Nouveau début, label_en: New start, type: datetime, required: true }
+      - { key: end, label: Nouvelle fin, label_en: New end, type: datetime, required: true }
+      - { key: time_zone, label: Fuseau horaire, label_en: Time zone, type: text, default: Europe/Paris }
+    body:
+      start: { dateTime: "{{start}}", timeZone: "{{time_zone}}" }
+      end: { dateTime: "{{end}}", timeZone: "{{time_zone}}" }
+    output:
+      type: object
+      fields: { id: id, url: htmlLink }
+  - id: calendar_delete_event
+    label: "Agenda : supprimer un événement"
+    label_en: "Calendar: delete an event"
+    docs: https://developers.google.com/workspace/calendar/api/v3/reference/events/delete
+    api: calendar
+    method: DELETE
+    path: /calendars/{{calendar}}/events/{{event_id}}
+    params:
+      - { key: calendar, label: Agenda, label_en: Calendar, type: text, required: true, default: primary }
+      - { key: event_id, label: Événement, label_en: Event, type: text, required: true }
+    output:
+      type: none
+  - id: calendar_list_events
+    label: "Agenda : lister les événements"
+    label_en: "Calendar: list events"
+    docs: https://developers.google.com/workspace/calendar/api/v3/reference/events/list
+    api: calendar
+    method: GET
+    path: /calendars/{{calendar}}/events
+    query: { timeMin: "{{from}}", timeMax: "{{to}}", q: "{{query}}", singleEvents: "true", orderBy: startTime }
+    params:
+      - { key: calendar, label: Agenda, label_en: Calendar, type: text, required: true, default: primary }
+      - { key: from, label: À partir de, label_en: From, type: datetime }
+      - { key: to, label: Jusqu’à, label_en: Until, type: datetime }
+      - { key: query, label: Recherche, label_en: Search, type: text }
+    pagination: { type: cursor, param: pageToken, next: nextPageToken, size_param: maxResults, size: 250, max_pages: 4 }
+    output:
+      type: list
+      items: items
+      fields: { id: id, title: summary, start: start.dateTime, end: end.dateTime, url: htmlLink }
+  # --- Sheets (adresse de base) --------------------------------------------------------------------------------
+  - id: append_row
+    label: "Sheets : ajouter une ligne"
+    label_en: "Sheets: append a row"
+    description: Ajoute une ligne après le dernier tableau de la plage, valeurs interprétées comme une saisie (dates, nombres, formules).
+    description_en: Appends a row after the last table of the range, values parsed as if typed (dates, numbers, formulas).
+    docs: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append
+    method: POST
+    path: "/spreadsheets/{{spreadsheet}}/values/{{range}}:append"
+    query:
+      valueInputOption: "{{value_input}}"
+      insertDataOption: INSERT_ROWS
+    body:
+      majorDimension: ROWS
+      values: ["{{values}}"]
+    params:
+      - { key: spreadsheet, label: Feuille de calcul, label_en: Spreadsheet, type: text, required: true, hint: "Identifiant pris dans l'adresse (…/spreadsheets/d/<identifiant>/edit).", hint_en: "Id taken from the URL (…/spreadsheets/d/<id>/edit)." }
+      - { key: range, label: Plage, label_en: Range, type: text, required: true, default: "A1", placeholder: "Feuille1!A1", hint: "Onglet et cellule de départ ; la ligne va après le tableau trouvé.", hint_en: "Sheet and start cell; the row goes after the table found." }
+      - { key: values, label: Valeurs, label_en: Values, type: list, required: true, hint: "Une valeur par colonne, dans l'ordre.", hint_en: "One value per column, in order." }
+      - key: value_input
+        label: Interprétation
+        label_en: Value input
+        type: select
+        default: USER_ENTERED
+        options:
+          - { value: USER_ENTERED, label: Comme une saisie, label_en: As typed }
+          - { value: RAW, label: Texte brut, label_en: Raw }
+    output:
+      type: object
+      fields: { range: updates.updatedRange, rows: updates.updatedRows }
+      sample: { range: "Feuille1!A12:C12", rows: 1 }
+    errors:
+      - { status: 403, message: "Feuille non partagée en modification avec le compte.", message_en: "Spreadsheet not shared for editing with the account." }
+      - { status: 404, message: Feuille de calcul introuvable., message_en: Spreadsheet not found. }
+      - { status: 400, message: "Plage invalide (par exemple « Feuille1!A1 »).", message_en: "Invalid range (for example \"Sheet1!A1\")." }
+  - id: read_range
+    label: "Sheets : lire une plage"
+    label_en: "Sheets: read a range"
+    description: Les valeurs d'une plage, ligne par ligne.
+    description_en: The values of a range, row by row.
+    docs: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/get
+    method: GET
+    path: "/spreadsheets/{{spreadsheet}}/values/{{range}}"
+    query:
+      valueRenderOption: "{{render}}"
+    params:
+      - { key: spreadsheet, label: Feuille de calcul, label_en: Spreadsheet, type: text, required: true }
+      - { key: range, label: Plage, label_en: Range, type: text, required: true, placeholder: "Feuille1!A1:D50" }
+      - key: render
+        label: Rendu
+        label_en: Rendering
+        type: select
+        default: FORMATTED_VALUE
+        options:
+          - { value: FORMATTED_VALUE, label: Valeurs affichées, label_en: Formatted values }
+          - { value: UNFORMATTED_VALUE, label: Valeurs brutes, label_en: Unformatted values }
+          - { value: FORMULA, label: Formules, label_en: Formulas }
+    output:
+      type: list
+      items: values
+    errors:
+      - { status: 400, message: "Plage invalide (par exemple « Feuille1!A1:D50 »).", message_en: "Invalid range (for example \"Sheet1!A1:D50\")." }
+      - { status: 404, message: Feuille de calcul introuvable., message_en: Spreadsheet not found. }
+  - id: sheets_update_range
+    label: "Sheets : modifier une plage"
+    label_en: "Sheets: update a range"
+    docs: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/update
+    method: PUT
+    path: "/spreadsheets/{{spreadsheet}}/values/{{range}}"
+    query: { valueInputOption: USER_ENTERED }
+    params:
+      - { key: spreadsheet, label: Feuille de calcul, label_en: Spreadsheet, type: text, required: true }
+      - { key: range, label: Plage, label_en: Range, type: text, required: true, placeholder: "Feuille1!A2:C3" }
+      - { key: values, label: Lignes, label_en: Rows, type: list, required: true, hint: "Liste de lignes en JSON : [[\"a\", 1], [\"b\", 2]].", hint_en: "List of rows as JSON: [[\"a\", 1], [\"b\", 2]]." }
+    body: { majorDimension: ROWS, values: "{{values}}" }
+    output:
+      type: object
+      fields: { range: updatedRange, cells: updatedCells }
+  - id: sheets_add_sheet
+    label: "Sheets : ajouter un onglet"
+    label_en: "Sheets: add a sheet"
+    docs: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/request#addsheetrequest
+    method: POST
+    path: "/spreadsheets/{{spreadsheet}}:batchUpdate"
+    params:
+      - { key: spreadsheet, label: Feuille de calcul, label_en: Spreadsheet, type: text, required: true }
+      - { key: title, label: Nom de l’onglet, label_en: Sheet name, type: text, required: true }
+    body: { requests: [{ addSheet: { properties: { title: "{{title}}" } } }] }
+    output:
+      type: object
+      fields: { sheet_id: replies.0.addSheet.properties.sheetId }
+  # --- Slides --------------------------------------------------------------------------------------------------
+  - id: slides_create
+    label: "Slides : créer une présentation"
+    label_en: "Slides: create a presentation"
+    docs: https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/create
+    api: slides
+    method: POST
+    path: /presentations
+    params:
+      - { key: title, label: Titre, label_en: Title, type: text, required: true }
+    body: { title: "{{title}}" }
+    output:
+      type: object
+      fields: { presentation_id: presentationId }
+  # --- Tasks ---------------------------------------------------------------------------------------------------
+  - id: tasks_create
+    label: "Tasks : créer une tâche"
+    label_en: "Tasks: create a task"
+    docs: https://developers.google.com/workspace/tasks/reference/rest/v1/tasks/insert
+    api: tasks
+    method: POST
+    path: /lists/{{list}}/tasks
+    params:
+      - { key: list, label: Liste, label_en: List, type: text, required: true, default: "@default" }
+      - { key: title, label: Titre, label_en: Title, type: text, required: true }
+      - { key: notes, label: Notes, label_en: Notes, type: textarea }
+      - { key: due, label: Échéance, label_en: Due, type: datetime }
+    body: { title: "{{title}}", notes: "{{notes}}", due: "{{due}}" }
+    output:
+      type: object
+      fields: { id: id, status: status }
+  - id: tasks_complete
+    label: "Tasks : terminer une tâche"
+    label_en: "Tasks: complete a task"
+    docs: https://developers.google.com/workspace/tasks/reference/rest/v1/tasks/patch
+    api: tasks
+    method: PATCH
+    path: /lists/{{list}}/tasks/{{task_id}}
+    params:
+      - { key: list, label: Liste, label_en: List, type: text, required: true, default: "@default" }
+      - { key: task_id, label: Tâche, label_en: Task, type: text, required: true }
+    body: { status: completed }
+    output:
+      type: object
+      fields: { id: id, status: status, completed: completed }
+  - id: tasks_list
+    label: "Tasks : lister les tâches"
+    label_en: "Tasks: list tasks"
+    docs: https://developers.google.com/workspace/tasks/reference/rest/v1/tasks/list
+    api: tasks
+    method: GET
+    path: /lists/{{list}}/tasks
+    query: { showCompleted: "{{completed}}" }
+    params:
+      - { key: list, label: Liste, label_en: List, type: text, required: true, default: "@default" }
+      - { key: completed, label: Avec les terminées, label_en: Include completed, type: boolean, default: false }
+    pagination: { type: cursor, param: pageToken, next: nextPageToken, size_param: maxResults, size: 100, max_pages: 5 }
+    output:
+      type: list
+      items: items
+      fields: { id: id, title: title, status: status, due: due }
+  # --- Contacts ------------------------------------------------------------------------------------------------
+  - id: contacts_list
+    label: "Contacts : lister"
+    label_en: "Contacts: list"
+    docs: https://developers.google.com/people/api/rest/v1/people.connections/list
+    api: people
+    method: GET
+    path: /people/me/connections
+    query: { personFields: "names,emailAddresses,phoneNumbers,organizations" }
+    pagination: { type: cursor, param: pageToken, next: nextPageToken, size_param: pageSize, size: 200, max_pages: 5 }
+    output:
+      type: list
+      items: connections
+      fields: { id: resourceName, name: names.0.displayName, email: emailAddresses.0.value, phone: phoneNumbers.0.value }
+  - id: contacts_search
+    label: "Contacts : chercher"
+    label_en: "Contacts: search"
+    docs: https://developers.google.com/people/api/rest/v1/people/searchContacts
+    api: people
+    method: GET
+    path: /people:searchContacts
+    query: { query: "{{query}}", readMask: "names,emailAddresses,phoneNumbers" }
+    params:
+      - { key: query, label: Recherche, label_en: Search, type: text, required: true, hint: "Début d’un nom, d’une adresse ou d’un numéro.", hint_en: "Start of a name, address or number." }
+    output:
+      type: list
+      items: results
+      fields: { id: person.resourceName, name: person.names.0.displayName, email: person.emailAddresses.0.value }
+  # --- BigQuery ------------------------------------------------------------------------------------------------
+  - id: bigquery_query
+    label: "BigQuery : exécuter une requête"
+    label_en: "BigQuery: run a query"
+    docs: https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query
+    api: bigquery
+    method: POST
+    path: /projects/{{project}}/queries
+    params:
+      - { key: project, label: Projet Google Cloud, label_en: Google Cloud project, type: text, required: true }
+      - { key: query, label: Requête SQL, label_en: SQL query, type: textarea, required: true }
+    body: { query: "{{query}}", useLegacySql: false, timeoutMs: 20000 }
+    output:
+      type: object
+      fields: { rows: rows, schema: schema.fields, complete: jobComplete }
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Il ne lit qu'avec la clé d'un compte de service : tables en mode « Compte de service » seulement.
+steampipe:
+  plugin: googleworkspace
+  repo: turbot/steampipe-plugin-googleworkspace
+  version: v1.4.0
+  commit: 449ed730bb96d41732181dda607d8c13e337a7e0
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "b9034bf82a13646be24ddd15275715f192eb36012e3a006d3f76392c07f1626e"
+    linux_arm64: "49be5b20cf36bddda795b16d9d96b267e3e4c200ca0533b0afeeb2e8c7610318"
+  config:
+    credentials: "{{service_account}}"
+    impersonated_user_email: "{{impersonated_user_email}}"

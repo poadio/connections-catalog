@@ -25,7 +25,8 @@ export const SCHEMA_VERSION = 4;
  * Le schéma 4 (clé « auth_modes ») n'est lu qu'à partir de l'engine 0.81.0, la clé plugin_unavailable d'un mode
  * (GitLab en OAuth) à partir de la 0.81.1 : min_engine de son entrée du permalink.
  */
-export const MIN_ENGINE = '0.81.1';
+// Clés apis, scope_groups, auth.subject, actions à fichiers (message, upload, download, then) : engine 0.84.0
+export const MIN_ENGINE = '0.84.0';
 /** Clés qu'un mode d'authentification peut donner (le reste du type est commun à tous les modes) */
 export const MODE_KEYS = ['description', 'docs', 'base_url', 'base_url_editable', 'per_user', 'per_user_default', 'webhooks', 'hosts', 'fields', 'auth', 'headers', 'test', 'rules', 'plugin_unavailable'];
 /** Identifiant interne du type d'un mode (contrôle seulement, jamais publié) : <type>-<mode> ; le premier est le type */
@@ -525,6 +526,33 @@ function checkResolved(t, file, err) {
   }
 
   // Actions (étapes de flow).
+  // Adresses nommées (engine 0.84.0) : fixes, chacune couverte par hosts (le secret y part)
+  for (const [k, u] of Object.entries(t.apis ?? {})) {
+    if (templateRefs(u).length) err(file, `/apis/${k}`, 'une adresse nommée est fixe (pas de gabarit {{…}})');
+    else checkUrlHost(u, hosts, false, file, `/apis/${k}`, err);
+  }
+  if (t.test?.api !== undefined && !(t.apis ?? {})[t.test.api]) err(file, '/test/api', `api « ${t.test.api} » inconnue du type (apis)`);
+  if (t.auth.subject !== undefined) {
+    if (t.auth.type !== 'signature') err(file, '/auth/subject', 'auth.subject : seulement pour auth.type « signature » (compte de service Google)');
+    const f = fields.get(t.auth.subject);
+    if (!f || SECRET_KINDS.has(f.kind)) err(file, '/auth/subject', `auth.subject : un champ non secret du type (« ${t.auth.subject} »)`);
+  }
+  // Produits (engine 0.84.0) : identifiants uniques, actions citées connues du type
+  if (t.scope_groups) {
+    const actionIds = new Set((t.actions ?? []).map((a) => a.id));
+    const seen = new Set();
+    t.scope_groups.groups.forEach((g, i) => {
+      if (seen.has(g.id)) err(file, `/scope_groups/groups/${i}/id`, `produit « ${g.id} » en double`);
+      seen.add(g.id);
+      const lv = new Set();
+      (g.levels ?? []).forEach((l, j) => {
+        if (lv.has(l.id)) err(file, `/scope_groups/groups/${i}/levels/${j}/id`, `niveau « ${l.id} » en double`);
+        lv.add(l.id);
+      });
+      for (const [path, list] of [[`/scope_groups/groups/${i}/actions`, g.actions ?? []], ...(g.levels ?? []).map((l, j) => [`/scope_groups/groups/${i}/levels/${j}/actions`, l.actions ?? []])]) for (const a of list) if (!actionIds.has(a)) err(file, path, `action « ${a} » inconnue du type`);
+    });
+    if (t.auth.type !== 'oauth2' && t.auth.type !== 'signature' && !(t.auth_modes ?? []).length) err(file, '/scope_groups', 'des produits (portées) supposent OAuth 2 ou un compte de service');
+  }
   if (t.actions) checkActions(t, file, err);
   if (t.actions?.length && !provides.includes('http')) err(file, '/actions', 'des actions supposent un type « http »');
 
@@ -617,6 +645,16 @@ const MAX_PAGES = 50;
 
 /** Gabarits {{x}} d'une valeur JSON (clés et valeurs), avec leur chemin. */
 function bodyRefs(value, path, out) {
+  // { $each: "{{objet}}", item: gabarit } (engine 0.84.0) : une entrée par clé ; $key, $value, $field dans item
+  if (value && typeof value === 'object' && !Array.isArray(value) && '$each' in value) {
+    const extra = Object.keys(value).filter((k) => !['$each', 'item'].includes(k));
+    const w = typeof value.$each === 'string' ? value.$each.match(WHOLE_TEMPLATE) : null;
+    if (!w || extra.length || value.item === undefined) out.push({ ref: '', path, bad: '« $each » : { $each: "{{param}}", item: gabarit }, rien d’autre' });
+    else out.push({ ref: w[1], path: `${path}/$each`, whole: true, each: true });
+    const inner = bodyRefs(value.item, `${path}/item`, []);
+    for (const r of inner) if (!['$key', '$value', '$field'].includes(r.ref)) out.push(r);
+    return out;
+  }
   if (typeof value === 'string') {
     for (const m of value.matchAll(ACTION_TEMPLATE)) out.push({ ref: m[1], path, whole: WHOLE_TEMPLATE.test(value) });
   } else if (Array.isArray(value)) {
@@ -655,6 +693,9 @@ function checkActions(t, file, err) {
       if (p.options && ['integer', 'number'].includes(p.type) && p.options.some((o) => !/^-?\d+(\.\d+)?$/.test(o.value))) err(file, `${pa}/options`, 'les options d’un nombre sont des nombres');
       if (p.options && p.default !== undefined && !p.options.some((o) => o.value === String(p.default))) err(file, `${pa}/default`, `défaut « ${p.default} » absent des options`);
       if (p.items && p.type !== 'list') err(file, `${pa}/items`, 'items réservé aux paramètres « list »');
+      if (p.shape !== undefined && p.type !== 'list' && p.type !== 'file') err(file, `${pa}/shape`, 'shape réservé aux paramètres « list » et « file »');
+      if (p.shape !== undefined) for (const r of bodyRefs(p.shape, `${pa}/shape`, [])) if (r.bad || !['$item', '$name', '$content_type', '$size', '$base64'].includes(r.ref)) err(file, `${pa}/shape`, r.bad ?? `{{${r.ref}}} : seulement {{$item}}, {{$name}}, {{$content_type}}, {{$size}}, {{$base64}} dans shape`);
+      if ((p.type === 'file' || p.items === 'file') && p.default !== undefined) err(file, `${pa}/default`, 'un fichier n’a pas de défaut');
       if (['number', 'integer'].includes(p.type) && p.default !== undefined && typeof p.default !== 'number') err(file, `${pa}/default`, 'le défaut d’un nombre est un nombre');
       if (p.type === 'boolean' && p.default !== undefined && typeof p.default !== 'boolean') err(file, `${pa}/default`, 'le défaut d’un booléen est un booléen');
       if (!p.label_en) err(file, `${pa}/label_en`, 'libellé anglais obligatoire (label_en)');
@@ -692,6 +733,9 @@ function checkActions(t, file, err) {
       used.add(methodRef);
     }
     const use = (ref, path, extra = {}) => {
+      // Variables de poad (engine 0.84.0) : $message (message composé), $prev.<chemin> (seconde requête)
+      if (ref === '$message') return a.message ? undefined : err(file, path, '{{$message}} suppose un message (clé message)');
+      if (/^\$prev\.[A-Za-z0-9_@.-]+$/.test(ref)) return extra.then ? undefined : err(file, path, `{{${ref}}} : seulement dans la seconde requête (then)`);
       if (!FIELD_KEY.test(ref)) return err(file, path, `gabarit {{${ref}}} mal formé`);
       const p = params.get(ref);
       if (!p) return err(file, path, `gabarit {{${ref}}} : paramètre inconnu de l’action`);
@@ -726,6 +770,54 @@ function checkActions(t, file, err) {
         else use(r.ref, r.path, { spread: r.spread, inText: r.key || !r.whole });
       }
     }
+    // Adresse nommée, message, fichiers, seconde requête (engine 0.84.0)
+    const apis = t.apis ?? {};
+    if (a.api !== undefined && !apis[a.api]) err(file, `${at}/api`, `api « ${a.api} » inconnue du type (apis : ${Object.keys(apis).join(', ') || 'aucune'})`);
+    const fileParam = (k, path, what) => {
+      const p = params.get(k);
+      if (!p || p.type !== 'file') return err(file, path, `${what} : un paramètre « file » de l’action`);
+      used.add(k);
+    };
+    if (a.upload) {
+      fileParam(a.upload.file, `${at}/upload/file`, 'upload.file');
+      if (['GET', 'DELETE'].includes(a.method)) err(file, `${at}/upload`, `pas d’envoi de fichier en ${a.method}`);
+      if (a.upload.as === 'raw' && a.body !== undefined) err(file, `${at}/upload`, 'upload raw : le corps est le fichier, pas de body');
+    }
+    if (a.download) {
+      fileParam(a.download.to, `${at}/download/to`, 'download.to');
+      if (a.output && a.output.type !== 'object') err(file, `${at}/output`, 'une action download rend l’objet écrit (output.type: object)');
+    }
+    if (a.message) {
+      if (['GET', 'DELETE'].includes(a.method)) err(file, `${at}/message`, `pas de message en ${a.method}`);
+      const refs = bodyRefs(a.body ?? null, `${at}/body`, []);
+      if (!refs.some((r) => r.ref === '$message')) err(file, `${at}/message`, 'le corps envoie le message composé ({{$message}})');
+      for (const [k, v] of Object.entries(a.message)) {
+        const w = v.match(WHOLE_TEMPLATE);
+        if (k === 'attachments') {
+          const p = w ? params.get(w[1]) : null;
+          if (!p || !(p.type === 'file' || (p.type === 'list' && p.items === 'file'))) err(file, `${at}/message/attachments`, 'attachments : « {{param}} » d’un paramètre file, ou list de file');
+          else used.add(w[1]);
+          continue;
+        }
+        for (const m of v.matchAll(ACTION_TEMPLATE)) use(m[1], `${at}/message/${k}`, w ? {} : { inText: true });
+      }
+    }
+    if (a.then) {
+      const th = a.then;
+      if (th.api !== undefined && !apis[th.api]) err(file, `${at}/then/api`, `api « ${th.api} » inconnue du type`);
+      for (const m of th.path.matchAll(ACTION_TEMPLATE)) use(m[1], `${at}/then/path`, { segment: true, inText: true, then: true });
+      if (/[?#]/.test(th.path)) err(file, `${at}/then/path`, 'pas de « ? » ni de « # » dans le chemin');
+      for (const [k, v] of Object.entries(th.query ?? {})) for (const m of v.matchAll(ACTION_TEMPLATE)) use(m[1], `${at}/then/query/${k}`, { inText: !WHOLE_TEMPLATE.test(v) && !/^\{\{\s*\$prev/.test(v), then: true });
+      if (th.body !== undefined) {
+        if (['GET', 'DELETE'].includes(th.method)) err(file, `${at}/then/body`, `pas de corps pour ${th.method}`);
+        for (const r of bodyRefs(th.body, `${at}/then/body`, [])) {
+          if (r.bad) err(file, r.path, r.bad);
+          else use(r.ref, r.path, { spread: r.spread, inText: r.key || (!r.whole && !r.ref.startsWith('$')), then: true });
+        }
+      }
+      if (a.pagination && a.pagination.type !== 'none') err(file, `${at}/then`, 'une action paginée n’a pas de seconde requête');
+    }
+    if (a.download && a.pagination && a.pagination.type !== 'none') err(file, `${at}/download`, 'une action download n’est pas paginée');
     for (const key of params.keys()) if (!used.has(key)) err(file, `${at}/params`, `paramètre « ${key} » jamais utilisé (chemin, query, en-têtes ou corps)`);
     // Pagination et sortie
     const pg = a.pagination;

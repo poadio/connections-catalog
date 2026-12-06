@@ -1,55 +1,344 @@
-# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-microsoft365 v1.3.0 (Apache-2.0,
-# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
-# à la main : le script réécrit ce fichier.
+# Écrit à la main depuis le 06/12/2026 (engine 0.84.0) : un seul type pour Microsoft 365, par Microsoft Graph. Les
+# produits (Outlook, Agenda, OneDrive…) se cochent à la création de la connexion ; elle ne demande que leurs
+# permissions déléguées (scope_groups). Les tables viennent du plugin Steampipe turbot/steampipe-plugin-microsoft365
+# (Apache-2.0, voir NOTICE), retiré de scripts/steampipe/import.mjs : il lit avec la même application Entra ID, par
+# ses permissions d’application (secret client, locataire précis). azuread reste un type à part (administration de
+# l’annuaire Entra ID). Non vérifié contre le service (verified: false) : essayé contre un faux fournisseur OAuth.
 id: microsoft365
-name: "Microsoft 365"
+name: Microsoft 365
 family: applications
-description: "Tables de Microsoft 365 lues par le plugin Steampipe turbot/steampipe-plugin-microsoft365 (Apache-2.0), exécuté par poad."
+description: Outlook, Agenda, OneDrive, Excel, To Do, Contacts et Teams par Microsoft Graph ; on coche les produits utiles, la connexion ne demande que leurs permissions.
 icon: icon.svg
 icon_source:
-  origin: "poad"
-  license: "CC0-1.0"
-docs: "https://github.com/turbot/steampipe-plugin-microsoft365/blob/v1.3.0/docs/index.md"
+  origin: poad
+  license: CC0-1.0
+docs: https://learn.microsoft.com/graph/auth-v2-user
 verified: false
-# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
-# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
-auth:
-  type: "plugin"
-test:
-  kind: plugin
-  table: "microsoft365_user"
-provides:
-  - tabular
 categories:
   - productivity
+  - communication
+base_url: https://graph.microsoft.com/v1.0
 hosts:
-  - "login.microsoftonline.com"
-  - "graph.microsoft.com"
+  - graph.microsoft.com
+  - login.microsoftonline.com
 fields:
   - key: tenant_id
-    label: "Identifiant du locataire (tenant)"
+    label: Locataire (tenant)
+    kind: text
+    required: true
+    default: common
+    hint: "« common » : tout compte Microsoft (travail, école ou personnel) pour les actions. Les tables (plugin) demandent l’identifiant du locataire de votre organisation."
+  - key: client_id
+    label: Identifiant de l’application (client)
     kind: text
     required: true
     placeholder: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
-  - key: client_id
-    label: "Identifiant client"
-    kind: text
-    required: true
-    placeholder: "YYYYYYYY-YYYY-YYYY-YYYY-YYYYYYYYYYYY"
+    hint: Entra ID › Inscriptions d’applications › Nouvelle inscription (Web) ; déclarez l’adresse de rappel montrée par poad.
   - key: client_secret
-    label: "Secret client"
+    label: Secret client
     kind: secret
     required: true
-  - key: certificate_password
-    label: "Certificate password"
-    kind: secret
   - key: user_id
-    label: "Utilisateur (adresse ou identifiant)"
+    label: Utilisateur lu par les tables (facultatif)
     kind: text
-    placeholder: "test@org.domain.com"
+    placeholder: prenom.nom@exemple.fr
+    hint: Seulement pour les tables Outlook, Agenda, OneDrive (plugin), qui lisent par les permissions d’application de la même inscription (consentement administrateur).
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://login.microsoftonline.com/{{tenant_id}}/oauth2/v2.0/authorize
+  token_url: https://login.microsoftonline.com/{{tenant_id}}/oauth2/v2.0/token
+  # Identité seulement ; les permissions des produits cochés s’ajoutent (scope_groups)
+  scopes: [offline_access, openid, email, User.Read]
+  pkce: true
+test:
+  kind: http
+  method: GET
+  path: /me
+provides: [http]
+# Produits à cocher (engine 0.84.0) : permissions déléguées de Microsoft Graph demandées par la connexion
+scope_groups:
+  notice: >-
+    Les permissions déléguées agissent au nom du compte qui autorise. Dans une organisation, l’administrateur peut
+    devoir consentir pour tous (Teams, Mail.ReadWrite). Les tables (plugin) utilisent les permissions d’application
+    de la même inscription, à accorder à part avec le consentement administrateur.
+  notice_en: >-
+    Delegated permissions act on behalf of the authorizing account. In an organization, the administrator may have to
+    consent for everyone (Teams, Mail.ReadWrite). Tables (plugin) use the application permissions of the same
+    registration, granted separately with admin consent.
+  groups:
+    - id: mail
+      label: Outlook (e-mails)
+      label_en: Outlook (mail)
+      scopes: [Mail.ReadWrite, Mail.Send]
+      actions: [mail_send, mail_create_draft]
+    - id: calendar
+      label: Agenda
+      label_en: Calendar
+      scopes: [Calendars.ReadWrite]
+      actions: [calendar_create_event, calendar_update_event, calendar_delete_event, calendar_list_events]
+    - id: onedrive
+      label: OneDrive
+      label_en: OneDrive
+      scopes: [Files.ReadWrite]
+      actions: [onedrive_upload, onedrive_share]
+    - id: excel
+      label: Word et Excel
+      label_en: Word and Excel
+      description: Classeurs et documents de OneDrive par Graph (lignes de tableau Excel).
+      description_en: OneDrive workbooks and documents through Graph (Excel table rows).
+      scopes: [Files.ReadWrite]
+      actions: [excel_add_row]
+    - id: todo
+      label: To Do
+      label_en: To Do
+      scopes: [Tasks.ReadWrite]
+      actions: [todo_create_task]
+    - id: contacts
+      label: Contacts
+      label_en: Contacts
+      description: Lecture seule.
+      description_en: Read only.
+      scopes: [Contacts.Read]
+      actions: [contacts_list]
+    - id: teams
+      label: Teams (lecture)
+      label_en: Teams (read)
+      scopes: [Team.ReadBasic.All, Channel.ReadBasic.All]
+      actions: [teams_list_teams, teams_list_channels]
+actions:
+  # --- Outlook -------------------------------------------------------------------------------------------------
+  - id: mail_send
+    label: "Outlook : envoyer un e-mail"
+    label_en: "Outlook: send an email"
+    description: Envoie un e-mail, pièces jointes prises dans le Stockage du projet (3 Mio chacune au plus pour Graph).
+    description_en: Sends an email, attachments taken from the project Storage (3 MiB each at most for Graph).
+    docs: https://learn.microsoft.com/graph/api/user-sendmail
+    method: POST
+    path: /me/sendMail
+    params:
+      - { key: to, label: Destinataires, label_en: Recipients, type: list, items: text, required: true, shape: { emailAddress: { address: "{{$item}}" } } }
+      - { key: cc, label: Copie, label_en: Cc, type: list, items: text, shape: { emailAddress: { address: "{{$item}}" } } }
+      - { key: subject, label: Objet, label_en: Subject, type: text, required: true }
+      - { key: body, label: Message, label_en: Message, type: textarea, required: true }
+      - key: content_type
+        label: Format
+        label_en: Format
+        type: select
+        default: Text
+        options:
+          - { value: Text, label: Texte, label_en: Text }
+          - { value: HTML, label: HTML, label_en: HTML }
+      - { key: attachments, label: Pièces jointes, label_en: Attachments, type: list, items: file, shape: { "@odata.type": "#microsoft.graph.fileAttachment", name: "{{$name}}", contentType: "{{$content_type}}", contentBytes: "{{$base64}}" } }
+    body:
+      message:
+        subject: "{{subject}}"
+        body: { contentType: "{{content_type}}", content: "{{body}}" }
+        toRecipients: "{{to}}"
+        ccRecipients: "{{cc}}"
+        attachments: "{{attachments}}"
+      saveToSentItems: true
+    output:
+      type: none
+  - id: mail_create_draft
+    label: "Outlook : créer un brouillon"
+    label_en: "Outlook: create a draft"
+    docs: https://learn.microsoft.com/graph/api/user-post-messages
+    method: POST
+    path: /me/messages
+    params:
+      - { key: to, label: Destinataires, label_en: Recipients, type: list, items: text, shape: { emailAddress: { address: "{{$item}}" } } }
+      - { key: subject, label: Objet, label_en: Subject, type: text, required: true }
+      - { key: body, label: Message, label_en: Message, type: textarea }
+      - { key: attachments, label: Pièces jointes, label_en: Attachments, type: list, items: file, shape: { "@odata.type": "#microsoft.graph.fileAttachment", name: "{{$name}}", contentType: "{{$content_type}}", contentBytes: "{{$base64}}" } }
+    body:
+      subject: "{{subject}}"
+      body: { contentType: Text, content: "{{body}}" }
+      toRecipients: "{{to}}"
+      attachments: "{{attachments}}"
+    output:
+      type: object
+      fields: { id: id, url: webLink }
+  # --- Agenda --------------------------------------------------------------------------------------------------
+  - id: calendar_create_event
+    label: "Agenda : créer un événement"
+    label_en: "Calendar: create an event"
+    docs: https://learn.microsoft.com/graph/api/user-post-events
+    method: POST
+    path: /me/events
+    params:
+      - { key: title, label: Titre, label_en: Title, type: text, required: true }
+      - { key: start, label: Début, label_en: Start, type: datetime, required: true }
+      - { key: end, label: Fin, label_en: End, type: datetime, required: true }
+      - { key: time_zone, label: Fuseau horaire, label_en: Time zone, type: text, default: Europe/Paris }
+      - { key: description, label: Description, label_en: Description, type: textarea }
+      - { key: location, label: Lieu, label_en: Location, type: text }
+      - { key: attendees, label: Invités, label_en: Attendees, type: list, items: text, shape: { emailAddress: { address: "{{$item}}" }, type: required } }
+    body:
+      subject: "{{title}}"
+      body: { contentType: Text, content: "{{description}}" }
+      start: { dateTime: "{{start}}", timeZone: "{{time_zone}}" }
+      end: { dateTime: "{{end}}", timeZone: "{{time_zone}}" }
+      location: { displayName: "{{location}}" }
+      attendees: "{{attendees}}"
+    output:
+      type: object
+      fields: { id: id, url: webLink }
+  - id: calendar_update_event
+    label: "Agenda : déplacer un événement"
+    label_en: "Calendar: move an event"
+    docs: https://learn.microsoft.com/graph/api/event-update
+    method: PATCH
+    path: /me/events/{{event_id}}
+    params:
+      - { key: event_id, label: Événement, label_en: Event, type: text, required: true }
+      - { key: start, label: Nouveau début, label_en: New start, type: datetime, required: true }
+      - { key: end, label: Nouvelle fin, label_en: New end, type: datetime, required: true }
+      - { key: time_zone, label: Fuseau horaire, label_en: Time zone, type: text, default: Europe/Paris }
+    body:
+      start: { dateTime: "{{start}}", timeZone: "{{time_zone}}" }
+      end: { dateTime: "{{end}}", timeZone: "{{time_zone}}" }
+    output:
+      type: object
+      fields: { id: id, url: webLink }
+  - id: calendar_delete_event
+    label: "Agenda : supprimer un événement"
+    label_en: "Calendar: delete an event"
+    docs: https://learn.microsoft.com/graph/api/event-delete
+    method: DELETE
+    path: /me/events/{{event_id}}
+    params:
+      - { key: event_id, label: Événement, label_en: Event, type: text, required: true }
+    output:
+      type: none
+  - id: calendar_list_events
+    label: "Agenda : lister les événements"
+    label_en: "Calendar: list events"
+    docs: https://learn.microsoft.com/graph/api/user-list-calendarview
+    method: GET
+    path: /me/calendarView
+    query: { startDateTime: "{{from}}", endDateTime: "{{to}}", $top: "100", $orderby: start/dateTime }
+    params:
+      - { key: from, label: À partir de, label_en: From, type: datetime, required: true }
+      - { key: to, label: Jusqu’à, label_en: Until, type: datetime, required: true }
+    output:
+      type: list
+      items: value
+      fields: { id: id, title: subject, start: start.dateTime, end: end.dateTime, url: webLink }
+  # --- OneDrive ------------------------------------------------------------------------------------------------
+  - id: onedrive_upload
+    label: "OneDrive : déposer un fichier"
+    label_en: "OneDrive: upload a file"
+    description: Dépose un fichier du Stockage du projet dans OneDrive (25 Mio au plus), dans un dossier (racine par défaut).
+    description_en: Uploads a file of the project Storage to OneDrive (25 MiB at most), in a folder (root by default).
+    docs: https://learn.microsoft.com/graph/api/driveitem-put-content
+    method: PUT
+    path: "/me/drive/items/{{folder_id}}:/{{name}}:/content"
+    params:
+      - { key: file, label: Fichier (Stockage), label_en: File (Storage), type: file, required: true }
+      - { key: name, label: Nom dans OneDrive, label_en: Name in OneDrive, type: text, required: true }
+      - { key: folder_id, label: Dossier, label_en: Folder, type: text, required: true, default: root }
+    upload: { file: file, as: raw }
+    output:
+      type: object
+      fields: { id: id, name: name, url: webUrl }
+  - id: onedrive_share
+    label: "OneDrive : partager un fichier"
+    label_en: "OneDrive: share a file"
+    docs: https://learn.microsoft.com/graph/api/driveitem-invite
+    method: POST
+    path: /me/drive/items/{{item_id}}/invite
+    params:
+      - { key: item_id, label: Fichier, label_en: File, type: text, required: true }
+      - { key: email, label: Adresse, label_en: Address, type: text, required: true }
+      - key: role
+        label: Rôle
+        label_en: Role
+        type: select
+        default: read
+        options:
+          - { value: read, label: Lecture, label_en: Read }
+          - { value: write, label: Modification, label_en: Write }
+      - { key: notify, label: Prévenir par e-mail, label_en: Notify by email, type: boolean, default: true }
+    body: { recipients: [{ email: "{{email}}" }], roles: ["{{role}}"], requireSignIn: true, sendInvitation: "{{notify}}" }
+    output:
+      type: list
+      items: value
+      fields: { id: id, roles: roles }
+  # --- Excel ---------------------------------------------------------------------------------------------------
+  - id: excel_add_row
+    label: "Excel : ajouter une ligne à un tableau"
+    label_en: "Excel: add a row to a table"
+    docs: https://learn.microsoft.com/graph/api/tablerowcollection-add
+    method: POST
+    path: /me/drive/items/{{workbook_id}}/workbook/tables/{{table}}/rows
+    params:
+      - { key: workbook_id, label: Classeur, label_en: Workbook, type: text, required: true, hint: "Identifiant OneDrive du classeur (.xlsx).", hint_en: "OneDrive id of the workbook (.xlsx)." }
+      - { key: table, label: Tableau, label_en: Table, type: text, required: true, placeholder: Tableau1 }
+      - { key: values, label: Valeurs, label_en: Values, type: list, required: true, hint: "Une valeur par colonne, dans l’ordre.", hint_en: "One value per column, in order." }
+    body: { values: ["{{values}}"] }
+    output:
+      type: object
+      fields: { index: index }
+  # --- To Do ---------------------------------------------------------------------------------------------------
+  - id: todo_create_task
+    label: "To Do : créer une tâche"
+    label_en: "To Do: create a task"
+    docs: https://learn.microsoft.com/graph/api/todotasklist-post-tasks
+    method: POST
+    path: /me/todo/lists/{{list_id}}/tasks
+    params:
+      - { key: list_id, label: Liste, label_en: List, type: text, required: true }
+      - { key: title, label: Titre, label_en: Title, type: text, required: true }
+      - { key: notes, label: Notes, label_en: Notes, type: textarea }
+      - { key: due, label: Échéance, label_en: Due, type: datetime }
+      - { key: time_zone, label: Fuseau horaire, label_en: Time zone, type: text, default: Europe/Paris }
+    body:
+      title: "{{title}}"
+      body: { contentType: text, content: "{{notes}}" }
+      dueDateTime: { dateTime: "{{due}}", timeZone: "{{time_zone}}" }
+    output:
+      type: object
+      fields: { id: id, status: status }
+  # --- Contacts ------------------------------------------------------------------------------------------------
+  - id: contacts_list
+    label: "Contacts : lister"
+    label_en: "Contacts: list"
+    docs: https://learn.microsoft.com/graph/api/user-list-contacts
+    method: GET
+    path: /me/contacts
+    query: { $top: "100", $select: "displayName,emailAddresses,mobilePhone,companyName" }
+    output:
+      type: list
+      items: value
+      fields: { id: id, name: displayName, email: emailAddresses.0.address, phone: mobilePhone }
+  # --- Teams ---------------------------------------------------------------------------------------------------
+  - id: teams_list_teams
+    label: "Teams : mes équipes"
+    label_en: "Teams: my teams"
+    docs: https://learn.microsoft.com/graph/api/user-list-joinedteams
+    method: GET
+    path: /me/joinedTeams
+    output:
+      type: list
+      items: value
+      fields: { id: id, name: displayName }
+  - id: teams_list_channels
+    label: "Teams : canaux d’une équipe"
+    label_en: "Teams: channels of a team"
+    docs: https://learn.microsoft.com/graph/api/channel-list
+    method: GET
+    path: /teams/{{team_id}}/channels
+    params:
+      - { key: team_id, label: Équipe, label_en: Team, type: text, required: true }
+    output:
+      type: list
+      items: value
+      fields: { id: id, name: displayName }
 # Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
 # l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
-# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+# steampipe/schema.json. Il s’authentifie lui-même (identifiants client, permissions d’application).
 steampipe:
   plugin: microsoft365
   repo: turbot/steampipe-plugin-microsoft365
@@ -63,5 +352,4 @@ steampipe:
     tenant_id: "{{tenant_id}}"
     client_id: "{{client_id}}"
     client_secret: "{{client_secret}}"
-    certificate_password: "{{certificate_password}}"
     user_id: "{{user_id}}"

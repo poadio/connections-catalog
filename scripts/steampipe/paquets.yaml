@@ -321,23 +321,20 @@ paquets:
       commit: d30a01bcb3fd2c2666a33ded337f4bc1cac40c12
     - repo: turbot/steampipe-plugin-microsoft365
       version: v1.3.0
+      # Tranché (06/12/2026) : rattaché au type microsoft365 écrit à la main (OAuth, produits à cocher, actions Graph) ;
+      # le plugin lit avec la même inscription Entra ID, par ses permissions d'application
+      type: microsoft365
       hosts: [ login.microsoftonline.com, graph.microsoft.com ]
       hosts_evidence: "graph.microsoft.com relevé ; login.microsoftonline.com : jeton Entra ID du SDK Azure (azidentity)"
-      drop: [ environment ]
-      fields:
-        tenant_id: { required: true }
-        client_id: { required: true }
-        client_secret: { required: true }
-        user_id: { label: "Utilisateur (adresse ou identifiant)" }
-      categories: [ productivity ]
+      config: { tenant_id: "{{tenant_id}}", client_id: "{{client_id}}", client_secret: "{{client_secret}}", user_id: "{{user_id}}" }
       commit: 8262f01096f9207f0be099ee2a2326d30e570e62
     - repo: turbot/steampipe-plugin-googleworkspace
       version: v1.4.0
+      # Tranché (06/12/2026) : rattaché au type google écrit à la main, mode « Compte de service » (le plugin ne lit
+      # qu'avec la clé d'un compte de service ; en OAuth, ses tables sont indisponibles, avec la raison)
+      type: google
       hosts: [ "*.googleapis.com" ]
-      fields:
-        credentials: { label: "Clé du compte de service (JSON)", kind: secret_textarea, required: true }
-        impersonated_user_email: { label: "Utilisateur à emprunter (délégation)", required: true }
-      categories: [ productivity ]
+      config: { credentials: "{{service_account}}", impersonated_user_email: "{{impersonated_user_email}}" }
       commit: 449ed730bb96d41732181dda607d8c13e337a7e0
     - repo: ellisvalentiner/steampipe-plugin-confluence
       version: v0.0.12
