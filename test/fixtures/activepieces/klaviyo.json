@@ -1,0 +1,23 @@
+{
+  "id": "klaviyo",
+  "piece": "klaviyo",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/accounts",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Klaviyo-API-Key faux-secret-0123456789"
+    },
+    "headers": {
+      "revision": "2025-04-15"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/klaviyo/klaviyo.yaml"
+}

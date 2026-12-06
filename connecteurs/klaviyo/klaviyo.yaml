@@ -1,0 +1,44 @@
+# Converti depuis la pièce Activepieces « klaviyo » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: klaviyo
+name: Klaviyo
+family: applications
+description: Klaviyo
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://developers.klaviyo.com/en/docs/set_up_oauth
+source:
+  origin: activepieces
+  piece: klaviyo
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://a.klaviyo.com/api
+base_url_editable: false
+hosts:
+  - a.klaviyo.com
+fields:
+  - key: api_key
+    label: Private API Key
+    hint: Authenticate using your Klaviyo Private API Key. **Steps:** 1. Log in to Klaviyo → go to **Settings → API Keys** 2. Click **Create Private API Key** 3. Give it a name and select the required scopes 4. Copy the key (starts with `pk_`) and paste it below
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "Klaviyo-API-Key "
+headers:
+  revision: 2025-04-15
+  accept: application/vnd.api+json
+test:
+  method: GET
+  path: /accounts
+provides:
+  - http

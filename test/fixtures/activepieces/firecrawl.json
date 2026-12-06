@@ -1,0 +1,275 @@
+{
+  "id": "firecrawl",
+  "piece": "firecrawl",
+  "version": "0.7.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/team/credit-usage",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "map",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "subdomain": true,
+            "limit": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/map",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "sitemap": "include",
+              "includeSubdomains": true,
+              "limit": 42,
+              "origin": "activepieces"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url",
+            "subdomain": false,
+            "limit": 5000
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/map",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "sitemap": "include",
+              "includeSubdomains": false,
+              "limit": 5000,
+              "origin": "activepieces"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_crawl_results",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/crawl/valeur-crawl-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "map_website",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "include_subdomains": true,
+            "limit": 42,
+            "search": "valeur-search"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/map",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "sitemap": "include",
+              "includeSubdomains": true,
+              "limit": 42,
+              "origin": "activepieces",
+              "search": "valeur-search"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url",
+            "include_subdomains": false,
+            "limit": 5000
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/map",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "sitemap": "include",
+              "includeSubdomains": false,
+              "limit": 5000,
+              "origin": "activepieces"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_batch_scrape_results",
+      "cases": [
+        {
+          "params": {
+            "job_id": "valeur-job-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/batch/scrape/valeur-job-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_batch_scrape_errors",
+      "cases": [
+        {
+          "params": {
+            "job_id": "valeur-job-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/batch/scrape/valeur-job-id/errors",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel_batch_scrape",
+      "cases": [
+        {
+          "params": {
+            "job_id": "valeur-job-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/batch/scrape/valeur-job-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_crawl_errors",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/crawl/valeur-crawl-id/errors",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel_crawl",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/crawl/valeur-crawl-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_active_crawls",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/crawl/active",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_agent_status",
+      "cases": [
+        {
+          "params": {
+            "job_id": "valeur-job-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/agent/valeur-job-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/firecrawl/firecrawl.yaml"
+}

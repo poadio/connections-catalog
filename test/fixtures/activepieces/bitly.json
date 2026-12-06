@@ -1,0 +1,62 @@
+{
+  "id": "bitly",
+  "piece": "bitly",
+  "version": "0.3.0",
+  "auth": {},
+  "fields": {
+    "access_token": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v4/user",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "archive_bitlink",
+      "cases": [
+        {
+          "params": {
+            "bitlink": "valeur-bitlink"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/v4/bitlinks/valeur-bitlink",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "archived": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_bitlink_details",
+      "cases": [
+        {
+          "params": {
+            "bitlink": "valeur-bitlink"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v4/bitlinks/valeur-bitlink",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/bitly/bitly.yaml"
+}

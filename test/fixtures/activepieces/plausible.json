@@ -1,0 +1,336 @@
+{
+  "id": "plausible",
+  "piece": "plausible",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/sites",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_realtime_visitors",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/stats/realtime/visitors",
+            "query": [
+              [
+                "site_id",
+                "valeur-site-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_breakdown",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "period": "day",
+            "property": "event:page",
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/stats/breakdown",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "period",
+                "day"
+              ],
+              [
+                "property",
+                "event:page"
+              ],
+              [
+                "site_id",
+                "valeur-site-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "period": "day",
+            "property": "event:page",
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/stats/breakdown",
+            "query": [
+              [
+                "limit",
+                "10"
+              ],
+              [
+                "period",
+                "day"
+              ],
+              [
+                "property",
+                "event:page"
+              ],
+              [
+                "site_id",
+                "valeur-site-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_sites",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sites",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_site",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sites/valeur-site-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_site",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/sites/valeur-site-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_shared_link",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/sites/shared-links",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "site_id": "valeur-site-id",
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_goals",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sites/goals",
+            "query": [
+              [
+                "site_id",
+                "valeur-site-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_custom_properties",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sites/custom-props",
+            "query": [
+              [
+                "site_id",
+                "valeur-site-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_custom_property",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "property": "valeur-property"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/sites/custom-props",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "site_id": "valeur-site-id",
+              "property": "valeur-property"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_guests",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sites/guests",
+            "query": [
+              [
+                "site_id",
+                "valeur-site-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "invite_guest",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "email": "valeur-email",
+            "role": "viewer"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/sites/guests",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "site_id": "valeur-site-id",
+              "email": "valeur-email",
+              "role": "viewer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_teams",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sites/teams",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/plausible/plausible.yaml"
+}

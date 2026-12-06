@@ -1,0 +1,110 @@
+{
+  "id": "heygen",
+  "piece": "heygen",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/user/me",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "retrieve_video_status",
+      "cases": [
+        {
+          "params": {
+            "video_id": "valeur-video-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/video_status.get",
+            "query": [
+              [
+                "video_id",
+                "valeur-video-id"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_sharable_video_url",
+      "cases": [
+        {
+          "params": {
+            "video_id": "valeur-video-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/video/share",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "video_id": "valeur-video-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_videos",
+      "cases": [
+        {
+          "params": {
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/video.list",
+            "query": [
+              [
+                "limit",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 20
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/video.list",
+            "query": [
+              [
+                "limit",
+                "20"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/heygen/heygen.yaml"
+}

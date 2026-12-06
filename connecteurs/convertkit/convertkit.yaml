@@ -1,0 +1,98 @@
+# Converti depuis la pièce Activepieces « convertkit » 0.4.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: convertkit
+name: ConvertKit
+family: applications
+description: E-mail marketing pour les créateurs
+extends: generique-query
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/convertkit
+source:
+  origin: activepieces
+  piece: convertkit
+  version: 0.4.3
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.convertkit.com/v3
+base_url_editable: false
+hosts:
+  - api.convertkit.com
+fields:
+  - key: api_key
+    label: API Secret
+    hint: Enter your API Secret key. In Kit, go to Settings > Developer, open the V3 Key section and copy the API Secret.
+    kind: secret
+    required: true
+auth:
+  type: query
+  secret: api_key
+  param: api_secret
+test:
+  method: GET
+  path: /account
+provides:
+  - http
+actions:
+  - id: kit_get_account
+    version: 1.0.0
+    label: Get Account
+    label_en: Get Account
+    description: Get the name and primary email address of the connected Kit account.
+    description_en: Get the name and primary email address of the connected Kit account.
+    method: GET
+    path: /account
+  - id: kit_list_tags
+    version: 1.0.0
+    label: Lister les tags
+    label_en: List Tags
+    description: List the tags on the account.
+    description_en: List the tags on the account.
+    method: GET
+    path: /tags
+  - id: kit_list_forms
+    version: 1.0.0
+    label: Lister les formulaires
+    label_en: List Forms
+    description: List the forms and landing pages on the account.
+    description_en: List the forms and landing pages on the account.
+    method: GET
+    path: /forms
+  - id: kit_list_sequences
+    version: 1.0.0
+    label: Lister les séquences
+    label_en: List Sequences
+    description: List the email sequences on the account.
+    description_en: List the email sequences on the account.
+    method: GET
+    path: /sequences
+  - id: kit_list_custom_fields
+    version: 1.0.0
+    label: Liste des champs personnalisés
+    label_en: List Custom Fields
+    description: List the custom subscriber fields defined on the account.
+    description_en: List the custom subscriber fields defined on the account.
+    method: GET
+    path: /custom_fields
+  - id: kit_create_custom_field
+    version: 1.0.0
+    label: Créer un champ personnalisé
+    label_en: Create Custom Field
+    description: Create a custom subscriber field.
+    description_en: Create a custom subscriber field.
+    method: POST
+    path: /custom_fields
+    body:
+      label: "{{label}}"
+    params:
+      - key: label
+        label: Étiquette
+        label_en: Label
+        type: text
+        required: true
+        hint: The field label, e.g. "Company". Must be unique on the account.

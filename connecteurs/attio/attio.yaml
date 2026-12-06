@@ -1,0 +1,1127 @@
+# Converti depuis la pièce Activepieces « attio » 0.3.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: attio
+name: Attio
+family: applications
+description: Plateforme CRM moderne et collaborative conçue pour être entièrement personnalisable et en temps réel.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.attio.com/rest-api/endpoint-reference/entries/create-an-entry-add-record-to-list
+source:
+  origin: activepieces
+  piece: attio
+  version: 0.3.4
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://api.attio.com/v2
+base_url_editable: false
+hosts:
+  - api.attio.com
+fields:
+  - key: api_key
+    label: Access Token
+    hint: 'To use Attio, you need to generate an Access Token: 1. Login to your Attio account at https://app.attio.com. 2. From the dropdown beside your workspace name, click Workspace settings. 3. Click the Developers tab. 4. Click on the "New Access Token" button. 5. Set the appropriate Scopes for the integration. 6. Copy the generated Access Token.'
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /self
+provides:
+  - http
+actions:
+  - id: create_note
+    version: 1.0.0
+    label: Créer une note
+    label_en: Create Note
+    description: Crée une nouvelle note sur un enregistrement.
+    description_en: Creates a new note on a record.
+    docs: https://docs.attio.com/rest-api/endpoint-reference/notes/create-a-note
+    method: POST
+    path: /notes
+    body:
+      data:
+        parent_object: "{{parent_object}}"
+        parent_record_id: "{{parent_record_id}}"
+        title: "{{title}}"
+        format: "{{format}}"
+        content: "{{content}}"
+    params:
+      - key: parent_object
+        label: Objet parent
+        label_en: Parent Object
+        type: text
+        required: true
+        hint: Le type d'objet auquel appartient le dossier (par exemple, la personne, l'entreprise).
+        hint_en: The object type the record belongs to (e.g. person, company).
+        options_from:
+          path: /objects
+          items: data
+          value: id.object_id
+          label: singular_noun
+      - key: parent_record_id
+        label: ID de l'enregistrement parent
+        label_en: Parent Record ID
+        type: text
+        required: true
+        hint: L'ID de l'enregistrement auquel joindre cette note.
+        hint_en: The ID of the record to attach this note to.
+      - key: title
+        label: Titre
+        label_en: Title
+        type: text
+        required: true
+        hint: Le titre en texte brut de la note.
+        hint_en: The plaintext title of the note.
+      - key: format
+        label: Formater
+        label_en: Format
+        type: select
+        options:
+          - value: plaintext
+            label: Texte en clair
+            label_en: Plaintext
+          - value: markdown
+            label: Markdown
+        required: true
+        default: plaintext
+        hint: Comment le contenu de la note doit être interprété.
+        hint_en: How the note content should be interpreted.
+      - key: content
+        label: Contenus
+        label_en: Content
+        type: textarea
+        required: true
+        hint: Le corps de la note.
+        hint_en: The body of the note.
+  - id: get_call_transcript
+    version: 1.0.0
+    label: Obtenir la transcription d'appel
+    label_en: Get Call Transcript
+    description: Récupère la transcription complète pour un enregistrement d'appels donné.
+    description_en: Fetches the full transcript for a given call recording.
+    method: GET
+    path: /meetings/{{meeting_id}}/call_recordings/{{call_recording_id}}/transcript
+    params:
+      - key: meeting_id
+        label: Réunion
+        label_en: Meeting
+        type: text
+        required: true
+        hint: La réunion qui contient l'enregistrement de l'appel. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The meeting that contains the call recording. Identifier, as the API expects it.
+      - key: call_recording_id
+        label: Enregistrement d'appel
+        label_en: Call Recording
+        type: text
+        required: true
+        hint: L'enregistrement de l'appel pour lequel récupérer la transcription. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The call recording to fetch the transcript for. Identifier, as the API expects it.
+  - id: get_task
+    version: 1.0.0
+    label: Obtenir une tâche
+    label_en: Get Task
+    description: Récupère une seule tâche par son ID.
+    description_en: Fetch a single task by its ID.
+    method: GET
+    path: /tasks/{{task_id}}
+    params:
+      - key: task_id
+        label: Tâche
+        label_en: Task
+        type: text
+        required: true
+        hint: La tâche à récupérer. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The task to retrieve. Identifier, as the API expects it.
+  - id: delete_task
+    version: 1.0.0
+    label: Supprimer la tâche
+    label_en: Delete Task
+    description: Supprimer définitivement une tâche par son ID.
+    description_en: Permanently delete a task by its ID.
+    method: DELETE
+    path: /tasks/{{task_id}}
+    params:
+      - key: task_id
+        label: Tâche
+        label_en: Task
+        type: text
+        required: true
+        hint: La tâche à supprimer. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The task to delete. Identifier, as the API expects it.
+  - id: create_list
+    version: 1.0.0
+    label: Créer une liste
+    label_en: Create List
+    description: Crée une nouvelle liste pour un objet.
+    description_en: Creates a new list for an object.
+    method: POST
+    path: /lists
+    body:
+      data:
+        name: "{{name}}"
+        api_slug: "{{api_slug}}"
+        parent_object: "{{parent_object}}"
+        workspace_access: "{{workspace_access}}"
+        workspace_member_access: []
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+      - key: api_slug
+        label: Slug de l'API
+        label_en: API Slug
+        type: text
+        required: true
+        hint: Slug snake_case unique, par ex. `enterprise_pipeline`.
+        hint_en: Unique snake_case slug, e.g. `enterprise_pipeline`.
+      - key: parent_object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+      - key: workspace_access
+        label: Accès à l'espace de travail
+        label_en: Workspace Access
+        type: select
+        options:
+          - value: full-access
+            label: Accès complet
+            label_en: Full access
+          - value: read-and-write
+            label: Lecture et écriture
+            label_en: Read and write
+          - value: read-only
+            label: Lecture seule
+            label_en: Read only
+        required: true
+        hint: Niveau d'accès pour tous les membres de l'espace de travail. L'accès complet fonctionne sur tous les forfaits.
+        hint_en: Access level for all workspace members. Full access works on every plan.
+  - id: create_object
+    version: 1.0.0
+    label: Create Object
+    label_en: Create Object
+    description: Crée un objet personnalisé.
+    description_en: Creates a custom object.
+    method: POST
+    path: /objects
+    body:
+      data:
+        api_slug: "{{api_slug}}"
+        singular_noun: "{{singular_noun}}"
+        plural_noun: "{{plural_noun}}"
+    params:
+      - key: api_slug
+        label: Slug de l'API
+        label_en: API Slug
+        type: text
+        required: true
+        hint: Slug snake_case unique, par ex. `projects`.
+        hint_en: Unique snake_case slug, e.g. `projects`.
+      - key: singular_noun
+        label: Nom au singulier
+        label_en: Singular Noun
+        type: text
+        required: true
+        hint: par ex. `Project`.
+        hint_en: e.g. `Project`.
+      - key: plural_noun
+        label: Nom au pluriel
+        label_en: Plural Noun
+        type: text
+        required: true
+        hint: par ex. `Projects`.
+        hint_en: e.g. `Projects`.
+  - id: create_select_option
+    version: 1.0.0
+    label: Créer une option de sélection
+    label_en: Create Select Option
+    description: Ajoute une option à un attribut de sélection.
+    description_en: Adds an option to a select attribute.
+    method: POST
+    path: /{{target}}/{{identifier}}/attributes/{{attribute}}/options
+    body:
+      data:
+        title: "{{title}}"
+    params:
+      - key: target
+        label: Cible
+        label_en: Target
+        type: select
+        options:
+          - value: objects
+            label: Objet
+            label_en: Object
+          - value: lists
+            label: Liste
+            label_en: List
+        required: true
+        hint: Indique si l'attribut appartient à un objet ou à une liste.
+        hint_en: Whether the attribute belongs to an object or a list.
+      - key: identifier
+        label: Objet ou liste
+        label_en: Object or List
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet ou de la liste auquel l'attribut appartient.
+        hint_en: Slug or ID of the object or list the attribute belongs to.
+      - key: attribute
+        label: Attribut
+        label_en: Attribute
+        type: text
+        required: true
+        hint: Slug ou ID de l'attribut. Utilisez Attributs de liste pour le trouver.
+        hint_en: Attribute slug or ID. Use List Attributes to find it.
+      - key: title
+        label: Titre
+        label_en: Title
+        type: text
+        required: true
+  - id: delete_call_recording
+    version: 1.0.0
+    label: Supprimer un enregistrement d'appel
+    label_en: Delete Call Recording
+    description: Supprime définitivement un enregistrement d'appel.
+    description_en: Permanently deletes a call recording.
+    method: DELETE
+    path: /meetings/{{meeting_id}}/call_recordings/{{call_recording_id}}
+    params:
+      - key: meeting_id
+        label: ID de la réunion
+        label_en: Meeting ID
+        type: text
+        required: true
+        hint: À partir de Lister les réunions ou Créer une réunion.
+        hint_en: From List Meetings or Create Meeting.
+      - key: call_recording_id
+        label: ID de l'enregistrement d'appel
+        label_en: Call Recording ID
+        type: text
+        required: true
+        hint: Depuis Lister les enregistrements d'appel.
+        hint_en: From List Call Recordings.
+  - id: delete_comment
+    version: 1.0.0
+    label: Supprimer un commentaire
+    label_en: Delete Comment
+    description: Supprime définitivement un commentaire.
+    description_en: Permanently deletes a comment.
+    method: DELETE
+    path: /comments/{{comment_id}}
+    params:
+      - key: comment_id
+        label: ID du commentaire
+        label_en: Comment ID
+        type: text
+        required: true
+        hint: Depuis Lister les fils de discussion ou Créer un commentaire.
+        hint_en: From List Threads or Create Comment.
+  - id: delete_file
+    version: 1.0.0
+    label: Delete File
+    label_en: Delete File
+    description: Supprime définitivement un fichier ou un dossier.
+    description_en: Permanently deletes a file or folder.
+    method: DELETE
+    path: /files/{{file_id}}
+    params:
+      - key: file_id
+        label: ID du fichier
+        label_en: File ID
+        type: text
+        required: true
+        hint: Depuis Lister les fichiers.
+        hint_en: From List Files.
+  - id: delete_list_entry
+    version: 1.0.0
+    label: Supprimer une entrée de liste
+    label_en: Delete List Entry
+    description: Supprime une entrée d'une liste.
+    description_en: Removes an entry from a list.
+    method: DELETE
+    path: /lists/{{list}}/entries/{{entry_id}}
+    params:
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: Slug ou ID de la liste. Utilisez Lister les listes pour le trouver.
+        hint_en: List slug or ID. Use List Lists to find it.
+      - key: entry_id
+        label: ID de l'entrée
+        label_en: Entry ID
+        type: text
+        required: true
+        hint: ID de l'entrée de liste (`id.entry_id`), depuis Interroger les entrées de liste ou Créer une entrée de liste.
+        hint_en: List entry ID (`id.entry_id`), from Query List Entries or Create List Entry.
+  - id: delete_meeting
+    version: 1.0.0
+    label: Supprimer une réunion
+    label_en: Delete Meeting
+    description: Supprime définitivement une réunion créée via l'API.
+    description_en: Permanently deletes a meeting created through the API.
+    method: DELETE
+    path: /meetings/{{meeting_id}}
+    params:
+      - key: meeting_id
+        label: ID de la réunion
+        label_en: Meeting ID
+        type: text
+        required: true
+        hint: À partir de Lister les réunions ou Créer une réunion.
+        hint_en: From List Meetings or Create Meeting.
+  - id: delete_note
+    version: 1.0.0
+    label: Supprimer la note
+    label_en: Delete Note
+    description: Supprime définitivement une note.
+    description_en: Permanently deletes a note.
+    method: DELETE
+    path: /notes/{{note_id}}
+    params:
+      - key: note_id
+        label: Identifiant de la note
+        label_en: Note ID
+        type: text
+        required: true
+        hint: Depuis Lister les notes ou Créer une note.
+        hint_en: From List Notes or Create Note.
+  - id: delete_object
+    version: 1.0.0
+    label: Supprimer un objet
+    label_en: Delete Object
+    description: Supprime définitivement un objet personnalisé et tous ses enregistrements.
+    description_en: Permanently deletes a custom object and all of its records.
+    method: DELETE
+    path: /objects/{{object}}
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+  - id: delete_record
+    version: 1.0.0
+    label: Supprimer l'enregistrement
+    label_en: Delete Record
+    description: Supprime définitivement un enregistrement.
+    description_en: Permanently deletes a record.
+    method: DELETE
+    path: /objects/{{object}}/records/{{record_id}}
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+      - key: record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: ID de l'enregistrement (`id.record_id`), depuis Interroger des enregistrements, Rechercher des enregistrements ou Créer un enregistrement.
+        hint_en: Record ID (`id.record_id`), from Query Records, Search Records or Create Record.
+  - id: get_attribute
+    version: 1.0.0
+    label: Obtenir un attribut
+    label_en: Get Attribute
+    description: Obtient un attribut d'un objet ou d'une liste.
+    description_en: Gets an attribute of an object or list.
+    method: GET
+    path: /{{target}}/{{identifier}}/attributes/{{attribute}}
+    params:
+      - key: target
+        label: Cible
+        label_en: Target
+        type: select
+        options:
+          - value: objects
+            label: Objet
+            label_en: Object
+          - value: lists
+            label: Liste
+            label_en: List
+        required: true
+        hint: Indique si l'attribut appartient à un objet ou à une liste.
+        hint_en: Whether the attribute belongs to an object or a list.
+      - key: identifier
+        label: Objet ou liste
+        label_en: Object or List
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet ou de la liste auquel l'attribut appartient.
+        hint_en: Slug or ID of the object or list the attribute belongs to.
+      - key: attribute
+        label: Attribut
+        label_en: Attribute
+        type: text
+        required: true
+        hint: Slug ou ID de l'attribut. Utilisez Attributs de liste pour le trouver.
+        hint_en: Attribute slug or ID. Use List Attributes to find it.
+  - id: get_call_recording
+    version: 1.0.0
+    label: Obtenir un enregistrement d'appel
+    label_en: Get Call Recording
+    description: Obtient un enregistrement d'appel avec sa transcription.
+    description_en: Gets a call recording with its transcript.
+    method: GET
+    path: /meetings/{{meeting_id}}/call_recordings/{{call_recording_id}}
+    params:
+      - key: meeting_id
+        label: ID de la réunion
+        label_en: Meeting ID
+        type: text
+        required: true
+        hint: À partir de Lister les réunions ou Créer une réunion.
+        hint_en: From List Meetings or Create Meeting.
+      - key: call_recording_id
+        label: ID de l'enregistrement d'appel
+        label_en: Call Recording ID
+        type: text
+        required: true
+        hint: Depuis Lister les enregistrements d'appel.
+        hint_en: From List Call Recordings.
+  - id: get_comment
+    version: 1.0.0
+    label: Obtenir un commentaire
+    label_en: Get Comment
+    description: Obtient un commentaire par son ID.
+    description_en: Gets a comment by its ID.
+    method: GET
+    path: /comments/{{comment_id}}
+    params:
+      - key: comment_id
+        label: ID du commentaire
+        label_en: Comment ID
+        type: text
+        required: true
+        hint: Depuis Lister les fils de discussion ou Créer un commentaire.
+        hint_en: From List Threads or Create Comment.
+  - id: get_file
+    version: 1.0.0
+    label: Récupérer le fichier
+    label_en: Get File
+    description: Obtient une entrée de fichier ou de dossier par son ID.
+    description_en: Gets a file or folder entry by its ID.
+    method: GET
+    path: /files/{{file_id}}
+    params:
+      - key: file_id
+        label: ID du fichier
+        label_en: File ID
+        type: text
+        required: true
+        hint: Depuis Lister les fichiers.
+        hint_en: From List Files.
+  - id: get_list_entry
+    version: 1.0.0
+    label: Obtenir une entrée de liste
+    label_en: Get List Entry
+    description: Obtient une entrée de liste par son ID.
+    description_en: Gets a list entry by its ID.
+    method: GET
+    path: /lists/{{list}}/entries/{{entry_id}}
+    params:
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: Slug ou ID de la liste. Utilisez Lister les listes pour le trouver.
+        hint_en: List slug or ID. Use List Lists to find it.
+      - key: entry_id
+        label: ID de l'entrée
+        label_en: Entry ID
+        type: text
+        required: true
+        hint: ID de l'entrée de liste (`id.entry_id`), depuis Interroger les entrées de liste ou Créer une entrée de liste.
+        hint_en: List entry ID (`id.entry_id`), from Query List Entries or Create List Entry.
+  - id: get_list
+    version: 1.0.0
+    label: Obtenir la liste
+    label_en: Get List
+    description: Obtient une liste par son slug ou son ID.
+    description_en: Gets a list by its slug or ID.
+    method: GET
+    path: /lists/{{list}}
+    params:
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: Slug ou ID de la liste. Utilisez Lister les listes pour le trouver.
+        hint_en: List slug or ID. Use List Lists to find it.
+  - id: get_meeting
+    version: 1.0.0
+    label: Obtenir une réunion
+    label_en: Get Meeting
+    description: Obtient une réunion par son ID.
+    description_en: Gets a meeting by its ID.
+    method: GET
+    path: /meetings/{{meeting_id}}
+    params:
+      - key: meeting_id
+        label: ID de la réunion
+        label_en: Meeting ID
+        type: text
+        required: true
+        hint: À partir de Lister les réunions ou Créer une réunion.
+        hint_en: From List Meetings or Create Meeting.
+  - id: get_note
+    version: 1.0.0
+    label: Obtenir une note
+    label_en: Get Note
+    description: Obtient une note par son ID.
+    description_en: Gets a note by its ID.
+    method: GET
+    path: /notes/{{note_id}}
+    params:
+      - key: note_id
+        label: Identifiant de la note
+        label_en: Note ID
+        type: text
+        required: true
+        hint: Depuis Lister les notes ou Créer une note.
+        hint_en: From List Notes or Create Note.
+  - id: get_object
+    version: 1.0.0
+    label: Obtenir un objet
+    label_en: Get Object
+    description: Obtient un objet par son slug ou son ID.
+    description_en: Gets an object by its slug or ID.
+    method: GET
+    path: /objects/{{object}}
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+  - id: get_self
+    version: 1.0.0
+    label: Obtenir le jeton actuel
+    label_en: Get Current Token
+    description: Identifie le jeton d'accès, son espace de travail et ses portées.
+    description_en: Identifies the access token, its workspace and scopes.
+    method: GET
+    path: /self
+  - id: get_workspace_member
+    version: 1.0.0
+    label: Obtenir un membre de l'espace de travail
+    label_en: Get Workspace Member
+    description: Obtient un membre de l'espace de travail par son ID.
+    description_en: Gets a workspace member by ID.
+    method: GET
+    path: /workspace_members/{{workspace_member_id}}
+    params:
+      - key: workspace_member_id
+        label: ID du membre de l'espace de travail
+        label_en: Workspace Member ID
+        type: text
+        required: true
+        hint: Depuis Lister les membres de l'espace de travail.
+        hint_en: From List Workspace Members.
+  - id: list_call_recordings
+    version: 1.0.0
+    label: Lister les enregistrements d'appel
+    label_en: List Call Recordings
+    description: Liste les enregistrements d'appel d'une réunion.
+    description_en: Lists the call recordings of a meeting.
+    method: GET
+    path: /meetings/{{meeting_id}}/call_recordings
+    query:
+      limit: "{{limit}}"
+      cursor: "{{cursor}}"
+    params:
+      - key: meeting_id
+        label: ID de la réunion
+        label_en: Meeting ID
+        type: text
+        required: true
+        hint: À partir de Lister les réunions ou Créer une réunion.
+        hint_en: From List Meetings or Create Meeting.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 200).
+        hint_en: Maximum number of results to return (up to 200).
+      - key: cursor
+        label: Curseur
+        label_en: Cursor
+        type: text
+        hint: Curseur de pagination de la réponse précédente (`pagination.next_cursor`).
+        hint_en: Pagination cursor from the previous response (`pagination.next_cursor`).
+  - id: list_files
+    version: 1.0.0
+    label: Lister les fichiers
+    label_en: List Files
+    description: Liste les fichiers et dossiers sur un enregistrement.
+    description_en: Lists files and folders on a record.
+    method: GET
+    path: /files
+    query:
+      object: "{{object}}"
+      record_id: "{{record_id}}"
+      parent_folder_id: "{{parent_folder_id}}"
+      storage_provider: "{{storage_provider}}"
+      limit: "{{limit}}"
+      cursor: "{{cursor}}"
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+      - key: record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: ID de l'enregistrement auquel les fichiers appartiennent.
+        hint_en: ID of the record the files belong to.
+      - key: parent_folder_id
+        label: ID du dossier parent
+        label_en: Parent Folder ID
+        type: text
+        hint: Lister uniquement ce dossier.
+        hint_en: Only list this folder.
+      - key: storage_provider
+        label: Fournisseur de stockage
+        label_en: Storage Provider
+        type: select
+        options:
+          - value: attio
+            label: Attio
+          - value: dropbox
+            label: Dropbox
+          - value: box
+            label: Boîte
+            label_en: Box
+          - value: google-drive
+            label: Google Drive
+          - value: microsoft-onedrive
+            label: Microsoft OneDrive
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 200).
+        hint_en: Maximum number of results to return (up to 200).
+      - key: cursor
+        label: Curseur
+        label_en: Cursor
+        type: text
+        hint: Curseur de pagination de la réponse précédente (`pagination.next_cursor`).
+        hint_en: Pagination cursor from the previous response (`pagination.next_cursor`).
+  - id: list_lists
+    version: 1.0.0
+    label: Lister les listes
+    label_en: List Lists
+    description: Liste toutes les listes de l'espace de travail.
+    description_en: Lists all lists in the workspace.
+    method: GET
+    path: /lists
+  - id: list_meetings
+    version: 1.0.0
+    label: Lister les réunions
+    label_en: List Meetings
+    description: Liste les réunions, avec des filtres facultatifs.
+    description_en: Lists meetings, with optional filters.
+    method: GET
+    path: /meetings
+    query:
+      linked_object: "{{linked_object}}"
+      linked_record_id: "{{linked_record_id}}"
+      participants: "{{participants}}"
+      ends_from: "{{ends_from}}"
+      starts_before: "{{starts_before}}"
+      sort: "{{sort}}"
+      limit: "{{limit}}"
+      cursor: "{{cursor}}"
+    params:
+      - key: linked_object
+        label: Objet lié
+        label_en: Linked Object
+        type: text
+        hint: Slug de l'objet, avec l'ID de l'enregistrement lié.
+        hint_en: Object slug, with Linked Record ID.
+      - key: linked_record_id
+        label: ID de l'enregistrement lié
+        label_en: Linked Record ID
+        type: text
+      - key: participants
+        label: Participants
+        label_en: Participants
+        type: text
+        hint: Adresses e-mail des participants séparées par des virgules.
+        hint_en: Comma-separated participant email addresses.
+      - key: ends_from
+        label: Se termine à partir de
+        label_en: Ends From
+        type: datetime
+        hint: Uniquement les réunions se terminant à cette heure ou après.
+        hint_en: Only meetings ending at or after this time.
+      - key: starts_before
+        label: Commence avant
+        label_en: Starts Before
+        type: datetime
+        hint: Uniquement les réunions commençant avant cette heure.
+        hint_en: Only meetings starting before this time.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: start_asc
+            label: Start (ancien d'abord)
+            label_en: Start (oldest first)
+          - value: start_desc
+            label: Start (récent d'abord)
+            label_en: Start (newest first)
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 200).
+        hint_en: Maximum number of results to return (up to 200).
+      - key: cursor
+        label: Curseur
+        label_en: Cursor
+        type: text
+        hint: Curseur de pagination de la réponse précédente (`pagination.next_cursor`).
+        hint_en: Pagination cursor from the previous response (`pagination.next_cursor`).
+  - id: list_notes
+    version: 1.0.0
+    label: Lister les notes
+    label_en: List Notes
+    description: Liste les notes, éventuellement pour un enregistrement.
+    description_en: Lists notes, optionally for one record.
+    method: GET
+    path: /notes
+    query:
+      parent_object: "{{parent_object}}"
+      parent_record_id: "{{parent_record_id}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: parent_object
+        label: Objet parent
+        label_en: Parent Object
+        type: text
+        hint: Slug de l'objet, par ex. `people`. À utiliser avec l'ID de l'enregistrement parent.
+        hint_en: Object slug, e.g. `people`. Use with Parent Record ID.
+      - key: parent_record_id
+        label: ID de l'enregistrement parent
+        label_en: Parent Record ID
+        type: text
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 50).
+        hint_en: Maximum number of results to return (up to 50).
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        hint: Nombre de résultats à ignorer, pour la pagination.
+        hint_en: Number of results to skip, for pagination.
+  - id: list_objects
+    version: 1.0.0
+    label: Lister les objets
+    label_en: List Objects
+    description: Liste tous les objets de l'espace de travail.
+    description_en: Lists all objects in the workspace.
+    method: GET
+    path: /objects
+  - id: list_record_entries
+    version: 1.0.0
+    label: Lister les entrées d'enregistrement
+    label_en: List Record Entries
+    description: Liste les entrées de liste auxquelles un enregistrement appartient.
+    description_en: Lists the list entries a record belongs to.
+    method: GET
+    path: /objects/{{object}}/records/{{record_id}}/entries
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+      - key: record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: ID de l'enregistrement (`id.record_id`), depuis Interroger des enregistrements, Rechercher des enregistrements ou Créer un enregistrement.
+        hint_en: Record ID (`id.record_id`), from Query Records, Search Records or Create Record.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 1000).
+        hint_en: Maximum number of results to return (up to 1000).
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        hint: Nombre de résultats à ignorer, pour la pagination.
+        hint_en: Number of results to skip, for pagination.
+  - id: list_tasks
+    version: 1.0.0
+    label: Lister les tâches
+    label_en: List Tasks
+    description: Liste les tâches, avec des filtres facultatifs.
+    description_en: Lists tasks, with optional filters.
+    method: GET
+    path: /tasks
+    query:
+      linked_object: "{{linked_object}}"
+      linked_record_id: "{{linked_record_id}}"
+      assignee: "{{assignee}}"
+      is_completed: "{{is_completed}}"
+      sort: "{{sort}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: linked_object
+        label: Objet lié
+        label_en: Linked Object
+        type: text
+        hint: Slug de l'objet, par ex. `people`. À utiliser avec l'ID de l'enregistrement lié.
+        hint_en: Object slug, e.g. `people`. Use with Linked Record ID.
+      - key: linked_record_id
+        label: ID de l'enregistrement lié
+        label_en: Linked Record ID
+        type: text
+      - key: assignee
+        label: Assignee
+        label_en: Assignee
+        type: text
+        hint: E-mail ou ID du membre de l'espace de travail.
+        hint_en: Workspace member email or ID.
+      - key: is_completed
+        label: Terminé
+        label_en: Completed
+        type: select
+        options:
+          - value: "true"
+            label: Oui
+            label_en: Yes
+          - value: "false"
+            label: Non
+            label_en: No
+        hint: Laissez vide pour toutes les tâches.
+        hint_en: Leave empty for all tasks.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: created_at:asc
+            label: Created (ancien d'abord)
+            label_en: Created (oldest first)
+          - value: created_at:desc
+            label: Created (récent d'abord)
+            label_en: Created (newest first)
+          - value: completed_at:asc
+            label: Completed (ancien d'abord)
+            label_en: Completed (oldest first)
+          - value: completed_at:desc
+            label: Completed (récent d'abord)
+            label_en: Completed (newest first)
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 500).
+        hint_en: Maximum number of results to return (up to 500).
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        hint: Nombre de résultats à ignorer, pour la pagination.
+        hint_en: Number of results to skip, for pagination.
+  - id: list_threads
+    version: 1.0.0
+    label: Lister les fils de discussion
+    label_en: List Threads
+    description: Liste les fils de commentaires sur un enregistrement ou une entrée de liste.
+    description_en: Lists comment threads on a record or list entry.
+    method: GET
+    path: /threads
+    query:
+      object: "{{object}}"
+      record_id: "{{record_id}}"
+      list: "{{list}}"
+      entry_id: "{{entry_id}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        hint: Slug de l'objet, avec l'ID de l'enregistrement.
+        hint_en: Object slug, with Record ID.
+      - key: record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        hint: Slug ou ID de la liste, avec l'ID de l'entrée.
+        hint_en: List slug or ID, with Entry ID.
+      - key: entry_id
+        label: ID de l'entrée
+        label_en: Entry ID
+        type: text
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de résultats à renvoyer (jusqu'à 50).
+        hint_en: Maximum number of results to return (up to 50).
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        hint: Nombre de résultats à ignorer, pour la pagination.
+        hint_en: Number of results to skip, for pagination.
+  - id: list_workspace_members
+    version: 1.0.0
+    label: Lister les membres de l'espace de travail
+    label_en: List Workspace Members
+    description: Liste les membres de l'espace de travail.
+    description_en: Lists the members of the workspace.
+    method: GET
+    path: /workspace_members
+  - id: merge_records
+    version: 1.0.0
+    label: Fusionner des enregistrements
+    label_en: Merge Records
+    description: Fusionne deux enregistrements du même objet en un seul.
+    description_en: Merges two records of the same object into one.
+    method: POST
+    path: /objects/{{object}}/records/merge
+    body:
+      data:
+        primary_record_id: "{{primary_record_id}}"
+        secondary_record_id: "{{secondary_record_id}}"
+    params:
+      - key: object
+        label: Objet
+        label_en: Object
+        type: text
+        required: true
+        hint: Slug ou ID de l'objet, par ex. `people`, `companies`, `deals`. Utilisez Lister les objets pour trouver les objets personnalisés.
+        hint_en: Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.
+      - key: primary_record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: ID de l'enregistrement à conserver.
+        hint_en: ID of the record to keep.
+      - key: secondary_record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: ID de l'enregistrement fusionné dans le principal puis supprimé.
+        hint_en: ID of the record merged into the primary and then removed.
+  - id: overwrite_list_entry
+    version: 1.0.0
+    label: Écraser une entrée de liste
+    label_en: Overwrite List Entry
+    description: Met à jour les valeurs d'une entrée de liste en remplaçant les attributs multisélection.
+    description_en: Updates values on a list entry, replacing multiselect attributes.
+    method: PUT
+    path: /lists/{{list}}/entries/{{entry_id}}
+    body:
+      data:
+        entry_values: "{{entry_values}}"
+    params:
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: Slug ou ID de la liste. Utilisez Lister les listes pour le trouver.
+        hint_en: List slug or ID. Use List Lists to find it.
+      - key: entry_id
+        label: ID de l'entrée
+        label_en: Entry ID
+        type: text
+        required: true
+        hint: ID de l'entrée de liste (`id.entry_id`), depuis Interroger les entrées de liste ou Créer une entrée de liste.
+        hint_en: List entry ID (`id.entry_id`), from Query List Entries or Create List Entry.
+      - key: entry_values
+        label: Valeurs d'entrée
+        label_en: Entry Values
+        type: object
+        required: true
+        hint: "Valeurs d'attribut propres à la liste, indexées par slug d'attribut, par ex. {\"stage\": \"Qualified\"}. Utilisez Attributs de liste avec la cible `lists` pour les slugs."
+        hint_en: 'List-specific attribute values keyed by attribute slug, e.g. {"stage": "Qualified"}. Use List Attributes with target `lists` for slugs.'
+  - id: update_list_entry
+    version: 1.0.0
+    label: Mettre à jour l'entrée de la liste
+    label_en: Update List Entry
+    description: Met à jour les valeurs d'une entrée de liste en ajoutant aux attributs multisélection.
+    description_en: Updates values on a list entry, appending to multiselect attributes.
+    method: PATCH
+    path: /lists/{{list}}/entries/{{entry_id}}
+    body:
+      data:
+        entry_values: "{{entry_values}}"
+    params:
+      - key: list
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: Slug ou ID de la liste. Utilisez Lister les listes pour le trouver.
+        hint_en: List slug or ID. Use List Lists to find it.
+      - key: entry_id
+        label: ID de l'entrée
+        label_en: Entry ID
+        type: text
+        required: true
+        hint: ID de l'entrée de liste (`id.entry_id`), depuis Interroger les entrées de liste ou Créer une entrée de liste.
+        hint_en: List entry ID (`id.entry_id`), from Query List Entries or Create List Entry.
+      - key: entry_values
+        label: Valeurs d'entrée
+        label_en: Entry Values
+        type: object
+        required: true
+        hint: "Valeurs d'attribut propres à la liste, indexées par slug d'attribut, par ex. {\"stage\": \"Qualified\"}. Utilisez Attributs de liste avec la cible `lists` pour les slugs."
+        hint_en: 'List-specific attribute values keyed by attribute slug, e.g. {"stage": "Qualified"}. Use List Attributes with target `lists` for slugs.'

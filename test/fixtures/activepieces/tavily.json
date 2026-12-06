@@ -1,0 +1,424 @@
+{
+  "id": "tavily",
+  "piece": "tavily",
+  "version": "0.4.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/usage",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "search",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "search_depth": "basic",
+            "topic": "general",
+            "days": 42,
+            "time_range": "day",
+            "max_results": 42,
+            "include_images": true,
+            "include_image_descriptions": true,
+            "include_answer": true,
+            "include_raw_content": true,
+            "include_domains": [
+              "un",
+              "deux"
+            ],
+            "exclude_domains": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/search",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "search_depth": "basic",
+              "topic": "general",
+              "days": 42,
+              "time_range": "day",
+              "max_results": 42,
+              "include_images": true,
+              "include_image_descriptions": true,
+              "include_answer": true,
+              "include_raw_content": true,
+              "include_domains": [
+                "un",
+                "deux"
+              ],
+              "exclude_domains": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "query": "valeur-query",
+            "search_depth": "basic",
+            "topic": "general",
+            "days": 3,
+            "max_results": 5,
+            "include_images": false,
+            "include_image_descriptions": false,
+            "include_answer": false,
+            "include_raw_content": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/search",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "search_depth": "basic",
+              "topic": "general",
+              "days": 3,
+              "max_results": 5,
+              "include_images": false,
+              "include_image_descriptions": false,
+              "include_answer": false,
+              "include_raw_content": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "cases": [
+        {
+          "params": {
+            "urls": [
+              "un",
+              "deux"
+            ],
+            "include_images": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/extract",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "urls": [
+                "un",
+                "deux"
+              ],
+              "include_images": true
+            }
+          }
+        },
+        {
+          "params": {
+            "urls": [
+              "un",
+              "deux"
+            ],
+            "include_images": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/extract",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "urls": [
+                "un",
+                "deux"
+              ],
+              "include_images": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "crawl_website",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "instructions": "valeur-instructions",
+            "max_depth": 42,
+            "max_breadth": 42,
+            "limit": 42,
+            "select_paths": [
+              "un",
+              "deux"
+            ],
+            "select_domains": [
+              "un",
+              "deux"
+            ],
+            "exclude_paths": [
+              "un",
+              "deux"
+            ],
+            "exclude_domains": [
+              "un",
+              "deux"
+            ],
+            "allow_external": true,
+            "include_images": true,
+            "extract_depth": "basic",
+            "format": "markdown"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/crawl",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "instructions": "valeur-instructions",
+              "max_depth": 42,
+              "max_breadth": 42,
+              "limit": 42,
+              "select_paths": [
+                "un",
+                "deux"
+              ],
+              "select_domains": [
+                "un",
+                "deux"
+              ],
+              "exclude_paths": [
+                "un",
+                "deux"
+              ],
+              "exclude_domains": [
+                "un",
+                "deux"
+              ],
+              "allow_external": true,
+              "include_images": true,
+              "extract_depth": "basic",
+              "format": "markdown"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url",
+            "max_depth": 1,
+            "max_breadth": 20,
+            "limit": 50,
+            "allow_external": true,
+            "include_images": false,
+            "extract_depth": "basic",
+            "format": "markdown"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/crawl",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "max_depth": 1,
+              "max_breadth": 20,
+              "limit": 50,
+              "allow_external": true,
+              "include_images": false,
+              "extract_depth": "basic",
+              "format": "markdown"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "map_website",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "instructions": "valeur-instructions",
+            "max_depth": 42,
+            "max_breadth": 42,
+            "limit": 42,
+            "select_paths": [
+              "un",
+              "deux"
+            ],
+            "select_domains": [
+              "un",
+              "deux"
+            ],
+            "exclude_paths": [
+              "un",
+              "deux"
+            ],
+            "exclude_domains": [
+              "un",
+              "deux"
+            ],
+            "allow_external": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/map",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "instructions": "valeur-instructions",
+              "max_depth": 42,
+              "max_breadth": 42,
+              "limit": 42,
+              "select_paths": [
+                "un",
+                "deux"
+              ],
+              "select_domains": [
+                "un",
+                "deux"
+              ],
+              "exclude_paths": [
+                "un",
+                "deux"
+              ],
+              "exclude_domains": [
+                "un",
+                "deux"
+              ],
+              "allow_external": true
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url",
+            "max_depth": 1,
+            "max_breadth": 20,
+            "limit": 50,
+            "allow_external": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/map",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "max_depth": 1,
+              "max_breadth": 20,
+              "limit": 50,
+              "allow_external": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "start_research_task",
+      "cases": [
+        {
+          "params": {
+            "input": "valeur-input",
+            "model": "auto",
+            "citation_format": "numbered",
+            "output_length": "short",
+            "include_domains": [
+              "un",
+              "deux"
+            ],
+            "exclude_domains": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/research",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "input": "valeur-input",
+              "model": "auto",
+              "citation_format": "numbered",
+              "output_length": "short",
+              "include_domains": [
+                "un",
+                "deux"
+              ],
+              "exclude_domains": [
+                "un",
+                "deux"
+              ],
+              "stream": false
+            }
+          }
+        },
+        {
+          "params": {
+            "input": "valeur-input",
+            "model": "auto",
+            "citation_format": "numbered",
+            "output_length": "standard"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/research",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "input": "valeur-input",
+              "model": "auto",
+              "citation_format": "numbered",
+              "output_length": "standard",
+              "stream": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/tavily/tavily.yaml"
+}

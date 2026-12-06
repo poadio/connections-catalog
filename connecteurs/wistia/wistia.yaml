@@ -1,0 +1,74 @@
+# Converti depuis la pièce Activepieces « wistia » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: wistia
+name: Wistia
+family: applications
+description: Hébergement de vidéos et analyses pour les entreprises. Gérez vos projets et votre médiathèque.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/wistia.svg
+docs: https://www.activepieces.com/pieces/wistia
+source:
+  origin: activepieces
+  piece: wistia
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - content-files
+base_url: https://api.wistia.com/v1
+base_url_editable: false
+hosts:
+  - api.wistia.com
+fields:
+  - key: api_key
+    label: API Access Token
+    hint: "Pour obtenir votre jeton d'accès à l'API Wistia : 1. Connectez-vous à votre compte Wistia. 2. Allez dans **Paramètres du compte > Accès de l'API** (ou visitez https://my.wistia.com/account/api). Cliquez sur **Créer un jeton** et donnez-lui un nom. 4. Accorder les permissions dont vous avez besoin (lecture/mise à jour/suppression) et copier le jeton — il n'est affiché qu'une seule fois. 5. Collez…"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /projects.json?per_page=1
+provides:
+  - http
+actions:
+  - id: get_media
+    version: 1.0.0
+    label: Obtenir des médias
+    label_en: Get Media
+    description: Récupère les détails d'une seule vidéo ou d'un seul fichier multimédia.
+    description_en: Retrieve the details of a single video or media file.
+    method: GET
+    path: /medias/{{media_id}}.json
+    params:
+      - key: media_id
+        label: Médias
+        label_en: Media
+        type: text
+        required: true
+        hint: Le fichier vidéo ou média à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The video or media file to use. Identifier, as the API expects it.
+  - id: delete_media
+    version: 1.0.0
+    label: Supprimer le média
+    label_en: Delete Media
+    description: Supprimer définitivement un fichier vidéo ou multimédia de votre compte.
+    description_en: Permanently delete a video or media file from your account.
+    method: DELETE
+    path: /medias/{{media_id}}.json
+    params:
+      - key: media_id
+        label: Médias
+        label_en: Media
+        type: text
+        required: true
+        hint: Le fichier vidéo ou média à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The video or media file to use. Identifier, as the API expects it.

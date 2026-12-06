@@ -1,0 +1,145 @@
+# Converti depuis la pièce Activepieces « mailer-lite » 0.10.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: mailer-lite
+name: MailerLite
+family: applications
+description: Logiciel de marketing par e-mail
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/mailer-lite
+source:
+  origin: activepieces
+  piece: mailer-lite
+  version: 0.10.4
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://connect.mailerlite.com
+base_url_editable: false
+hosts:
+  - connect.mailerlite.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your API key, follow these steps: 1. Log in to your MailerLite account. 2. Visit the [API page](https://dashboard.mailerlite.com/integrations/api). 3. Click the **Generate new token** button. 4. Copy the generated API key."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /api/campaigns/languages
+provides:
+  - http
+actions:
+  - id: delete_group
+    version: 1.0.0
+    label: Delete Group
+    label_en: Delete Group
+    description: Delete a subscriber group.
+    description_en: Delete a subscriber group.
+    method: DELETE
+    path: /api/groups/{{group_id}}
+    params:
+      - key: group_id
+        label: ID du groupe
+        label_en: Group ID
+        type: text
+        required: true
+        hint: The group ID, from list_groups or find_groups_by_name.
+  - id: delete_segment
+    version: 1.0.0
+    label: Delete Segment
+    label_en: Delete Segment
+    description: Delete a segment.
+    description_en: Delete a segment.
+    method: DELETE
+    path: /api/segments/{{segment_id}}
+    params:
+      - key: segment_id
+        label: Segment ID
+        label_en: Segment ID
+        type: text
+        required: true
+        hint: The segment ID, from list_segments.
+  - id: delete_field
+    version: 1.0.0
+    label: Supprimer le champ
+    label_en: Delete Field
+    description: Supprimer un champ personnalisé.
+    description_en: Delete a custom field.
+    method: DELETE
+    path: /api/fields/{{field_id}}
+    params:
+      - key: field_id
+        label: ID du champ
+        label_en: Field ID
+        type: text
+        required: true
+        hint: The custom field ID, from list_fields.
+  - id: delete_automation
+    version: 1.0.0
+    label: Delete Automation
+    label_en: Delete Automation
+    description: Delete an automation.
+    description_en: Delete an automation.
+    method: DELETE
+    path: /api/automations/{{automation_id}}
+    params:
+      - key: automation_id
+        label: ID de l'automatisation
+        label_en: Automation ID
+        type: text
+        required: true
+        hint: The automation ID, from list_automations.
+  - id: delete_campaign
+    version: 1.0.0
+    label: Supprimer la campagne
+    label_en: Delete Campaign
+    description: Delete a campaign.
+    description_en: Delete a campaign.
+    method: DELETE
+    path: /api/campaigns/{{campaign_id}}
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: The campaign ID, from list_campaigns.
+  - id: list_campaign_languages
+    version: 1.0.0
+    label: List Campaign Languages
+    label_en: List Campaign Languages
+    description: List the languages available for campaigns.
+    description_en: List the languages available for campaigns.
+    method: GET
+    path: /api/campaigns/languages
+  - id: delete_webhook
+    version: 1.0.0
+    label: Supprimer le Webhook
+    label_en: Delete Webhook
+    description: Supprimer un webhook.
+    description_en: Delete a webhook.
+    method: DELETE
+    path: /api/webhooks/{{webhook_id}}
+    params:
+      - key: webhook_id
+        label: Identifiant Webhook
+        label_en: Webhook ID
+        type: text
+        required: true
+        hint: The webhook ID, from list_webhooks.
+  - id: list_timezones
+    version: 1.0.0
+    label: List Timezones
+    label_en: List Timezones
+    description: List the timezones MailerLite supports.
+    description_en: List the timezones MailerLite supports.
+    method: GET
+    path: /api/timezones

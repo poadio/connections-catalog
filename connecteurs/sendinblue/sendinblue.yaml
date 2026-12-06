@@ -1,0 +1,654 @@
+# Converti depuis la pièce Activepieces « sendinblue » 0.6.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: sendinblue
+name: Brevo
+family: applications
+description: Email, SMS and contact marketing platform, formerly Sendinblue.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/brevo.svg
+docs: https://www.activepieces.com/pieces/sendinblue
+source:
+  origin: activepieces
+  piece: sendinblue
+  version: 0.6.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.brevo.com/v3
+base_url_editable: false
+hosts:
+  - api.brevo.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API key: 1. Log in to Brevo. 2. Open the account menu, go to **SMTP & API** and open the **API Keys** tab. 3. Click **Generate a new API key**, name it and copy the key."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: api-key
+test:
+  method: GET
+  path: /contacts/attributes
+provides:
+  - http
+actions:
+  - id: find_contact
+    version: 1.0.0
+    label: Trouver un contact
+    label_en: Find Contact
+    description: Check whether a contact exists in Brevo and fetch its details.
+    description_en: Check whether a contact exists in Brevo and fetch its details.
+    method: GET
+    path: /contacts/{{identifier}}
+    query:
+      identifierType: "{{identifier_type}}"
+    params:
+      - key: identifier
+        label: Valeur
+        label_en: Value
+        type: text
+        required: true
+        hint: The email, number or ID to search for.
+      - key: identifier_type
+        label: Look Up By
+        label_en: Look Up By
+        type: select
+        options:
+          - value: email_id
+            label: Courriel
+            label_en: Email
+          - value: phone_id
+            label: Mobile Number
+          - value: contact_id
+            label: ID du contact
+            label_en: Contact ID
+          - value: ext_id
+            label: ID externe
+            label_en: External ID
+          - value: whatsapp_id
+            label: WhatsApp
+          - value: landline_number_id
+            label: Landline Number
+        default: email_id
+        hint: What kind of value you are searching with.
+  - id: delete_contact
+    version: 1.0.0
+    label: Supprimer le contact
+    label_en: Delete Contact
+    description: Permanently delete a contact from Brevo.
+    description_en: Permanently delete a contact from Brevo.
+    method: DELETE
+    path: /contacts/{{identifier}}
+    query:
+      identifierType: "{{identifier_type}}"
+    params:
+      - key: identifier
+        label: Identifier
+        label_en: Identifier
+        type: text
+        required: true
+        hint: The value to look the contact up by, for example an email address.
+      - key: identifier_type
+        label: Identifier Type
+        label_en: Identifier Type
+        type: select
+        options:
+          - value: email_id
+            label: Courriel
+            label_en: Email
+          - value: phone_id
+            label: Phone (SMS)
+          - value: contact_id
+            label: ID du contact
+            label_en: Contact ID
+          - value: ext_id
+            label: ID externe
+            label_en: External ID
+          - value: whatsapp_id
+            label: WhatsApp
+          - value: landline_number_id
+            label: Landline Number
+        default: email_id
+        hint: How the identifier above should be interpreted.
+  - id: get_import_process
+    version: 1.0.0
+    label: Get Import Process
+    label_en: Get Import Process
+    description: Check the status of a background process such as an import.
+    description_en: Check the status of a background process such as an import.
+    method: GET
+    path: /processes/{{process_id}}
+    params:
+      - key: process_id
+        label: Process ID
+        label_en: Process ID
+        type: number
+        required: true
+        hint: The process id returned by Import Contacts.
+  - id: list_contact_attributes
+    version: 1.0.0
+    label: List Contact Attributes
+    label_en: List Contact Attributes
+    description: List all contact attributes configured in the Brevo account.
+    description_en: List all contact attributes configured in the Brevo account.
+    method: GET
+    path: /contacts/attributes
+  - id: list_contact_lists
+    version: 1.0.0
+    label: List Contact Lists
+    label_en: List Contact Lists
+    description: List the contact lists in the Brevo account.
+    description_en: List the contact lists in the Brevo account.
+    method: GET
+    path: /contacts/lists
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      sort: "{{sort}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: Number of lists to return per page. Maximum 50. Defaults to 10.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Index of the first list to return. Defaults to 0.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: Sort order for the results, based on the list creation date.
+  - id: get_contact_list
+    version: 1.0.0
+    label: Get Contact List
+    label_en: Get Contact List
+    description: Get the details of a single Brevo contact list by id.
+    description_en: Get the details of a single Brevo contact list by id.
+    method: GET
+    path: /contacts/lists/{{list_id}}
+    query:
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+    params:
+      - key: list_id
+        label: ID de la liste
+        label_en: List ID
+        type: number
+        required: true
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: ISO 8601 date (e.g. 2023-01-01). Must be given together with End Date for campaign statistics to appear in the response.
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: text
+        hint: ISO 8601 date (e.g. 2023-01-31). Must be given together with Start Date for campaign statistics to appear in the response.
+  - id: get_company
+    version: 1.0.0
+    label: Obtenir la société
+    label_en: Get Company
+    description: Fetch a Brevo CRM company by its id.
+    description_en: Fetch a Brevo CRM company by its id.
+    method: GET
+    path: /companies/{{company_id}}
+    params:
+      - key: company_id
+        label: ID de la société
+        label_en: Company ID
+        type: text
+        required: true
+        hint: The Brevo company id, e.g. '61a5cd07ca1347c82306ad06'.
+  - id: delete_company
+    version: 1.0.0
+    label: Delete Company
+    label_en: Delete Company
+    description: Permanently delete a Brevo CRM company.
+    description_en: Permanently delete a Brevo CRM company.
+    method: DELETE
+    path: /companies/{{company_id}}
+    params:
+      - key: company_id
+        label: ID de la société
+        label_en: Company ID
+        type: text
+        required: true
+        hint: The Brevo company id, e.g. '61a5cd07ca1347c82306ad06'.
+  - id: list_crm_notes
+    version: 1.0.0
+    label: List CRM Notes
+    label_en: List CRM Notes
+    description: List the CRM notes in the Brevo account.
+    description_en: List the CRM notes in the Brevo account.
+    method: GET
+    path: /crm/notes
+    query:
+      entity: "{{entity}}"
+      entityIds: "{{entity_ids}}"
+      dateFrom: "{{date_from}}"
+      dateTo: "{{date_to}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      sort: "{{sort}}"
+    params:
+      - key: entity
+        label: Type d'entité
+        label_en: Entity Type
+        type: select
+        options:
+          - value: companies
+            label: Entreprises
+            label_en: Companies
+          - value: deals
+            label: Deals
+          - value: contacts
+            label: Contacts
+        hint: Restrict to notes attached to this entity type.
+      - key: entity_ids
+        label: Entity IDs
+        label_en: Entity IDs
+        type: text
+        hint: Comma-separated entity IDs to filter by, e.g. a specific company or contact id.
+      - key: date_from
+        label: Date From
+        label_en: Date From
+        type: number
+        hint: Unix timestamp in milliseconds.
+      - key: date_to
+        label: Date To
+        label_en: Date To
+        type: number
+        hint: Unix timestamp in milliseconds.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Number of notes to return per page. Defaults to 50.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Index of the first note to return. Defaults to 0.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: Sort order for the results, based on the note creation date.
+  - id: list_senders
+    version: 1.0.0
+    label: List Senders
+    label_en: List Senders
+    description: List the verified senders in the Brevo account.
+    description_en: List the verified senders in the Brevo account.
+    method: GET
+    path: /senders
+    query:
+      ip: "{{ip}}"
+      domain: "{{domain}}"
+    params:
+      - key: ip
+        label: IP
+        label_en: IP
+        type: text
+        hint: Filter by a specific dedicated IP; dedicated-IP accounts only.
+      - key: domain
+        label: Domaine
+        label_en: Domain
+        type: text
+        hint: Filter by sender domain.
+  - id: list_sender_domains
+    version: 1.0.0
+    label: List Sender Domains
+    label_en: List Sender Domains
+    description: List the sender domains configured in the Brevo account.
+    description_en: List the sender domains configured in the Brevo account.
+    method: GET
+    path: /senders/domains
+  - id: get_email_template
+    version: 1.0.0
+    label: Get Email Template
+    label_en: Get Email Template
+    description: Fetch a single Brevo email template by id.
+    description_en: Fetch a single Brevo email template by id.
+    method: GET
+    path: /smtp/templates/{{template_id}}
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: The id of the template to fetch, for example 12.
+  - id: list_email_templates
+    version: 1.0.0
+    label: List Email Templates
+    label_en: List Email Templates
+    description: List email templates in your Brevo account.
+    description_en: List email templates in your Brevo account.
+    method: GET
+    path: /smtp/templates
+    query:
+      templateStatus: "{{template_status}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      sort: "{{sort}}"
+    params:
+      - key: template_status
+        label: Template Status
+        label_en: Template Status
+        type: boolean
+        hint: Filter to active (checked) or inactive (unchecked) templates; leave unset to return both.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of templates to return. Defaults to 50, max 1000.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of templates to skip before starting to return results.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: Sort order applied to the results, based on creation date.
+  - id: delete_email_template
+    version: 1.0.0
+    label: Delete Email Template
+    label_en: Delete Email Template
+    description: Delete an email template from your Brevo account.
+    description_en: Delete an email template from your Brevo account.
+    method: DELETE
+    path: /smtp/templates/{{template_id}}
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: number
+        required: true
+        hint: The id of the template to delete.
+  - id: get_email_campaign
+    version: 1.0.0
+    label: Get Email Campaign
+    label_en: Get Email Campaign
+    description: Fetch a Brevo email campaign by id, including its statistics.
+    description_en: Fetch a Brevo email campaign by id, including its statistics.
+    method: GET
+    path: /emailCampaigns/{{campaign_id}}
+    query:
+      statistics: "{{statistics}}"
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: number
+        required: true
+      - key: statistics
+        label: Statistiques
+        label_en: Statistics
+        type: select
+        options:
+          - value: globalStats
+            label: Global Stats
+          - value: linksStats
+            label: Links Stats
+          - value: statsByDomain
+            label: Stats By Domain
+          - value: statsByDevice
+            label: Stats By Device
+          - value: statsByBrowser
+            label: Stats By Browser
+        hint: Limit the returned statistics to one category; omit for the full report.
+  - id: list_email_campaigns
+    version: 1.0.0
+    label: List Email Campaigns
+    label_en: List Email Campaigns
+    description: List email campaigns in the Brevo account.
+    description_en: List email campaigns in the Brevo account.
+    method: GET
+    path: /emailCampaigns
+    query:
+      type: "{{type}}"
+      status: "{{status}}"
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      sort: "{{sort}}"
+      excludeHtmlContent: "{{exclude_html_content}}"
+    params:
+      - key: type
+        label: Type de texte
+        label_en: Type
+        type: select
+        options:
+          - value: classic
+            label: Classic
+          - value: trigger
+            label: Déclencher
+            label_en: Trigger
+      - key: status
+        label: Créer des lignes (Lot)
+        label_en: Status
+        type: select
+        options:
+          - value: suspended
+            label: Suspended
+          - value: archive
+            label: Archiver
+            label_en: Archive
+          - value: sent
+            label: Envoyé
+            label_en: Sent
+          - value: queued
+            label: En file d'attente
+            label_en: Queued
+          - value: draft
+            label: Brouillon
+            label_en: Draft
+          - value: inProcess
+            label: In Process
+          - value: inReview
+            label: In Review
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: datetime
+        hint: Only applies when Status is "Sent" or left empty.
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: datetime
+        hint: Only applies when Status is "Sent" or left empty.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Number of campaigns to return per page. Maximum 100. Defaults to 50.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Index of the first campaign to return. Defaults to 0.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: Sort order for the results, based on the campaign creation date.
+      - key: exclude_html_content
+        label: Exclude HTML Content
+        label_en: Exclude HTML Content
+        type: boolean
+        hint: Leave the HTML content out of each campaign in the response.
+  - id: send_email_campaign_now
+    version: 1.0.0
+    label: Send Email Campaign Now
+    label_en: Send Email Campaign Now
+    description: Immediately send a draft Brevo email campaign to its recipient lists.
+    description_en: Immediately send a draft Brevo email campaign to its recipient lists.
+    method: POST
+    path: /emailCampaigns/{{campaign_id}}/sendNow
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: number
+        required: true
+        hint: Must currently be a draft campaign.
+  - id: get_sms_campaign
+    version: 1.0.0
+    label: Get SMS Campaign
+    label_en: Get SMS Campaign
+    description: Get the details of a single Brevo SMS campaign by id.
+    description_en: Get the details of a single Brevo SMS campaign by id.
+    method: GET
+    path: /smsCampaigns/{{campaign_id}}
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: number
+        required: true
+  - id: list_sms_campaigns
+    version: 1.0.0
+    label: List SMS Campaigns
+    label_en: List SMS Campaigns
+    description: List the SMS campaigns in the Brevo account.
+    description_en: List the SMS campaigns in the Brevo account.
+    method: GET
+    path: /smsCampaigns
+    query:
+      status: "{{status}}"
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      sort: "{{sort}}"
+    params:
+      - key: status
+        label: Créer des lignes (Lot)
+        label_en: Status
+        type: select
+        options:
+          - value: sent
+            label: Envoyé
+            label_en: Sent
+          - value: draft
+            label: Brouillon
+            label_en: Draft
+          - value: queued
+            label: En file d'attente
+            label_en: Queued
+          - value: suspended
+            label: Suspended
+          - value: inProcess
+            label: In Process
+          - value: archive
+            label: Archiver
+            label_en: Archive
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: datetime
+        hint: Only filters sent campaigns; both required together.
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: datetime
+        hint: Only filters sent campaigns; both required together.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 500
+        hint: Number of campaigns to return per page. Maximum 1000.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Index of the first campaign to return. Defaults to 0.
+      - key: sort
+        label: Tri
+        label_en: Sort
+        type: select
+        options:
+          - value: asc
+            label: Ascendant
+            label_en: Ascending
+          - value: desc
+            label: Descendant
+            label_en: Descending
+        hint: Sort order for the results, based on the campaign creation date.
+  - id: delete_sms_campaign
+    version: 1.0.0
+    label: Delete SMS Campaign
+    label_en: Delete SMS Campaign
+    description: Permanently delete a Brevo SMS campaign.
+    description_en: Permanently delete a Brevo SMS campaign.
+    method: DELETE
+    path: /smsCampaigns/{{campaign_id}}
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: number
+        required: true
+  - id: get_account_info
+    version: 1.0.0
+    label: Get Account Info
+    label_en: Get Account Info
+    description: Fetch the Brevo account holder information, plan and credits.
+    description_en: Fetch the Brevo account holder information, plan and credits.
+    method: GET
+    path: /account
