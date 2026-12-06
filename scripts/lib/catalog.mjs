@@ -11,6 +11,11 @@ const HERE = fileURLToPath(new URL('.', import.meta.url));
 export const SCHEMA_PATH = join(HERE, '..', '..', 'schema', 'connection-type.schema.json');
 
 export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
+/**
+ * Version du format de dist/catalog.json lue par poad (`schema` du permalink). À monter seulement pour un
+ * changement que les engines déjà publiés ne savent pas lire.
+ */
+export const SCHEMA_VERSION = 1;
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
 const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql']);
@@ -79,11 +84,26 @@ function merge(parent, child) {
   return out;
 }
 
-/** Actions héritées : celles du parent, puis celles du type ; un même id remplace celle du parent. */
+/** Version d'une action (« 1.0.0 » par défaut) et sa majeure. */
+export const actionVersion = (a) => (typeof a?.version === 'string' ? a.version : '1.0.0');
+export const actionMajor = (a) => Number(actionVersion(a).split('.')[0]);
+
+/** Compare deux versions semver x.y.z : négatif, zéro ou positif. */
+export function compareVersions(a, b) {
+  const pa = String(a).split('.').map(Number);
+  const pb = String(b).split('.').map(Number);
+  for (let i = 0; i < 3; i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0);
+  return 0;
+}
+
+/**
+ * Actions héritées : celles du parent, puis celles du type ; une action de même (id, majeure) remplace celle du
+ * parent (une autre majeure du même id s'ajoute à côté).
+ */
 export function mergeActions(parent = [], child = []) {
   const out = [...(Array.isArray(parent) ? parent : [])];
   for (const a of Array.isArray(child) ? child : []) {
-    const i = out.findIndex((x) => x?.id === a?.id);
+    const i = out.findIndex((x) => x?.id === a?.id && actionMajor(x) === actionMajor(a));
     if (i === -1) out.push(a);
     else out[i] = a;
   }
@@ -122,6 +142,9 @@ export function svgProblems(svg) {
   if (!/<\/svg>\s*$/.test(svg)) problems.push('le fichier ne se termine pas par </svg>');
   if (/<script/i.test(svg)) problems.push('balise <script interdite');
   if (/<foreignObject/i.test(svg)) problems.push('balise <foreignObject interdite');
+  for (const tag of ['iframe', 'embed', 'object', 'audio', 'video']) if (new RegExp(`<${tag}[\\s>/]`, 'i').test(svg)) problems.push(`balise <${tag}> interdite`);
+  if (/@import/i.test(svg)) problems.push('@import interdit');
+  if (/<(animate|set)\b[^>]*attributeName\s*=\s*["']?(xlink:)?href/i.test(svg)) problems.push('animation d’un lien (href) interdite');
   if (/<!ENTITY/i.test(svg)) problems.push('déclaration <!ENTITY interdite');
   if (/<!DOCTYPE/i.test(svg)) problems.push('déclaration <!DOCTYPE interdite');
   if (/\son[a-z]+\s*=/i.test(svg)) problems.push('attribut d’événement (on…=) interdit');
@@ -188,9 +211,21 @@ export function validateCatalog(root) {
     if (type.icon_source?.origin === 'simple-icons' && (!type.icon_source.version || !type.icon_source.url)) {
       err(file, '/icon_source', 'une icône simple-icons doit donner sa version épinglée et son URL');
     }
+    if (/activepieces\.com/i.test(type.icon_source?.url ?? '')) {
+      err(file, '/icon_source/url', 'icône prise sur le CDN d’Activepieces : interdit (simple-icons, kit presse ou pictogramme neutre)');
+    }
     if (kind === 'connecteur' && !existsSync(join(dir, 'ICON.md'))) {
       err(file, '/icon', 'ICON.md absent : y noter l’origine, la version, la licence et l’URL de l’icône');
     }
+
+    // Actions déclarées : (id, majeure) unique ; plusieurs majeures d’une même action coexistent (modèle n8n).
+    // Contrôlé avant l’héritage, qui fusionne par (id, majeure).
+    const idMajors = new Set();
+    (type.actions ?? []).forEach((a, i) => {
+      const idMajor = `${a.id}@${actionMajor(a)}`;
+      if (idMajors.has(idMajor)) err(file, `/actions/${i}/id`, `action « ${a.id} » en double (majeure ${actionMajor(a)}) : une nouvelle majeure prend « version: ${actionMajor(a) + 1}.0.0 »`);
+      idMajors.add(idMajor);
+    });
 
     // extends.
     let resolved = type;
@@ -510,13 +545,11 @@ function bodyRefs(value, path, out) {
 
 /** Règles des actions : identifiants, paramètres, gabarits, pagination, sortie. */
 function checkActions(t, file, err) {
-  const ids = new Set();
   t.actions.forEach((a, i) => {
     const at = `/actions/${i}`;
-    if (ids.has(a.id)) err(file, `${at}/id`, `action « ${a.id} » en double`);
-    ids.add(a.id);
-    // Une action d’un service cite sa documentation ; l’appel libre d’un générique ({{path}}) n’en a pas
-    if (!a.docs && !WHOLE_TEMPLATE.test(a.path)) err(file, `${at}/docs`, 'une action cite la page de la documentation officielle de l’API (docs)');
+    // Une action d’un service cite sa documentation ; l’appel libre d’un générique ({{path}}) n’en a pas. Un type
+    // converti (source) sans page propre à l’action renvoie à la documentation du type, qui devient obligatoire.
+    if (!a.docs && !WHOLE_TEMPLATE.test(a.path) && !(t.source && t.docs)) err(file, `${at}/docs`, t.source ? 'une action convertie sans page propre (docs) suppose la documentation du type (docs)' : 'une action cite la page de la documentation officielle de l’API (docs)');
     const methodRef = a.method.match(WHOLE_TEMPLATE)?.[1];
     if (!a.label_en) err(file, `${at}/label_en`, 'libellé anglais obligatoire (label_en)');
     const params = new Map();
@@ -533,6 +566,32 @@ function checkActions(t, file, err) {
       if (['number', 'integer'].includes(p.type) && p.default !== undefined && typeof p.default !== 'number') err(file, `${pa}/default`, 'le défaut d’un nombre est un nombre');
       if (p.type === 'boolean' && p.default !== undefined && typeof p.default !== 'boolean') err(file, `${pa}/default`, 'le défaut d’un booléen est un booléen');
       if (!p.label_en) err(file, `${pa}/label_en`, 'libellé anglais obligatoire (label_en)');
+      if (p.options_from && p.options) err(file, `${pa}/options_from`, 'options fixes ou options_from, pas les deux');
+      if (p.options_from && !['text', 'integer', 'number', 'list'].includes(p.type)) err(file, `${pa}/options_from`, 'options_from : paramètre « text », « integer », « number » ou « list »');
+    });
+    // Listes dynamiques : gabarits {{x}} vers un autre paramètre de l’action, contrôlés comme les autres
+    (a.params ?? []).forEach((p, j) => {
+      const of = p.options_from;
+      if (!of) return;
+      const pa = `${at}/params/${j}/options_from`;
+      const refOk = (ref, path) => {
+        if (!FIELD_KEY.test(ref)) return err(file, path, `gabarit {{${ref}}} mal formé`);
+        const q = params.get(ref);
+        if (!q) return err(file, path, `gabarit {{${ref}}} : paramètre inconnu de l’action`);
+        if (ref === p.key) return err(file, path, `{{${ref}}} : une liste ne dépend pas d’elle-même`);
+        if (['object', 'list', 'path'].includes(q.type)) err(file, path, `{{${ref}}} (${q.type}) ne peut pas servir dans une liste dynamique`);
+      };
+      for (const m of of.path.matchAll(ACTION_TEMPLATE)) refOk(m[1], `${pa}/path`);
+      if (/[?#]/.test(of.path)) err(file, `${pa}/path`, 'pas de « ? » ni de « # » dans le chemin');
+      if (of.body !== undefined) {
+        if (of.method !== 'POST') err(file, `${pa}/body`, 'body réservé à method: POST');
+        for (const r of bodyRefs(of.body, `${pa}/body`, [])) {
+          if (r.bad) err(file, r.path, r.bad);
+          else refOk(r.ref, r.path);
+        }
+      }
+      if (of.method === 'POST' && of.body === undefined) err(file, `${pa}/body`, 'une liste en POST doit donner son corps (body)');
+      checkPagination(of.pagination, file, `${pa}/pagination`, err, of.method ?? 'GET');
     });
     const used = new Set();
     if (methodRef) {

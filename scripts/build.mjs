@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FAMILIES, validateCatalog } from './lib/catalog.mjs';
+import { FAMILIES, SCHEMA_VERSION, validateCatalog } from './lib/catalog.mjs';
 
 const root = resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const { errors, entries } = validateCatalog(root);
@@ -37,5 +37,5 @@ const types = entries
 
 const out = join(root, 'dist', 'catalog.json');
 mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(out, `${JSON.stringify({ format: 1, commit, types }, null, 2)}\n`);
-console.log(`dist/catalog.json écrit : ${types.length} types, commit ${commit}.`);
+writeFileSync(out, `${JSON.stringify({ format: 1, schema_version: SCHEMA_VERSION, commit, types }, null, 2)}\n`);
+console.log(`dist/catalog.json écrit : ${types.length} types, schéma ${SCHEMA_VERSION}, commit ${commit}.`);

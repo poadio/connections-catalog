@@ -25,8 +25,10 @@ connecteurs/<id>/<id>.yaml           un connecteur par dossier…
 connecteurs/<id>/icon.svg            … son icône…
 connecteurs/<id>/ICON.md             … et l'origine et la licence de cette icône
 scripts/validate.mjs                 le validateur (schéma + règles)
+scripts/compat.mjs                   le contrôle de compatibilité des actions avec la version publiée
 scripts/build.mjs                    la construction de dist/catalog.json
-test/                                les cas de refus du validateur
+scripts/import-activepieces/         le convertisseur des pièces Activepieces (voir « Connecteurs convertis »)
+test/                                les cas de refus du validateur, le contrôle des actions converties
 ```
 
 ## Le format, par l'exemple
@@ -63,6 +65,22 @@ tabular: …                        # lecture en table (voir plus bas)
 ```
 
 La référence complète est le schéma `schema/connection-type.schema.json`.
+
+### Provenance, vérification, catégories
+
+```yaml
+source:                           # seulement pour un type repris d'un autre projet (convertisseur)
+  origin: activepieces
+  piece: postmark                 # le nom de la pièce
+  version: 0.1.3                  # la version de son paquet au moment de la conversion
+  license: MIT
+verified: false                   # true seulement pour un connecteur essayé en vrai contre le service
+categories: [communication, marketing]
+```
+
+`categories` (facultatif) se choisit parmi `ai`, `productivity`, `marketing`, `communication`, `sales-crm`,
+`developer-tools`, `content-files`, `business-intelligence`, `commerce`, `forms-surveys`, `accounting`,
+`customer-support`, `payments`, `human-resources`. `verified` absent vaut `false`.
 
 ### Familles
 
@@ -187,15 +205,47 @@ quelque part, et un paramètre d'un segment de chemin est obligatoire (ou a un d
 - une **clé** peut être un gabarit (`"{{title_property}}": …`, la colonne titre d'une base Notion) ;
 - la clé `"...": "{{objet}}"` étale un paramètre objet dans l'objet qui la porte (les autres propriétés Notion).
 
+**Liste dynamique** (`options_from`) : les valeurs possibles d'un paramètre, lues sur l'API au moment de remplir
+l'étape (même forme que la liste d'un objet tabulaire : `method`, `path`, `body`, `items`, `value`, `label`,
+`pagination`). Un `{{x}}` d'un autre paramètre de l'action est permis dans `path` et `body` (la liste des propriétés
+d'une base Notion choisie juste avant) :
+
+```yaml
+params:
+  - key: database_id
+    type: text
+    options_from: { method: POST, path: /search, body: { filter: { value: database, property: object } }, items: results, value: id, label: title.0.plain_text }
+  - key: property
+    type: text
+    options_from: { path: "/databases/{{database_id}}", items: properties, value: name, label: name }
+```
+
 **Pagination** (`cursor`, `offset`, `page`, dans la query ou, en POST, dans le corps) : poad lit au plus `max_pages`
 pages (10 par défaut, 50 au plus) et rend `{ items, count, pages, truncated }`.
 
 **Héritage** : les actions d'un générique passent à tout type qui l'étend (l'appel libre `http_request` des
-génériques HTTP), une action de même `id` remplace celle du parent.
+génériques HTTP), une action de même `id` et de même majeure remplace celle du parent.
 
 Le validateur refuse un gabarit qui ne désigne aucun paramètre, un paramètre inutilisé, un corps avec GET ou
 DELETE, un en-tête d'authentification, une pagination sur une sortie objet, une action sans `docs` (sauf l'appel
-libre) ou sans `label_en`.
+libre, et sauf une action convertie dont le type donne sa propre `docs`) ou sans `label_en`.
+
+### Versions des actions
+
+Chaque action porte une `version` semver (`1.0.0` si elle est absente, comme pour tous les fichiers écrits avant).
+Une étape de flow enregistre la **majeure** de l'action qu'elle utilise (`action_version`, 1 par défaut) ; poad
+prend la plus haute version de cette majeure. Une nouvelle étape prend la dernière majeure.
+
+- Une correction ou un ajout compatible (paramètre facultatif, paramètre obligatoire avec un défaut, sortie plus
+  riche, libellés) monte la mineure ou le correctif : `1.0.0` → `1.1.0`.
+- Un changement incompatible demande une **nouvelle majeure, à côté de l'ancienne** : on ajoute une action de même
+  `id` en `version: 2.0.0` et l'on garde la `1.x` pour les flows qui s'en servent. `(id, majeure)` est unique dans
+  un type ; l'héritage fusionne par `(id, majeure)`.
+
+`npm run compat` (lancé par l'intégration continue) compare chaque action `(id, majeure)` à la dernière version
+publiée et refuse, sans montée de majeure : un paramètre retiré, un type de paramètre changé, un paramètre
+obligatoire ajouté (ou devenu obligatoire) sans défaut, une majeure retirée. La base comparée est `origin/main` dans
+une demande de fusion, le commit précédent (`HEAD^`) sur `main` ; `CATALOG_COMPAT_BASE=<commit>` la force.
 
 ### Clés réservées
 
@@ -250,21 +300,52 @@ Toute icône fait moins de 20 Ko et doit être un SVG nettoyé : ni `<script>`, 
 `npm run build` produit `dist/catalog.json` :
 
 ```json
-{ "format": 1, "commit": "<sha du commit>", "types": [ { "id": "airtable", "…": "…", "icon_svg": "<svg…>", "path": "connecteurs/airtable" } ] }
+{ "format": 1, "schema_version": 1, "commit": "<sha du commit>", "types": [ { "id": "airtable", "…": "…", "icon_svg": "<svg…>", "path": "connecteurs/airtable" } ] }
 ```
 
 Les types y sont triés par famille (applications, ia, infra, bases, generique) puis par nom, avec leur icône en ligne.
+`schema_version` ne monte que pour un changement que les engines déjà publiés ne sauraient pas lire.
 
-L'engine de poad épingle **un commit** de ce dépôt, comme il le fait pour le catalogue des flows : le fichier
-`services/meta/connections-catalog/VERSION` de l'engine contient le sha retenu, et le `catalog.json` construit à ce
-commit est embarqué dans le service meta. Une nouvelle version du catalogue n'atteint donc un projet qu'à la montée de
-version de son engine.
+### Catalogue embarqué
+
+L'engine de poad embarque **un commit** de ce dépôt : `services/meta/connections-catalog/VERSION` contient le sha
+retenu, et le `catalog.json` construit à ce commit est livré dans le service meta. C'est le catalogue de départ, et
+celui qui sert quand les mises à jour sont coupées.
+
+### Catalogue en ligne
+
+Le service meta de chaque projet relit aussi le catalogue publié, sans attendre une montée de version de l'engine :
+
+1. **Permalink.** `https://raw.githubusercontent.com/poadio/permalink/main/poad.json` (dépôt `poadio/permalink`, tenu
+   par le mainteneur, jamais écrit par ce dépôt ni par sa CI) donne le commit retenu :
+   `"catalogs": { "connections": { "schema": 1, "commit": "<sha>", "sha256": "<hex>", "min_engine": "0.76.0" } }`.
+   Clé absente : rien à faire, le catalogue embarqué sert.
+2. **Adresse.** Le catalogue se lit à une adresse fixe, dérivée du commit :
+   `https://raw.githubusercontent.com/poadio/connections-catalog/publication/<commit>/catalog.json`.
+3. **Relecture.** Au démarrage (après 30 s) puis toutes les heures, par la sortie de l'engine. Le corps n'est retenu
+   que si son sha256 est celui du permalink, si son `schema_version` est connu de l'engine et si `min_engine` ne
+   dépasse pas la version de l'engine ; sinon le projet garde ce qu'il a (journal `catalog_refresh_failed`).
+   `[catalogs] updates = false` dans `poad/config.toml` coupe la relecture.
+4. **Épinglage.** Un type déjà **utilisé** par une connexion du projet garde sa partie sensible (`base_url`, `hosts`,
+   `auth`, `headers`, la clé et la nature des `fields`) telle qu'elle était : une nouvelle version qui la change
+   attend l'accord du développeur dans la console (journal `catalog_update_pending`). Les actions, libellés, icônes
+   et paramètres nouveaux passent tout de suite. Un type nouveau ou inutilisé prend la nouvelle entrée.
+5. **Versions des actions.** Une étape de flow garde la majeure de son action ; la console signale « version N
+   disponible » et permet de passer l'étape à la nouvelle majeure.
 
 ## Intégration continue
 
 `.github/workflows/validate.yml`, à chaque demande de fusion et à chaque poussée sur `main` : `npm ci`, validation
-(schéma et règles), tests du validateur, `ICONS.md` à jour, construction de `dist/catalog.json` (gardé comme artefact).
-Aucun secret n'est nécessaire : le dépôt n'en contient ni n'en lit aucun.
+(schéma et règles), compatibilité des actions avec la version publiée (`npm run compat`, tout l'historique est
+récupéré), tests, `ICONS.md` à jour, construction de `dist/catalog.json` (gardé comme artefact).
+
+**Publication.** Sur une poussée verte vers `main`, le job `publish` dépose le catalogue construit sur la branche
+`publication` : `<commit>/catalog.json` et `latest.json` (`{ commit, sha256, schema, built_at }`). La branche est
+créée orpheline à la première publication ; on n'y pousse jamais en force, les commits déjà publiés gardent leur
+adresse. Le mainteneur reporte ensuite `commit` et `sha256` dans `poadio/permalink` (clé `catalogs.connections`)
+quand il veut que les projets la prennent.
+
+Seul le `GITHUB_TOKEN` du dépôt sert (permission `contents: write` pour le job de publication) : aucun autre secret.
 
 ## Licence
 

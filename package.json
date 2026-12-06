@@ -10,12 +10,15 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "compat": "node scripts/compat.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
     "icons": "node scripts/icons.mjs",
-    "icons:check": "node scripts/icons.mjs --check"
+    "icons:check": "node scripts/icons.mjs --check",
+    "import:activepieces": "node scripts/import-activepieces/index.mjs"
   },
   "devDependencies": {
+    "typescript": "5.9.3",
     "yaml": "2.9.1"
   }
 }

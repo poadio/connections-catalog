@@ -25,6 +25,28 @@
       }
     },
     "docs": { "type": "string", "pattern": "^https://\\S+$" },
+    "source": {
+      "type": "object",
+      "description": "Provenance d'un type repris d'un autre projet (convertisseur Activepieces) : origine, pièce, version du paquet, licence.",
+      "required": ["origin", "piece", "version", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": { "type": "string", "enum": ["activepieces"] },
+        "piece": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,80}$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "license": { "type": "string", "enum": ["MIT"] },
+        "url": { "type": "string", "pattern": "^https://\\S+$" }
+      }
+    },
+    "verified": { "type": "boolean", "description": "true seulement pour un connecteur essayé en vrai contre le service ; absent = false" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["ai", "productivity", "marketing", "communication", "sales-crm", "developer-tools", "content-files", "business-intelligence", "commerce", "forms-surveys", "accounting", "customer-support", "payments", "human-resources"]
+      }
+    },
     "base_url": {
       "type": "string",
       "maxLength": 300,
@@ -98,6 +120,7 @@
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "Version de l'action (semver, 1.0.0 par défaut) ; (id, majeure) est unique dans un type" },
         "label": { "type": "string", "minLength": 1, "maxLength": 80 },
         "label_en": { "type": "string", "minLength": 1, "maxLength": 80 },
         "description": { "type": "string", "maxLength": 400 },
@@ -151,6 +174,7 @@
             "value": { "type": "string", "minLength": 1, "maxLength": 120 }
           }
         },
+        "options_from": { "$ref": "#/$defs/list" },
         "options": {
           "type": "array",
           "minItems": 1,
