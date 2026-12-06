@@ -38,7 +38,9 @@ jobs:
           path: dist/catalog.json
 
   # Publication : à chaque poussée verte sur main, le catalogue construit est déposé sur la branche « publication »
-  # sous <commit>/catalog.json, avec latest.json = { commit, sha256, schema, built_at }. Les dépôts précédents restent
+  # sous <commit>/catalog.json, avec latest-schema-<N>.json = { commit, sha256, schema, built_at }, et latest.json
+  # (même forme) seulement si le schéma ne dépasse pas celui de publication-schema : un catalogue d'un schéma que
+  # l'engine publié ne lit pas encore est déposé, sans devenir le « dernier ». Les dépôts précédents restent
   # (jamais de force-push) : l'adresse d'un commit publié ne change jamais. Seul le GITHUB_TOKEN sert.
   publish:
     needs: validate
@@ -65,6 +67,7 @@ jobs:
           test -s build/catalog.json
           SHA256=$(sha256sum build/catalog.json | cut -d' ' -f1)
           SCHEMA=$(node -e 'const c=JSON.parse(require("fs").readFileSync("build/catalog.json","utf8")); if (c.commit !== process.env.COMMIT) { console.error("commit du catalogue construit inattendu : " + c.commit); process.exit(1) } process.stdout.write(String(c.schema_version))')
+          MAX_SCHEMA=$(tr -dc 0-9 < publication-schema)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin publication >/dev/null; then
@@ -79,8 +82,14 @@ jobs:
           for attempt in 1 2 3; do
             mkdir -p "pub/$COMMIT"
             cp build/catalog.json "pub/$COMMIT/catalog.json"
-            printf '{\n  "commit": "%s",\n  "sha256": "%s",\n  "schema": %s,\n  "built_at": "%s"\n}\n' "$COMMIT" "$SHA256" "$SCHEMA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > pub/latest.json
-            git -C pub add "$COMMIT/catalog.json" latest.json
+            printf '{\n  "commit": "%s",\n  "sha256": "%s",\n  "schema": %s,\n  "built_at": "%s"\n}\n' "$COMMIT" "$SHA256" "$SCHEMA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "pub/latest-schema-$SCHEMA.json"
+            git -C pub add "$COMMIT/catalog.json" "latest-schema-$SCHEMA.json"
+            if [ "$SCHEMA" -le "$MAX_SCHEMA" ]; then
+              cp "pub/latest-schema-$SCHEMA.json" pub/latest.json
+              git -C pub add latest.json
+            else
+              echo "Schéma $SCHEMA au-delà de publication-schema ($MAX_SCHEMA) : latest.json inchangé"
+            fi
             git -C pub diff --cached --quiet || git -C pub commit -qm "Publication du catalogue $COMMIT"
             if git -C pub push origin publication; then
               echo "Publié : https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/publication/$COMMIT/catalog.json (sha256 $SHA256)"

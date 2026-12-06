@@ -310,6 +310,9 @@ select name, status, region from ovh.cloud_instance where project_id = '0123abcd
 
 Une table vit dans `connecteurs/<id>/tables/<nom>.yaml` (schéma : `schema/table.schema.json`) ; `npm run build` la range
 sous `tables` de son type dans `dist/catalog.json` (schéma de catalogue 2, engine 0.77 au moins).
+La publication (branche `publication`) dépose chaque catalogue sous `<commit>/catalog.json` et
+`latest-schema-<N>.json` ; `latest.json` ne suit que les schémas jusqu'à celui de `publication-schema`, à relever
+quand l'engine qui lit le schéma suivant est publié.
 
 | Clé | Rôle |
 |---|---|
