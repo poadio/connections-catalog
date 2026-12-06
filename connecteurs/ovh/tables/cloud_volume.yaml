@@ -4,6 +4,7 @@
 name: cloud_volume
 version: 1.0.0
 description: "A volume is an independent additional disk."
+description_fr: "Un volume est un disque supplémentaire indépendant."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -24,15 +25,15 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/volume/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, description: "Volume ID." }
-  - { name: name, type: text, description: "Volume name." }
-  - { name: region, type: text, description: "Volume region." }
-  - { name: attached_to, type: jsonb, from: attachedTo, description: "Volume attached to instances ID." }
-  - { name: created_at, type: timestamptz, from: creationDate, description: "Volume creation date." }
-  - { name: description, type: text, description: "Volume description." }
-  - { name: size, type: bigint, description: "Volume size (in GB)." }
-  - { name: status, type: text, description: "Volume status." }
-  - { name: bootable, type: boolean, description: "Volume bootable." }
-  - { name: plan_code, type: text, from: planCode, description: "Order plan code." }
-  - { name: type, type: text, description: "Volume type (classic, high-speed, high-speed-gen2" }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, description: "Volume ID.", description_fr: "Identifiant du volume." }
+  - { name: name, type: text, description: "Volume name.", description_fr: "Nom du volume." }
+  - { name: region, type: text, description: "Volume region.", description_fr: "Région du volume." }
+  - { name: attached_to, type: jsonb, from: attachedTo, description: "Volume attached to instances ID.", description_fr: "Identifiants des instances auxquelles le volume est attaché." }
+  - { name: created_at, type: timestamptz, from: creationDate, description: "Volume creation date.", description_fr: "Date de création du volume." }
+  - { name: description, type: text, description: "Volume description.", description_fr: "Description du volume." }
+  - { name: size, type: bigint, description: "Volume size (in GB).", description_fr: "Taille du volume (en Go)." }
+  - { name: status, type: text, description: "Volume status.", description_fr: "Statut du volume." }
+  - { name: bootable, type: boolean, description: "Volume bootable.", description_fr: "Volume amorçable." }
+  - { name: plan_code, type: text, from: planCode, description: "Order plan code.", description_fr: "Code d'offre pour la commande." }
+  - { name: type, type: text, description: "Volume type (classic, high-speed, high-speed-gen2", description_fr: "Type de volume (classic, high-speed, high-speed-gen2" }

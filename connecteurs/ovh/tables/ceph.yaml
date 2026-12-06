@@ -2,6 +2,7 @@
 name: ceph
 version: 1.0.0
 description: "Cephs services."
+description_fr: "Services Ceph."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -22,13 +23,13 @@ get:
   key_columns: [id]
   path: /dedicated/ceph/{id}
 columns:
-  - { name: id, type: text, from: "@item", description: "ID of the ceph." }
-  - { name: ceph_mons, type: jsonb, from: cephMons, description: "Ceph monitors." }
-  - { name: ceph_version, type: text, from: cephVersion, description: "Ceph version." }
-  - { name: create_date, type: text, from: createDate, description: "Creation date." }
-  - { name: update_date, type: text, from: updateDate, description: "Last update date." }
-  - { name: service_name, type: text, from: serviceName, description: "Ceph Name." }
-  - { name: region, type: text, description: "Region where the Ceph cluster is located." }
-  - { name: size, type: bigint, description: "Size of the Ceph cluster in TB." }
-  - { name: state, type: text, description: "State of the Ceph cluster." }
-  - { name: status, type: text, description: "Status of the Ceph cluster." }
+  - { name: id, type: text, from: "@item", description: "ID of the ceph.", description_fr: "Identifiant du service Ceph." }
+  - { name: ceph_mons, type: jsonb, from: cephMons, description: "Ceph monitors.", description_fr: "Moniteurs Ceph." }
+  - { name: ceph_version, type: text, from: cephVersion, description: "Ceph version.", description_fr: "Version de Ceph." }
+  - { name: create_date, type: text, from: createDate, description: "Creation date.", description_fr: "Date de création." }
+  - { name: update_date, type: text, from: updateDate, description: "Last update date.", description_fr: "Date de dernière mise à jour." }
+  - { name: service_name, type: text, from: serviceName, description: "Ceph Name.", description_fr: "Nom du service Ceph." }
+  - { name: region, type: text, description: "Region where the Ceph cluster is located.", description_fr: "Région où se trouve le cluster Ceph." }
+  - { name: size, type: bigint, description: "Size of the Ceph cluster in TB.", description_fr: "Taille du cluster Ceph, en To." }
+  - { name: state, type: text, description: "State of the Ceph cluster.", description_fr: "État du cluster Ceph." }
+  - { name: status, type: text, description: "Status of the Ceph cluster.", description_fr: "Statut du cluster Ceph." }

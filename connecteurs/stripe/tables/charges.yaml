@@ -2,6 +2,7 @@
 name: charges
 version: 1.0.0
 description: "Paiements (charges) Stripe."
+description_fr: "Paiements (charges) Stripe."
 source:
   origin: steampipe-plugin-stripe
   plugin: turbot/steampipe-plugin-stripe
@@ -35,25 +36,25 @@ get:
 limits:
   max_calls: 100
 columns:
-  - { name: id, type: text, description: "Identifiant du paiement (ch_…)." }
-  - { name: amount, type: bigint, description: "Montant, en plus petite unité de la devise." }
-  - { name: amount_captured, type: bigint, description: "Montant capturé." }
-  - { name: amount_refunded, type: bigint, description: "Montant remboursé." }
-  - { name: currency, type: text, description: "Devise." }
-  - { name: customer, type: text, description: "Client (cus_…)." }
-  - { name: description, type: text, description: "Description." }
-  - { name: status, type: text, description: "État : succeeded, pending ou failed." }
-  - { name: paid, type: boolean, description: "Payé." }
-  - { name: captured, type: boolean, description: "Capturé." }
-  - { name: refunded, type: boolean, description: "Entièrement remboursé." }
-  - { name: disputed, type: boolean, description: "Contesté." }
-  - { name: failure_code, type: text, description: "Code d'échec." }
-  - { name: failure_message, type: text, description: "Message d'échec." }
-  - { name: invoice, type: text, description: "Facture liée." }
-  - { name: payment_intent, type: text, description: "PaymentIntent lié." }
-  - { name: payment_method_details, type: jsonb, description: "Moyen de paiement (sans numéro complet)." }
-  - { name: billing_details, type: jsonb, description: "Coordonnées de facturation." }
-  - { name: outcome, type: jsonb, description: "Résultat de l'analyse du paiement." }
-  - { name: livemode, type: boolean, description: "Mode réel (false : mode test)." }
-  - { name: metadata, type: jsonb, description: "Métadonnées." }
-  - { name: created, type: timestamptz, transform: unix, description: "Date de création." }
+  - { name: id, type: text, description: "Identifiant du paiement (ch_…).", description_fr: "Identifiant du paiement (ch_…)." }
+  - { name: amount, type: bigint, description: "Montant, en plus petite unité de la devise.", description_fr: "Montant, en plus petite unité de la devise." }
+  - { name: amount_captured, type: bigint, description: "Montant capturé.", description_fr: "Montant capturé." }
+  - { name: amount_refunded, type: bigint, description: "Montant remboursé.", description_fr: "Montant remboursé." }
+  - { name: currency, type: text, description: "Devise.", description_fr: "Devise." }
+  - { name: customer, type: text, description: "Client (cus_…).", description_fr: "Client (cus_…)." }
+  - { name: description, type: text, description: "Description.", description_fr: "Description." }
+  - { name: status, type: text, description: "État : succeeded, pending ou failed.", description_fr: "État : succeeded, pending ou failed." }
+  - { name: paid, type: boolean, description: "Payé.", description_fr: "Payé." }
+  - { name: captured, type: boolean, description: "Capturé.", description_fr: "Capturé." }
+  - { name: refunded, type: boolean, description: "Entièrement remboursé.", description_fr: "Entièrement remboursé." }
+  - { name: disputed, type: boolean, description: "Contesté.", description_fr: "Contesté." }
+  - { name: failure_code, type: text, description: "Code d'échec.", description_fr: "Code d'échec." }
+  - { name: failure_message, type: text, description: "Message d'échec.", description_fr: "Message d'échec." }
+  - { name: invoice, type: text, description: "Facture liée.", description_fr: "Facture liée." }
+  - { name: payment_intent, type: text, description: "PaymentIntent lié.", description_fr: "PaymentIntent lié." }
+  - { name: payment_method_details, type: jsonb, description: "Moyen de paiement (sans numéro complet).", description_fr: "Moyen de paiement (sans numéro complet)." }
+  - { name: billing_details, type: jsonb, description: "Coordonnées de facturation.", description_fr: "Coordonnées de facturation." }
+  - { name: outcome, type: jsonb, description: "Résultat de l'analyse du paiement.", description_fr: "Résultat de l'analyse du paiement." }
+  - { name: livemode, type: boolean, description: "Mode réel (false : mode test).", description_fr: "Mode réel (false : mode test)." }
+  - { name: metadata, type: jsonb, description: "Métadonnées.", description_fr: "Métadonnées." }
+  - { name: created, type: timestamptz, transform: unix, description: "Date de création.", description_fr: "Date de création." }

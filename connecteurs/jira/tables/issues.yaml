@@ -2,6 +2,7 @@
 name: issues
 version: 1.0.0
 description: "Tickets Jira : les filtres deviennent une requête JQL (GET /rest/api/3/search/jql)."
+description_fr: "Tickets Jira : les filtres deviennent une requête JQL (GET /rest/api/3/search/jql)."
 source:
   origin: steampipe-plugin-jira
   plugin: turbot/steampipe-plugin-jira
@@ -53,28 +54,28 @@ get:
 limits:
   max_calls: 50
 columns:
-  - { name: id, type: text, description: "Identifiant du ticket." }
-  - { name: key, type: text, description: "Clé du ticket (PROJ-123)." }
-  - { name: self, type: text, description: "Adresse du ticket dans l'API." }
-  - { name: summary, type: text, from: fields.summary, description: "Résumé." }
-  - { name: description, type: jsonb, from: fields.description, description: "Description (Atlassian Document Format)." }
-  - { name: project_key, type: text, from: fields.project.key, description: "Clé du projet." }
-  - { name: project_id, type: text, from: fields.project.id, description: "Identifiant du projet." }
-  - { name: project_name, type: text, from: fields.project.name, description: "Nom du projet." }
-  - { name: status, type: text, from: fields.status.name, description: "État." }
-  - { name: status_category, type: text, from: fields.status.statusCategory.name, description: "Catégorie d'état (À faire, En cours, Terminé)." }
-  - { name: type, type: text, from: fields.issuetype.name, description: "Type de ticket." }
-  - { name: priority, type: text, from: fields.priority.name, description: "Priorité." }
-  - { name: assignee_account_id, type: text, from: fields.assignee.accountId, description: "Compte de la personne assignée." }
-  - { name: assignee_display_name, type: text, from: fields.assignee.displayName, description: "Nom de la personne assignée." }
-  - { name: reporter_account_id, type: text, from: fields.reporter.accountId, description: "Compte du rapporteur." }
-  - { name: reporter_display_name, type: text, from: fields.reporter.displayName, description: "Nom du rapporteur." }
-  - { name: creator_account_id, type: text, from: fields.creator.accountId, description: "Compte du créateur." }
-  - { name: creator_display_name, type: text, from: fields.creator.displayName, description: "Nom du créateur." }
-  - { name: epic_key, type: text, from: fields.parent.key, description: "Ticket parent (épopée)." }
-  - { name: labels, type: jsonb, from: fields.labels, description: "Étiquettes." }
-  - { name: components, type: jsonb, from: fields.components, description: "Composants." }
-  - { name: created, type: timestamptz, from: fields.created, description: "Date de création." }
-  - { name: updated, type: timestamptz, from: fields.updated, description: "Date de dernière modification." }
-  - { name: duedate, type: date, from: fields.duedate, description: "Échéance." }
-  - { name: resolution_date, type: timestamptz, from: fields.resolutiondate, description: "Date de résolution." }
+  - { name: id, type: text, description: "Identifiant du ticket.", description_fr: "Identifiant du ticket." }
+  - { name: key, type: text, description: "Clé du ticket (PROJ-123).", description_fr: "Clé du ticket (PROJ-123)." }
+  - { name: self, type: text, description: "Adresse du ticket dans l'API.", description_fr: "Adresse du ticket dans l'API." }
+  - { name: summary, type: text, from: fields.summary, description: "Résumé.", description_fr: "Résumé." }
+  - { name: description, type: jsonb, from: fields.description, description: "Description (Atlassian Document Format).", description_fr: "Description (Atlassian Document Format)." }
+  - { name: project_key, type: text, from: fields.project.key, description: "Clé du projet.", description_fr: "Clé du projet." }
+  - { name: project_id, type: text, from: fields.project.id, description: "Identifiant du projet.", description_fr: "Identifiant du projet." }
+  - { name: project_name, type: text, from: fields.project.name, description: "Nom du projet.", description_fr: "Nom du projet." }
+  - { name: status, type: text, from: fields.status.name, description: "État.", description_fr: "État." }
+  - { name: status_category, type: text, from: fields.status.statusCategory.name, description: "Catégorie d'état (À faire, En cours, Terminé).", description_fr: "Catégorie d'état (À faire, En cours, Terminé)." }
+  - { name: type, type: text, from: fields.issuetype.name, description: "Type de ticket.", description_fr: "Type de ticket." }
+  - { name: priority, type: text, from: fields.priority.name, description: "Priorité.", description_fr: "Priorité." }
+  - { name: assignee_account_id, type: text, from: fields.assignee.accountId, description: "Compte de la personne assignée.", description_fr: "Compte de la personne assignée." }
+  - { name: assignee_display_name, type: text, from: fields.assignee.displayName, description: "Nom de la personne assignée.", description_fr: "Nom de la personne assignée." }
+  - { name: reporter_account_id, type: text, from: fields.reporter.accountId, description: "Compte du rapporteur.", description_fr: "Compte du rapporteur." }
+  - { name: reporter_display_name, type: text, from: fields.reporter.displayName, description: "Nom du rapporteur.", description_fr: "Nom du rapporteur." }
+  - { name: creator_account_id, type: text, from: fields.creator.accountId, description: "Compte du créateur.", description_fr: "Compte du créateur." }
+  - { name: creator_display_name, type: text, from: fields.creator.displayName, description: "Nom du créateur.", description_fr: "Nom du créateur." }
+  - { name: epic_key, type: text, from: fields.parent.key, description: "Ticket parent (épopée).", description_fr: "Ticket parent (épopée)." }
+  - { name: labels, type: jsonb, from: fields.labels, description: "Étiquettes.", description_fr: "Étiquettes." }
+  - { name: components, type: jsonb, from: fields.components, description: "Composants.", description_fr: "Composants." }
+  - { name: created, type: timestamptz, from: fields.created, description: "Date de création.", description_fr: "Date de création." }
+  - { name: updated, type: timestamptz, from: fields.updated, description: "Date de dernière modification.", description_fr: "Date de dernière modification." }
+  - { name: duedate, type: date, from: fields.duedate, description: "Échéance.", description_fr: "Échéance." }
+  - { name: resolution_date, type: timestamptz, from: fields.resolutiondate, description: "Date de résolution.", description_fr: "Date de résolution." }
