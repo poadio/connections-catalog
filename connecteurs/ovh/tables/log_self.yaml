@@ -2,6 +2,7 @@
 name: log_self
 version: 1.0.0
 description: "Logs of your account."
+description_fr: "Journaux du compte."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -22,10 +23,10 @@ get:
   key_columns: [id]
   path: /me/api/logs/self/{id}
 columns:
-  - { name: id, type: text, from: "@item", description: "ID of the log." }
-  - { name: date, type: timestamptz, description: "Date of the log." }
-  - { name: account, type: text, description: "User performing the action." }
-  - { name: ip, type: text, description: "Origin IP of the action." }
-  - { name: method, type: text, description: "Method requested." }
-  - { name: route, type: text, description: "Route used for the action." }
-  - { name: path, type: text, description: "Path used for the action with project and object IDs." }
+  - { name: id, type: text, from: "@item", description: "ID of the log.", description_fr: "Identifiant de l'entrée de journal." }
+  - { name: date, type: timestamptz, description: "Date of the log.", description_fr: "Date de l'entrée de journal." }
+  - { name: account, type: text, description: "User performing the action.", description_fr: "Utilisateur qui a effectué l'action." }
+  - { name: ip, type: text, description: "Origin IP of the action.", description_fr: "Adresse IP d'origine de l'action." }
+  - { name: method, type: text, description: "Method requested.", description_fr: "Méthode appelée." }
+  - { name: route, type: text, description: "Route used for the action.", description_fr: "Route utilisée pour l'action." }
+  - { name: path, type: text, description: "Path used for the action with project and object IDs.", description_fr: "Chemin utilisé pour l'action, avec les identifiants du projet et des objets." }

@@ -2,6 +2,7 @@
 name: invoices
 version: 1.0.0
 description: "Factures Stripe."
+description_fr: "Factures Stripe."
 source:
   origin: steampipe-plugin-stripe
   plugin: turbot/steampipe-plugin-stripe
@@ -39,27 +40,27 @@ get:
 limits:
   max_calls: 100
 columns:
-  - { name: id, type: text, description: "Identifiant de la facture (in_…)." }
-  - { name: number, type: text, description: "Numéro de facture." }
-  - { name: customer, type: text, description: "Client (cus_…)." }
-  - { name: customer_email, type: text, description: "Adresse e-mail du client." }
-  - { name: customer_name, type: text, description: "Nom du client." }
-  - { name: status, type: text, description: "État : draft, open, paid, uncollectible ou void." }
-  - { name: collection_method, type: text, description: "charge_automatically ou send_invoice." }
-  - { name: subscription_id, type: text, from: subscription, description: "Abonnement lié." }
-  - { name: currency, type: text, description: "Devise." }
-  - { name: amount_due, type: bigint, description: "Montant dû." }
-  - { name: amount_paid, type: bigint, description: "Montant payé." }
-  - { name: amount_remaining, type: bigint, description: "Reste à payer." }
-  - { name: subtotal, type: bigint, description: "Sous-total." }
-  - { name: total, type: bigint, description: "Total." }
-  - { name: paid, type: boolean, description: "Payée." }
-  - { name: attempt_count, type: bigint, description: "Tentatives de paiement." }
-  - { name: billing_reason, type: text, description: "Raison de la facture." }
-  - { name: lines, type: jsonb, description: "Premières lignes de la facture." }
-  - { name: livemode, type: boolean, description: "Mode réel (false : mode test)." }
-  - { name: metadata, type: jsonb, description: "Métadonnées." }
-  - { name: created, type: timestamptz, transform: unix, description: "Date de création." }
-  - { name: due_date, type: timestamptz, transform: unix, description: "Date d'échéance." }
-  - { name: period_start, type: timestamptz, transform: unix, description: "Début de la période." }
-  - { name: period_end, type: timestamptz, transform: unix, description: "Fin de la période." }
+  - { name: id, type: text, description: "Identifiant de la facture (in_…).", description_fr: "Identifiant de la facture (in_…)." }
+  - { name: number, type: text, description: "Numéro de facture.", description_fr: "Numéro de facture." }
+  - { name: customer, type: text, description: "Client (cus_…).", description_fr: "Client (cus_…)." }
+  - { name: customer_email, type: text, description: "Adresse e-mail du client.", description_fr: "Adresse e-mail du client." }
+  - { name: customer_name, type: text, description: "Nom du client.", description_fr: "Nom du client." }
+  - { name: status, type: text, description: "État : draft, open, paid, uncollectible ou void.", description_fr: "État : draft, open, paid, uncollectible ou void." }
+  - { name: collection_method, type: text, description: "charge_automatically ou send_invoice.", description_fr: "charge_automatically ou send_invoice." }
+  - { name: subscription_id, type: text, from: subscription, description: "Abonnement lié.", description_fr: "Abonnement lié." }
+  - { name: currency, type: text, description: "Devise.", description_fr: "Devise." }
+  - { name: amount_due, type: bigint, description: "Montant dû.", description_fr: "Montant dû." }
+  - { name: amount_paid, type: bigint, description: "Montant payé.", description_fr: "Montant payé." }
+  - { name: amount_remaining, type: bigint, description: "Reste à payer.", description_fr: "Reste à payer." }
+  - { name: subtotal, type: bigint, description: "Sous-total.", description_fr: "Sous-total." }
+  - { name: total, type: bigint, description: "Total.", description_fr: "Total." }
+  - { name: paid, type: boolean, description: "Payée.", description_fr: "Payée." }
+  - { name: attempt_count, type: bigint, description: "Tentatives de paiement.", description_fr: "Tentatives de paiement." }
+  - { name: billing_reason, type: text, description: "Raison de la facture.", description_fr: "Raison de la facture." }
+  - { name: lines, type: jsonb, description: "Premières lignes de la facture.", description_fr: "Premières lignes de la facture." }
+  - { name: livemode, type: boolean, description: "Mode réel (false : mode test).", description_fr: "Mode réel (false : mode test)." }
+  - { name: metadata, type: jsonb, description: "Métadonnées.", description_fr: "Métadonnées." }
+  - { name: created, type: timestamptz, transform: unix, description: "Date de création.", description_fr: "Date de création." }
+  - { name: due_date, type: timestamptz, transform: unix, description: "Date d'échéance.", description_fr: "Date d'échéance." }
+  - { name: period_start, type: timestamptz, transform: unix, description: "Début de la période.", description_fr: "Début de la période." }
+  - { name: period_end, type: timestamptz, transform: unix, description: "Fin de la période.", description_fr: "Fin de la période." }

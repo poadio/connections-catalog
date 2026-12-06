@@ -2,6 +2,7 @@
 name: cloud_storage_s3
 version: 1.0.0
 description: "A S3 storage is an object storage."
+description_fr: "Un stockage S3 est un stockage objet."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -24,12 +25,12 @@ get:
   key_columns: [project_id, region, name]
   path: /cloud/project/{project_id}/region/{region}/storage/{name}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: name, type: text, description: "Container name." }
-  - { name: virtual_host, type: text, from: virtualHost, description: "Container virtual host." }
-  - { name: owner_id, type: bigint, from: ownerId, description: "Container owner userID." }
-  - { name: objects_count, type: bigint, from: objectsCount, description: "Container total objects count." }
-  - { name: objects_size, type: bigint, from: objectsSize, description: "Container total objects size (bytes)." }
-  - { name: region, type: text, description: "Region of the container." }
-  - { name: created_at, type: timestamptz, from: createdAt, description: "The date and timestamp when the resource was created." }
-  - { name: encryption_sse_algorithm, type: text, from: encryption.sseAlgorithm, description: "Encryption configuration." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: name, type: text, description: "Container name.", description_fr: "Nom du conteneur." }
+  - { name: virtual_host, type: text, from: virtualHost, description: "Container virtual host.", description_fr: "Hôte virtuel du conteneur." }
+  - { name: owner_id, type: bigint, from: ownerId, description: "Container owner userID.", description_fr: "Identifiant utilisateur du propriétaire du conteneur." }
+  - { name: objects_count, type: bigint, from: objectsCount, description: "Container total objects count.", description_fr: "Nombre total d'objets du conteneur." }
+  - { name: objects_size, type: bigint, from: objectsSize, description: "Container total objects size (bytes).", description_fr: "Taille totale des objets du conteneur (octets)." }
+  - { name: region, type: text, description: "Region of the container.", description_fr: "Région du conteneur." }
+  - { name: created_at, type: timestamptz, from: createdAt, description: "The date and timestamp when the resource was created.", description_fr: "Date et heure de création de la ressource." }
+  - { name: encryption_sse_algorithm, type: text, from: encryption.sseAlgorithm, description: "Encryption configuration.", description_fr: "Configuration du chiffrement." }

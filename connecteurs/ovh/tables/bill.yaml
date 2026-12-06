@@ -6,6 +6,7 @@
 name: bill
 version: 1.0.0
 description: "Bills of your account."
+description_fr: "Factures du compte."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -37,10 +38,10 @@ get:
   key_columns: [id]
   path: /me/bill/{id}
 columns:
-  - { name: id, type: text, from: "@item", description: "ID of the bill." }
-  - { name: date, type: timestamptz, description: "Date of the bill." }
-  - { name: order_id, type: bigint, from: orderId, description: "Order id." }
-  - { name: category, type: text, description: "Category of the bill (autorenew, earlyrenewal...)." }
-  - { name: price_with_tax, type: "double precision", from: priceWithTax.value, description: "Price with tax." }
-  - { name: price_without_tax, type: "double precision", from: priceWithoutTax.value, description: "Price without tax." }
-  - { name: tax, type: "double precision", from: tax.value, description: "Amount of the tax." }
+  - { name: id, type: text, from: "@item", description: "ID of the bill.", description_fr: "Identifiant de la facture." }
+  - { name: date, type: timestamptz, description: "Date of the bill.", description_fr: "Date de la facture." }
+  - { name: order_id, type: bigint, from: orderId, description: "Order id.", description_fr: "Identifiant de la commande." }
+  - { name: category, type: text, description: "Category of the bill (autorenew, earlyrenewal...).", description_fr: "Catégorie de la facture (autorenew, earlyrenewal...)." }
+  - { name: price_with_tax, type: "double precision", from: priceWithTax.value, description: "Price with tax.", description_fr: "Prix TTC." }
+  - { name: price_without_tax, type: "double precision", from: priceWithoutTax.value, description: "Price without tax.", description_fr: "Prix HT." }
+  - { name: tax, type: "double precision", from: tax.value, description: "Amount of the tax.", description_fr: "Montant de la taxe." }

@@ -2,6 +2,7 @@
 name: repositories
 version: 1.0.0
 description: "Dépôts GitHub : un dépôt précis (full_name), ou ceux d'un propriétaire (owner_login)."
+description_fr: "Dépôts GitHub : un dépôt précis (full_name), ou ceux d'un propriétaire (owner_login)."
 source:
   origin: steampipe-plugin-github
   plugin: turbot/steampipe-plugin-github
@@ -29,27 +30,27 @@ get:
 limits:
   max_calls: 20
 columns:
-  - { name: owner_login, type: text, from: owner.login, description: "Login du propriétaire." }
-  - { name: full_name, type: text, description: "Nom complet (propriétaire/dépôt)." }
-  - { name: id, type: bigint, description: "Identifiant numérique." }
-  - { name: node_id, type: text, description: "Identifiant de nœud (GraphQL)." }
-  - { name: name, type: text, description: "Nom du dépôt." }
-  - { name: description, type: text, description: "Description." }
-  - { name: is_private, type: boolean, from: private, description: "Dépôt privé." }
-  - { name: is_fork, type: boolean, from: fork, description: "Dépôt dérivé (fork)." }
-  - { name: is_archived, type: boolean, from: archived, description: "Dépôt archivé." }
-  - { name: is_template, type: boolean, from: is_template, description: "Modèle de dépôt." }
-  - { name: visibility, type: text, description: "Visibilité (public, private, internal)." }
-  - { name: default_branch, type: text, description: "Branche par défaut." }
-  - { name: primary_language, type: text, from: language, description: "Langage principal." }
-  - { name: topics, type: jsonb, description: "Sujets." }
-  - { name: license_info, type: jsonb, from: license, description: "Licence." }
-  - { name: homepage_url, type: text, from: homepage, description: "Site du projet." }
-  - { name: stargazer_count, type: bigint, from: stargazers_count, description: "Nombre d'étoiles." }
-  - { name: fork_count, type: bigint, from: forks_count, description: "Nombre de dérivés." }
-  - { name: open_issues_total_count, type: bigint, from: open_issues_count, description: "Tickets et demandes de fusion ouverts." }
-  - { name: disk_usage, type: bigint, from: size, description: "Taille en Kio." }
-  - { name: created_at, type: timestamptz, description: "Date de création." }
-  - { name: updated_at, type: timestamptz, description: "Date de dernière modification." }
-  - { name: pushed_at, type: timestamptz, description: "Date du dernier push." }
-  - { name: url, type: text, from: html_url, description: "Adresse sur github.com." }
+  - { name: owner_login, type: text, from: owner.login, description: "Login du propriétaire.", description_fr: "Login du propriétaire." }
+  - { name: full_name, type: text, description: "Nom complet (propriétaire/dépôt).", description_fr: "Nom complet (propriétaire/dépôt)." }
+  - { name: id, type: bigint, description: "Identifiant numérique.", description_fr: "Identifiant numérique." }
+  - { name: node_id, type: text, description: "Identifiant de nœud (GraphQL).", description_fr: "Identifiant de nœud (GraphQL)." }
+  - { name: name, type: text, description: "Nom du dépôt.", description_fr: "Nom du dépôt." }
+  - { name: description, type: text, description: "Description.", description_fr: "Description." }
+  - { name: is_private, type: boolean, from: private, description: "Dépôt privé.", description_fr: "Dépôt privé." }
+  - { name: is_fork, type: boolean, from: fork, description: "Dépôt dérivé (fork).", description_fr: "Dépôt dérivé (fork)." }
+  - { name: is_archived, type: boolean, from: archived, description: "Dépôt archivé.", description_fr: "Dépôt archivé." }
+  - { name: is_template, type: boolean, from: is_template, description: "Modèle de dépôt.", description_fr: "Modèle de dépôt." }
+  - { name: visibility, type: text, description: "Visibilité (public, private, internal).", description_fr: "Visibilité (public, private, internal)." }
+  - { name: default_branch, type: text, description: "Branche par défaut.", description_fr: "Branche par défaut." }
+  - { name: primary_language, type: text, from: language, description: "Langage principal.", description_fr: "Langage principal." }
+  - { name: topics, type: jsonb, description: "Sujets.", description_fr: "Sujets." }
+  - { name: license_info, type: jsonb, from: license, description: "Licence.", description_fr: "Licence." }
+  - { name: homepage_url, type: text, from: homepage, description: "Site du projet.", description_fr: "Site du projet." }
+  - { name: stargazer_count, type: bigint, from: stargazers_count, description: "Nombre d'étoiles.", description_fr: "Nombre d'étoiles." }
+  - { name: fork_count, type: bigint, from: forks_count, description: "Nombre de dérivés.", description_fr: "Nombre de dérivés." }
+  - { name: open_issues_total_count, type: bigint, from: open_issues_count, description: "Tickets et demandes de fusion ouverts.", description_fr: "Tickets et demandes de fusion ouverts." }
+  - { name: disk_usage, type: bigint, from: size, description: "Taille en Kio.", description_fr: "Taille en Kio." }
+  - { name: created_at, type: timestamptz, description: "Date de création.", description_fr: "Date de création." }
+  - { name: updated_at, type: timestamptz, description: "Date de dernière modification.", description_fr: "Date de dernière modification." }
+  - { name: pushed_at, type: timestamptz, description: "Date du dernier push.", description_fr: "Date du dernier push." }
+  - { name: url, type: text, from: html_url, description: "Adresse sur github.com.", description_fr: "Adresse sur github.com." }

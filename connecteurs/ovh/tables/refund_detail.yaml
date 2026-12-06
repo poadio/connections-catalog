@@ -2,6 +2,7 @@
 name: refund_detail
 version: 1.0.0
 description: "Detail of a refund."
+description_fr: "Détail d'un remboursement."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -25,10 +26,10 @@ get:
   key_columns: [refund_id, id]
   path: /me/refund/{refund_id}/details/{id}
 columns:
-  - { name: id, type: text, from: "@item", description: "ID of detail's refund." }
-  - { name: refund_id, type: text, from: "@refund_id", description: "ID of refund detail." }
-  - { name: description, type: text, description: "Description of detail." }
-  - { name: domain, type: text, description: Domain. }
-  - { name: quantity, type: text, description: "Quantity of detail." }
-  - { name: total_price, type: "double precision", from: totalPrice.value, description: "Total price of this detail." }
-  - { name: unit_price, type: "double precision", from: unitPrice.value, description: "Unit price of this detail." }
+  - { name: id, type: text, from: "@item", description: "ID of detail's refund.", description_fr: "Identifiant de la ligne de détail du remboursement." }
+  - { name: refund_id, type: text, from: "@refund_id", description: "ID of refund detail.", description_fr: "Identifiant du remboursement." }
+  - { name: description, type: text, description: "Description of detail.", description_fr: "Description de la ligne de détail." }
+  - { name: domain, type: text, description: Domain., description_fr: Domaine. }
+  - { name: quantity, type: text, description: "Quantity of detail.", description_fr: "Quantité de la ligne de détail." }
+  - { name: total_price, type: "double precision", from: totalPrice.value, description: "Total price of this detail.", description_fr: "Prix total de cette ligne de détail." }
+  - { name: unit_price, type: "double precision", from: unitPrice.value, description: "Unit price of this detail.", description_fr: "Prix unitaire de cette ligne de détail." }

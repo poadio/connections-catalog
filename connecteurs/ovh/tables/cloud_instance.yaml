@@ -2,6 +2,7 @@
 name: cloud_instance
 version: 1.0.0
 description: "An instance is a virtual server in the OVH cloud."
+description_fr: "Une instance est un serveur virtuel du cloud OVH."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -22,14 +23,14 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/instance/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, description: "Instance ID." }
-  - { name: name, type: text, description: "Instance name." }
-  - { name: flavor_id, type: text, from: flavorId, description: "Instance flavor ID." }
-  - { name: image_id, type: text, from: imageId, description: "Instance image ID." }
-  - { name: ssh_key_id, type: text, from: sshKeyId, description: "Instance ssh key ID." }
-  - { name: created_at, type: timestamptz, from: created, description: "Instance creation date." }
-  - { name: region, type: text, description: "Region of the instance." }
-  - { name: status, type: text, description: "Instance status." }
-  - { name: plan_code, type: text, from: planCode, description: "Order plan code." }
-  - { name: current_month_outgoing_traffic, type: bigint, from: currentMonthOutgoingTraffic, description: "Instance outgoing network traffic for the current month (in bytes)." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, description: "Instance ID.", description_fr: "Identifiant de l'instance." }
+  - { name: name, type: text, description: "Instance name.", description_fr: "Nom de l'instance." }
+  - { name: flavor_id, type: text, from: flavorId, description: "Instance flavor ID.", description_fr: "Identifiant du modèle de l'instance." }
+  - { name: image_id, type: text, from: imageId, description: "Instance image ID.", description_fr: "Identifiant de l'image de l'instance." }
+  - { name: ssh_key_id, type: text, from: sshKeyId, description: "Instance ssh key ID.", description_fr: "Identifiant de la clé SSH de l'instance." }
+  - { name: created_at, type: timestamptz, from: created, description: "Instance creation date.", description_fr: "Date de création de l'instance." }
+  - { name: region, type: text, description: "Region of the instance.", description_fr: "Région de l'instance." }
+  - { name: status, type: text, description: "Instance status.", description_fr: "Statut de l'instance." }
+  - { name: plan_code, type: text, from: planCode, description: "Order plan code.", description_fr: "Code d'offre pour la commande." }
+  - { name: current_month_outgoing_traffic, type: bigint, from: currentMonthOutgoingTraffic, description: "Instance outgoing network traffic for the current month (in bytes).", description_fr: "Trafic réseau sortant de l'instance pour le mois en cours (en octets)." }

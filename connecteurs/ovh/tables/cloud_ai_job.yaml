@@ -2,6 +2,7 @@
 name: cloud_ai_job
 version: 1.0.0
 description: "OVHcloud AI Training lets you train your AI, machine learning and deep learning models efficiently and easily, and optimise your GPU usage."
+description_fr: "OVHcloud AI Training permet d'entraîner facilement et efficacement des modèles d'IA, d'apprentissage automatique et d'apprentissage profond, en optimisant l'utilisation des GPU."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -22,11 +23,11 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/ai/job/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, description: "UUID of the job." }
-  - { name: name, type: text, from: spec.name, description: "Name of the job." }
-  - { name: region, type: text, from: spec.region, description: "Region of the job." }
-  - { name: image, type: text, from: spec.image, description: "Docker image used by the job." }
-  - { name: created_at, type: timestamptz, from: createdAt, description: "Date when the job was created." }
-  - { name: state, type: text, from: status.state, description: "State of the job." }
-  - { name: url, type: text, from: status.url, description: "Access URL of the job." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, description: "UUID of the job.", description_fr: "UUID du job." }
+  - { name: name, type: text, from: spec.name, description: "Name of the job.", description_fr: "Nom du job." }
+  - { name: region, type: text, from: spec.region, description: "Region of the job.", description_fr: "Région du job." }
+  - { name: image, type: text, from: spec.image, description: "Docker image used by the job.", description_fr: "Image Docker utilisée par le job." }
+  - { name: created_at, type: timestamptz, from: createdAt, description: "Date when the job was created.", description_fr: "Date de création du job." }
+  - { name: state, type: text, from: status.state, description: "State of the job.", description_fr: "État du job." }
+  - { name: url, type: text, from: status.url, description: "Access URL of the job.", description_fr: "URL d'accès au job." }

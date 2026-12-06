@@ -2,6 +2,7 @@
 name: cloud_data_job
 version: 1.0.0
 description: "A data job is processed by OVH by Apache Spark."
+description_fr: "Job de traitement de données exécuté par OVH avec Apache Spark."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -25,15 +26,15 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/dataProcessing/jobs/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, from: "@item", description: "UUID of the job." }
-  - { name: name, type: text, description: "name of the job." }
-  - { name: region, type: text, description: "Openstack region of the job." }
-  - { name: container_name, type: text, from: containerName, description: "Name of the container where the code and the log of the job is." }
-  - { name: engine, type: text, description: "Engine of the job." }
-  - { name: engine_version, type: text, from: engineVersion, description: "Version of the engine." }
-  - { name: started_at, type: timestamptz, from: startDate, description: "Start date of the job." }
-  - { name: ended_at, type: timestamptz, from: endDate, description: "End date of the job." }
-  - { name: created_at, type: timestamptz, from: creationDate, description: "Creation date of the job." }
-  - { name: status, type: text, description: "Current state of the job." }
-  - { name: ttl, type: text, description: "Maximum 'Time To Live' (in RFC3339 (duration)) of this job, after which it will be automatically terminated." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, from: "@item", description: "UUID of the job.", description_fr: "UUID du job." }
+  - { name: name, type: text, description: "name of the job.", description_fr: "Nom du job." }
+  - { name: region, type: text, description: "Openstack region of the job.", description_fr: "Région OpenStack du job." }
+  - { name: container_name, type: text, from: containerName, description: "Name of the container where the code and the log of the job is.", description_fr: "Nom du conteneur qui contient le code et le journal du job." }
+  - { name: engine, type: text, description: "Engine of the job.", description_fr: "Moteur du job." }
+  - { name: engine_version, type: text, from: engineVersion, description: "Version of the engine.", description_fr: "Version du moteur." }
+  - { name: started_at, type: timestamptz, from: startDate, description: "Start date of the job.", description_fr: "Date de début du job." }
+  - { name: ended_at, type: timestamptz, from: endDate, description: "End date of the job.", description_fr: "Date de fin du job." }
+  - { name: created_at, type: timestamptz, from: creationDate, description: "Creation date of the job.", description_fr: "Date de création du job." }
+  - { name: status, type: text, description: "Current state of the job.", description_fr: "État actuel du job." }
+  - { name: ttl, type: text, description: "Maximum 'Time To Live' (in RFC3339 (duration)) of this job, after which it will be automatically terminated.", description_fr: "Durée de vie maximale ('Time To Live', durée au format RFC3339) du job, au-delà de laquelle il est arrêté automatiquement." }

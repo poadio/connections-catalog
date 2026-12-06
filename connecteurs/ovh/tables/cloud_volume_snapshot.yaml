@@ -6,6 +6,7 @@
 name: cloud_volume_snapshot
 version: 1.0.0
 description: "A volume snapshot a copy of the state of a storage volume at a particular point in time."
+description_fr: "Un instantané de volume est une copie de l'état d'un volume de stockage à un instant donné."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -26,13 +27,13 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/volume/snapshot/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, description: "Volume Snapshot ID." }
-  - { name: creation_date, type: timestamptz, from: creationDate, description: "Volume Snapshot creation date." }
-  - { name: name, type: text, description: "Volume Snapshot Name." }
-  - { name: description, type: text, description: "Volume Snapshot Description." }
-  - { name: size, type: bigint, description: "Volume Snapshot size (in GB)." }
-  - { name: volume_id, type: text, from: volumeId, description: "Volume Snapshot Source ID." }
-  - { name: region, type: text, description: "Volume Snapshot Region." }
-  - { name: status, type: text, description: "Volume Snapshot Status. (available, creating, deleting, error, error_deleting)." }
-  - { name: plan_code, type: text, from: planCode, description: "Volume Snapshot Plan Code." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, description: "Volume Snapshot ID.", description_fr: "Identifiant de l'instantané de volume." }
+  - { name: creation_date, type: timestamptz, from: creationDate, description: "Volume Snapshot creation date.", description_fr: "Date de création de l'instantané de volume." }
+  - { name: name, type: text, description: "Volume Snapshot Name.", description_fr: "Nom de l'instantané de volume." }
+  - { name: description, type: text, description: "Volume Snapshot Description.", description_fr: "Description de l'instantané de volume." }
+  - { name: size, type: bigint, description: "Volume Snapshot size (in GB).", description_fr: "Taille de l'instantané de volume (en Go)." }
+  - { name: volume_id, type: text, from: volumeId, description: "Volume Snapshot Source ID.", description_fr: "Identifiant du volume source de l'instantané." }
+  - { name: region, type: text, description: "Volume Snapshot Region.", description_fr: "Région de l'instantané de volume." }
+  - { name: status, type: text, description: "Volume Snapshot Status. (available, creating, deleting, error, error_deleting).", description_fr: "Statut de l'instantané de volume (available, creating, deleting, error, error_deleting)." }
+  - { name: plan_code, type: text, from: planCode, description: "Volume Snapshot Plan Code.", description_fr: "Code d'offre de l'instantané de volume." }

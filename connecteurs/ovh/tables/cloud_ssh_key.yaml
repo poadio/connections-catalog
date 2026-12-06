@@ -2,6 +2,7 @@
 name: cloud_ssh_key
 version: 1.0.0
 description: "An ssh key allows you to connect to an instance."
+description_fr: "Une clé SSH permet de se connecter à une instance."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -22,7 +23,7 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/sshkey/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, description: "SSH Key ID." }
-  - { name: name, type: text, description: "SSH Key name." }
-  - { name: public_key, type: text, from: publicKey, description: "SSH public key." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, description: "SSH Key ID.", description_fr: "Identifiant de la clé SSH." }
+  - { name: name, type: text, description: "SSH Key name.", description_fr: "Nom de la clé SSH." }
+  - { name: public_key, type: text, from: publicKey, description: "SSH public key.", description_fr: "Clé publique SSH." }

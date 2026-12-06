@@ -2,6 +2,7 @@
 name: cloud_ai_app
 version: 1.0.0
 description: "OVHcloud AI Deploy lets you easily deploy machine learning models and applications to production, create your API access points effortlessly, and make effective predictions."
+description_fr: "OVHcloud AI Deploy permet de déployer facilement en production des modèles et des applications d'apprentissage automatique, de créer sans effort des points d'accès d'API et d'obtenir des prédictions efficaces."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -22,12 +23,12 @@ get:
   key_columns: [project_id, id]
   path: /cloud/project/{project_id}/ai/app/{id}
 columns:
-  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
-  - { name: id, type: text, description: "UUID of the app." }
-  - { name: name, type: text, from: spec.name, description: "Name of the app." }
-  - { name: region, type: text, from: spec.region, description: "Region of the app." }
-  - { name: image, type: text, from: spec.image, description: "Docker image used by the app." }
-  - { name: created_at, type: timestamptz, from: createdAt, description: "Date when the app was created." }
-  - { name: state, type: text, from: status.state, description: "State of the app." }
-  - { name: replicas, type: bigint, from: status.availableReplicas, description: "Available replicas of the app." }
-  - { name: url, type: text, from: status.url, description: "Access URL of the app." }
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID.", description_fr: "Identifiant du projet Public Cloud." }
+  - { name: id, type: text, description: "UUID of the app.", description_fr: "UUID de l'application." }
+  - { name: name, type: text, from: spec.name, description: "Name of the app.", description_fr: "Nom de l'application." }
+  - { name: region, type: text, from: spec.region, description: "Region of the app.", description_fr: "Région de l'application." }
+  - { name: image, type: text, from: spec.image, description: "Docker image used by the app.", description_fr: "Image Docker utilisée par l'application." }
+  - { name: created_at, type: timestamptz, from: createdAt, description: "Date when the app was created.", description_fr: "Date de création de l'application." }
+  - { name: state, type: text, from: status.state, description: "State of the app.", description_fr: "État de l'application." }
+  - { name: replicas, type: bigint, from: status.availableReplicas, description: "Available replicas of the app.", description_fr: "Réplicas disponibles de l'application." }
+  - { name: url, type: text, from: status.url, description: "Access URL of the app.", description_fr: "URL d'accès à l'application." }

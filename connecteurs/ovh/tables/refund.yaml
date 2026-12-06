@@ -6,6 +6,7 @@
 name: refund
 version: 1.0.0
 description: "Refunds of your account."
+description_fr: "Remboursements du compte."
 source:
   origin: steampipe-plugin-ovh
   plugin: francois2metz/steampipe-plugin-ovh
@@ -26,10 +27,10 @@ get:
   key_columns: [id]
   path: /me/refund/{id}
 columns:
-  - { name: id, type: text, from: "@item", description: "ID of the refund." }
-  - { name: date, type: timestamptz, description: "Date of the refund." }
-  - { name: order_id, type: bigint, from: orderId, description: "Order id." }
-  - { name: original_bill_id, type: text, from: originalBillId, description: "Original Bill id." }
-  - { name: price_with_tax, type: "double precision", from: priceWithTax.value, description: "Price with tax." }
-  - { name: price_without_tax, type: "double precision", from: priceWithoutTax.value, description: "Price without tax." }
-  - { name: tax, type: "double precision", from: tax.value, description: "Amount of the tax." }
+  - { name: id, type: text, from: "@item", description: "ID of the refund.", description_fr: "Identifiant du remboursement." }
+  - { name: date, type: timestamptz, description: "Date of the refund.", description_fr: "Date du remboursement." }
+  - { name: order_id, type: bigint, from: orderId, description: "Order id.", description_fr: "Identifiant de la commande." }
+  - { name: original_bill_id, type: text, from: originalBillId, description: "Original Bill id.", description_fr: "Identifiant de la facture d'origine." }
+  - { name: price_with_tax, type: "double precision", from: priceWithTax.value, description: "Price with tax.", description_fr: "Prix TTC." }
+  - { name: price_without_tax, type: "double precision", from: priceWithoutTax.value, description: "Price without tax.", description_fr: "Prix HT." }
+  - { name: tax, type: "double precision", from: tax.value, description: "Amount of the tax.", description_fr: "Montant de la taxe." }

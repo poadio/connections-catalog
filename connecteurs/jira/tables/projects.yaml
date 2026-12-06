@@ -2,6 +2,7 @@
 name: projects
 version: 1.0.0
 description: "Projets Jira."
+description_fr: "Projets Jira."
 source:
   origin: steampipe-plugin-jira
   plugin: turbot/steampipe-plugin-jira
@@ -28,14 +29,14 @@ get:
 limits:
   max_calls: 20
 columns:
-  - { name: id, type: text, description: "Identifiant du projet." }
-  - { name: key, type: text, description: "Clé du projet." }
-  - { name: name, type: text, description: "Nom." }
-  - { name: description, type: text, description: "Description." }
-  - { name: self, type: text, description: "Adresse du projet dans l'API." }
-  - { name: project_type_key, type: text, from: projectTypeKey, description: "Type de projet (software, business, service_desk)." }
-  - { name: style, type: text, description: "classic ou next-gen." }
-  - { name: is_private, type: boolean, from: isPrivate, description: "Projet privé." }
-  - { name: lead_account_id, type: text, from: lead.accountId, description: "Compte du responsable." }
-  - { name: lead_display_name, type: text, from: lead.displayName, description: "Nom du responsable." }
-  - { name: project_category, type: jsonb, from: projectCategory, description: "Catégorie." }
+  - { name: id, type: text, description: "Identifiant du projet.", description_fr: "Identifiant du projet." }
+  - { name: key, type: text, description: "Clé du projet.", description_fr: "Clé du projet." }
+  - { name: name, type: text, description: "Nom.", description_fr: "Nom." }
+  - { name: description, type: text, description: "Description.", description_fr: "Description." }
+  - { name: self, type: text, description: "Adresse du projet dans l'API.", description_fr: "Adresse du projet dans l'API." }
+  - { name: project_type_key, type: text, from: projectTypeKey, description: "Type de projet (software, business, service_desk).", description_fr: "Type de projet (software, business, service_desk)." }
+  - { name: style, type: text, description: "classic ou next-gen.", description_fr: "classic ou next-gen." }
+  - { name: is_private, type: boolean, from: isPrivate, description: "Projet privé.", description_fr: "Projet privé." }
+  - { name: lead_account_id, type: text, from: lead.accountId, description: "Compte du responsable.", description_fr: "Compte du responsable." }
+  - { name: lead_display_name, type: text, from: lead.displayName, description: "Nom du responsable.", description_fr: "Nom du responsable." }
+  - { name: project_category, type: jsonb, from: projectCategory, description: "Catégorie.", description_fr: "Catégorie." }
