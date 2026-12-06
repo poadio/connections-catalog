@@ -1,0 +1,169 @@
+{
+  "id": "tidely",
+  "piece": "tidely",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/open-api/authentication/verifyAuth",
+    "query": [],
+    "auth": {
+      "header": "x-authorization",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "import_invoice",
+      "cases": [
+        {
+          "params": {
+            "invoice_number": "valeur-invoice-number",
+            "contact_name": "valeur-contact-name",
+            "invoice_date": "valeur-invoice-date",
+            "invoice_type": "SALES_INVOICE",
+            "total_net_amount": 42,
+            "total_gross_amount": 42,
+            "currency": "valeur-currency",
+            "invoice_id": "valeur-invoice-id",
+            "due_date": "valeur-due-date",
+            "paid_date": "valeur-paid-date",
+            "created_date": "valeur-created-date",
+            "updated_date": "valeur-updated-date",
+            "invoice_status": "DRAFT",
+            "total_tax_amount": 42,
+            "open_amount": 42,
+            "description": "valeur-description",
+            "category_id": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/open-api/invoices",
+            "query": [],
+            "auth": {
+              "header": "x-authorization",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "invoiceNumber": "valeur-invoice-number",
+              "contactName": "valeur-contact-name",
+              "invoiceDate": "valeur-invoice-date",
+              "invoiceType": "SALES_INVOICE",
+              "totalNetAmount": 42,
+              "totalGrossAmount": 42,
+              "currency": "valeur-currency",
+              "invoiceId": "valeur-invoice-id",
+              "dueDate": "valeur-due-date",
+              "paidDate": "valeur-paid-date",
+              "createdDate": "valeur-created-date",
+              "updatedDate": "valeur-updated-date",
+              "invoiceStatus": "DRAFT",
+              "totalTaxAmount": 42,
+              "openAmount": 42,
+              "description": "valeur-description",
+              "categoryId": 42
+            }
+          }
+        },
+        {
+          "params": {
+            "invoice_number": "valeur-invoice-number",
+            "contact_name": "valeur-contact-name",
+            "invoice_date": "valeur-invoice-date",
+            "invoice_type": "SALES_INVOICE",
+            "total_net_amount": 42,
+            "total_gross_amount": 42,
+            "currency": "valeur-currency"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/open-api/invoices",
+            "query": [],
+            "auth": {
+              "header": "x-authorization",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "invoiceNumber": "valeur-invoice-number",
+              "contactName": "valeur-contact-name",
+              "invoiceDate": "valeur-invoice-date",
+              "invoiceType": "SALES_INVOICE",
+              "totalNetAmount": 42,
+              "totalGrossAmount": 42,
+              "currency": "valeur-currency"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_aplan",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "amount": 42,
+            "period": "DAILY",
+            "type": "ONE_TIME",
+            "date": "valeur-date",
+            "category_id": 42,
+            "category_name": "valeur-category-name",
+            "scenario_id": 42,
+            "scenario_name": "valeur-scenario-name",
+            "replace_current_values_for_the_period": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/open-api/plans",
+            "query": [],
+            "auth": {
+              "header": "x-authorization",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "amount": 42,
+              "period": "DAILY",
+              "type": "ONE_TIME",
+              "date": "valeur-date",
+              "categoryId": 42,
+              "categoryName": "valeur-category-name",
+              "scenarioId": 42,
+              "scenarioName": "valeur-scenario-name",
+              "replaceCurrentValuesForThePeriod": true
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name",
+            "amount": 42,
+            "period": "DAILY",
+            "type": "ONE_TIME",
+            "date": "valeur-date"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/open-api/plans",
+            "query": [],
+            "auth": {
+              "header": "x-authorization",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "amount": 42,
+              "period": "DAILY",
+              "type": "ONE_TIME",
+              "date": "valeur-date"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/tidely/tidely.yaml"
+}

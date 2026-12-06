@@ -1,0 +1,98 @@
+{
+  "id": "socialkit",
+  "piece": "socialkit",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/youtube/stats",
+    "query": [
+      [
+        "url",
+        "https://youtube.com/watch?v=dQw4w9WgXcQ"
+      ]
+    ],
+    "auth": {
+      "header": "x-access-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_youtube_details",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/youtube/stats",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "x-access-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_youtube_transcript",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/youtube/transcript",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "x-access-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_youtube_summary",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/youtube/summarize",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "x-access-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/socialkit/socialkit.yaml"
+}

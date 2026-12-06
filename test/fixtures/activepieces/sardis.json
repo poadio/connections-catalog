@@ -1,0 +1,76 @@
+{
+  "id": "sardis",
+  "piece": "sardis",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v2/wallets",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "check_balance",
+      "cases": [
+        {
+          "params": {
+            "wallet_id": "valeur-wallet-id",
+            "chain": "base",
+            "token": "USDC"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/wallets/valeur-wallet-id/balance",
+            "query": [
+              [
+                "chain",
+                "base"
+              ],
+              [
+                "token",
+                "USDC"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_policy",
+      "cases": [
+        {
+          "params": {
+            "policy_text": "valeur-policy-text",
+            "agent_id": "valeur-agent-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v2/policies/apply",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "natural_language": "valeur-policy-text",
+              "agent_id": "valeur-agent-id",
+              "confirm": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sardis/sardis.yaml"
+}

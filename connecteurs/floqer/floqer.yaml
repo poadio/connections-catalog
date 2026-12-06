@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « floqer » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: floqer
+name: Floqer
+family: applications
+description: Run Floqer shortcuts and push rows into workflow sheets.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/floqer
+source:
+  origin: activepieces
+  piece: floqer
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://api.floqer.com
+base_url_editable: false
+hosts:
+  - api.floqer.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Your Floqer API key. It starts with `floq_`. Create one from your workspace settings in [Floqer](https://app.floqer.com).
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /api/v1/user/
+provides:
+  - http

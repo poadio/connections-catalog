@@ -1,0 +1,510 @@
+# Converti depuis la pièce Activepieces « whatsscale » 1.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: whatsscale
+name: WhatsScale
+family: applications
+description: Envoyer des messages WhatsApp, gérer des contacts et automatiser les conversations via WAHA
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://whatsscale.com/api-docs
+source:
+  origin: activepieces
+  piece: whatsscale
+  version: 1.1.2
+  license: MIT
+verified: false
+categories:
+  - communication
+  - marketing
+  - sales-crm
+base_url: https://proxy.whatsscale.com
+base_url_editable: false
+hosts:
+  - proxy.whatsscale.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your API key: 1. Log in to your WhatsScale account at https://whatsscale.com/dashboard 2. Navigate to Setting => API Keys section 3. Create a new API key if you don't have one already 4. Copy your API key and paste it here"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Key
+test:
+  method: GET
+  path: /api/auth/test
+provides:
+  - http
+actions:
+  - id: send_text_to_contact
+    version: 1.0.0
+    label: Envoyer un message à un contact
+    label_en: Send a Message to a Contact
+    description: Envoyer un SMS à un contact WhatsApp sélectionné dans votre liste de contacts
+    description_en: Send a text message to a WhatsApp contact selected from your contact list
+    method: POST
+    path: /api/sendText
+    body:
+      session: "{{session}}"
+      chatId: "{{contact}}"
+      text: "{{text}}"
+    params:
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: contact
+        label: Contacter
+        label_en: Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: text
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le SMS à envoyer
+        hint_en: The text message to send
+  - id: send_text_to_group
+    version: 1.0.0
+    label: Envoyer un message à un groupe
+    label_en: Send a Message to a Group
+    description: Envoyer un message texte à un groupe WhatsApp sélectionné dans votre liste de groupes
+    description_en: Send a text message to a WhatsApp group selected from your group list
+    method: POST
+    path: /api/sendText
+    body:
+      session: "{{session}}"
+      chatId: "{{group}}"
+      text: "{{text}}"
+    params:
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: group
+        label: Groupes
+        label_en: Group
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: text
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le SMS à envoyer
+        hint_en: The text message to send
+  - id: send_text_to_channel
+    version: 1.0.0
+    label: Envoyer un texte à un salon
+    label_en: Send a Text to a Channel
+    description: Envoyer un SMS à une chaîne WhatsApp
+    description_en: Send a text message to a WhatsApp Channel
+    method: POST
+    path: /api/sendText
+    body:
+      session: "{{session}}"
+      chatId: "{{channel}}"
+      text: "{{text}}"
+    params:
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: channel
+        label: Chaîne
+        label_en: Channel
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: text
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le SMS à envoyer
+        hint_en: The text message to send
+  - id: send_text_to_crm_contact
+    version: 1.0.0
+    label: Envoyer un message à un contact CRM
+    label_en: Send a Message to a CRM Contact
+    description: Envoyer un SMS à un contact depuis votre CRM WhatsScale
+    description_en: Send a text message to a contact from your WhatsScale CRM
+    method: POST
+    path: /api/sendText
+    body:
+      session: "{{session}}"
+      contact_type: crm_contact
+      crm_contact_id: "{{crm_contact}}"
+      text: "{{text}}"
+    params:
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: crm_contact
+        label: Contact CRM
+        label_en: CRM Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: text
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le SMS à envoyer
+        hint_en: The text message to send
+  - id: get_crm_contact
+    version: 1.0.0
+    label: Obtenir un contact CRM
+    label_en: Get a CRM Contact
+    description: Récupérer un contact CRM par ID
+    description_en: Retrieve a CRM contact by ID
+    method: GET
+    path: /api/crm/contacts/{{contact_id}}
+    params:
+      - key: contact_id
+        label: Contact CRM
+        label_en: CRM Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: delete_crm_contact
+    version: 1.0.0
+    label: Supprimer un contact CRM
+    label_en: Delete a CRM Contact
+    description: Supprimer définitivement un contact de votre CRM WhatsScale
+    description_en: Permanently delete a contact from your WhatsScale CRM
+    method: DELETE
+    path: /api/crm/contacts/{{contact_id}}
+    params:
+      - key: contact_id
+        label: Contact CRM
+        label_en: CRM Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: remove_crm_contact_tag
+    version: 1.0.0
+    label: Retirer un Tag d'un Contact CRM
+    label_en: Remove a Tag from a CRM Contact
+    description: Supprimer un seul tag d'un contact CRM
+    description_en: Remove a single tag from a CRM contact
+    method: DELETE
+    path: /api/crm/contacts/{{contact_id}}/tags/{{tag}}
+    params:
+      - key: contact_id
+        label: Contact CRM
+        label_en: CRM Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: tag
+        label: Étiquette
+        label_en: Tag
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: find_crm_contact_by_phone
+    version: 1.0.0
+    label: Trouver un contact CRM par téléphone
+    label_en: Find a CRM Contact by Phone
+    description: Rechercher un contact CRM en utilisant son numéro de téléphone
+    description_en: Look up a CRM contact using their phone number
+    method: GET
+    path: /api/crm/contacts/phone/{{phone}}
+    params:
+      - key: phone
+        label: Numéro de téléphone
+        label_en: Phone Number
+        type: text
+        required: true
+  - id: list_crm_contacts
+    version: 1.0.0
+    label: Liste des contacts CRM
+    label_en: List CRM Contacts
+    description: Récupérer une liste paginée de contacts CRM avec des filtres facultatifs
+    description_en: Retrieve a paginated list of CRM contacts with optional filters
+    method: GET
+    path: /api/crm/contacts
+    query:
+      tag: "{{tag}}"
+      search: "{{search}}"
+      limit: "{{limit}}"
+      page: "{{page}}"
+    params:
+      - key: tag
+        label: Filtrer par Tag
+        label_en: Filter by Tag
+        type: text
+        hint: Optionnel. Filtrer les contacts par tag. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Optional. Filter contacts by tag. Identifier, as the API expects it.
+      - key: search
+        label: Rechercher
+        label_en: Search
+        type: text
+        hint: Optionnel. Rechercher des contacts par nom ou par numéro de téléphone.
+        hint_en: Optional. Search contacts by name or phone number.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Nombre maximum de résultats à retourner. Valeur par défaut 50.
+        hint_en: Max results to return. Default 50.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: Numéro de page. Défaut 1.
+        hint_en: Page number. Default 1.
+  - id: list_crm_tags
+    version: 1.0.0
+    label: Lister les tags CRM
+    label_en: List CRM Tags
+    description: Lister tous les tags uniques actuellement utilisés dans les contacts CRM.
+    description_en: List every unique tag currently used across CRM contacts.
+    method: GET
+    path: /api/crm/tags
+  - id: leave_selected_group
+    version: 1.0.0
+    label: Quitter un groupe
+    label_en: Leave a Group
+    description: Faire quitter au compte connecté un groupe WhatsApp sélectionné dans la liste déroulante.
+    description_en: Make the connected session leave a WhatsApp group selected from the dropdown.
+    method: POST
+    path: /v1/groups/{{group}}/leave
+    body:
+      session: "{{session}}"
+    params:
+      - key: group
+        label: Groupes
+        label_en: Group
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: list_participants_in_group
+    version: 1.0.0
+    label: Lister les participants du groupe
+    label_en: List Group Participants
+    description: Lister les membres d'un groupe WhatsApp sélectionné dans la liste déroulante, ainsi que leurs rôles.
+    description_en: List the members of a WhatsApp group selected from the dropdown, and their roles.
+    method: GET
+    path: /v1/groups/{{group}}/participants
+    query:
+      session: "{{session}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: group
+        label: Groupes
+        label_en: Group
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal de participants à retourner. Par défaut 100, max 500.
+        hint_en: Max participants to return. Default 100, max 500.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre de participants à ignorer. Par défaut 0.
+        hint_en: Number of participants to skip. Default 0.
+  - id: leave_group_by_id
+    version: 1.0.0
+    label: Quitter un groupe (par ID)
+    label_en: Leave a Group (By ID)
+    description: Faire quitter au compte connecté un groupe WhatsApp par ID de groupe.
+    description_en: Make the connected session leave a WhatsApp group by group ID.
+    method: POST
+    path: /v1/groups/{{group_id}}/leave
+    body:
+      session: "{{session}}"
+    params:
+      - key: group_id
+        label: ID du groupe
+        label_en: Group ID
+        type: text
+        required: true
+        hint: L'ID du groupe, avec ou sans le suffixe @g.us.
+        hint_en: The group ID, with or without the @g.us suffix.
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: list_group_participants_by_id
+    version: 1.0.0
+    label: Lister les participants du groupe (par ID)
+    label_en: List Group Participants (By ID)
+    description: Lister les membres d'un groupe WhatsApp et leurs rôles, par ID de groupe.
+    description_en: List the members of a WhatsApp group and their roles, by group ID.
+    method: GET
+    path: /v1/groups/{{group_id}}/participants
+    query:
+      session: "{{session}}"
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: group_id
+        label: ID du groupe
+        label_en: Group ID
+        type: text
+        required: true
+        hint: L'ID du groupe, avec ou sans le suffixe @g.us.
+        hint_en: The group ID, with or without the @g.us suffix.
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 100
+        hint: Nombre maximal de participants à retourner. Par défaut 100, max 500.
+        hint_en: Max participants to return. Default 100, max 500.
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre de participants à ignorer. Par défaut 0.
+        hint_en: Number of participants to skip. Default 0.
+  - id: check_whatsapp
+    version: 1.0.0
+    label: Vérifier le numéro WhatsApp
+    label_en: Check WhatsApp Number
+    description: Vérifier si un numéro de téléphone a WhatsApp
+    description_en: Check if a phone number has WhatsApp
+    method: POST
+    path: /make/checkWhatsapp
+    body:
+      session: "{{session}}"
+      phone: "{{phone}}"
+    params:
+      - key: session
+        label: Session WhatsApp
+        label_en: WhatsApp Session
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: phone
+        label: Numéro de téléphone
+        label_en: Phone Number
+        type: text
+        required: true
+        hint: Numéro de téléphone avec l'indicatif du pays (par exemple +31612345678 ou 31612345678). Tout format accepté.
+        hint_en: Phone number with country code (e.g. +31612345678 or 31612345678). Any format accepted.
+  - id: get_crm_contact_by_id
+    version: 1.0.0
+    label: Obtenir un contact CRM (par ID)
+    label_en: Get a CRM Contact (By ID)
+    description: Récupérer un contact CRM par ID, saisi directement plutôt que choisi dans une liste.
+    description_en: Retrieve a CRM contact by ID, entered directly rather than picked from a list.
+    method: GET
+    path: /api/crm/contacts/{{contact_id}}
+    params:
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: L'ID du contact CRM WhatsScale (depuis List CRM Contacts ou Find a CRM Contact by Phone).
+        hint_en: The WhatsScale CRM contact ID (from List CRM Contacts or Find a CRM Contact by Phone).
+  - id: delete_crm_contact_by_id
+    version: 1.0.0
+    label: Supprimer un contact CRM (par ID)
+    label_en: Delete a CRM Contact (By ID)
+    description: Supprimer définitivement un contact CRM par ID, saisi directement plutôt que choisi dans une liste.
+    description_en: Permanently delete a CRM contact by ID, entered directly rather than picked from a list.
+    method: DELETE
+    path: /api/crm/contacts/{{contact_id}}
+    params:
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: L'ID du contact CRM WhatsScale (depuis List CRM Contacts ou Find a CRM Contact by Phone).
+        hint_en: The WhatsScale CRM contact ID (from List CRM Contacts or Find a CRM Contact by Phone).
+  - id: remove_crm_contact_tag_by_id
+    version: 1.0.0
+    label: Supprimer un tag d'un contact CRM (par ID)
+    label_en: Remove a Tag from a CRM Contact (By ID)
+    description: Supprimer un seul tag d'un contact CRM, saisi directement plutôt que choisi dans une liste.
+    description_en: Remove a single tag from a CRM contact, entered directly rather than picked from a list.
+    method: DELETE
+    path: /api/crm/contacts/{{contact_id}}/tags/{{tag}}
+    params:
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+        hint: L'ID du contact CRM WhatsScale (depuis List CRM Contacts ou Find a CRM Contact by Phone).
+        hint_en: The WhatsScale CRM contact ID (from List CRM Contacts or Find a CRM Contact by Phone).
+      - key: tag
+        label: Étiquette
+        label_en: Tag
+        type: text
+        required: true
+        hint: Le tag exact à supprimer (par ex. vip).
+        hint_en: The exact tag to remove (e.g. vip).

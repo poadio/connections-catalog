@@ -1,0 +1,20 @@
+{
+  "id": "peekshot",
+  "piece": "peekshot",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/projects",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/peekshot/peekshot.yaml"
+}

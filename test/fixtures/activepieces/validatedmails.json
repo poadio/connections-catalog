@@ -1,0 +1,20 @@
+{
+  "id": "validatedmails",
+  "piece": "validatedmails",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api-keys/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/validatedmails/validatedmails.yaml"
+}

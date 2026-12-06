@@ -1,0 +1,448 @@
+{
+  "id": "produktly",
+  "piece": "produktly",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/changelogs",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "list_changelogs",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/changelogs",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/changelogs",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_feedback_widgets",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/feedback-widgets",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/feedback-widgets",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_feedback_responses",
+      "cases": [
+        {
+          "params": {
+            "widget": "valeur-widget",
+            "limit": 42,
+            "offset": 42,
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/feedback-widgets/valeur-widget/responses",
+            "query": [
+              [
+                "endDate",
+                "valeur-end-date"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "startDate",
+                "valeur-start-date"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "widget": "valeur-widget",
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/feedback-widgets/valeur-widget/responses",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_nps_widgets",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/nps-widgets",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/nps-widgets",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_nps_score",
+      "cases": [
+        {
+          "params": {
+            "widget": "valeur-widget",
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/nps-widgets/valeur-widget/score",
+            "query": [
+              [
+                "endDate",
+                "valeur-end-date"
+              ],
+              [
+                "startDate",
+                "valeur-start-date"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "widget": "valeur-widget"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/nps-widgets/valeur-widget/score",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_nps_responses",
+      "cases": [
+        {
+          "params": {
+            "widget": "valeur-widget",
+            "limit": 42,
+            "offset": 42,
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/nps-widgets/valeur-widget/responses",
+            "query": [
+              [
+                "endDate",
+                "valeur-end-date"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "startDate",
+                "valeur-start-date"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "widget": "valeur-widget",
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/nps-widgets/valeur-widget/responses",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tags",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/tags",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/tags",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company_stats",
+      "cases": [
+        {
+          "params": {
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/stats/summary",
+            "query": [
+              [
+                "endDate",
+                "valeur-end-date"
+              ],
+              [
+                "startDate",
+                "valeur-start-date"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/stats/summary",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/produktly/produktly.yaml"
+}

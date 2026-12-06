@@ -1,0 +1,1013 @@
+# Converti depuis la pièce Activepieces « simpliroute » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: simpliroute
+name: SimpliRoute
+family: applications
+description: Connectez vous à SimpliRoute, la plateforme d'optimisation de livraison du dernier kilomètre. Gérez vos clients, véhicules, visites, itinéraires et optimisez vos opérations de livraison.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/simpliroute
+source:
+  origin: activepieces
+  piece: simpliroute
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+  - business-intelligence
+base_url: https://api.simpliroute.com
+base_url_editable: false
+hosts:
+  - api.simpliroute.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Votre jeton API SimpliRoute. Vous pouvez le trouver dans les paramètres de votre compte SimpliRoute dans la section API.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "Token "
+test:
+  method: GET
+  path: /v1/accounts/me/
+provides:
+  - http
+actions:
+  - id: get_me
+    version: 1.0.0
+    label: Obtenir les détails du compte
+    label_en: Get Account Details
+    description: Renvoie les informations du compte de l'utilisateur authentifié via le jeton API.
+    description_en: Returns account information of the authenticated user via API token.
+    method: GET
+    path: /v1/accounts/me/
+  - id: create_clients
+    version: 1.0.0
+    label: Créer des clients
+    label_en: Create Clients
+    description: Créer un ou plusieurs nouveaux clients dans le compte.
+    description_en: Create one or multiple new clients in the account.
+    method: POST
+    path: /v1/accounts/clients/
+    body: "{{clients}}"
+    params:
+      - key: clients
+        label: Clients
+        label_en: Clients
+        type: list
+        items: object
+        required: true
+        hint: Tableau d'objets clients à créer.
+        hint_en: Array of client objects to create.
+  - id: create_client_property
+    version: 1.0.0
+    label: Créer une propriété client personnalisée
+    label_en: Create Client Custom Property
+    description: Créer un nouvel attribut personnalisé pour les clients.
+    description_en: Create a new custom attribute for clients.
+    method: POST
+    path: /v1/planner/client-properties/
+    body:
+      label: "{{label}}"
+      type: "{{type}}"
+    params:
+      - key: label
+        label: étiquette
+        label_en: label
+        type: text
+        required: true
+        hint: Étiquette de la nouvelle propriété personnalisée.
+        hint_en: Label of the new custom property.
+      - key: type
+        label: type de texte
+        label_en: type
+        type: text
+        required: true
+        hint: Type de propriété (str, int, float ou bool).
+        hint_en: Property type (str, int, float or bool).
+  - id: get_vehicles
+    version: 1.0.0
+    label: Obtenir des Véhicules
+    label_en: Get Vehicles
+    description: Récupérez la liste des véhicules immatriculés dans le compte.
+    description_en: Retrieve the list of vehicles registered in the account.
+    method: GET
+    path: /v1/routes/vehicles/
+  - id: create_vehicle
+    version: 1.0.0
+    label: Créer un véhicule
+    label_en: Create Vehicle
+    description: Inscrire un nouveau véhicule dans le compte.
+    description_en: Register a new vehicle in the account.
+    method: POST
+    path: /v1/routes/vehicles/
+    body:
+      name: "{{name}}"
+      capacity: "{{capacity}}"
+      default_driver: "{{default_driver}}"
+      location_start_address: "{{location_start_address}}"
+      location_start_latitude: "{{location_start_latitude}}"
+      location_start_longitude: "{{location_start_longitude}}"
+      location_end_address: "{{location_end_address}}"
+      location_end_latitude: "{{location_end_latitude}}"
+      location_end_longitude: "{{location_end_longitude}}"
+      skills: "{{skills}}"
+      capacity2: "{{capacity2}}"
+      capacity3: "{{capacity3}}"
+      cost: "{{cost}}"
+      shift_start: "{{shift_start}}"
+      shift_end: "{{shift_end}}"
+      reference_id: "{{reference_id}}"
+      license_plate: "{{license_plate}}"
+      min_load: "{{min_load}}"
+      min_load_2: "{{min_load_2}}"
+      min_load_3: "{{min_load_3}}"
+      max_visit: "{{max_visit}}"
+      max_time: "{{max_time}}"
+      rest_time_start: "{{rest_time_start}}"
+      rest_time_end: "{{rest_time_end}}"
+      rest_time_duration: "{{rest_time_duration}}"
+    params:
+      - key: name
+        label: nom
+        label_en: name
+        type: text
+        required: true
+        hint: Le nom du véhicule.
+        hint_en: The name of the vehicle.
+      - key: capacity
+        label: capacité
+        label_en: capacity
+        type: number
+        required: true
+        hint: La capacité maximale du véhicule.
+        hint_en: The maximum capacity of the vehicle.
+      - key: default_driver
+        label: driver par défaut
+        label_en: default_driver
+        type: text
+        hint: L'ID du pilote assigné ou NULL s'il n'est pas assigné.
+        hint_en: The assigned driver ID or null if not assigned.
+      - key: location_start_address
+        label: adresse_demarre_localisation
+        label_en: location_start_address
+        type: text
+        required: true
+        hint: L'adresse de départ du véhicule.
+        hint_en: The starting address of the vehicle.
+      - key: location_start_latitude
+        label: Localisation_latitude de départ
+        label_en: location_start_latitude
+        type: number
+        required: true
+        hint: La latitude de l'emplacement de départ.
+        hint_en: The latitude of the starting location.
+      - key: location_start_longitude
+        label: location_longitude_debut
+        label_en: location_start_longitude
+        type: number
+        required: true
+        hint: La longitude de l'emplacement de départ.
+        hint_en: The longitude of the starting location.
+      - key: location_end_address
+        label: adresse de fin de localisation
+        label_en: location_end_address
+        type: text
+        required: true
+        hint: L'adresse de fin du véhicule.
+        hint_en: The ending address of the vehicle.
+      - key: location_end_latitude
+        label: Localisation de la latitude
+        label_en: location_end_latitude
+        type: number
+        required: true
+        hint: La latitude de l'emplacement de fin.
+        hint_en: The latitude of the ending location.
+      - key: location_end_longitude
+        label: Longueur de la localisation
+        label_en: location_end_longitude
+        type: number
+        required: true
+        hint: La longitude de l'emplacement de fin.
+        hint_en: The longitude of the ending location.
+      - key: skills
+        label: Compétences
+        label_en: skills
+        type: object
+        hint: une liste des ID de compétences (format JSON [1, 2]).
+        hint_en: a list of skill IDs (JSON format [1, 2]).
+      - key: capacity2
+        label: capacité2
+        label_en: capacity2
+        type: text
+        hint: Capacité du véhicule secondaire.
+        hint_en: Secondary vehicle capacity.
+      - key: capacity3
+        label: capacité3
+        label_en: capacity3
+        type: text
+        hint: Troisième capacité du véhicule.
+        hint_en: Third vehicle capacity.
+      - key: cost
+        label: coûts
+        label_en: cost
+        type: text
+        hint: Coût opérationnel du véhicule.
+        hint_en: Operational cost of the vehicle.
+      - key: shift_start
+        label: Début
+        label_en: shift_start
+        type: text
+        hint: Heure de début du quart de véhicule.
+        hint_en: Start time of the vehicle shift.
+      - key: shift_end
+        label: Maj_fin
+        label_en: shift_end
+        type: text
+        hint: Heure de fin du quart du véhicule.
+        hint_en: End time of the vehicle shift.
+      - key: reference_id
+        label: id de référence
+        label_en: reference_id
+        type: text
+        hint: ID de référence externe du véhicule.
+        hint_en: External reference ID of the vehicle.
+      - key: license_plate
+        label: plaque d'immatriculation
+        label_en: license_plate
+        type: text
+        hint: Plaque d'immatriculation ou immatriculation du véhicule.
+        hint_en: License plate or registration of the vehicle.
+      - key: min_load
+        label: min_chargement
+        label_en: min_load
+        type: number
+        hint: Charge minimale (unité 1) requise pour l'expédition.
+        hint_en: Minimum load (unit 1) required to dispatch.
+      - key: min_load_2
+        label: chargement_min_2
+        label_en: min_load_2
+        type: number
+        hint: Charge minimale (unité 2) requise.
+        hint_en: Minimum load (unit 2) required.
+      - key: min_load_3
+        label: chargement_min_3
+        label_en: min_load_3
+        type: number
+        hint: Charge minimale (unité 3) requise.
+        hint_en: Minimum load (unit 3) required.
+      - key: max_visit
+        label: max_visite
+        label_en: max_visit
+        type: number
+        hint: Nombre maximum de visites que le véhicule peut effectuer.
+        hint_en: Maximum number of visits that the vehicle can perform.
+      - key: max_time
+        label: temps_max
+        label_en: max_time
+        type: number
+        hint: Durée maximale de l'itinéraire (en secondes).
+        hint_en: Maximum duration of route (in seconds).
+      - key: rest_time_start
+        label: format@@0 rest_time_start
+        label_en: rest_time_start
+        type: text
+        hint: Heure de début du repos.
+        hint_en: Start time of rest.
+      - key: rest_time_end
+        label: pause_temps_fin
+        label_en: rest_time_end
+        type: text
+        hint: Heure de fin de repos.
+        hint_en: End time of rest.
+      - key: rest_time_duration
+        label: durée_pause_du_temps
+        label_en: rest_time_duration
+        type: text
+        hint: Durée du repos.
+        hint_en: Duration of rest.
+  - id: get_vehicle
+    version: 1.0.0
+    label: Obtenir le véhicule
+    label_en: Get Vehicle
+    description: Récupérer les informations d'un véhicule spécifique.
+    description_en: Retrieve information of a specific vehicle.
+    method: GET
+    path: /v1/routes/vehicles/{{vehicle_id}}/
+    params:
+      - key: vehicle_id
+        label: véhicule_id
+        label_en: vehicle_id
+        type: number
+        required: true
+        hint: ID du véhicule.
+        hint_en: Vehicle ID.
+  - id: delete_vehicle
+    version: 1.0.0
+    label: Supprimer le véhicule
+    label_en: Delete Vehicle
+    description: Supprimer un véhicule par son ID.
+    description_en: Delete a vehicle by its ID.
+    method: DELETE
+    path: /v1/routes/vehicles/{{vehicle_id}}/
+    params:
+      - key: vehicle_id
+        label: véhicule_id
+        label_en: vehicle_id
+        type: number
+        required: true
+        hint: ID du véhicule à supprimer.
+        hint_en: Vehicle ID to delete.
+  - id: create_visits
+    version: 1.0.0
+    label: Créer des visites
+    label_en: Create Visits
+    description: Créer des visites. Plusieurs visites peuvent être créées en une seule requête.
+    description_en: Create visits. Multiple visits can be created in a single request.
+    method: POST
+    path: /v1/routes/visits/
+    body: "{{visits}}"
+    params:
+      - key: visits
+        label: Visites
+        label_en: visits
+        type: list
+        items: object
+        required: true
+        hint: Tableau de visite d'objets à créer.
+        hint_en: Array of visit objects to create.
+  - id: get_visit
+    version: 1.0.0
+    label: Recevoir la visite
+    label_en: Get Visit
+    description: Récupérer les détails d'une visite spécifique par ID.
+    description_en: Retrieve details of a specific visit by ID.
+    method: GET
+    path: /v1/routes/visits/{{visit_id}}/
+    params:
+      - key: visit_id
+        label: id de la visite
+        label_en: visit_id
+        type: number
+        required: true
+        hint: ID de la visite.
+        hint_en: Visit ID.
+  - id: update_visit
+    version: 1.0.0
+    label: Mettre à jour la visite (terminé)
+    label_en: Update Visit (Complete)
+    description: Mettre à jour complètement une visite existante avec tous les champs.
+    description_en: Completely update an existing visit with all fields.
+    method: PUT
+    path: /v1/routes/visits/{{visit_id}}/
+    body:
+      title: "{{title}}"
+      address: "{{address}}"
+      latitude: "{{latitude}}"
+      longitude: "{{longitude}}"
+      load: "{{load}}"
+      load_2: "{{load_2}}"
+      load_3: "{{load_3}}"
+      duration: "{{duration}}"
+      contact_name: "{{contact_name}}"
+      contact_phone: "{{contact_phone}}"
+      notes: "{{notes}}"
+      planned_date: "{{planned_date}}"
+    params:
+      - key: visit_id
+        label: id de la visite
+        label_en: visit_id
+        type: number
+        required: true
+        hint: ID de la visite à mettre à jour.
+        hint_en: ID of the visit to update.
+      - key: title
+        label: titre
+        label_en: title
+        type: text
+        required: true
+        hint: Titre de la visite.
+        hint_en: Visit title.
+      - key: address
+        label: adresse
+        label_en: address
+        type: text
+        required: true
+        hint: Adresse de visite.
+        hint_en: Visit address.
+      - key: latitude
+        label: latitude
+        label_en: latitude
+        type: number
+        hint: Visiter la latitude.
+        hint_en: Visit latitude.
+      - key: longitude
+        label: longitude
+        label_en: longitude
+        type: number
+        hint: Visiter la longitude.
+        hint_en: Visit longitude.
+      - key: load
+        label: Charger
+        label_en: load
+        type: number
+        hint: Visiter la charge (unité principale).
+        hint_en: Visit load (main unit).
+      - key: load_2
+        label: format@@0 load_2
+        label_en: load_2
+        type: number
+        hint: Visiter la charge (unité 2).
+        hint_en: Visit load (unit 2).
+      - key: load_3
+        label: format@@0 load_3
+        label_en: load_3
+        type: number
+        hint: Visiter la charge (unité 3).
+        hint_en: Visit load (unit 3).
+      - key: duration
+        label: durée
+        label_en: duration
+        type: text
+        hint: Durée de la visite (HH:MM:SS).
+        hint_en: Visit duration (HH:MM:SS).
+      - key: contact_name
+        label: nom_contact
+        label_en: contact_name
+        type: text
+        hint: Visiter le nom du contact.
+        hint_en: Visit contact name.
+      - key: contact_phone
+        label: téléphone_contact
+        label_en: contact_phone
+        type: text
+        hint: Visiter le téléphone du contact.
+        hint_en: Visit contact phone.
+      - key: notes
+        label: notes
+        label_en: notes
+        type: text
+        hint: Visiter les notes.
+        hint_en: Visit notes.
+      - key: planned_date
+        label: date prévue
+        label_en: planned_date
+        type: text
+        required: true
+        hint: Visite de la date prévue (AAAA-MM-JJ).
+        hint_en: Visit planned date (YYYY-MM-DD).
+  - id: delete_visit
+    version: 1.0.0
+    label: Supprimer la visite
+    label_en: Delete Visit
+    description: Supprimer une visite par son ID.
+    description_en: Delete a visit by its ID.
+    method: DELETE
+    path: /v1/routes/visits/{{visit_id}}/
+    params:
+      - key: visit_id
+        label: id de la visite
+        label_en: visit_id
+        type: number
+        required: true
+        hint: ID de la visite à supprimer.
+        hint_en: ID of the visit to delete.
+  - id: add_visit_items
+    version: 1.0.0
+    label: Ajouter des éléments de visite
+    label_en: Add Visit Items
+    description: Ajouter des éléments à une visite existante.
+    description_en: Add items to an existing visit.
+    method: POST
+    path: /v1/routes/visits/{{visit_id}}/items/
+    body: "{{items}}"
+    params:
+      - key: visit_id
+        label: id de la visite
+        label_en: visit_id
+        type: number
+        required: true
+        hint: ID de la visite à laquelle ajouter des éléments.
+        hint_en: ID of the visit to add items to.
+      - key: items
+        label: éléments
+        label_en: items
+        type: list
+        items: object
+        required: true
+        hint: Tableau d'éléments à ajouter à la visite.
+        hint_en: Array of items to add to the visit.
+  - id: get_routes
+    version: 1.0.0
+    label: Obtenir des routes
+    label_en: Get Routes
+    description: Récupérer la liste des itinéraires existants.
+    description_en: Retrieve the list of existing routes.
+    method: GET
+    path: /v1/routes/routes/
+    query:
+      planned_date: "{{planned_date}}"
+    params:
+      - key: planned_date
+        label: date prévue
+        label_en: planned_date
+        type: text
+        required: true
+        hint: Visite de la date prévue (AAAA-MM-JJ).
+        hint_en: Visit planned date (YYYY-MM-DD).
+  - id: create_route
+    version: 1.0.0
+    label: Créer une route
+    label_en: Create Route
+    description: Créez un nouvel itinéraire manuellement en assignant le véhicule, le conducteur et la date.
+    description_en: Create a new route manually by assigning vehicle, driver and date.
+    method: POST
+    path: /v1/routes/routes/
+    body:
+      vehicle: "{{vehicle}}"
+      driver: "{{driver}}"
+      planned_date: "{{planned_date}}"
+      estimated_time_start: "{{estimated_time_start}}"
+      estimated_time_end: "{{estimated_time_end}}"
+      location_start_address: "{{location_start_address}}"
+      location_start_latitude: "{{location_start_latitude}}"
+      location_start_longitude: "{{location_start_longitude}}"
+      location_end_address: "{{location_end_address}}"
+      location_end_latitude: "{{location_end_latitude}}"
+      location_end_longitude: "{{location_end_longitude}}"
+      plan: "{{plan}}"
+    params:
+      - key: vehicle
+        label: véhicule
+        label_en: vehicle
+        type: number
+        required: true
+        hint: ID du véhicule pour la route.
+        hint_en: Vehicle ID for the route.
+      - key: driver
+        label: chauffeur
+        label_en: driver
+        type: number
+        required: true
+        hint: ID du chauffeur pour l'itinéraire.
+        hint_en: Driver ID for the route.
+      - key: planned_date
+        label: date prévue
+        label_en: planned_date
+        type: text
+        required: true
+        hint: Date d'itinéraire prévue (AAAA-MM-JJ).
+        hint_en: Planned route date (YYYY-MM-DD).
+      - key: estimated_time_start
+        label: heure de début estimée
+        label_en: estimated_time_start
+        type: text
+        required: true
+        hint: Heure de début estimée (HH:MM:SS).
+        hint_en: Estimated start time (HH:MM:SS).
+      - key: estimated_time_end
+        label: heure estimée_fin
+        label_en: estimated_time_end
+        type: text
+        required: true
+        hint: Heure de fin estimée (HH:MM:SS).
+        hint_en: Estimated end time (HH:MM:SS).
+      - key: location_start_address
+        label: adresse_demarre_localisation
+        label_en: location_start_address
+        type: text
+        required: true
+        hint: Adresse de début de la route.
+        hint_en: Route start address.
+      - key: location_start_latitude
+        label: Localisation_latitude de départ
+        label_en: location_start_latitude
+        type: text
+        required: true
+        hint: Latitude de démarrage de la route.
+        hint_en: Route start latitude.
+      - key: location_start_longitude
+        label: location_longitude_debut
+        label_en: location_start_longitude
+        type: text
+        required: true
+        hint: Longitude du début de la route.
+        hint_en: Route start longitude.
+      - key: location_end_address
+        label: adresse de fin de localisation
+        label_en: location_end_address
+        type: text
+        required: true
+        hint: Adresse de fin de la route.
+        hint_en: Route end address.
+      - key: location_end_latitude
+        label: Localisation de la latitude
+        label_en: location_end_latitude
+        type: text
+        required: true
+        hint: Latitude de fin de route.
+        hint_en: Route end latitude.
+      - key: location_end_longitude
+        label: Longueur de la localisation
+        label_en: location_end_longitude
+        type: text
+        required: true
+        hint: Longitude de fin de route.
+        hint_en: Route end longitude.
+      - key: plan
+        label: Forfait
+        label_en: plan
+        type: text
+        required: true
+        hint: ID de plan (exécution) pour associer la route (UUID).
+        hint_en: Plan (execution) ID to associate the route (UUID).
+  - id: get_route
+    version: 1.0.0
+    label: Obtenir la route
+    label_en: Get Route
+    description: Récupérer les détails d'une route spécifique.
+    description_en: Retrieve details of a specific route.
+    method: GET
+    path: /v1/routes/routes/{{route_id}}/
+    params:
+      - key: route_id
+        label: id de la route
+        label_en: route_id
+        type: text
+        required: true
+        hint: ID de la route (UUID).
+        hint_en: Route ID (UUID).
+  - id: delete_route
+    version: 1.0.0
+    label: Supprimer la route
+    label_en: Delete Route
+    description: Supprimer un itinéraire par son ID.
+    description_en: Delete a route by its ID.
+    method: DELETE
+    path: /v1/routes/routes/{{route_id}}/
+    params:
+      - key: route_id
+        label: id de la route
+        label_en: route_id
+        type: text
+        required: true
+        hint: ID de la route à supprimer (UUID).
+        hint_en: Route ID to delete (UUID).
+  - id: get_plans
+    version: 1.0.0
+    label: Obtenir des forfaits
+    label_en: Get Plans
+    description: Récupérer la liste des plans de routage sauvegardés (exécutions).
+    description_en: Retrieve the list of saved routing plans (executions).
+    method: GET
+    path: /v1/plans/{{date}}/
+    params:
+      - key: date
+        label: date
+        label_en: date
+        type: text
+        required: true
+        hint: Date prévue (AAAA-MM-JJ).
+        hint_en: Planned date (YYYY-MM-DD).
+  - id: create_plan
+    version: 1.0.0
+    label: Créer un plan vide
+    label_en: Create an empty plan
+    description: Créer un plan vide (exécution) sans itinéraires (réserver un jour de planification).
+    description_en: Create an empty plan (execution) without routes (reserve a planning day).
+    method: POST
+    path: /v1/plans/create-plan/
+    body:
+      name: "{{name}}"
+      start_date: "{{start_date}}"
+      end_date: "{{end_date}}"
+    params:
+      - key: name
+        label: nom
+        label_en: name
+        type: text
+        required: true
+        hint: Nom du forfait.
+        hint_en: Plan name.
+      - key: start_date
+        label: Date de début
+        label_en: start_date
+        type: text
+        required: true
+        hint: Date de début (AAAA-MM-JJ).
+        hint_en: Start date (YYYY-MM-DD).
+      - key: end_date
+        label: date_de fin
+        label_en: end_date
+        type: text
+        required: true
+        hint: Date de fin (AAAA-MM-JJ).
+        hint_en: End date (YYYY-MM-DD).
+  - id: get_plan_vehicles
+    version: 1.0.0
+    label: Obtenez des véhicules avec des routes à la date
+    label_en: Get vehicles with routes on date
+    description: Renvoie les véhicules qui ont prévu des routes à la date indiquée.
+    description_en: Returns the vehicles that have planned routes on the indicated date.
+    method: GET
+    path: /v1/plans/{{planned_date}}/vehicles/
+    params:
+      - key: planned_date
+        label: date prévue
+        label_en: planned_date
+        type: text
+        required: true
+        hint: Date prévue (AAAA-MM-JJ).
+        hint_en: Planned date (YYYY-MM-DD).
+  - id: get_visit_detail
+    version: 1.0.0
+    label: Obtenir les détails de la visite
+    label_en: Get Visit Detail
+    description: Obtenez des informations détaillées sur une visite spécifique.
+    description_en: Get detailed information about a specific visit.
+    method: GET
+    path: /v1/plans/visits/{{visit_id}}/detail/
+    params:
+      - key: visit_id
+        label: id de la visite
+        label_en: visit_id
+        type: number
+        required: true
+        hint: ID de la visite pour obtenir des détails.
+        hint_en: ID of the visit to get details for.
+  - id: get_drivers
+    version: 1.0.0
+    label: Obtenir des chauffeurs
+    label_en: Get Drivers
+    description: Récupérer la liste des chauffeurs inscrits dans le compte.
+    description_en: Retrieve the list of drivers registered in the account.
+    method: GET
+    path: /v1/accounts/drivers/
+  - id: create_users
+    version: 1.0.0
+    label: Créer un utilisateur
+    label_en: Create User
+    description: Créer un nouvel utilisateur/pilote dans le compte.
+    description_en: Create new user/driver in the account.
+    method: POST
+    path: /v1/accounts/drivers/
+    body:
+      username: "{{username}}"
+      name: "{{name}}"
+      phone: "{{phone}}"
+      email: "{{email}}"
+      is_admin: "{{is_admin}}"
+      password: "{{password}}"
+      is_driver: "{{is_driver}}"
+      is_router_jr: "{{is_router_jr}}"
+      is_router: "{{is_router}}"
+      is_monitor: "{{is_monitor}}"
+      is_coordinator: "{{is_coordinator}}"
+    params:
+      - key: username
+        label: nom d'utilisateur
+        label_en: username
+        type: text
+        required: true
+        hint: Nombre de usuario (login).
+      - key: name
+        label: nom
+        label_en: name
+        type: text
+        hint: Nombre completo del usuario.
+      - key: phone
+        label: téléphone
+        label_en: phone
+        type: text
+        hint: Numéro de téléphone.
+        hint_en: Número de teléfono.
+      - key: email
+        label: courriel
+        label_en: email
+        type: text
+        hint: Correo electrónico.
+        hint_en: Correo electrónico.
+      - key: is_admin
+        label: est administrateur
+        label_en: is_admin
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un administrateur.
+        hint_en: Whether the user is an administrator.
+      - key: password
+        label: password
+        label_en: password
+        type: text
+        required: true
+        hint: Mot de passe de l'utilisateur.
+        hint_en: User password.
+      - key: is_driver
+        label: is_driver
+        label_en: is_driver
+        type: boolean
+        required: true
+        default: false
+        hint: Si l'utilisateur est un pilote.
+        hint_en: Whether the user is a driver.
+      - key: is_router_jr
+        label: est un routeur jr
+        label_en: is_router_jr
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un junior de routeur.
+        hint_en: Whether the user is a router junior.
+      - key: is_router
+        label: est un routeur
+        label_en: is_router
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un routeur.
+        hint_en: Whether the user is a router.
+      - key: is_monitor
+        label: is_monitor
+        label_en: is_monitor
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un moniteur.
+        hint_en: Whether the user is a monitor.
+      - key: is_coordinator
+        label: est coordinator
+        label_en: is_coordinator
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un coordinateur.
+        hint_en: Whether the user is a coordinator.
+  - id: get_user
+    version: 1.0.0
+    label: Obtenir un utilisateur
+    label_en: Get User
+    description: Récupère les informations d'un utilisateur spécifique par ID.
+    description_en: Retrieve information of a specific user by ID.
+    method: GET
+    path: /v1/accounts/drivers/{{user_id}}/
+    params:
+      - key: user_id
+        label: ID de l'utilisateur
+        label_en: user_id
+        type: number
+        required: true
+        hint: Identifiant de l'utilisateur.
+        hint_en: User ID.
+  - id: update_user
+    version: 1.0.0
+    label: Mise à jour de l'utilisateur
+    label_en: Update User
+    description: Mettre à jour les informations d'un utilisateur existant.
+    description_en: Update information of an existing user.
+    method: PUT
+    path: /v1/accounts/drivers/{{user_id}}/
+    body:
+      username: "{{username}}"
+      name: "{{name}}"
+      phone: "{{phone}}"
+      email: "{{email}}"
+      is_admin: "{{is_admin}}"
+      password: "{{password}}"
+      is_driver: "{{is_driver}}"
+      is_router_jr: "{{is_router_jr}}"
+      is_router: "{{is_router}}"
+      is_monitor: "{{is_monitor}}"
+      is_coordinator: "{{is_coordinator}}"
+    params:
+      - key: user_id
+        label: ID de l'utilisateur
+        label_en: user_id
+        type: number
+        required: true
+        hint: Identifiant de l'utilisateur à mettre à jour.
+        hint_en: User ID to update.
+      - key: username
+        label: nom d'utilisateur
+        label_en: username
+        type: text
+        required: true
+        hint: Nom d'utilisateur (login).
+        hint_en: Username (login).
+      - key: name
+        label: nom
+        label_en: name
+        type: text
+        required: true
+        hint: Nom complet de l'utilisateur.
+        hint_en: Full name of the user.
+      - key: phone
+        label: téléphone
+        label_en: phone
+        type: text
+        hint: Numéro de téléphone de l'utilisateur.
+        hint_en: User phone number.
+      - key: email
+        label: courriel
+        label_en: email
+        type: text
+        hint: Adresse e-mail de l'utilisateur.
+        hint_en: User email address.
+      - key: is_admin
+        label: est administrateur
+        label_en: is_admin
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un administrateur.
+        hint_en: Whether the user is an administrator.
+      - key: password
+        label: password
+        label_en: password
+        type: text
+        hint: Mot de passe de l'utilisateur.
+        hint_en: User password.
+      - key: is_driver
+        label: is_driver
+        label_en: is_driver
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un pilote.
+        hint_en: Whether the user is a driver.
+      - key: is_router_jr
+        label: est un routeur jr
+        label_en: is_router_jr
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un junior de routeur.
+        hint_en: Whether the user is a router junior.
+      - key: is_router
+        label: est un routeur
+        label_en: is_router
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un routeur.
+        hint_en: Whether the user is a router.
+      - key: is_monitor
+        label: is_monitor
+        label_en: is_monitor
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un moniteur.
+        hint_en: Whether the user is a monitor.
+      - key: is_coordinator
+        label: est coordinator
+        label_en: is_coordinator
+        type: boolean
+        default: false
+        hint: Si l'utilisateur est un coordinateur.
+        hint_en: Whether the user is a coordinator.
+  - id: get_skills
+    version: 1.0.0
+    label: Obtenir des Compétences
+    label_en: Get Skills
+    description: Récupérez la liste des compétences disponibles dans le compte.
+    description_en: Retrieve the list of skills available in the account.
+    method: GET
+    path: /v1/routes/skills/
+  - id: get_observations
+    version: 1.0.0
+    label: Obtenir des observations
+    label_en: Get Observations
+    description: Récupérer la liste des observations disponibles dans le compte.
+    description_en: Retrieve the list of observations available in the account.
+    method: GET
+    path: /v1/routes/observations/
+  - id: get_tags
+    version: 1.0.0
+    label: Get Tags
+    label_en: Get Tags
+    description: Récupérer la liste des tags disponibles dans le compte.
+    description_en: Retrieve the list of tags available in the account.
+    method: GET
+    path: /v1/routes/tags/
+  - id: get_zones
+    version: 1.0.0
+    label: Get Zones
+    label_en: Get Zones
+    description: Récupérer la liste des zones disponibles dans le compte.
+    description_en: Retrieve the list of zones available in the account.
+    method: GET
+    path: /v1/zones/
+  - id: get_fleets
+    version: 1.0.0
+    label: Obtenir des flottes
+    label_en: Get Fleets
+    description: Récupérez la liste des flottes disponibles dans le compte.
+    description_en: Retrieve the list of fleets available in the account.
+    method: GET
+    path: /v1/fleets/
+  - id: get_sellers
+    version: 1.0.0
+    label: Obtenir des vendeurs
+    label_en: Get Sellers
+    description: Récupérez la liste des vendeurs disponibles dans le compte.
+    description_en: Retrieve the list of sellers available in the account.
+    method: GET
+    path: /v1/sellers/

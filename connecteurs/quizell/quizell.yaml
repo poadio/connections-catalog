@@ -1,0 +1,248 @@
+# Converti depuis la pièce Activepieces « quizell » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: quizell
+name: Quizell
+family: applications
+description: Recommandation de produits basée sur le Quiz et plateforme de capture de plomb.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/quizell
+source:
+  origin: activepieces
+  piece: quizell
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - commerce
+base_url: https://api.quizell.com/api/v1
+base_url_editable: false
+hosts:
+  - api.quizell.com
+fields:
+  - key: api_key
+    label: API Token
+    hint: "Pour obtenir votre jeton API Quizell : 1. Connectez-vous à votre compte [Quizell](https://quizell.com). 2. Accédez à **Paramètres** dans la barre latérale gauche. 3. Allez dans **API et intégrations**. 4. Copiez votre jeton API depuis cet endroit. Besoin d'aide ? Consultez [la documentation API Quizell](https://docs.quizell.com)."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /customers/list?per_page=1&page=1
+provides:
+  - http
+actions:
+  - id: create_customer
+    version: 1.0.0
+    label: Créer un client
+    label_en: Create Customer
+    description: Crée un nouveau client (leader du quiz) dans Quizell.
+    description_en: Creates a new customer (quiz lead) in Quizell.
+    method: POST
+    path: /customers/store
+    body:
+      customer_data:
+        quiz_id: "{{quiz_id}}"
+        email: "{{email}}"
+        first_name: "{{first_name}}"
+        last_name: "{{last_name}}"
+        phone: "{{phone}}"
+        country: "{{country}}"
+        city: "{{city}}"
+        address: "{{address}}"
+        note: "{{note}}"
+    params:
+      - key: quiz_id
+        label: ID du quiz
+        label_en: Quiz ID
+        type: text
+        required: true
+        hint: L'ID du quiz auquel ce client a répondu. Trouvez-le dans votre tableau de bord du quiz sous l'URL des paramètres du quiz (e. . le numéro à la fin de quizell.com/quiz/12345).
+        hint_en: The ID of the quiz this customer responded to. Find it in your Quizell dashboard under the quiz settings URL (e.g. the number at the end of quizell.com/quiz/12345).
+      - key: email
+        label: Adresse e-mail
+        label_en: Email Address
+        type: text
+        required: true
+        hint: L'adresse e-mail du client.
+        hint_en: The customer's email address.
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+        hint: Le prénom du client
+        hint_en: The customer's first name.
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+        hint: Nom de famille du client
+        hint_en: The customer's last name.
+      - key: phone
+        label: Numéro de téléphone
+        label_en: Phone Number
+        type: text
+        hint: Le numéro de téléphone du client (par exemple +1-555-123-4567).
+        hint_en: The customer's phone number (e.g. +1-555-123-4567).
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Le pays du client (par exemple les États-Unis).
+        hint_en: The customer's country (e.g. United States).
+      - key: city
+        label: Ville
+        label_en: City
+        type: text
+        hint: La ville du client.
+        hint_en: The customer's city.
+      - key: address
+        label: Adresses
+        label_en: Address
+        type: text
+        hint: Adresse postale du client.
+        hint_en: The customer's street address.
+      - key: note
+        label: Note
+        label_en: Note
+        type: textarea
+        hint: Une note interne à propos de ce client.
+        hint_en: An internal note about this customer.
+  - id: update_customer
+    version: 1.0.0
+    label: Mettre à jour le client
+    label_en: Update Customer
+    description: Met à jour un dossier client existant dans Quizell.
+    description_en: Updates an existing customer record in Quizell.
+    method: PUT
+    path: /customers/update/{{customer_id}}
+    body:
+      customer_data:
+        quiz_id: "{{quiz_id}}"
+        email: "{{email}}"
+        first_name: "{{first_name}}"
+        last_name: "{{last_name}}"
+        phone: "{{phone}}"
+        country: "{{country}}"
+        city: "{{city}}"
+        address: "{{address}}"
+        note: "{{note}}"
+    params:
+      - key: customer_id
+        label: ID du client
+        label_en: Customer ID
+        type: text
+        required: true
+        hint: L'ID du client à mettre à jour. Utilisez les actions "Liste des clients" ou "Obtenir le client" pour trouver cet ID.
+        hint_en: The ID of the customer to update. Use the "List Customers" or "Get Customer" actions to find this ID.
+      - key: quiz_id
+        label: ID du quiz
+        label_en: Quiz ID
+        type: text
+        required: true
+        hint: L'ID du quiz associé à ce client.
+        hint_en: The ID of the quiz associated with this customer.
+      - key: email
+        label: Adresse e-mail
+        label_en: Email Address
+        type: text
+        required: true
+        hint: L'adresse e-mail du client.
+        hint_en: The customer's email address.
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+        hint: Le prénom du client
+        hint_en: The customer's first name.
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+        hint: Nom de famille du client
+        hint_en: The customer's last name.
+      - key: phone
+        label: Numéro de téléphone
+        label_en: Phone Number
+        type: text
+        hint: Le numéro de téléphone du client (par exemple +1-555-123-4567).
+        hint_en: The customer's phone number (e.g. +1-555-123-4567).
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Le pays du client.
+        hint_en: The customer's country.
+      - key: city
+        label: Ville
+        label_en: City
+        type: text
+        hint: La ville du client.
+        hint_en: The customer's city.
+      - key: address
+        label: Adresses
+        label_en: Address
+        type: text
+        hint: Adresse postale du client.
+        hint_en: The customer's street address.
+      - key: note
+        label: Note
+        label_en: Note
+        type: textarea
+        hint: Une note interne à propos de ce client.
+        hint_en: An internal note about this customer.
+  - id: list_customers
+    version: 1.0.0
+    label: Liste des clients
+    label_en: List Customers
+    description: Récupère une liste de clients (quiz leads) de Quizell.
+    description_en: Retrieves a list of customers (quiz leads) from Quizell.
+    method: GET
+    path: /customers/list
+    query:
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+      search: "{{search}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: Numéro de page pour les résultats. Commence à 1.
+        hint_en: Page number for results. Starts at 1.
+      - key: per_page
+        label: Résultats par page
+        label_en: Results Per Page
+        type: number
+        default: 25
+        hint: Nombre de clients à renvoyer par page. Le maximum est de 100.
+        hint_en: How many customers to return per page. Maximum is 100.
+      - key: search
+        label: Rechercher
+        label_en: Search
+        type: text
+        hint: Filtrer les clients par nom ou e-mail. Laisser vide pour renvoyer tous les clients.
+        hint_en: Filter customers by name or email. Leave empty to return all customers.
+  - id: get_customer
+    version: 1.0.0
+    label: Obtenir le client
+    label_en: Get Customer
+    description: Récupère les détails d'un client spécifique par son ID.
+    description_en: Retrieves details of a specific customer by their ID.
+    method: GET
+    path: /customers/detail/{{customer_id}}
+    params:
+      - key: customer_id
+        label: ID du client
+        label_en: Customer ID
+        type: text
+        required: true
+        hint: L'ID du client à récupérer. Utilisez l'action "Liste des clients" pour trouver les identifiants du client.
+        hint_en: The ID of the customer to retrieve. Use the "List Customers" action to find customer IDs.

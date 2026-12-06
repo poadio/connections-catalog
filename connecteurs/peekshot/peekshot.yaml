@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « peekshot » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: peekshot
+name: PeekShot
+family: applications
+description: PeekShot
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/peekshot
+source:
+  origin: activepieces
+  piece: peekshot
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.peekshot.com/api/v1
+base_url_editable: false
+hosts:
+  - api.peekshot.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API en accédant au menu [API Keys](https://dashboard.peekshot.com/dashboard/api-keys).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /projects
+provides:
+  - http

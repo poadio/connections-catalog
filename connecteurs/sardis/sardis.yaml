@@ -1,0 +1,123 @@
+# Converti depuis la pièce Activepieces « sardis » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: sardis
+name: Sardis
+family: applications
+description: Des paiements contrôlés par la police pour les agents d’Amnesty International.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/sardis
+source:
+  origin: activepieces
+  piece: sardis
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - payments
+base_url: https://api.sardis.sh/api/v2
+base_url_editable: false
+hosts:
+  - api.sardis.sh
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your Sardis API key: 1. Log in to your [Sardis Dashboard](https://sardis.sh/dashboard). 2. Navigate to **Settings** -> **API Keys**. 3. Copy your API key (starts with `sk_`)."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-API-Key
+test:
+  method: GET
+  path: /wallets
+provides:
+  - http
+actions:
+  - id: check_balance
+    version: 1.0.0
+    label: Vérifier le solde
+    label_en: Check Balance
+    description: Vérifiez le solde du portefeuille et les limites de dépenses.
+    description_en: Check wallet balance and spending limits.
+    method: GET
+    path: /wallets/{{wallet_id}}/balance
+    query:
+      chain: "{{chain}}"
+      token: "{{token}}"
+    params:
+      - key: wallet_id
+        label: ID du portefeuille
+        label_en: Wallet ID
+        type: text
+        required: true
+        hint: Votre ID de portefeuille Sardis (commence par wal_)
+        hint_en: Your Sardis wallet ID (starts with wal_)
+      - key: chain
+        label: Chaîne
+        label_en: Chain
+        type: select
+        options:
+          - value: base
+            label: Base
+          - value: ethereum
+            label: Ethereum
+          - value: polygon
+            label: Polygone
+            label_en: Polygon
+          - value: arbitrum
+            label: Arbitrum
+          - value: optimism
+            label: Optimisme
+            label_en: Optimism
+        default: base
+        hint: Réseau blockchain
+        hint_en: Blockchain network
+      - key: token
+        label: Jeton
+        label_en: Token
+        type: select
+        options:
+          - value: USDC
+            label: USDC
+          - value: USDT
+            label: USDT
+          - value: PYUSD
+            label: PYUSD
+          - value: EURC
+            label: EURC
+        default: USDC
+        hint: Stablecoin à utiliser pour la transaction
+        hint_en: Stablecoin to use for the transaction
+  - id: set_policy
+    version: 1.0.0
+    label: Définir la politique de dépenses
+    label_en: Set Spending Policy
+    description: Définissez ou mettez à jour les politiques de dépenses sur un agent Sardis utilisant le langage naturel.
+    description_en: Set or update spending policies on a Sardis agent using natural language.
+    method: POST
+    path: /policies/apply
+    body:
+      natural_language: "{{policy_text}}"
+      agent_id: "{{agent_id}}"
+      confirm: true
+    params:
+      - key: policy_text
+        label: Politique (langue maternelle)
+        label_en: Policy (Natural Language)
+        type: textarea
+        required: true
+        hint: "Décrivez les règles de dépenses en anglais clair. Ex. : « Max 50 $ par transaction, limite quotidienne 500 $, bloc marchands de jeu»"
+        hint_en: Describe the spending rules in plain English. e.g. "Max $50 per transaction, daily limit $500, block gambling merchants"
+      - key: agent_id
+        label: ID de l'agent
+        label_en: Agent ID
+        type: text
+        required: true
+        hint: Votre ID d'agent Sardis
+        hint_en: Your Sardis agent ID

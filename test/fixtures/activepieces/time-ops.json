@@ -1,0 +1,20 @@
+{
+  "id": "time-ops",
+  "piece": "time-ops",
+  "version": "0.1.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/customers",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/time-ops/time-ops.yaml"
+}

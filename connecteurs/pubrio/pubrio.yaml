@@ -1,0 +1,721 @@
+# Converti depuis la pièce Activepieces « pubrio » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: pubrio
+name: Pubrio
+family: applications
+description: Enrichissez les données de la société et des personnes, surveillez les changements et soyez informé avec Pubrio.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/pubrio
+source:
+  origin: activepieces
+  piece: pubrio
+  version: 0.1.3
+  license: MIT
+verified: false
+base_url: https://api.pubrio.com
+base_url_editable: false
+hosts:
+  - api.pubrio.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Allez dans le tableau de bord.pubrio.com → Paramètres → Clés API → Créer une nouvelle clé → copier la clé ici.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: pubrio-api-key
+test:
+  method: GET
+  path: /user
+provides:
+  - http
+actions:
+  - id: search_people
+    version: 1.0.0
+    label: Rechercher des personnes
+    label_en: Search People
+    description: Recherchez les professionnels par nom, titre, département, séniorité ou entreprise
+    description_en: Search business professionals by name, title, department, seniority, or company
+    method: POST
+    path: /people/search
+    body:
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+      search_term: "{{search_term}}"
+      people_name: "{{people_name}}"
+      people_titles: "{{people_titles}}"
+      peoples: "{{peoples}}"
+      management_levels: "{{management_levels}}"
+      departments: "{{departments}}"
+      department_functions: "{{department_functions}}"
+      employees: "{{employees}}"
+      people_locations: "{{people_locations}}"
+      company_locations: "{{company_locations}}"
+      company_linkedin_urls: "{{company_linkedin_urls}}"
+      linkedin_urls: "{{linkedin_urls}}"
+      companies: "{{companies}}"
+      domains: "{{domains}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        default: 25
+        hint: Maximum 25
+        hint_en: Max 25
+      - key: search_term
+        label: Terme de recherche
+        label_en: Search Term
+        type: text
+      - key: people_name
+        label: Nom de la personne
+        label_en: Person Name
+        type: text
+      - key: people_titles
+        label: Titres de Job
+        label_en: Job Titles
+        type: list
+        items: text
+      - key: peoples
+        label: IDs des personnes
+        label_en: People IDs
+        type: list
+        items: text
+        hint: UUIDs des personnes
+        hint_en: People UUIDs
+      - key: management_levels
+        label: Niveaux de gestion
+        label_en: Management Levels
+        type: list
+        items: text
+      - key: departments
+        label: Services
+        label_en: Departments
+        type: list
+        items: text
+      - key: department_functions
+        label: Fonctions du service
+        label_en: Department Functions
+        type: list
+        items: text
+      - key: employees
+        label: Intervalles des employés
+        label_en: Employee Ranges
+        type: list
+        items: text
+        hint: Plages de nombre d'employés
+        hint_en: Employee count ranges
+      - key: people_locations
+        label: Emplacements des personnes
+        label_en: People Locations
+        type: list
+        items: text
+      - key: company_locations
+        label: Emplacements de la société
+        label_en: Company Locations
+        type: list
+        items: text
+      - key: company_linkedin_urls
+        label: URL LinkedIn de la société
+        label_en: Company LinkedIn URLs
+        type: list
+        items: text
+      - key: linkedin_urls
+        label: Personnes LinkedIn URL
+        label_en: People LinkedIn URLs
+        type: list
+        items: text
+      - key: companies
+        label: Entreprises
+        label_en: Companies
+        type: list
+        items: text
+        hint: UUID de la société
+        hint_en: Company UUIDs
+      - key: domains
+        label: Domaines de la société
+        label_en: Company Domains
+        type: list
+        items: text
+  - id: lookup_person
+    version: 1.0.0
+    label: Personne à la recherche
+    label_en: Lookup Person
+    description: Rechercher le profil professionnel d'une personne par URL LinkedIn ou par identifiant Pubrio
+    description_en: Look up a person's professional profile by LinkedIn URL or Pubrio ID
+    method: POST
+    path: /people/lookup
+    body:
+      "{{lookup_type}}": "{{value}}"
+    params:
+      - key: lookup_type
+        label: Type de recherche
+        label_en: Lookup Type
+        type: select
+        options:
+          - value: linkedin_url
+            label: LinkedIn URL
+          - value: people_search_id
+            label: ID de recherche de personnes
+            label_en: People Search ID
+        required: true
+      - key: value
+        label: Valeur
+        label_en: Value
+        type: text
+        required: true
+  - id: search_jobs
+    version: 1.0.0
+    label: Rechercher des Jobs
+    label_en: Search Jobs
+    description: Rechercher des offres d'emploi dans les entreprises
+    description_en: Search job postings across companies
+    method: POST
+    path: /companies/jobs/search
+    body:
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+      search_term: "{{search_term}}"
+      search_terms: "{{search_terms}}"
+      titles: "{{titles}}"
+      posted_dates: "{{posted_dates}}"
+      locations: "{{locations}}"
+      exclude_locations: "{{exclude_locations}}"
+      company_locations: "{{company_locations}}"
+      companies: "{{companies}}"
+      domains: "{{domains}}"
+      linkedin_urls: "{{linkedin_urls}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        default: 25
+        hint: Maximum 25
+        hint_en: Max 25
+      - key: search_term
+        label: Terme de recherche
+        label_en: Search Term
+        type: text
+      - key: search_terms
+        label: Termes de recherche
+        label_en: Search Terms
+        type: list
+        items: text
+      - key: titles
+        label: Titres de Job
+        label_en: Job Titles
+        type: list
+        items: text
+      - key: posted_dates
+        label: Dates publiées
+        label_en: Posted Dates
+        type: list
+        items: text
+        hint: Filtres de date
+        hint_en: Date filters
+      - key: locations
+        label: Emplacements
+        label_en: Locations
+        type: list
+        items: text
+      - key: exclude_locations
+        label: Exclure les emplacements
+        label_en: Exclude Locations
+        type: list
+        items: text
+        hint: Emplacements à exclure
+        hint_en: Locations to exclude
+      - key: company_locations
+        label: Emplacements de la société
+        label_en: Company Locations
+        type: list
+        items: text
+      - key: companies
+        label: Entreprises
+        label_en: Companies
+        type: list
+        items: text
+        hint: UUID de la société
+        hint_en: Company UUIDs
+      - key: domains
+        label: Domaines de la société
+        label_en: Company Domains
+        type: list
+        items: text
+      - key: linkedin_urls
+        label: URLs LinkedIn
+        label_en: LinkedIn URLs
+        type: list
+        items: text
+  - id: search_news
+    version: 1.0.0
+    label: Rechercher des actualités
+    label_en: Search News
+    description: Rechercher les actualités de l'entreprise et les communiqués de presse
+    description_en: Search company news and press releases
+    method: POST
+    path: /companies/news/search
+    body:
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+      search_term: "{{search_term}}"
+      search_terms: "{{search_terms}}"
+      domains: "{{domains}}"
+      companies: "{{companies}}"
+      categories: "{{categories}}"
+      published_dates: "{{published_dates}}"
+      locations: "{{locations}}"
+      company_locations: "{{company_locations}}"
+      news_gallery_ids: "{{news_gallery_ids}}"
+      news_galleries: "{{news_galleries}}"
+      news_languages: "{{news_languages}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        default: 25
+        hint: Maximum 25
+        hint_en: Max 25
+      - key: search_term
+        label: Terme de recherche
+        label_en: Search Term
+        type: text
+      - key: search_terms
+        label: Termes de recherche
+        label_en: Search Terms
+        type: list
+        items: text
+        hint: Mots clés
+        hint_en: Keywords
+      - key: domains
+        label: Domaines de la société
+        label_en: Company Domains
+        type: list
+        items: text
+      - key: companies
+        label: Entreprises
+        label_en: Companies
+        type: list
+        items: text
+        hint: UUIDs de la société domain_search_id
+        hint_en: Company domain_search_id UUIDs
+      - key: categories
+        label: Catégories d'actualités
+        label_en: News Categories
+        type: list
+        items: text
+      - key: published_dates
+        label: Dates publiées
+        label_en: Published Dates
+        type: list
+        items: text
+        hint: Filtres de date
+        hint_en: Date filters
+      - key: locations
+        label: Emplacements
+        label_en: Locations
+        type: list
+        items: text
+      - key: company_locations
+        label: Emplacements de la société
+        label_en: Company Locations
+        type: list
+        items: text
+      - key: news_gallery_ids
+        label: ID de la galerie d'actualités
+        label_en: News Gallery IDs
+        type: list
+        items: text
+        hint: ID de la galerie
+        hint_en: Gallery IDs
+      - key: news_galleries
+        label: Galeries d'actualités
+        label_en: News Galleries
+        type: list
+        items: text
+        hint: Noms de la galerie
+        hint_en: Gallery names
+      - key: news_languages
+        label: Langues des actualités
+        label_en: News Languages
+        type: list
+        items: text
+        hint: Codes de langue
+        hint_en: Language codes
+  - id: find_similar_companies
+    version: 1.0.0
+    label: Trouver des entreprises similaires
+    label_en: Find Similar Companies
+    description: Trouver des entreprises similaires à une entreprise donnée par domaine ou URL LinkedIn
+    description_en: Find companies similar to a given company by domain or LinkedIn URL
+    method: POST
+    path: /companies/lookalikes/search
+    body:
+      "{{lookup_type}}": "{{value}}"
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+    params:
+      - key: lookup_type
+        label: Type de recherche
+        label_en: Lookup Type
+        type: select
+        options:
+          - value: domain
+            label: Domaine
+            label_en: Domain
+          - value: linkedin_url
+            label: LinkedIn URL
+        required: true
+      - key: value
+        label: Valeur
+        label_en: Value
+        type: text
+        required: true
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        default: 25
+        hint: Maximum 25
+        hint_en: Max 25
+  - id: linkedin_person_lookup
+    version: 1.0.0
+    label: Personnes dans LinkedIn Lookup
+    label_en: People LinkedIn Lookup
+    description: Recherche en temps réel sur LinkedIn par URL LinkedIn
+    description_en: Real-time LinkedIn person lookup by LinkedIn URL
+    method: POST
+    path: /people/linkedin/lookup
+    body:
+      people_linkedin_url: "{{people_linkedin_url}}"
+    params:
+      - key: people_linkedin_url
+        label: LinkedIn URL
+        label_en: LinkedIn URL
+        type: text
+        required: true
+        hint: URL du profil LinkedIn de la personne
+        hint_en: Person LinkedIn profile URL
+  - id: search_ads
+    version: 1.0.0
+    label: Rechercher des publicités
+    label_en: Search Advertisements
+    description: Rechercher les publicités et les campagnes publicitaires de l'entreprise
+    description_en: Search company advertisements and ad campaigns
+    method: POST
+    path: /companies/advertisements/search
+    body:
+      page: "{{page}}"
+      per_page: "{{per_page}}"
+      search_terms: "{{search_terms}}"
+      target_locations: "{{target_locations}}"
+      exclude_target_locations: "{{exclude_target_locations}}"
+      headlines: "{{headlines}}"
+      start_dates: "{{start_dates}}"
+      end_dates: "{{end_dates}}"
+      company_locations: "{{company_locations}}"
+      domains: "{{domains}}"
+      linkedin_urls: "{{linkedin_urls}}"
+      companies: "{{companies}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+      - key: per_page
+        label: Par page
+        label_en: Per Page
+        type: number
+        default: 25
+        hint: Maximum 25
+        hint_en: Max 25
+      - key: search_terms
+        label: Termes de recherche
+        label_en: Search Terms
+        type: list
+        items: text
+      - key: target_locations
+        label: Emplacements de la cible
+        label_en: Target Locations
+        type: list
+        items: text
+      - key: exclude_target_locations
+        label: Exclure les emplacements cibles
+        label_en: Exclude Target Locations
+        type: list
+        items: text
+        hint: Emplacements à exclure
+        hint_en: Locations to exclude
+      - key: headlines
+        label: Titres
+        label_en: Headlines
+        type: list
+        items: text
+        hint: Mots-clés du titre
+        hint_en: Headline keywords
+      - key: start_dates
+        label: Dates de début
+        label_en: Start Dates
+        type: list
+        items: text
+        hint: Filtres de date de début
+        hint_en: Start date filters
+      - key: end_dates
+        label: Dates de fin
+        label_en: End Dates
+        type: list
+        items: text
+        hint: Filtres de date de fin
+        hint_en: End date filters
+      - key: company_locations
+        label: Emplacements de la société
+        label_en: Company Locations
+        type: list
+        items: text
+      - key: domains
+        label: Domaines de la société
+        label_en: Company Domains
+        type: list
+        items: text
+      - key: linkedin_urls
+        label: URLs LinkedIn
+        label_en: LinkedIn URLs
+        type: list
+        items: text
+      - key: companies
+        label: Entreprises
+        label_en: Companies
+        type: list
+        items: text
+        hint: UUIDs de la société domain_search_id
+        hint_en: Company domain_search_id UUIDs
+  - id: linkedin_company_lookup
+    version: 1.0.0
+    label: Recherche LinkedIn de la société
+    label_en: Company LinkedIn Lookup
+    description: Recherche d'entreprise LinkedIn en temps réel par URL LinkedIn
+    description_en: Real-time LinkedIn company lookup by LinkedIn URL
+    method: POST
+    path: /companies/linkedin/lookup
+    body:
+      linkedin_url: "{{linkedin_url}}"
+    params:
+      - key: linkedin_url
+        label: LinkedIn URL
+        label_en: LinkedIn URL
+        type: text
+        required: true
+        hint: URL du profil de la société LinkedIn
+        hint_en: Company LinkedIn profile URL
+  - id: lookup_job
+    version: 1.0.0
+    label: Tâche de recherche
+    label_en: Lookup Job
+    description: Rechercher des informations détaillées sur la tâche par ID de recherche d'emploi
+    description_en: Look up detailed job information by job search ID
+    method: POST
+    path: /companies/jobs/lookup
+    body:
+      job_search_id: "{{job_search_id}}"
+    params:
+      - key: job_search_id
+        label: ID de la recherche d'emploi
+        label_en: Job Search ID
+        type: text
+        required: true
+        hint: L'ID de la recherche d'emploi à rechercher
+        hint_en: The job search ID to look up
+  - id: lookup_news
+    version: 1.0.0
+    label: Rechercher des actualités
+    label_en: Lookup News
+    description: Rechercher des informations détaillées sur les actualités par ID de recherche de news
+    description_en: Look up detailed news information by news search ID
+    method: POST
+    path: /companies/news/lookup
+    body:
+      news_search_id: "{{news_search_id}}"
+    params:
+      - key: news_search_id
+        label: ID de recherche d'actualités
+        label_en: News Search ID
+        type: text
+        required: true
+        hint: L'ID de la recherche d'actualités à rechercher
+        hint_en: The news search ID to look up
+  - id: lookup_advertisement
+    version: 1.0.0
+    label: Consulter la publicité
+    label_en: Lookup Advertisement
+    description: Rechercher des informations détaillées sur les annonces par ID de recherche d'annonce
+    description_en: Look up detailed advertisement information by advertisement search ID
+    method: POST
+    path: /companies/advertisements/lookup
+    body:
+      advertisement_search_id: "{{advertisement_search_id}}"
+    params:
+      - key: advertisement_search_id
+        label: ID de recherche d'annonce
+        label_en: Advertisement Search ID
+        type: text
+        required: true
+        hint: L'ID de la recherche d'annonce à rechercher
+        hint_en: The advertisement search ID to look up
+  - id: lookup_lookalike
+    version: 1.0.0
+    label: Consulter la société Lookalike
+    label_en: Lookup Lookalike Company
+    description: Rechercher le résultat d'une entreprise similaire par domaine, URL LinkedIn ou ID de recherche de domaine
+    description_en: Look up a similar company result by domain, LinkedIn URL, or domain search ID
+    method: POST
+    path: /companies/lookalikes/lookup
+    body:
+      "{{lookup_type}}": "{{value}}"
+    params:
+      - key: lookup_type
+        label: Type de recherche
+        label_en: Lookup Type
+        type: select
+        options:
+          - value: domain
+            label: Domaine
+            label_en: Domain
+          - value: linkedin_url
+            label: LinkedIn URL
+          - value: domain_search_id
+            label: ID de recherche de domaine
+            label_en: Domain Search ID
+        required: true
+      - key: value
+        label: Valeur
+        label_en: Value
+        type: text
+        required: true
+        hint: Domaine, URL LinkedIn ou ID de recherche de domaine
+        hint_en: Domain, LinkedIn URL, or Domain Search ID
+  - id: query_batch_redeem
+    version: 1.0.0
+    label: Requêtes par lots échangées
+    label_en: Query Batch Redeem
+    description: Interroger le statut et les résultats d'une opération de rachat par lot
+    description_en: Query the status and results of a batch redeem operation
+    method: POST
+    path: /redeem/people/batch/query
+    body:
+      redeem_query_id: "{{redeem_query_id}}"
+    params:
+      - key: redeem_query_id
+        label: Utiliser l'ID de requête
+        label_en: Redeem Query ID
+        type: text
+        required: true
+        hint: L'ID de la requête de rachat par lot
+        hint_en: The batch redeem query ID
+  - id: delete_monitor
+    version: 1.0.0
+    label: Supprimer le moniteur
+    label_en: Delete Monitor
+    description: Supprimer un moniteur par ID
+    description_en: Delete a monitor by ID
+    method: POST
+    path: /monitors/delete
+    body:
+      monitor_id: "{{monitor_id}}"
+    params:
+      - key: monitor_id
+        label: ID du moniteur
+        label_en: Monitor ID
+        type: text
+        required: true
+  - id: duplicate_monitor
+    version: 1.0.0
+    label: Dupliquer le moniteur
+    label_en: Duplicate Monitor
+    description: Dupliquer un moniteur existant
+    description_en: Duplicate an existing monitor
+    method: POST
+    path: /monitors/duplicate
+    body:
+      monitor_id: "{{monitor_id}}"
+      name: "{{name}}"
+    params:
+      - key: monitor_id
+        label: ID du moniteur
+        label_en: Monitor ID
+        type: text
+        required: true
+      - key: name
+        label: Nouveau nom
+        label_en: New Name
+        type: text
+        hint: Nom du moniteur dupliqué
+        hint_en: Name for the duplicated monitor
+  - id: test_run_monitor
+    version: 1.0.0
+    label: Moniteur d'Exécution de Test
+    label_en: Test Run Monitor
+    description: Effectuer une exécution de test d'un moniteur
+    description_en: Perform a test run of a monitor
+    method: POST
+    path: /monitors/process/try
+    body:
+      monitor_id: "{{monitor_id}}"
+      tried_at: "{{tried_at}}"
+    params:
+      - key: monitor_id
+        label: ID du moniteur
+        label_en: Monitor ID
+        type: text
+        required: true
+      - key: tried_at
+        label: Essayé à
+        label_en: Tried At
+        type: text
+        hint: Horodatage du test (ISO 8601)
+        hint_en: Timestamp for the test run (ISO 8601)
+  - id: reveal_monitor_signature
+    version: 1.0.0
+    label: Signature du moniteur de découverte
+    label_en: Reveal Monitor Signature
+    description: Révéler la signature pour un moniteur (utilise des crédits)
+    description_en: Reveal the signature for a monitor (uses credits)
+    method: POST
+    path: /monitors/signature/reveal
+    body:
+      monitor_id: "{{monitor_id}}"
+    params:
+      - key: monitor_id
+        label: ID du moniteur
+        label_en: Monitor ID
+        type: text
+        required: true

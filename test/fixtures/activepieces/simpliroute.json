@@ -1,0 +1,879 @@
+{
+  "id": "simpliroute",
+  "piece": "simpliroute",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "get_me",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/accounts/me/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_clients",
+      "cases": [
+        {
+          "params": {
+            "clients": [
+              {
+                "cle": "valeur"
+              }
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/accounts/clients/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": [
+              {
+                "cle": "valeur"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_client_property",
+      "cases": [
+        {
+          "params": {
+            "label": "valeur-label",
+            "type": "valeur-type"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/planner/client-properties/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "label": "valeur-label",
+              "type": "valeur-type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_vehicles",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/vehicles/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_vehicle",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "capacity": 42,
+            "default_driver": "valeur-default-driver",
+            "location_start_address": "valeur-location-start-address",
+            "location_start_latitude": 42,
+            "location_start_longitude": 42,
+            "location_end_address": "valeur-location-end-address",
+            "location_end_latitude": 42,
+            "location_end_longitude": 42,
+            "skills": {
+              "cle": "valeur"
+            },
+            "capacity2": "valeur-capacity2",
+            "capacity3": "valeur-capacity3",
+            "cost": "valeur-cost",
+            "shift_start": "valeur-shift-start",
+            "shift_end": "valeur-shift-end",
+            "reference_id": "valeur-reference-id",
+            "license_plate": "valeur-license-plate",
+            "min_load": 42,
+            "min_load_2": 42,
+            "min_load_3": 42,
+            "max_visit": 42,
+            "max_time": 42,
+            "rest_time_start": "valeur-rest-time-start",
+            "rest_time_end": "valeur-rest-time-end",
+            "rest_time_duration": "valeur-rest-time-duration"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/routes/vehicles/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "capacity": 42,
+              "default_driver": "valeur-default-driver",
+              "location_start_address": "valeur-location-start-address",
+              "location_start_latitude": 42,
+              "location_start_longitude": 42,
+              "location_end_address": "valeur-location-end-address",
+              "location_end_latitude": 42,
+              "location_end_longitude": 42,
+              "skills": {
+                "cle": "valeur"
+              },
+              "capacity2": "valeur-capacity2",
+              "capacity3": "valeur-capacity3",
+              "cost": "valeur-cost",
+              "shift_start": "valeur-shift-start",
+              "shift_end": "valeur-shift-end",
+              "reference_id": "valeur-reference-id",
+              "license_plate": "valeur-license-plate",
+              "min_load": 42,
+              "min_load_2": 42,
+              "min_load_3": 42,
+              "max_visit": 42,
+              "max_time": 42,
+              "rest_time_start": "valeur-rest-time-start",
+              "rest_time_end": "valeur-rest-time-end",
+              "rest_time_duration": "valeur-rest-time-duration"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name",
+            "capacity": 42,
+            "location_start_address": "valeur-location-start-address",
+            "location_start_latitude": 42,
+            "location_start_longitude": 42,
+            "location_end_address": "valeur-location-end-address",
+            "location_end_latitude": 42,
+            "location_end_longitude": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/routes/vehicles/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "capacity": 42,
+              "location_start_address": "valeur-location-start-address",
+              "location_start_latitude": 42,
+              "location_start_longitude": 42,
+              "location_end_address": "valeur-location-end-address",
+              "location_end_latitude": 42,
+              "location_end_longitude": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_vehicle",
+      "cases": [
+        {
+          "params": {
+            "vehicle_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/vehicles/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_vehicle",
+      "cases": [
+        {
+          "params": {
+            "vehicle_id": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/routes/vehicles/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_visits",
+      "cases": [
+        {
+          "params": {
+            "visits": [
+              {
+                "cle": "valeur"
+              }
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/routes/visits/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": [
+              {
+                "cle": "valeur"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_visit",
+      "cases": [
+        {
+          "params": {
+            "visit_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/visits/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_visit",
+      "cases": [
+        {
+          "params": {
+            "visit_id": 42,
+            "title": "valeur-title",
+            "address": "valeur-address",
+            "latitude": 42,
+            "longitude": 42,
+            "load": 42,
+            "load_2": 42,
+            "load_3": 42,
+            "duration": "valeur-duration",
+            "contact_name": "valeur-contact-name",
+            "contact_phone": "valeur-contact-phone",
+            "notes": "valeur-notes",
+            "planned_date": "valeur-planned-date"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/v1/routes/visits/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title",
+              "address": "valeur-address",
+              "latitude": 42,
+              "longitude": 42,
+              "load": 42,
+              "load_2": 42,
+              "load_3": 42,
+              "duration": "valeur-duration",
+              "contact_name": "valeur-contact-name",
+              "contact_phone": "valeur-contact-phone",
+              "notes": "valeur-notes",
+              "planned_date": "valeur-planned-date"
+            }
+          }
+        },
+        {
+          "params": {
+            "visit_id": 42,
+            "title": "valeur-title",
+            "address": "valeur-address",
+            "planned_date": "valeur-planned-date"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/v1/routes/visits/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title",
+              "address": "valeur-address",
+              "planned_date": "valeur-planned-date"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_visit",
+      "cases": [
+        {
+          "params": {
+            "visit_id": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/routes/visits/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_visit_items",
+      "cases": [
+        {
+          "params": {
+            "visit_id": 42,
+            "items": [
+              {
+                "cle": "valeur"
+              }
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/routes/visits/42/items/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": [
+              {
+                "cle": "valeur"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_routes",
+      "cases": [
+        {
+          "params": {
+            "planned_date": "valeur-planned-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/routes/",
+            "query": [
+              [
+                "planned_date",
+                "valeur-planned-date"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_route",
+      "cases": [
+        {
+          "params": {
+            "vehicle": 42,
+            "driver": 42,
+            "planned_date": "valeur-planned-date",
+            "estimated_time_start": "valeur-estimated-time-start",
+            "estimated_time_end": "valeur-estimated-time-end",
+            "location_start_address": "valeur-location-start-address",
+            "location_start_latitude": "valeur-location-start-latitude",
+            "location_start_longitude": "valeur-location-start-longitude",
+            "location_end_address": "valeur-location-end-address",
+            "location_end_latitude": "valeur-location-end-latitude",
+            "location_end_longitude": "valeur-location-end-longitude",
+            "plan": "valeur-plan"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/routes/routes/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "vehicle": 42,
+              "driver": 42,
+              "planned_date": "valeur-planned-date",
+              "estimated_time_start": "valeur-estimated-time-start",
+              "estimated_time_end": "valeur-estimated-time-end",
+              "location_start_address": "valeur-location-start-address",
+              "location_start_latitude": "valeur-location-start-latitude",
+              "location_start_longitude": "valeur-location-start-longitude",
+              "location_end_address": "valeur-location-end-address",
+              "location_end_latitude": "valeur-location-end-latitude",
+              "location_end_longitude": "valeur-location-end-longitude",
+              "plan": "valeur-plan"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_route",
+      "cases": [
+        {
+          "params": {
+            "route_id": "valeur-route-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/routes/valeur-route-id/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_route",
+      "cases": [
+        {
+          "params": {
+            "route_id": "valeur-route-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/routes/routes/valeur-route-id/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_plans",
+      "cases": [
+        {
+          "params": {
+            "date": "valeur-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/plans/valeur-date/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_plan",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/plans/create-plan/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "start_date": "valeur-start-date",
+              "end_date": "valeur-end-date"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_plan_vehicles",
+      "cases": [
+        {
+          "params": {
+            "planned_date": "valeur-planned-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/plans/valeur-planned-date/vehicles/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_visit_detail",
+      "cases": [
+        {
+          "params": {
+            "visit_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/plans/visits/42/detail/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_drivers",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/accounts/drivers/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_users",
+      "cases": [
+        {
+          "params": {
+            "username": "valeur-username",
+            "name": "valeur-name",
+            "phone": "valeur-phone",
+            "email": "valeur-email",
+            "is_admin": true,
+            "password": "valeur-password",
+            "is_driver": true,
+            "is_router_jr": true,
+            "is_router": true,
+            "is_monitor": true,
+            "is_coordinator": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/accounts/drivers/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "username": "valeur-username",
+              "name": "valeur-name",
+              "phone": "valeur-phone",
+              "email": "valeur-email",
+              "is_admin": true,
+              "password": "valeur-password",
+              "is_driver": true,
+              "is_router_jr": true,
+              "is_router": true,
+              "is_monitor": true,
+              "is_coordinator": true
+            }
+          }
+        },
+        {
+          "params": {
+            "username": "valeur-username",
+            "is_admin": false,
+            "password": "valeur-password",
+            "is_driver": true,
+            "is_router_jr": false,
+            "is_router": false,
+            "is_monitor": false,
+            "is_coordinator": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/accounts/drivers/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "username": "valeur-username",
+              "is_admin": false,
+              "password": "valeur-password",
+              "is_driver": true,
+              "is_router_jr": false,
+              "is_router": false,
+              "is_monitor": false,
+              "is_coordinator": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_user",
+      "cases": [
+        {
+          "params": {
+            "user_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/accounts/drivers/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_user",
+      "cases": [
+        {
+          "params": {
+            "user_id": 42,
+            "username": "valeur-username",
+            "name": "valeur-name",
+            "phone": "valeur-phone",
+            "email": "valeur-email",
+            "is_admin": true,
+            "password": "valeur-password",
+            "is_driver": true,
+            "is_router_jr": true,
+            "is_router": true,
+            "is_monitor": true,
+            "is_coordinator": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/v1/accounts/drivers/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "username": "valeur-username",
+              "name": "valeur-name",
+              "phone": "valeur-phone",
+              "email": "valeur-email",
+              "is_admin": true,
+              "password": "valeur-password",
+              "is_driver": true,
+              "is_router_jr": true,
+              "is_router": true,
+              "is_monitor": true,
+              "is_coordinator": true
+            }
+          }
+        },
+        {
+          "params": {
+            "user_id": 42,
+            "username": "valeur-username",
+            "name": "valeur-name",
+            "is_admin": false,
+            "is_driver": false,
+            "is_router_jr": false,
+            "is_router": false,
+            "is_monitor": false,
+            "is_coordinator": false
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/v1/accounts/drivers/42/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            },
+            "body": {
+              "username": "valeur-username",
+              "name": "valeur-name",
+              "is_admin": false,
+              "is_driver": false,
+              "is_router_jr": false,
+              "is_router": false,
+              "is_monitor": false,
+              "is_coordinator": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_skills",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/skills/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_observations",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/observations/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_tags",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/routes/tags/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_zones",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/zones/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_fleets",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/fleets/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_sellers",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/sellers/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Token faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/simpliroute/simpliroute.yaml"
+}

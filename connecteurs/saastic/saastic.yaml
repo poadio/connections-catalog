@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « saastic » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: saastic
+name: Saastic
+family: applications
+description: Revenus et analyses des abysses pour Stripe
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://saastic.com/settings/developers
+source:
+  origin: activepieces
+  piece: saastic
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.saastic.com
+base_url_editable: false
+hosts:
+  - api.saastic.com
+fields:
+  - key: api_key
+    label: Api Key
+    hint: "Vous pouvez trouver la clé API de votre projet ici : https://saastic.com/settings/developers"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /beacon/customers
+provides:
+  - http
