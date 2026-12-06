@@ -322,7 +322,7 @@ sous `tables` de son type dans `dist/catalog.json` (schéma de catalogue 2, engi
 
 Les tables sont reprises des plugins Steampipe sous licence Apache 2.0, MIT ou BSD (jamais du moteur, AGPL) :
 `scripts/import-steampipe` lit le code Go du plugin sans l'exécuter, écrit les tables qu'il déduit sans ambiguïté et
-liste les autres dans `import-report.json` (avancement : `PROGRESS.md`, attributions : `NOTICE`). Une table écrite ou
+liste les autres dans `import-report.json` (avancement : `scripts/import-steampipe/PROGRESS.md`, attributions : `NOTICE`). Une table écrite ou
 reprise à la main remplace sa première ligne générée par un commentaire : le convertisseur ne la réécrit plus.
 
 ```sh
