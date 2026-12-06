@@ -20,3 +20,6 @@ paquets:
   - numero: 6
     nom: Marketing, analyse et produit
     pieces: [elastic-email, fathom-analytics, fathom, granola, slite, zeplin, katana, truelayer, tapfiliate, woodpecker, reachinbox, respond-io, plunk, beamer, frill, senja, placid, robolly, serpstat]
+  - numero: 7
+    nom: Formulaires, rendez-vous et outils d'équipe
+    pieces: [kizeo-forms, add-event, waitwhile, deftform, surveytale, uscreen, intruder, ninety, appfollow, bonjoro, editionguard, timelines-ai, slidespeak, presentation, wafeq, sendr, promotekit]

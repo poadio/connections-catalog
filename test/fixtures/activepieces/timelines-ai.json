@@ -1,0 +1,87 @@
+{
+  "id": "timelines-ai",
+  "piece": "timelines-ai",
+  "version": "0.3.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "find_message",
+      "cases": [
+        {
+          "params": {
+            "message_uid": "valeur-message-uid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/integrations/api/messages/valeur-message-uid",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_uploaded_file",
+      "cases": [
+        {
+          "params": {
+            "filename": "valeur-filename"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/integrations/api/files",
+            "query": [
+              [
+                "filename",
+                "valeur-filename"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/integrations/api/files",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_message_status",
+      "cases": [
+        {
+          "params": {
+            "message_uid": "valeur-message-uid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/integrations/api/messages/valeur-message-uid",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/timelines-ai/timelines-ai.yaml"
+}

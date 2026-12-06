@@ -1,0 +1,47 @@
+# Converti depuis la pièce Activepieces « ninety » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: ninety
+name: Ninety
+family: applications
+description: "Run the EOS operating system in Ninety: to-dos, issues, rocks, milestones and the scorecard"
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/ninety
+source:
+  origin: activepieces
+  piece: ninety
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.public.ninety.io/v1
+base_url_editable: false
+hosts:
+  - api.public.ninety.io
+fields:
+  - key: api_key
+    label: Personal Access Token
+    hint: Generate a token in Ninety under **Settings > Developer Settings**. The public API is part of Ninety's Thrive plan, and the token carries its owner's permissions — every step only ever sees the teams and records that user can see.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /teams
+provides:
+  - http
+actions:
+  - id: list_teams
+    version: 1.0.0
+    label: List Teams
+    label_en: List Teams
+    description: List the Ninety teams this connection can see
+    description_en: List the Ninety teams this connection can see
+    method: GET
+    path: /teams

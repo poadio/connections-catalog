@@ -1,0 +1,12 @@
+{
+  "id": "kizeo-forms",
+  "piece": "kizeo-forms",
+  "version": "0.5.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [],
+  "file": "connecteurs/kizeo-forms/kizeo-forms.yaml"
+}

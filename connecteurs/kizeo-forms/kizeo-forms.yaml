@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « kizeo-forms » 0.5.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: kizeo-forms
+name: Kizeo Forms
+family: applications
+description: Créer des formulaires mobiles personnalisés
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/kizeo-forms
+source:
+  origin: activepieces
+  piece: kizeo-forms
+  version: 0.5.4
+  license: MIT
+verified: false
+categories:
+  - forms-surveys
+base_url: https://forms.kizeo.com/rest
+base_url_editable: false
+hosts:
+  - forms.kizeo.com
+fields:
+  - key: api_key
+    label: Kizeo Forms API Key
+    hint: Pour vous connecter à Kizeo Forms, vous avez besoin d'un jeton d'API fourni par leur équipe d'assistance.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+test:
+  method: GET
+  path: /v3/forms?used-with-activepieces=
+provides:
+  - http

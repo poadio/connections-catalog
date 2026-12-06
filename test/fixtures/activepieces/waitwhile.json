@@ -1,0 +1,144 @@
+{
+  "id": "waitwhile",
+  "piece": "waitwhile",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/locations",
+    "query": [],
+    "auth": {
+      "header": "apikey",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_acustomer",
+      "cases": [
+        {
+          "params": {
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "phone": "valeur-phone",
+            "email": "valeur-email",
+            "tags": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/customers",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "firstName": "valeur-first-name",
+              "lastName": "valeur-last-name",
+              "phone": "valeur-phone",
+              "email": "valeur-email",
+              "tags": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "first_name": "valeur-first-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/customers",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "firstName": "valeur-first-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_or_update_avisit",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id",
+            "customer_id": "valeur-customer-id",
+            "location_id": "valeur-location-id",
+            "notes": "valeur-notes",
+            "party_size": 42,
+            "start_date": "valeur-start-date"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/visits",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "id": "valeur-id",
+              "customerId": "valeur-customer-id",
+              "locationId": "valeur-location-id",
+              "notes": "valeur-notes",
+              "partySize": 42,
+              "startDate": "valeur-start-date"
+            }
+          }
+        },
+        {
+          "params": {
+            "customer_id": "valeur-customer-id",
+            "location_id": "valeur-location-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/visits",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "customerId": "valeur-customer-id",
+              "locationId": "valeur-location-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_avisit",
+      "cases": [
+        {
+          "params": {
+            "visit_id": "valeur-visit-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/visits/valeur-visit-id",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/waitwhile/waitwhile.yaml"
+}

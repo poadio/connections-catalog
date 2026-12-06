@@ -1,0 +1,40 @@
+{
+  "id": "slidespeak",
+  "piece": "slidespeak",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_task_status",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/task_status/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/slidespeak/slidespeak.yaml"
+}

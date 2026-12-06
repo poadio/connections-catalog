@@ -1,0 +1,89 @@
+# Converti depuis la pièce Activepieces « timelines-ai » 0.3.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: timelines-ai
+name: TimelinesAI
+family: applications
+description: TimelinesAI
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/timelines-ai
+source:
+  origin: activepieces
+  piece: timelines-ai
+  version: 0.3.1
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - communication
+base_url: https://app.timelines.ai/integrations/api
+base_url_editable: false
+hosts:
+  - app.timelines.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API : 1. Connectez-vous à TimelinesAI. 2. Allez dans **Integrations** et ouvrez **Public API**. 3. Copiez le jeton API et collez-le ici."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /files
+provides:
+  - http
+actions:
+  - id: find_message
+    version: 1.0.0
+    label: Rechercher un message
+    label_en: Find Message
+    description: Obtient un message à partir de son UID.
+    description_en: Gets a message by its UID.
+    method: GET
+    path: /messages/{{message_uid}}
+    params:
+      - key: message_uid
+        label: UID du message
+        label_en: Message UID
+        type: text
+        required: true
+        hint: Trouvé comme message_uid dans la sortie du déclencheur et de l'étape d'envoi.
+        hint_en: Found as message_uid in trigger and send-step output.
+  - id: find_uploaded_file
+    version: 1.0.0
+    label: Trouver le fichier téléchargé
+    label_en: Find Uploaded File
+    description: Trouve les fichiers téléversés par nom.
+    description_en: Finds uploaded files by name.
+    method: GET
+    path: /files
+    query:
+      filename: "{{filename}}"
+    params:
+      - key: filename
+        label: Nom du fichier
+        label_en: Filename
+        type: text
+        hint: "Vide : renvoie tous les fichiers téléversés."
+        hint_en: "Empty: returns every uploaded file."
+  - id: find_message_status
+    version: 1.0.0
+    label: Trouver le statut du message
+    label_en: Find Message Status
+    description: Obtient le statut de livraison d'un message.
+    description_en: Gets the delivery status of a message.
+    method: GET
+    path: /messages/{{message_uid}}
+    params:
+      - key: message_uid
+        label: UID du message
+        label_en: Message UID
+        type: text
+        required: true
+        hint: Trouvé comme message_uid dans la sortie du déclencheur et de l'étape d'envoi.
+        hint_en: Found as message_uid in trigger and send-step output.

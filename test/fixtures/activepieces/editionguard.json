@@ -1,0 +1,83 @@
+{
+  "id": "editionguard",
+  "piece": "editionguard",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v2/book",
+    "query": [
+      [
+        "page_size",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "token faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "send_ebook_download_links",
+      "cases": [
+        {
+          "params": {
+            "resource_id": "valeur-resource-id",
+            "customer_email": "valeur-customer-email",
+            "order_number": "valeur-order-number",
+            "quantity": 42,
+            "watermark_name": "valeur-watermark-name",
+            "watermark_email": "valeur-watermark-email",
+            "watermark_phone": "valeur-watermark-phone"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v2/transaction",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "token faux-secret-0123456789"
+            },
+            "body": {
+              "resource_id": "valeur-resource-id",
+              "customer_email": "valeur-customer-email",
+              "order_number": "valeur-order-number",
+              "quantity": 42,
+              "watermark_name": "valeur-watermark-name",
+              "watermark_email": "valeur-watermark-email",
+              "watermark_phone": "valeur-watermark-phone"
+            }
+          }
+        },
+        {
+          "params": {
+            "resource_id": "valeur-resource-id",
+            "customer_email": "valeur-customer-email",
+            "order_number": "valeur-order-number",
+            "quantity": 1
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v2/transaction",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "token faux-secret-0123456789"
+            },
+            "body": {
+              "resource_id": "valeur-resource-id",
+              "customer_email": "valeur-customer-email",
+              "order_number": "valeur-order-number",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/editionguard/editionguard.yaml"
+}

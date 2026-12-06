@@ -1,0 +1,424 @@
+{
+  "id": "promotekit",
+  "piece": "promotekit",
+  "version": "0.4.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/affiliates",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "list_affiliates",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/affiliates",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/affiliates",
+            "query": [
+              [
+                "limit",
+                "10"
+              ],
+              [
+                "page",
+                "1"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_affiliate",
+      "cases": [
+        {
+          "params": {
+            "affiliate_id": "valeur-affiliate-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/affiliates/valeur-affiliate-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_affiliate",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/affiliates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email",
+              "first_name": "valeur-first-name",
+              "last_name": "valeur-last-name",
+              "campaign_id": "valeur-campaign-id"
+            }
+          }
+        },
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/affiliates",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_referrals",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/referrals",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/referrals",
+            "query": [
+              [
+                "limit",
+                "10"
+              ],
+              [
+                "page",
+                "1"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_referral",
+      "cases": [
+        {
+          "params": {
+            "referral_id": "valeur-referral-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/referrals/valeur-referral-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_referral",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email",
+            "affiliate_id": "valeur-affiliate-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/referrals",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "email": "valeur-email",
+              "affiliate_id": "valeur-affiliate-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_commissions",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/commissions",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/commissions",
+            "query": [
+              [
+                "limit",
+                "10"
+              ],
+              [
+                "page",
+                "1"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_commission",
+      "cases": [
+        {
+          "params": {
+            "commission_id": "valeur-commission-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/commissions/valeur-commission-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaigns",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/campaigns",
+            "query": [
+              [
+                "limit",
+                "100"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/campaigns/valeur-campaign-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_payouts",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/payouts",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "limit": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/payouts",
+            "query": [
+              [
+                "limit",
+                "10"
+              ],
+              [
+                "page",
+                "1"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_payout",
+      "cases": [
+        {
+          "params": {
+            "payout_id": "valeur-payout-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/payouts/valeur-payout-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/promotekit/promotekit.yaml"
+}

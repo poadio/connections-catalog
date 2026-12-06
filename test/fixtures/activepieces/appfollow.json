@@ -1,0 +1,73 @@
+{
+  "id": "appfollow",
+  "piece": "appfollow",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v2/account/users",
+    "query": [],
+    "auth": {
+      "header": "x-appfollow-api-token",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "add_user",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "email": "valeur-email",
+            "role": "valeur-role"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v2/users/add",
+            "query": [],
+            "auth": {
+              "header": "x-appfollow-api-token",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "email": "valeur-email",
+              "role": "valeur-role"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reply_to_review",
+      "cases": [
+        {
+          "params": {
+            "app_ext_id": "valeur-app-ext-id",
+            "review_id": "valeur-review-id",
+            "answer_text": "valeur-answer-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v2/reviews/reply",
+            "query": [],
+            "auth": {
+              "header": "x-appfollow-api-token",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "ext_id": "valeur-app-ext-id",
+              "review_id": "valeur-review-id",
+              "answer_text": "valeur-answer-text"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/appfollow/appfollow.yaml"
+}

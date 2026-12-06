@@ -1,0 +1,64 @@
+{
+  "id": "add-event",
+  "piece": "add-event",
+  "version": "0.1.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/calevent/v2/calendars",
+    "query": [
+      [
+        "page_size",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "delete_event",
+      "cases": [
+        {
+          "params": {
+            "event_id": "valeur-event-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/calevent/v2/events/valeur-event-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_calendar_subscriber",
+      "cases": [
+        {
+          "params": {
+            "subscriber_id": "valeur-subscriber-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/calevent/v2/subscribers/valeur-subscriber-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/add-event/add-event.yaml"
+}

@@ -1,0 +1,114 @@
+# Converti depuis la pièce Activepieces « deftform » 0.1.5 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: deftform
+name: Deftform
+family: applications
+description: Construisez des formulaires puissants et automatisez votre flux de travail avec Deftform.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/deftform
+source:
+  origin: activepieces
+  piece: deftform
+  version: 0.1.5
+  license: MIT
+verified: false
+categories:
+  - forms-surveys
+base_url: https://deftform.com/api/v1
+base_url_editable: false
+hosts:
+  - deftform.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API Deftform : 1. Connectez-vous à votre espace de travail Deftform sur https://deftform.com 2. Allez dans **Paramètres > API** (https://deftform. om/settings/api) 3. Cliquez sur **Create API Key** 4. Copiez la clé et collez-la ici Besoin d'aide ? Voir https://deftform.com/docs/api"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /workspace
+provides:
+  - http
+actions:
+  - id: get_all_forms
+    version: 1.0.0
+    label: Obtenir tous les formulaires et champs
+    label_en: Get All Forms and Fields
+    description: Liste tous les formulaires de votre espace de travail, y compris leurs champs.
+    description_en: Lists all forms in your workspace, including their fields.
+    method: GET
+    path: /forms
+  - id: get_form_fields
+    version: 1.0.0
+    label: Récupérer les champs de formulaire
+    label_en: Get Form Fields
+    description: Récupère uniquement les champs d'une forme spécifique. Idéal pour comprendre la structure avant de construire des automatisations.
+    description_en: Retrieves only the fields of a specific form. Great for understanding the structure before building automations.
+    method: GET
+    path: /forms/{{form_id}}/fields
+    params:
+      - key: form_id
+        label: Formulaire
+        label_en: Form
+        type: text
+        required: true
+        hint: Sélectionnez le formulaire à utiliser
+        hint_en: Select the form to use
+        options_from:
+          path: /forms
+          items: data
+          value: id
+          label: name
+  - id: get_submission_pdf
+    version: 1.0.0
+    label: Obtenir le PDF de soumission
+    label_en: Get Submission PDF
+    description: Génère un lien de téléchargement PDF pour une soumission de formulaire spécifique par son UUID de réponse unique.
+    description_en: Generates a PDF download link for a specific form submission by its unique response UUID.
+    method: GET
+    path: /response/{{response_uuid}}/pdf
+    params:
+      - key: response_uuid
+        label: UUID de la réponse
+        label_en: Response UUID
+        type: text
+        required: true
+        hint: L'identifiant unique de la soumission. Vous pouvez le trouver dans la liste des réponses du formulaire.
+        hint_en: The unique identifier of the submission. You can find this in the form responses list.
+  - id: add_form_response
+    version: 1.0.0
+    label: Ajouter un formulaire de réponse
+    label_en: Add Form Response
+    description: Soumet une nouvelle réponse programmatiquement à un formulaire. **Note:** Ceci **ne déclenche **pas** des notifications par e-mail à l'administrateur du formulaire, contrairement aux soumissions publiques régulières.
+    description_en: Submits a new response programmatically to a form. **Note:** This does **not** trigger email notifications to the form admin, unlike regular public submissions.
+    method: POST
+    path: /forms/{{form_id}}/response
+    body:
+      data: "{{response_data}}"
+    params:
+      - key: form_id
+        label: Formulaire
+        label_en: Form
+        type: text
+        required: true
+        hint: Sélectionnez le formulaire à utiliser
+        hint_en: Select the form to use
+        options_from:
+          path: /forms
+          items: data
+          value: id
+          label: name
+      - key: response_data
+        label: Données de réponse
+        label_en: Response Data
+        type: object
+        required: true
+        hint: Paires clé-valeur où chaque clé est le champ UUID et la valeur est l'entrée de l'utilisateur.
+        hint_en: Key-value pairs where each key is the field UUID and the value is the user input.

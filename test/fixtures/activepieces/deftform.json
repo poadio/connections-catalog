@@ -1,0 +1,103 @@
+{
+  "id": "deftform",
+  "piece": "deftform",
+  "version": "0.1.5",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/workspace",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_all_forms",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/forms",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_form_fields",
+      "cases": [
+        {
+          "params": {
+            "form_id": "valeur-form-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/forms/valeur-form-id/fields",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_submission_pdf",
+      "cases": [
+        {
+          "params": {
+            "response_uuid": "valeur-response-uuid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/response/valeur-response-uuid/pdf",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_form_response",
+      "cases": [
+        {
+          "params": {
+            "form_id": "valeur-form-id",
+            "response_data": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/forms/valeur-form-id/response",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "cle": "valeur"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/deftform/deftform.yaml"
+}

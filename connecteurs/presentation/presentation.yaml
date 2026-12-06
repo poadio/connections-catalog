@@ -1,0 +1,39 @@
+# Converti depuis la pièce Activepieces « presentation » 0.4.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: presentation
+name: Presenton
+family: ia
+description: Générer des présentations basées sur les AI à l'aide de Presenton (https://presenton.ai). Supporte des modèles, des thèmes, des images, des générations synchrones et asynchrones, des sondages de statut et des exportations vers PPTX/PDF.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/presentation
+source:
+  origin: activepieces
+  piece: presentation
+  version: 0.4.0
+  license: MIT
+verified: false
+categories:
+  - ai
+  - content-files
+base_url: https://api.presenton.ai/api/v1
+base_url_editable: false
+hosts:
+  - api.presenton.ai
+fields:
+  - key: api_key
+    label: Presenton API Key
+    hint: Your Presenton API key. Create one from your account at https://presenton.ai.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /ppt/presentation/all
+provides:
+  - http

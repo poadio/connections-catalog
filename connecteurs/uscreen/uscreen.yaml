@@ -1,0 +1,41 @@
+# Converti depuis la pièce Activepieces « uscreen » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: uscreen
+name: Uscreen
+family: applications
+description: Plateforme de monétisation vidéo tout-en-un pour créer, héberger et vendre des cours, des adhésions et du contenu vidéo en ligne.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/uscreen
+source:
+  origin: activepieces
+  piece: uscreen
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - commerce
+  - marketing
+base_url: https://uscreen.io/publisher_api/v1
+base_url_editable: false
+hosts:
+  - uscreen.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API key: 1. Log in to your Uscreen account 2. Contact your Customer Success Manager to have an API key (X-Store-Token) issued."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Store-Token
+test:
+  method: GET
+  path: /offers
+provides:
+  - http

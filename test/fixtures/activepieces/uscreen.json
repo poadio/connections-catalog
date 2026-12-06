@@ -1,0 +1,20 @@
+{
+  "id": "uscreen",
+  "piece": "uscreen",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/publisher_api/v1/offers",
+    "query": [],
+    "auth": {
+      "header": "x-store-token",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/uscreen/uscreen.yaml"
+}

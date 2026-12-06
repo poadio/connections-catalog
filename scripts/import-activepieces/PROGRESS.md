@@ -153,7 +153,29 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | robolly | `connecteurs/robolly` | SecretText | 2 | 8 | 0 |
 | serpstat | `connecteurs/serpstat` | SecretText | 0 | 2 | 0 |
 
-109 pièces publiées en 6 paquets.
+### Paquet 7 : Formulaires, rendez-vous et outils d'équipe
+
+| Pièce | Connecteur | Authentification | Actions converties | Actions écartées | Déclencheurs |
+|---|---|---|---|---|---|
+| kizeo-forms | `connecteurs/kizeo-forms` | SecretText | 0 | 10 | 6 |
+| add-event | `connecteurs/add-event` | SecretText | 2 | 6 | 2 |
+| waitwhile | `connecteurs/waitwhile` | SecretText | 3 | 1 | 2 |
+| deftform | `connecteurs/deftform` | SecretText | 4 | 3 | 1 |
+| surveytale | `connecteurs/surveytale` | SecretText | 0 | 0 | 3 |
+| uscreen | `connecteurs/uscreen` | SecretText | 0 | 2 | 5 |
+| intruder | `connecteurs/intruder` | SecretText | 1 | 4 | 0 |
+| ninety | `connecteurs/ninety` | SecretText | 1 | 12 | 3 |
+| appfollow | `connecteurs/appfollow` | SecretText | 2 | 0 | 2 |
+| bonjoro | `connecteurs/bonjoro` | CustomAuth | 0 | 1 | 0 |
+| editionguard | `connecteurs/editionguard` | SecretText | 1 | 0 | 0 |
+| timelines-ai | `connecteurs/timelines-ai` | SecretText | 3 | 7 | 7 |
+| slidespeak | `connecteurs/slidespeak` | SecretText | 1 | 3 | 1 |
+| presentation | `connecteurs/presentation` | SecretText | 0 | 16 | 1 |
+| wafeq | `connecteurs/wafeq` | SecretText | 2 | 12 | 4 |
+| sendr | `connecteurs/sendr` | SecretText | 5 | 13 | 4 |
+| promotekit | `connecteurs/promotekit` | SecretText | 12 | 1 | 3 |
+
+126 pièces publiées en 7 paquets.
 
 ## Connecteurs faits main : versions comparées
 
@@ -263,6 +285,6 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 ## À faire
 
-- 53 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, cody, whatsscale, pubrio, promotekit, linkupapi, produktly, promptmate, lobstermail, sendr, deftform, quizell, fragment, openmic-ai, socialkit, sofya, timelines-ai, waitwhile, add-event, appfollow, chaindesk, fliqr-ai, sardis, tidely, wafeq, chatling, chatnode, editionguard, guidelite, intruder, ninety, raia-ai, sessions-us, slidespeak, swarmnode, aidbase, air-ops, bonjoro, chatsistant, floqer, gender-api, kizeo-forms, peekshot, presentation, prompthub, saastic, strale, surveytale, time-ops, uscreen, uxsniff, validatedmails, xquik.
+- 36 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, cody, whatsscale, pubrio, linkupapi, produktly, promptmate, lobstermail, quizell, fragment, openmic-ai, socialkit, sofya, chaindesk, fliqr-ai, sardis, tidely, chatling, chatnode, guidelite, raia-ai, sessions-us, swarmnode, aidbase, air-ops, chatsistant, floqer, gender-api, peekshot, prompthub, saastic, strale, time-ops, uxsniff, validatedmails, xquik.
 - Déclencheurs (webhooks entrants, sondage) : lot suivant, listés par pièce dans `import-report.json`.
 - Pièces écartées : voir les raisons ci-dessus et le détail de chaque pièce dans `import-report.json`.

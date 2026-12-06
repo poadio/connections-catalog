@@ -1,0 +1,95 @@
+{
+  "id": "wafeq",
+  "piece": "wafeq",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/organization/",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Api-Key faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "report_invoice_to_tax_authority",
+      "cases": [
+        {
+          "params": {
+            "invoice": "valeur-invoice",
+            "idempotency_key": "valeur-idempotency-key"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/invoices/valeur-invoice/tax-authority/report/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Api-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "x-wafeq-idempotency-key": "valeur-idempotency-key"
+            }
+          }
+        },
+        {
+          "params": {
+            "invoice": "valeur-invoice"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/invoices/valeur-invoice/tax-authority/report/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Api-Key faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "convert_quote_to_invoice",
+      "cases": [
+        {
+          "params": {
+            "quote": "valeur-quote",
+            "idempotency_key": "valeur-idempotency-key"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/quotes/valeur-quote/invoice/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Api-Key faux-secret-0123456789"
+            },
+            "headers": {
+              "x-wafeq-idempotency-key": "valeur-idempotency-key"
+            }
+          }
+        },
+        {
+          "params": {
+            "quote": "valeur-quote"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/quotes/valeur-quote/invoice/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Api-Key faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/wafeq/wafeq.yaml"
+}
