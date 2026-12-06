@@ -1,0 +1,512 @@
+# Converti depuis la pièce Activepieces « cal-com » 0.6.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: cal-com
+name: Cal.com
+family: applications
+description: Alternative Open-Source à Calendly
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/caldotcom.svg
+docs: https://app.cal.com/settings/developer/api-keys
+source:
+  origin: activepieces
+  piece: cal-com
+  version: 0.6.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.cal.com/v2
+base_url_editable: false
+hosts:
+  - api.cal.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API key: 1. Open [Settings → Developer → API Keys](https://app.cal.com/settings/developer/api-keys) in Cal.com. 2. Create a new key and choose when it expires. 3. Copy the key (it starts with `cal_`) and paste it here."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /me
+provides:
+  - http
+actions:
+  - id: calcom_list_event_types
+    version: 1.0.0
+    label: Lister les types d'évènements
+    label_en: List Event Types
+    description: Lister les types d'évènements Cal.com, éventuellement filtrés par propriétaire.
+    description_en: List Cal.com event types, optionally filtered by owner.
+    method: GET
+    path: /event-types
+    query:
+      username: "{{username}}"
+      eventSlug: "{{event_slug}}"
+      orgSlug: "{{org_slug}}"
+    headers:
+      cal-api-version: 2026-06-12
+    params:
+      - key: username
+        label: Nom d'utilisateur
+        label_en: Username
+        type: text
+        hint: Uniquement les types d'évènements détenus par ce nom d'utilisateur Cal.com. Laissez vide pour lister les vôtres.
+        hint_en: Only event types owned by this Cal.com username. Leave empty to list your own.
+      - key: event_slug
+        label: Slug de l'évènement
+        label_en: Event Slug
+        type: text
+        hint: Filtrer sur le type d'évènement avec ce slug exact. Nécessite aussi que le nom d'utilisateur soit défini.
+        hint_en: Filter to the event type with this exact slug. Requires Username to be set too.
+      - key: org_slug
+        label: Slug de l'organisation
+        label_en: Organization Slug
+        type: text
+        hint: Utilisé uniquement avec Nom d'utilisateur / Slug de l'évènement lors d'une réservation via une organisation.
+        hint_en: Only used together with Username / Event Slug when booking through an organization.
+  - id: calcom_get_event_type
+    version: 1.0.0
+    label: Obtenir un type d'évènement
+    label_en: Get Event Type
+    description: Obtenir la configuration complète d'un type d'évènement Cal.com unique par id.
+    description_en: Get the full configuration of a single Cal.com event type by id.
+    method: GET
+    path: /event-types/{{event_type_id}}
+    headers:
+      cal-api-version: 2026-06-12
+    params:
+      - key: event_type_id
+        label: ID du type d'évènement
+        label_en: Event Type ID
+        type: number
+        required: true
+        hint: Obtenez ceci depuis Lister les types d'évènements.
+        hint_en: Get this from List Event Types.
+  - id: calcom_create_event_type
+    version: 1.0.0
+    label: Créer un type d'évènement
+    label_en: Create Event Type
+    description: Créer un nouveau type d'évènement Cal.com.
+    description_en: Create a new Cal.com event type.
+    method: POST
+    path: /event-types
+    headers:
+      cal-api-version: 2026-06-12
+    body:
+      ...: "{{additional_fields}}"
+      title: "{{title}}"
+      slug: "{{slug}}"
+      lengthInMinutes: "{{length_in_minutes}}"
+      description: "{{description}}"
+      scheduleId: "{{schedule_id}}"
+      hidden: "{{hidden}}"
+    params:
+      - key: additional_fields
+        label: Champs supplémentaires
+        label_en: Additional Fields
+        type: object
+        hint: "Champs avancés du type d'évènement non listés ci-dessus, sous forme d'objet JSON correspondant au corps de requête Cal.com v2 Create Event Type (par ex. {\"bookingLimitsCount\": {...}})."
+        hint_en: 'Advanced event-type fields not listed above, as a JSON object matching the Cal.com v2 Create Event Type request body (e.g. {"bookingLimitsCount": {...}}).'
+      - key: title
+        label: Titre
+        label_en: Title
+        type: text
+        required: true
+      - key: slug
+        label: Limace
+        label_en: Slug
+        type: text
+        required: true
+        hint: Identifiant compatible URL pour le type d'évènement, doit être unique.
+        hint_en: URL-safe identifier for the event type, must be unique.
+      - key: length_in_minutes
+        label: Durée (minutes)
+        label_en: Length (Minutes)
+        type: number
+        required: true
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: textarea
+      - key: schedule_id
+        label: ID du planning
+        label_en: Schedule ID
+        type: number
+        hint: Attribuez un planning de disponibilité différent de celui par défaut du propriétaire. Obtenez ceci depuis Lister les plannings.
+        hint_en: Assign a different availability schedule than the owner's default one. Get this from List Schedules.
+      - key: hidden
+        label: Masqué
+        label_en: Hidden
+        type: boolean
+  - id: calcom_delete_event_type
+    version: 1.0.0
+    label: Supprimer un type d'évènement
+    label_en: Delete Event Type
+    description: Supprimer définitivement un type d'évènement Cal.com par id.
+    description_en: Permanently delete a Cal.com event type by id.
+    method: DELETE
+    path: /event-types/{{event_type_id}}
+    headers:
+      cal-api-version: 2026-06-12
+    params:
+      - key: event_type_id
+        label: ID du type d'évènement
+        label_en: Event Type ID
+        type: number
+        required: true
+        hint: Obtenez ceci depuis Lister les types d'évènements.
+        hint_en: Get this from List Event Types.
+  - id: calcom_get_booking
+    version: 1.0.0
+    label: Obtenir une réservation
+    label_en: Get Booking
+    description: Obtenir les détails complets d'une réservation Cal.com unique par son uid, y compris ses participants.
+    description_en: Get the full details of a single Cal.com booking by its uid, including its attendees.
+    method: GET
+    path: /bookings/{{booking_uid}}
+    headers:
+      cal-api-version: 2026-02-25
+    params:
+      - key: booking_uid
+        label: UID de la réservation
+        label_en: Booking UID
+        type: text
+        required: true
+        hint: Obtenez ceci depuis Lister les réservations.
+        hint_en: Get this from List Bookings.
+  - id: calcom_create_booking
+    version: 1.0.0
+    label: Créer une réservation
+    label_en: Create Booking
+    description: Réserver un type d'évènement Cal.com à une heure de début spécifique pour un participant.
+    description_en: Book a Cal.com event type at a specific start time for one attendee.
+    method: POST
+    path: /bookings
+    headers:
+      cal-api-version: 2026-02-25
+    body:
+      eventTypeId: "{{event_type_id}}"
+      start: "{{start}}"
+      attendee:
+        name: "{{attendee_name}}"
+        timeZone: "{{attendee_time_zone}}"
+        email: "{{attendee_email}}"
+        phoneNumber: "{{attendee_phone_number}}"
+      guests: "{{guests}}"
+      lengthInMinutes: "{{length_in_minutes}}"
+    params:
+      - key: event_type_id
+        label: ID du type d'évènement
+        label_en: Event Type ID
+        type: number
+        required: true
+        hint: Obtenez ceci depuis Lister les types d'évènements.
+        hint_en: Get this from List Event Types.
+      - key: start
+        label: Heure de début
+        label_en: Start Time
+        type: text
+        required: true
+        hint: Horodatage ISO 8601 en UTC, par ex. 2026-03-05T15:00:00Z. Obtenez une valeur valide depuis Obtenir les créneaux disponibles.
+        hint_en: ISO 8601 timestamp in UTC, e.g. 2026-03-05T15:00:00Z. Get a valid value from Get Available Slots.
+      - key: attendee_name
+        label: Nom du participant
+        label_en: Attendee Name
+        type: text
+        required: true
+      - key: attendee_time_zone
+        label: Fuseau horaire du participant
+        label_en: Attendee Timezone
+        type: text
+        required: true
+        hint: Fuseau horaire IANA, par ex. Europe/Berlin. Obtenez des valeurs valides depuis Lister les fuseaux horaires.
+        hint_en: IANA timezone, e.g. Europe/Berlin. Get valid values from List Timezones.
+      - key: attendee_email
+        label: E-mail du participant
+        label_en: Attendee Email
+        type: text
+      - key: attendee_phone_number
+        label: Numéro de téléphone du participant
+        label_en: Attendee Phone Number
+        type: text
+        hint: Format international, par ex. +14155552671.
+        hint_en: International format, e.g. +14155552671.
+      - key: guests
+        label: E-mails des invités
+        label_en: Guest Emails
+        type: list
+        items: text
+      - key: length_in_minutes
+        label: Durée (minutes)
+        label_en: Length (Minutes)
+        type: number
+        hint: Uniquement pour les types d'évènements proposant plusieurs durées possibles.
+        hint_en: Only for event types offering multiple possible durations.
+  - id: calcom_reschedule_booking
+    version: 1.0.0
+    label: Replanifier une réservation
+    label_en: Reschedule Booking
+    description: Déplacer une réservation Cal.com vers une nouvelle heure de début.
+    description_en: Move a Cal.com booking to a new start time.
+    method: POST
+    path: /bookings/{{booking_uid}}/reschedule
+    headers:
+      cal-api-version: 2026-02-25
+    body:
+      start: "{{start}}"
+      reschedulingReason: "{{rescheduling_reason}}"
+    params:
+      - key: booking_uid
+        label: UID de la réservation
+        label_en: Booking UID
+        type: text
+        required: true
+      - key: start
+        label: Nouvelle heure de début
+        label_en: New Start Time
+        type: text
+        required: true
+        hint: Horodatage ISO 8601.
+        hint_en: ISO 8601 timestamp.
+      - key: rescheduling_reason
+        label: Reason
+        label_en: Reason
+        type: textarea
+  - id: calcom_add_attendee
+    version: 1.0.0
+    label: Ajouter un participant à la réservation
+    label_en: Add Attendee to Booking
+    description: Ajouter un participant supplémentaire à une réservation Cal.com existante.
+    description_en: Add an additional attendee to an existing Cal.com booking.
+    method: POST
+    path: /bookings/{{booking_uid}}/attendees
+    headers:
+      cal-api-version: 2024-08-13
+    body:
+      name: "{{name}}"
+      email: "{{email}}"
+      timeZone: "{{time_zone}}"
+      phoneNumber: "{{phone_number}}"
+    params:
+      - key: booking_uid
+        label: UID de la réservation
+        label_en: Booking UID
+        type: text
+        required: true
+      - key: name
+        label: Nom du participant
+        label_en: Attendee Name
+        type: text
+        required: true
+      - key: email
+        label: E-mail du participant
+        label_en: Attendee Email
+        type: text
+        required: true
+      - key: time_zone
+        label: Fuseau horaire du participant
+        label_en: Attendee Timezone
+        type: text
+        required: true
+        hint: Fuseau horaire IANA, par ex. Europe/Berlin. Obtenez des valeurs valides depuis Lister les fuseaux horaires.
+        hint_en: IANA timezone, e.g. Europe/Berlin. Get valid values from List Timezones.
+      - key: phone_number
+        label: Numéro de téléphone du participant
+        label_en: Attendee Phone Number
+        type: text
+  - id: calcom_get_available_slots
+    version: 1.0.0
+    label: Obtenir les créneaux disponibles
+    label_en: Get Available Slots
+    description: Trouver les créneaux réservables pour un type d'évènement Cal.com dans une plage horaire.
+    description_en: Find bookable time slots for a Cal.com event type within a time range.
+    method: GET
+    path: /slots
+    query:
+      eventTypeId: "{{event_type_id}}"
+      start: "{{start}}"
+      end: "{{end}}"
+      timeZone: "{{time_zone}}"
+      duration: "{{duration}}"
+    headers:
+      cal-api-version: 2024-09-04
+    params:
+      - key: event_type_id
+        label: ID du type d'évènement
+        label_en: Event Type ID
+        type: number
+        required: true
+        hint: Obtenez ceci depuis Lister les types d'évènements.
+        hint_en: Get this from List Event Types.
+      - key: start
+        label: Début
+        label_en: Start
+        type: text
+        required: true
+        hint: Horodatage ISO 8601 pour le début de la plage de recherche.
+        hint_en: ISO 8601 timestamp for the beginning of the search range.
+      - key: end
+        label: Fin
+        label_en: End
+        type: text
+        required: true
+        hint: Horodatage ISO 8601 pour la fin de la plage de recherche.
+        hint_en: ISO 8601 timestamp for the end of the search range.
+      - key: time_zone
+        label: Fuseau horaire
+        label_en: Timezone
+        type: text
+        hint: Fuseau horaire IANA dans lequel les créneaux renvoyés sont exprimés.
+        hint_en: IANA timezone the returned slots are expressed in.
+      - key: duration
+        label: Durée (minutes)
+        label_en: Duration (Minutes)
+        type: number
+        hint: Uniquement pour les types d'évènements proposant plusieurs durées possibles.
+        hint_en: Only for event types offering multiple possible durations.
+  - id: calcom_list_schedules
+    version: 1.0.0
+    label: Lister les plannings
+    label_en: List Schedules
+    description: Lister tous les plannings de disponibilité de l'utilisateur connecté.
+    description_en: List all of the connected user's availability schedules.
+    method: GET
+    path: /schedules
+    headers:
+      cal-api-version: 2024-06-11
+  - id: calcom_get_schedule
+    version: 1.0.0
+    label: Obtenir un planning
+    label_en: Get Schedule
+    description: Obtenir les détails complets d'un planning de disponibilité par id.
+    description_en: Get the full details of one availability schedule by id.
+    method: GET
+    path: /schedules/{{schedule_id}}
+    headers:
+      cal-api-version: 2024-06-11
+    params:
+      - key: schedule_id
+        label: ID du planning
+        label_en: Schedule ID
+        type: number
+        required: true
+        hint: Obtenez ceci depuis Lister les plannings.
+        hint_en: Get this from List Schedules.
+  - id: calcom_create_schedule
+    version: 1.0.0
+    label: Créer un planning
+    label_en: Create Schedule
+    description: Créer un nouveau planning de disponibilité.
+    description_en: Create a new availability schedule.
+    method: POST
+    path: /schedules
+    headers:
+      cal-api-version: 2024-06-11
+    body:
+      name: "{{name}}"
+      timeZone: "{{time_zone}}"
+      isDefault: "{{is_default}}"
+      availability: "{{availability}}"
+      overrides: "{{overrides}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+      - key: time_zone
+        label: Fuseau horaire
+        label_en: Timezone
+        type: text
+        required: true
+        hint: Fuseau horaire IANA, par ex. Europe/Berlin. Obtenez des valeurs valides depuis Lister les fuseaux horaires.
+        hint_en: IANA timezone, e.g. Europe/Berlin. Get valid values from List Timezones.
+      - key: is_default
+        label: Est par défaut
+        label_en: Is Default
+        type: boolean
+        required: true
+        hint: Chaque utilisateur possède exactement un planning par défaut ; le définir le remplace.
+        hint_en: Each user has exactly one default schedule; setting this replaces it.
+      - key: availability
+        label: Disponibilité
+        label_en: Availability
+        type: object
+        hint: 'Tableau de blocs de disponibilité hebdomadaires, par ex. [{"days": ["Monday", "Tuesday"], "startTime": "09:00", "endTime": "17:00"}]. Laissez vide pour le modèle par défaut de Cal.com du lundi au vendredi de 9 h à 17 h.'
+        hint_en: "Array of weekly availability blocks, e.g. [{\"days\": [\"Monday\", \"Tuesday\"], \"startTime\": \"09:00\", \"endTime\": \"17:00\"}]. Leave empty for Cal.com's default Mon-Fri 9-17 pattern."
+      - key: overrides
+        label: Remplacements de dates
+        label_en: Date Overrides
+        type: object
+        hint: 'Tableau de remplacements spécifiques à une date, par ex. [{"date": "2026-05-20", "startTime": "12:00", "endTime": "13:00"}].'
+        hint_en: 'Array of date-specific overrides, e.g. [{"date": "2026-05-20", "startTime": "12:00", "endTime": "13:00"}].'
+  - id: calcom_delete_schedule
+    version: 1.0.0
+    label: Supprimer un planning
+    label_en: Delete Schedule
+    description: Supprimer définitivement un planning de disponibilité par id.
+    description_en: Permanently delete an availability schedule by id.
+    method: DELETE
+    path: /schedules/{{schedule_id}}
+    headers:
+      cal-api-version: 2024-06-11
+    params:
+      - key: schedule_id
+        label: ID du planning
+        label_en: Schedule ID
+        type: number
+        required: true
+  - id: calcom_get_default_schedule
+    version: 1.0.0
+    label: Obtenir le planning par défaut
+    label_en: Get Default Schedule
+    description: Obtenir le planning de disponibilité par défaut de l'utilisateur connecté.
+    description_en: Get the connected user's default availability schedule.
+    method: GET
+    path: /schedules/default
+    headers:
+      cal-api-version: 2024-06-11
+  - id: calcom_list_timezones
+    version: 1.0.0
+    label: Lister les fuseaux horaires
+    label_en: List Timezones
+    description: Lister les chaînes de fuseau horaire IANA valides acceptées par Cal.com.
+    description_en: List valid IANA timezone strings Cal.com accepts.
+    method: GET
+    path: /timezones
+    query:
+      search: "{{search}}"
+      limit: "{{limit}}"
+    params:
+      - key: search
+        label: Recherche
+        label_en: Search
+        type: text
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+  - id: calcom_get_my_profile
+    version: 1.0.0
+    label: Get My Profile
+    label_en: Get My Profile
+    description: Obtenir le profil de l'utilisateur Cal.com connecté.
+    description_en: Get the profile of the connected Cal.com user.
+    method: GET
+    path: /me
+  - id: calcom_list_teams
+    version: 1.0.0
+    label: Lister les équipes
+    label_en: List Teams
+    description: Lister les équipes auxquelles appartient l'utilisateur Cal.com connecté.
+    description_en: List the teams the connected Cal.com user belongs to.
+    method: GET
+    path: /teams

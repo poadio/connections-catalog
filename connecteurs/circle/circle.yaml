@@ -1,0 +1,149 @@
+# Converti depuis la pièce Activepieces « circle » 0.3.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: circle
+name: Circle
+family: applications
+description: Circle.so est une plateforme de création et de gestion de communautés.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/circle
+source:
+  origin: activepieces
+  piece: circle
+  version: 0.3.0
+  license: MIT
+verified: false
+base_url: https://app.circle.so/api/admin/v2
+base_url_editable: false
+hosts:
+  - app.circle.so
+fields:
+  - key: api_key
+    label: API Token
+    hint: In Circle, open **Developers > Tokens**, create an **Admin V2** token and paste it here.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /spaces?page=1&per_page=100
+provides:
+  - http
+actions:
+  - id: create_comment
+    version: 1.0.0
+    label: Créer un commentaire
+    label_en: Create Comment
+    description: Crée un nouveau commentaire sur un message.
+    description_en: Creates a new comment on a post.
+    method: POST
+    path: /comments
+    body:
+      post_id: "{{post_id}}"
+      body: "{{body}}"
+      parent_comment_id: "{{parent_comment_id}}"
+      skip_notifications: "{{skip_notifications}}"
+    params:
+      - key: post_id
+        label: Poster
+        label_en: Post
+        type: text
+        required: true
+        hint: A post in the selected space. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: A post in the selected space. Identifier, as the API expects it.
+      - key: body
+        label: Comment
+        label_en: Comment
+        type: textarea
+        required: true
+        hint: The text of the comment.
+      - key: parent_comment_id
+        label: Reply To Comment ID
+        label_en: Reply To Comment ID
+        type: number
+        hint: Leave empty for a top-level comment.
+      - key: skip_notifications
+        label: Passer les notifications
+        label_en: Skip Notifications
+        type: boolean
+        default: false
+        hint: Don't notify members about this comment.
+  - id: add_member_to_space
+    version: 1.0.0
+    label: Ajouter un membre à l'espace
+    label_en: Add Member to Space
+    description: Ajouter un membre existant à un espace spécifique par son email.
+    description_en: Add an existing member to a specific space by their email.
+    method: POST
+    path: /space_members
+    body:
+      space_id: "{{space_id}}"
+      email: "{{email}}"
+    params:
+      - key: space_id
+        label: Espace libre
+        label_en: Space
+        type: text
+        required: true
+        hint: The space in your community. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The space in your community. Identifier, as the API expects it.
+      - key: email
+        label: E-mail du membre
+        label_en: Member Email
+        type: text
+        required: true
+        hint: Email address of the member to add.
+  - id: find_member_by_email
+    version: 1.0.0
+    label: Trouver un membre par e-mail
+    label_en: Find Member by Email
+    description: Trouve un membre de la communauté par son adresse e-mail.
+    description_en: Finds a community member by their email address.
+    method: GET
+    path: /community_members/search
+    query:
+      email: "{{email}}"
+    params:
+      - key: email
+        label: E-mail du membre
+        label_en: Member Email
+        type: text
+        required: true
+        hint: Email address of the member to find.
+  - id: get_post_details
+    version: 1.0.0
+    label: Obtenir les détails de la publication
+    label_en: Get Post Details
+    description: Récupère les détails complets d'un message spécifique.
+    description_en: Retrieves the complete details of a specific post.
+    method: GET
+    path: /posts/{{post_id}}
+    params:
+      - key: post_id
+        label: Poster
+        label_en: Post
+        type: text
+        required: true
+        hint: A post in the selected space. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: A post in the selected space. Identifier, as the API expects it.
+  - id: get_member_details
+    version: 1.0.0
+    label: Obtenir les détails du membre
+    label_en: Get Member Details
+    description: Récupère les détails du profil complet pour un membre spécifique de la communauté.
+    description_en: Fetches the full profile details for a specific community member.
+    method: GET
+    path: /community_members/{{member_id}}
+    params:
+      - key: member_id
+        label: Member
+        label_en: Member
+        type: text
+        required: true
+        hint: A member of your community. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: A member of your community. Identifier, as the API expects it.

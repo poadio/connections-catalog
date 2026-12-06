@@ -40,6 +40,17 @@ export const EXISTING = {
   postgres: 'postgres',
 };
 
+/**
+ * Pièces que le convertisseur sait convertir mais qu'une relecture humaine écarte : l'hôte qui recevrait le secret
+ * n'est pas sûrement celui du service pour tous ses utilisateurs. Au moindre doute, la pièce est écartée.
+ */
+export const ECARTEES_A_LA_RELECTURE = {
+  aianswer: 'adresse de base sur un hôte de développement (backend-development-….onrender.com), pas celui du service (app.aianswer.us)',
+  'omni-co': "adresse de base sur le sous-domaine d'exemple blobsrus.omniapp.co : chaque organisation Omni a le sien",
+  'toggl-track': 'deux authentifications (Toggl Track classique, Toggl 2.0) aux adresses différentes : hôte variable',
+  'vouchery-io': "adresse de base sur l'hôte de bac à sable admin.sandbox.vouchery.app, pas celui de production",
+};
+
 function args(argv) {
   const out = { only: null, write: false, paquet: Infinity, simpleIcons: null, dir: null };
   for (let i = 0; i < argv.length; i++) {
@@ -126,7 +137,7 @@ https://github.com/simple-icons/simple-icons/blob/${SIMPLE_ICONS_VERSION}/DISCLA
 | Licence | CC0-1.0 |
 | Source | ce dépôt, \`connecteurs/${t.id}/icon.svg\` |
 
-${name} ne figure pas dans simple-icons ${SIMPLE_ICONS_VERSION} (version épinglée par le catalogue)${icon.refused ? ` ou son icône y a une licence autre que CC0 (${icon.refused})` : ''}. Plutôt que
+${icon.homonyme ? `L'icône « ${icon.homonyme} » de simple-icons ${SIMPLE_ICONS_VERSION} porte le même nom mais désigne un autre produit` : `${name} ne figure pas dans simple-icons ${SIMPLE_ICONS_VERSION} (version épinglée par le catalogue)${icon.refused ? ` ou son icône y a une licence autre que CC0 (${icon.refused})` : ''}`}. Plutôt que
 d'imiter un logo, l'icône est un pictogramme neutre : un disque à la couleur de la catégorie et les initiales du nom.
 
 Le nom « ${name} » reste la propriété de son titulaire ; il n'est employé ici que pour désigner le service auquel la
@@ -147,7 +158,7 @@ function finish(r, id, dir, si) {
   const t = { ...r.type, id };
   const ordered = {};
   let icon = matchSimpleIcon(si, r.meta.displayName, r.piece);
-  if (!icon || icon.refused) icon = { svg: monogram(r.meta.displayName, r.meta.categories), refused: icon?.refused };
+  if (!icon || icon.refused || icon.homonyme) icon = { svg: monogram(r.meta.displayName, r.meta.categories), refused: icon?.refused, homonyme: icon?.homonyme };
   t.icon_source = icon.slug ? { origin: 'simple-icons', version: SIMPLE_ICONS_VERSION, license: 'CC0-1.0', url: `https://github.com/simple-icons/simple-icons/blob/${SIMPLE_ICONS_VERSION}/icons/${icon.slug}.svg` } : { origin: 'poad', license: 'CC0-1.0' };
   t.docs = typeDocs(dir, r.piece, t.hosts[0]);
   for (const [k, v] of Object.entries(t)) if (v !== undefined && v !== null) ordered[k] = v;
@@ -189,6 +200,10 @@ function main() {
       if (!id) {
         r.status = 'ecarte';
         r.reason = { code: 'nom', detail: 'nom de pièce inutilisable comme identifiant' };
+      } else if (ECARTEES_A_LA_RELECTURE[name]) {
+        r.status = 'ecarte';
+        r.reason = { code: 'relecture', detail: ECARTEES_A_LA_RELECTURE[name] };
+        r.actions = (r.actions ?? []).map((a) => ({ id: a.id, label: a.label, status: 'ecartee', reason: { code: 'piece_ecartee', detail: '' } }));
       } else if (EXISTING[name] || manual.has(id)) {
         r.status = 'existant';
         r.compare = `scripts/import-activepieces/compare/${id}.yaml`;

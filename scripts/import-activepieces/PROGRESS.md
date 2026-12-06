@@ -5,11 +5,11 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | | |
 |---|---|
 | Pièces lues | 749 |
-| Converties | 166 |
+| Converties | 162 |
 | Déjà au catalogue (faites main, version comparée dans `compare/`) | 4 |
-| Écartées | 579 |
-| Actions converties | 1035 |
-| Actions écartées | 12496 |
+| Écartées | 583 |
+| Actions converties | 1019 |
+| Actions écartées | 12512 |
 | Déclencheurs (lot suivant : webhooks entrants, sondage) | 1647 |
 
 ## Paquets
@@ -81,7 +81,31 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | fillout-forms | `connecteurs/fillout-forms` | SecretText | 0 | 3 | 1 |
 | meistertask | `connecteurs/meistertask` | OAuth2 | 4 | 8 | 9 |
 
-52 pièces publiées en 3 paquets.
+### Paquet 4 : Services connus : agenda, données, ventes et communication
+
+| Pièce | Connecteur | Authentification | Actions converties | Actions écartées | Déclencheurs |
+|---|---|---|---|---|---|
+| cal-com | `connecteurs/cal-com` | SecretText | 17 | 8 | 3 |
+| google-bigquery | `connecteurs/google-bigquery` | OAuth2 | 0 | 9 | 4 |
+| surveymonkey | `connecteurs/surveymonkey` | OAuth2 | 0 | 0 | 1 |
+| hootsuite | `connecteurs/hootsuite` | OAuth2 | 1 | 2 | 2 |
+| constant-contact | `connecteurs/constant-contact` | OAuth2 | 1 | 0 | 0 |
+| salesloft | `connecteurs/salesloft` | SecretText | 1 | 6 | 0 |
+| aircall | `connecteurs/aircall` | BasicAuth | 0 | 7 | 5 |
+| webex | `connecteurs/webex` | OAuth2 | 3 | 2 | 2 |
+| grok-xai | `connecteurs/grok-xai` | SecretText | 0 | 4 | 0 |
+| clay | `connecteurs/clay` | SecretText | 0 | 3 | 1 |
+| smartlead | `connecteurs/smartlead` | SecretText | 0 | 20 | 1 |
+| acuity-scheduling | `connecteurs/acuity-scheduling` | OAuth2 | 1 | 6 | 2 |
+| sage-accounting | `connecteurs/sage-accounting` | OAuth2 | 6 | 23 | 8 |
+| lokalise | `connecteurs/lokalise` | SecretText | 4 | 7 | 3 |
+| missive | `connecteurs/missive` | SecretText | 0 | 5 | 5 |
+| knock | `connecteurs/knock` | SecretText | 0 | 6 | 0 |
+| vapi | `connecteurs/vapi` | SecretText | 0 | 3 | 0 |
+| buttondown | `connecteurs/buttondown` | SecretText | 0 | 3 | 3 |
+| circle | `connecteurs/circle` | SecretText | 5 | 1 | 2 |
+
+71 pièces publiées en 4 paquets.
 
 ## Connecteurs faits main : versions comparées
 
@@ -109,6 +133,7 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | `plusieurs_secrets` | 6 |
 | `basic_cle_seule` | 5 |
 | `index_symbolique` | 5 |
+| `relecture` | 4 |
 | `auth_forme` | 3 |
 | `auth_membre` | 3 |
 | `nom_inconnu` | 3 |
@@ -130,31 +155,31 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 | Raison | Actions |
 |---|---|
-| `piece_ecartee` | 8483 |
-| `condition` | 1168 |
-| `typeof_symbolique` | 570 |
-| `new` | 450 |
-| `valeur_composee` | 446 |
-| `defaut_symbolique` | 194 |
+| `piece_ecartee` | 8534 |
+| `condition` | 1162 |
+| `typeof_symbolique` | 543 |
+| `new` | 449 |
+| `valeur_composee` | 445 |
+| `defaut_symbolique` | 192 |
 | `instruction` | 112 |
-| `nom_inconnu` | 111 |
+| `nom_inconnu` | 110 |
 | `Array.isArray` | 105 |
-| `appel` | 98 |
+| `appel` | 97 |
 | `paquet_externe` | 77 |
 | `String` | 69 |
 | `appel_externe` | 68 |
 | `classe` | 67 |
 | `operation_symbolique` | 52 |
 | `corps_vide` | 51 |
-| `regexp` | 35 |
 | `url_hors_base` | 35 |
+| `regexp` | 34 |
 | `calcul` | 33 |
 | `methode_liste` | 28 |
 | `Object.entries` | 24 |
 | `membre_de_fonction` | 19 |
 | `texte_symbolique` | 17 |
-| `erreur_levee` | 16 |
 | `Object.keys` | 15 |
+| `erreur_levee` | 14 |
 | `action_double` | 13 |
 | `auth_differente` | 13 |
 | `corps_non_json` | 13 |
@@ -162,9 +187,10 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | `secret_dans_corps` | 12 |
 | `syntaxe` | 12 |
 | `acces_symbolique` | 10 |
+| `rendu_different` | 9 |
 | `propriete` | 8 |
-| `corps_delete` | 7 |
 | `boucle` | 6 |
+| `corps_delete` | 5 |
 | `switch_symbolique` | 5 |
 | `affectation_conditionnelle` | 4 |
 | `type_nombre` | 4 |
@@ -189,6 +215,6 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 ## À faire
 
-- 114 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, truelayer, enrichlayer, cody, whatsscale, cal-com, pubrio, scrapegrapghai, parseur, promotekit, linkupapi, produktly, promptmate, sage-accounting, circle, image-router, lobstermail, sendr, deftform, elastic-email, fathom-analytics, lokalise, quizell, aianswer, chatbase, fragment, omni-co, openmic-ai, skyvern, socialkit, sofya, timelines-ai, waitwhile, webex, add-event, appfollow, browse-ai, chaindesk, fliqr-ai, griptape, murf-api, reachinbox, respond-io, robolly, sardis, senja, tidely, wafeq, woodpecker, zeplin, acuity-scheduling, beamer, chatling, chatnode, constant-contact, editionguard, guidelite, hootsuite, intruder, katana, ninety, photoroom, plunk, raia-ai, salesloft, sessions-us, slidespeak, swarmnode, tapfiliate, valyu, vouchery-io, aidbase, air-ops, aircall, alt-text-ai, bonjoro, buttondown, camb-ai, chatsistant, clarifai, clay, cometapi, fathom, floqer, frill, gender-api, gladia, google-bigquery, granola, grok-xai, kizeo-forms, knock, missive, peekshot, placid, presentation, prompthub, saastic, serpstat, slite, smartlead, straico, strale, supadata, surveymonkey, surveytale, time-ops, toggl-track, uscreen, uxsniff, validatedmails, vapi, vlm-run, xquik.
+- 91 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, truelayer, enrichlayer, cody, whatsscale, pubrio, scrapegrapghai, parseur, promotekit, linkupapi, produktly, promptmate, image-router, lobstermail, sendr, deftform, fathom-analytics, quizell, chatbase, elastic-email, fragment, openmic-ai, skyvern, socialkit, sofya, timelines-ai, waitwhile, add-event, appfollow, browse-ai, chaindesk, fliqr-ai, griptape, murf-api, reachinbox, respond-io, robolly, sardis, senja, tidely, wafeq, woodpecker, zeplin, beamer, chatling, chatnode, editionguard, guidelite, intruder, katana, ninety, photoroom, plunk, raia-ai, sessions-us, slidespeak, swarmnode, tapfiliate, valyu, aidbase, air-ops, alt-text-ai, bonjoro, camb-ai, chatsistant, clarifai, cometapi, fathom, floqer, frill, gender-api, gladia, granola, kizeo-forms, peekshot, placid, presentation, prompthub, saastic, serpstat, slite, straico, strale, supadata, surveytale, time-ops, uscreen, uxsniff, validatedmails, vlm-run, xquik.
 - Déclencheurs (webhooks entrants, sondage) : lot suivant, listés par pièce dans `import-report.json`.
 - Pièces écartées : voir les raisons ci-dessus et le détail de chaque pièce dans `import-report.json`.

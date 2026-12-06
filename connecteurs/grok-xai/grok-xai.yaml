@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « grok-xai » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: grok-xai
+name: Grok by xAI
+family: ia
+description: AI chatbot par xAI qui répond aux questions, génère du texte, extrait des données et fournit des aperçus en temps réel.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/grok-xai
+source:
+  origin: activepieces
+  piece: grok-xai
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.x.ai/v1
+base_url_editable: false
+hosts:
+  - api.x.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "**Get your xAI API Key** 1. Sign up at [xAI](https://x.ai) 2. Go to your [API dashboard](https://console.x.ai) 3. Generate a new API key 4. Copy and paste the key here Your API key should start with `xai-`"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides:
+  - http

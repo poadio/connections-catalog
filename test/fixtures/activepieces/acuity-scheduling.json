@@ -1,0 +1,65 @@
+{
+  "id": "acuity-scheduling",
+  "piece": "acuity-scheduling",
+  "version": "0.2.3",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_client",
+      "cases": [
+        {
+          "params": {
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "phone": "valeur-phone",
+            "email": "valeur-email",
+            "notes": "valeur-notes"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/clients",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "firstName": "valeur-first-name",
+              "lastName": "valeur-last-name",
+              "phone": "valeur-phone",
+              "email": "valeur-email",
+              "notes": "valeur-notes"
+            }
+          }
+        },
+        {
+          "params": {
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/clients",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "firstName": "valeur-first-name",
+              "lastName": "valeur-last-name"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/acuity-scheduling/acuity-scheduling.yaml"
+}

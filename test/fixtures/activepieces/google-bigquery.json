@@ -1,0 +1,15 @@
+{
+  "id": "google-bigquery",
+  "piece": "google-bigquery",
+  "version": "0.1.4",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [],
+  "file": "connecteurs/google-bigquery/google-bigquery.yaml"
+}

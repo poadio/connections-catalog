@@ -1,0 +1,32 @@
+{
+  "id": "salesloft",
+  "piece": "salesloft",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "get_person",
+      "cases": [
+        {
+          "params": {
+            "person_id": "valeur-person-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/people/valeur-person-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/salesloft/salesloft.yaml"
+}

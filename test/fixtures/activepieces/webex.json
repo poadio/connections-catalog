@@ -1,0 +1,103 @@
+{
+  "id": "webex",
+  "piece": "webex",
+  "version": "0.1.4",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/people/me",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-jeton-oauth-0123"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_team",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "description": "valeur-description"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/teams",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name",
+              "description": "valeur-description"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/teams",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_message",
+      "cases": [
+        {
+          "params": {
+            "message_id": "valeur-message-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/messages/valeur-message-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_room",
+      "cases": [
+        {
+          "params": {
+            "room_id": "valeur-room-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/rooms/valeur-room-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/webex/webex.yaml"
+}

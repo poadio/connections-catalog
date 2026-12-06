@@ -282,8 +282,13 @@ Règles :
   dans `scripts/import-activepieces/compare/<id>.yaml`, pour relecture ;
 - un connecteur converti porte `source` (pièce, version, licence) et `verified: false` ; ses actions sont en version
   `1.0.0` ;
+- chaque action convertie est rendue comme poad la rend, avec les valeurs d'essai : paramètres d'URL ou corps différents
+  de ceux d'Activepieces (valeur vide envoyée, objet vide gardé…) et l'action est écartée (`rendu_different`) ;
+- une pièce convertie peut encore être écartée à la relecture (`ECARTEES_A_LA_RELECTURE` dans `index.mjs`, code
+  `relecture`) : hôte de développement ou de bac à sable, sous-domaine d'exemple, plusieurs authentifications aux
+  adresses différentes ;
 - icônes : simple-icons à la version épinglée, sur correspondance exacte du nom, sinon un monogramme neutre ; jamais
-  d'image d'Activepieces.
+  d'image d'Activepieces. Un homonyme (même nom, autre produit, liste `HOMONYMES` de `icons.mjs`) reçoit le monogramme.
 
 Le convertisseur écrit aussi `scripts/import-activepieces/import-report.json` (chaque pièce et chaque action, avec la
 raison d'un écart), `PROGRESS.md` (le résumé) et `test/fixtures/activepieces/<id>.json` : pour chaque action, la

@@ -1,0 +1,55 @@
+# Converti depuis la pièce Activepieces « salesloft » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: salesloft
+name: Salesloft
+family: applications
+description: Plateforme d'engagement des ventes pour les cadences, les personnes et les flux de travail des revenus.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/salesloft
+source:
+  origin: activepieces
+  piece: salesloft
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://api.salesloft.com/v2
+base_url_editable: false
+hosts:
+  - api.salesloft.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your Salesloft API key: 1. Log in to your Salesloft account. 2. Navigate to **Settings → Integrations → API**. 3. Click **Generate** to create a new API key. 4. Copy the key and paste it here."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /accounts?per_page=100
+provides:
+  - http
+actions:
+  - id: get_person
+    version: 1.0.0
+    label: Obtenir une personne
+    label_en: Get Person
+    description: Récupérer une seule personne par ID depuis Salesloft.
+    description_en: Fetch a single person by ID from Salesloft.
+    method: GET
+    path: /people/{{person_id}}
+    params:
+      - key: person_id
+        label: Personne
+        label_en: Person
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.

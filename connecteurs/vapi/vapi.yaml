@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « vapi » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: vapi
+name: Vapi
+family: applications
+description: Plateforme d'agent vocal IA. Créez des appels sortants, gérez des assistants et récupérez les détails de l'appel.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/vapi
+source:
+  origin: activepieces
+  piece: vapi
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://api.vapi.ai
+base_url_editable: false
+hosts:
+  - api.vapi.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your Vapi API key: 1. Log in to your [Vapi Dashboard](https://dashboard.vapi.ai). 2. Navigate to **Organization Settings** → **API Keys**. 3. Copy your Private API key."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /call?limit=1
+provides:
+  - http

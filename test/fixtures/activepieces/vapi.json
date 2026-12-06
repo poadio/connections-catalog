@@ -1,0 +1,25 @@
+{
+  "id": "vapi",
+  "piece": "vapi",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/call",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/vapi/vapi.yaml"
+}

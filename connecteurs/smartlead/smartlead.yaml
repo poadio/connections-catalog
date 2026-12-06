@@ -1,0 +1,41 @@
+# Converti depuis la pièce Activepieces « smartlead » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: smartlead
+name: SmartLead
+family: applications
+description: Puissante plateforme de diffusion de courriels froids avec rotation multi-comptes, échauffement des e-mails, boîte de réception unifiée et analyses avancées.
+extends: generique-query
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/smartlead
+source:
+  origin: activepieces
+  piece: smartlead
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - sales-crm
+base_url: https://server.smartlead.ai/api/v1
+base_url_editable: false
+hosts:
+  - server.smartlead.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your API key: 1. Log in to your SmartLead account 2. Go to **Settings → API Key** 3. Copy your API key The API key is passed as a query parameter to all API requests."
+    kind: secret
+    required: true
+auth:
+  type: query
+  secret: api_key
+  param: api_key
+test:
+  method: GET
+  path: /campaigns
+provides:
+  - http

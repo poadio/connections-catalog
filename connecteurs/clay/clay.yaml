@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « clay » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: clay
+name: Clay
+family: applications
+description: Recherchez dans la base de données GTM de Clay et déplacez des lignes de tableau vers Clay et hors de Clay.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://developers.clay.com/searches/advanced
+source:
+  origin: activepieces
+  piece: clay
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://api.clay.com/public/v0
+base_url_editable: false
+hosts:
+  - api.clay.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Créez une clé à partir de [Settings > Account > API keys (beta)](https://app.clay.com/workspaces/~/settings/account?accountTab=api-keys-beta), puis collez-la ici.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: clay-api-key
+test:
+  method: GET
+  path: /me
+provides:
+  - http

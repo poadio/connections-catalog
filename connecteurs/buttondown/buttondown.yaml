@@ -1,0 +1,42 @@
+# Converti depuis la pièce Activepieces « buttondown » 0.0.10 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: buttondown
+name: Buttondown
+family: applications
+description: Automatisez vos flux de travail de la newsletter Buttondown.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/buttondown
+source:
+  origin: activepieces
+  piece: buttondown
+  version: 0.0.10
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - communication
+base_url: https://api.buttondown.com/v1
+base_url_editable: false
+hosts:
+  - api.buttondown.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Créez une clé API à partir de https://buttondown.com/keys et collez-la ici.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "Token "
+test:
+  method: GET
+  path: /newsletters
+provides:
+  - http

@@ -1,0 +1,13 @@
+{
+  "id": "aircall",
+  "piece": "aircall",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "username": "faux-identifiant",
+    "password": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [],
+  "file": "connecteurs/aircall/aircall.yaml"
+}

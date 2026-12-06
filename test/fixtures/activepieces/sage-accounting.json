@@ -1,0 +1,435 @@
+{
+  "id": "sage-accounting",
+  "piece": "sage-accounting",
+  "version": "0.0.2",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "find_contact",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "max_results": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/contacts",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "42"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "max_results": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/contacts",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "10"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_vendor",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "max_results": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/contacts",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "contact_type_id",
+                "VENDOR"
+              ],
+              [
+                "items_per_page",
+                "42"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "max_results": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/contacts",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "contact_type_id",
+                "VENDOR"
+              ],
+              [
+                "items_per_page",
+                "10"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_product",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "active": true,
+            "updated_or_created_since": "2026-12-06T10:00:00.000Z",
+            "max_results": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/products",
+            "query": [
+              [
+                "active",
+                "true"
+              ],
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "42"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ],
+              [
+                "updated_or_created_since",
+                "2026-12-06T10:00:00.000Z"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "max_results": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/products",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "10"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_service",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "active": true,
+            "updated_or_created_since": "2026-12-06T10:00:00.000Z",
+            "max_results": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/services",
+            "query": [
+              [
+                "active",
+                "true"
+              ],
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "42"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ],
+              [
+                "updated_or_created_since",
+                "2026-12-06T10:00:00.000Z"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "max_results": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/services",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "10"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_stock_item",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "active": true,
+            "updated_or_created_since": "2026-12-06T10:00:00.000Z",
+            "max_results": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/stock_items",
+            "query": [
+              [
+                "active",
+                "true"
+              ],
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "42"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ],
+              [
+                "updated_or_created_since",
+                "2026-12-06T10:00:00.000Z"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "max_results": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/stock_items",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "10"
+              ],
+              [
+                "nested_attributes",
+                "all"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_ledger_account",
+      "cases": [
+        {
+          "params": {
+            "search": "valeur-search",
+            "updated_or_created_since": "2026-12-06T10:00:00.000Z",
+            "max_results": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/ledger_accounts",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "42"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ],
+              [
+                "updated_or_created_since",
+                "2026-12-06T10:00:00.000Z"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "max_results": 10
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3.1/ledger_accounts",
+            "query": [
+              [
+                "attributes",
+                "all"
+              ],
+              [
+                "items_per_page",
+                "10"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sage-accounting/sage-accounting.yaml"
+}

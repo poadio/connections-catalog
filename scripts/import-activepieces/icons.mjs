@@ -45,6 +45,16 @@ export function loadSimpleIcons(dir) {
   return { dir, icons: icons.map((i) => ({ ...i, slug: i.slug || titleToSlug(i.title) })) };
 }
 
+/**
+ * Homonymes : l'icône de simple-icons porte le nom de la pièce mais désigne un autre produit. Pièce → slug refusé ;
+ * la pièce reçoit alors le pictogramme neutre.
+ */
+export const HOMONYMES = {
+  circle: 'circle', // Circle (circle.so, communautés), pas Circle (circle.com, paiements)
+  fathom: 'fathom', // Fathom (fathom.ai, notes de réunion), pas Fathom Analytics (usefathom.com)
+  katana: 'katana', // Katana (katanamrp.com, gestion de production), pas Katana de Foundry (rendu 3D)
+};
+
 const norm = (s) => String(s ?? '').toLowerCase().trim();
 
 /**
@@ -58,6 +68,7 @@ export function matchSimpleIcon(si, displayName, pieceName) {
   for (const icon of si.icons) {
     const aliases = [icon.title, ...(icon.aliases?.aka ?? []), ...(icon.aliases?.dup ?? []).map((d) => d.title), ...Object.values(icon.aliases?.loc ?? {})].map(norm);
     if (!slugs.has(icon.slug) && !aliases.some((a) => names.has(a))) continue;
+    if (HOMONYMES[pieceName] === icon.slug) return { homonyme: icon.slug };
     if (icon.license && icon.license.type !== 'CC0-1.0') return { refused: `licence ${icon.license.type}`, slug: icon.slug };
     const file = join(si.dir, 'icons', `${icon.slug}.svg`);
     if (!existsSync(file)) continue;
