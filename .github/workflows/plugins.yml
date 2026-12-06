@@ -1,0 +1,91 @@
+name: Plugins Steampipe
+
+# Compile les plugins Steampipe épinglés par les types (steampipe: dans connecteurs/<id>/<id>.yaml), tels que publiés
+# par leurs auteurs (Apache-2.0), pour linux amd64 et arm64 (scripts/steampipe/build.sh : image Go épinglée,
+# compilation reproductible), vérifie que chaque binaire a le sha256 épinglé, puis dépose les binaires compressés sur
+# la branche « plugins » sous <plugin>/<version>/ : c'est là que poad-files les télécharge (par la sortie de l'engine,
+# raw.githubusercontent.com/poadio/connections-catalog/), avant de vérifier leur sha256 à son tour. Un binaire déjà
+# déposé n'est jamais remplacé (jamais de force-push). Seul le GITHUB_TOKEN sert.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'connecteurs/*/*.yaml'
+      - 'scripts/steampipe/**'
+      - '.github/workflows/plugins.yml'
+  pull_request:
+    paths:
+      - 'connecteurs/*/*.yaml'
+      - 'scripts/steampipe/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plugins:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: plugins
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: npm
+      - run: npm ci
+      - name: Compiler, vérifier les sha256, comparer les schémas
+        run: |
+          set -euo pipefail
+          for f in connecteurs/*/*.yaml; do
+            id=$(basename "$f" .yaml)
+            [ "$(dirname "$f")" = "connecteurs/$id" ] || continue
+            grep -q '^steampipe:' "$f" || continue
+            echo "::group::$id"
+            scripts/steampipe/build.sh "$id" --check
+            # Le schéma rangé dans le dépôt doit être celui du binaire épinglé
+            git diff --exit-code -- "connecteurs/$id/steampipe/schema.json"
+            echo "::endgroup::"
+          done
+      - name: Déposer sur la branche plugins
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          test -d build/plugins || { echo "aucun plugin"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin plugins >/dev/null; then
+            git fetch --depth=1 origin plugins
+            git worktree add pub FETCH_HEAD
+            git -C pub switch -c plugins
+          else
+            git worktree add --detach pub
+            git -C pub switch --orphan plugins
+          fi
+          for attempt in 1 2 3; do
+            added=0
+            for gz in build/plugins/*/*/*.gz; do
+              rel=${gz#build/plugins/}
+              if [ -e "pub/$rel" ]; then continue; fi
+              mkdir -p "pub/$(dirname "$rel")"
+              cp "$gz" "pub/$rel"
+              git -C pub add "$rel"
+              added=1
+            done
+            [ "$added" = 1 ] || { echo "Rien de nouveau à déposer"; exit 0; }
+            git -C pub commit -qm "Plugins Steampipe : ${GITHUB_SHA}"
+            if git -C pub push origin plugins; then
+              echo "Déposé : https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/plugins/"
+              exit 0
+            fi
+            git -C pub fetch --depth=1 origin plugins
+            git -C pub reset -q --hard FETCH_HEAD
+          done
+          echo "Dépôt impossible après 3 essais" >&2
+          exit 1

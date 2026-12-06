@@ -1,0 +1,2792 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "jira_advanced_setting",
+      "description": "The application properties that are accessible on the Advanced Settings page.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the application property."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the application property."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the application property."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of the application property."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The data type of the application property."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "The new value."
+        },
+        {
+          "name": "allowed_values",
+          "type": "JSON",
+          "description": "The allowed values, if applicable."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_backlog_issue",
+      "description": "The backlog contains incomplete issues that are not assigned to any future or active sprint.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the issue."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of the issue."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the issue details."
+        },
+        {
+          "name": "board_name",
+          "type": "STRING",
+          "description": "The name of the board the issue belongs to."
+        },
+        {
+          "name": "board_id",
+          "type": "INT",
+          "description": "The ID of the board the issue belongs to."
+        },
+        {
+          "name": "project_key",
+          "type": "STRING",
+          "description": "A friendly key that identifies the project."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "A friendly key that identifies the project."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the issue. Eg: To Do, In Progress, Done."
+        },
+        {
+          "name": "assignee_account_id",
+          "type": "STRING",
+          "description": "Account Id the user/application that the issue is assigned to work."
+        },
+        {
+          "name": "assignee_display_name",
+          "type": "STRING",
+          "description": "Display name the user/application that the issue is assigned to work."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time when the issue was created."
+        },
+        {
+          "name": "creator_account_id",
+          "type": "STRING",
+          "description": "Account Id of the user/application that created the issue."
+        },
+        {
+          "name": "creator_display_name",
+          "type": "STRING",
+          "description": "Display name of the user/application that created the issue."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the issue."
+        },
+        {
+          "name": "due_date",
+          "type": "TIMESTAMP",
+          "description": "Time by which the issue is expected to be completed."
+        },
+        {
+          "name": "epic_key",
+          "type": "STRING",
+          "description": "The key of the epic to which issue belongs."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "Priority assigned to the issue."
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "description": "Name of the project to that issue belongs."
+        },
+        {
+          "name": "reporter_account_id",
+          "type": "STRING",
+          "description": "Account Id of the user/application issue is reported."
+        },
+        {
+          "name": "reporter_display_name",
+          "type": "STRING",
+          "description": "Display name of the user/application issue is reported."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Details of the user/application that created the issue."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The name of the issue type."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Time when the issue was last updated."
+        },
+        {
+          "name": "components",
+          "type": "JSON",
+          "description": "List of components associated with the issue."
+        },
+        {
+          "name": "fields",
+          "type": "JSON",
+          "description": "Json object containing important subfields of the issue."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "A list of labels applied to the issue."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of label names associated with this issue, in Steampipe standard format."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_board",
+      "description": "A board displays issues from one or more projects, giving you a flexible way of viewing, managing, and reporting on work in progress.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the board."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the board."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the board details."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The board type of the board. Valid values are simple, scrum and kanban."
+        },
+        {
+          "name": "filter_id",
+          "type": "INT",
+          "description": "Filter id of the board."
+        },
+        {
+          "name": "sub_query",
+          "type": "STRING",
+          "description": "JQL subquery used by the given board - (Kanban only)."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_component",
+      "description": "This resource represents project components. Use it to get, create, update, and delete project components. Also get components for project and get a count of issues by component.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the component."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name for the component."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description for the component."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL for this count of the issues contained in the component."
+        },
+        {
+          "name": "project",
+          "type": "STRING",
+          "description": "The key of the project to which the component is assigned."
+        },
+        {
+          "name": "assignee_account_id",
+          "type": "STRING",
+          "description": "The account id of the user associated with assigneeType, if any."
+        },
+        {
+          "name": "assignee_display_name",
+          "type": "STRING",
+          "description": "The display name of the user associated with assigneeType, if any."
+        },
+        {
+          "name": "assignee_type",
+          "type": "STRING",
+          "description": "The nominal user type used to determine the assignee for issues created with this component."
+        },
+        {
+          "name": "is_assignee_type_valid",
+          "type": "BOOL",
+          "description": "Whether a user is associated with assigneeType."
+        },
+        {
+          "name": "issue_count",
+          "type": "INT",
+          "description": "The count of issues for the component."
+        },
+        {
+          "name": "lead_account_id",
+          "type": "STRING",
+          "description": "The account id for the component's lead user."
+        },
+        {
+          "name": "lead_display_name",
+          "type": "STRING",
+          "description": "The display name for the component's lead user."
+        },
+        {
+          "name": "project_id",
+          "type": "INT",
+          "description": "The ID of the project the component belongs to."
+        },
+        {
+          "name": "real_assignee_account_id",
+          "type": "STRING",
+          "description": "The account id of the user assigned to issues created with this component, when assigneeType does not identify a valid assignee."
+        },
+        {
+          "name": "real_assignee_display_name",
+          "type": "STRING",
+          "description": "The display name of the user assigned to issues created with this component, when assigneeType does not identify a valid assignee."
+        },
+        {
+          "name": "real_assignee_type",
+          "type": "STRING",
+          "description": "The type of the assignee that is assigned to issues created with this component, when an assignee cannot be set from the assigneeType."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_dashboard",
+      "description": "Your dashboard is the main display you see when you log in to Jira.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the dashboard."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the dashboard."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the dashboard details."
+        },
+        {
+          "name": "is_favourite",
+          "type": "BOOL",
+          "description": "Indicates if the dashboard is selected as a favorite by the user."
+        },
+        {
+          "name": "owner_account_id",
+          "type": "STRING",
+          "description": "The user info of owner of the dashboard."
+        },
+        {
+          "name": "owner_display_name",
+          "type": "STRING",
+          "description": "The user info of owner of the dashboard."
+        },
+        {
+          "name": "popularity",
+          "type": "INT",
+          "description": "The number of users who have this dashboard as a favorite."
+        },
+        {
+          "name": "rank",
+          "type": "INT",
+          "description": "The rank of this dashboard."
+        },
+        {
+          "name": "view",
+          "type": "STRING",
+          "description": "The URL of the dashboard."
+        },
+        {
+          "name": "edit_permissions",
+          "type": "JSON",
+          "description": "The details of any edit share permissions for the dashboard."
+        },
+        {
+          "name": "share_permissions",
+          "type": "JSON",
+          "description": "The details of any view share permissions for the dashboard."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_epic",
+      "description": "An epic is essentially a large user story that can be broken down into a number of smaller stories. An epic can span more than one project.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The id of the epic."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the epic."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of the epic."
+        },
+        {
+          "name": "done",
+          "type": "BOOL",
+          "description": "Indicates the status of the epic."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the epic details."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Description of the epic."
+        },
+        {
+          "name": "color",
+          "type": "JSON",
+          "description": "Label colour details for the epic."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_global_setting",
+      "description": "Returns the global settings in Jira.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "voting_enabled",
+          "type": "BOOL",
+          "description": "Whether the ability for users to vote on issues is enabled."
+        },
+        {
+          "name": "watching_enabled",
+          "type": "BOOL",
+          "description": "Whether the ability for users to watch issues is enabled."
+        },
+        {
+          "name": "unassigned_issues_allowed",
+          "type": "BOOL",
+          "description": "Whether the ability to create unassigned issues is enabled."
+        },
+        {
+          "name": "sub_tasks_enabled",
+          "type": "BOOL",
+          "description": "Whether the ability to create subtasks for issues is enabled."
+        },
+        {
+          "name": "issue_linking_enabled",
+          "type": "BOOL",
+          "description": "Whether the ability to link issues is enabled."
+        },
+        {
+          "name": "time_tracking_enabled",
+          "type": "BOOL",
+          "description": "Whether the ability to track time is enabled."
+        },
+        {
+          "name": "attachments_enabled",
+          "type": "BOOL",
+          "description": "Whether the ability to add attachments to issues is enabled."
+        },
+        {
+          "name": "time_tracking_configuration",
+          "type": "JSON",
+          "description": "The configuration of time tracking."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_group",
+      "description": "Group is a collection of users. Administrators create groups so that the administrator can assign permissions to a number of people at once.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the group."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the group, if available, which uniquely identifies the group across all Atlassian products. For example, 952d12c3-5b5b-4d04-bb32-44d383afc4b2."
+        },
+        {
+          "name": "member_ids",
+          "type": "JSON",
+          "description": "List of account ids of users associated with the group."
+        },
+        {
+          "name": "member_names",
+          "type": "JSON",
+          "description": "List of names of users associated with the group."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_issue",
+      "description": "Issues help manage code, estimate workload, and keep track of team.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the issue."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of the issue."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the issue details."
+        },
+        {
+          "name": "project_key",
+          "type": "STRING",
+          "description": "A friendly key that identifies the project."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "A friendly key that identifies the project."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Json object containing important subfields info the issue."
+        },
+        {
+          "name": "status_category",
+          "type": "STRING",
+          "description": "The status category (Open, In Progress, Done) of the ticket."
+        },
+        {
+          "name": "epic_key",
+          "type": "STRING",
+          "description": "The key of the epic to which issue belongs."
+        },
+        {
+          "name": "sprint_ids",
+          "type": "JSON",
+          "description": "The list of ids of the sprint to which issue belongs."
+        },
+        {
+          "name": "sprint_names",
+          "type": "JSON",
+          "description": "The list of names of the sprint to which issue belongs."
+        },
+        {
+          "name": "assignee_account_id",
+          "type": "STRING",
+          "description": "Account Id the user/application that the issue is assigned to work."
+        },
+        {
+          "name": "assignee_display_name",
+          "type": "STRING",
+          "description": "Display name the user/application that the issue is assigned to work."
+        },
+        {
+          "name": "creator_account_id",
+          "type": "STRING",
+          "description": "Account Id of the user/application that created the issue."
+        },
+        {
+          "name": "creator_display_name",
+          "type": "STRING",
+          "description": "Display name of the user/application that created the issue."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time when the issue was created."
+        },
+        {
+          "name": "duedate",
+          "type": "TIMESTAMP",
+          "description": "Time by which the issue is expected to be completed."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the issue."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The name of the issue type."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "A list of labels applied to the issue."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "Priority assigned to the issue."
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "description": "Name of the project to that issue belongs."
+        },
+        {
+          "name": "reporter_account_id",
+          "type": "STRING",
+          "description": "Account Id of the user/application issue is reported."
+        },
+        {
+          "name": "reporter_display_name",
+          "type": "STRING",
+          "description": "Display name of the user/application issue is reported."
+        },
+        {
+          "name": "resolution_date",
+          "type": "TIMESTAMP",
+          "description": "Date the issue was resolved."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Details of the user/application that created the issue."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Time when the issue was last updated."
+        },
+        {
+          "name": "components",
+          "type": "JSON",
+          "description": "List of components associated with the issue."
+        },
+        {
+          "name": "work_log",
+          "type": "JSON",
+          "description": "List of work logs associated with the issue."
+        },
+        {
+          "name": "fields",
+          "type": "JSON",
+          "description": "Json object containing important subfields of the issue."
+        },
+        {
+          "name": "changelog",
+          "type": "JSON",
+          "description": "JSON object containing changelog of the issue."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of label names associated with this issue, in Steampipe standard format."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "assignee_account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "assignee_display_name",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "creator_account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "creator_display_name",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "duedate",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "epic_key",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "priority",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_key",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_name",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "reporter_account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "reporter_display_name",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "resolution_date",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status_category",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c=",
+            "\u003c"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_issue_comment",
+      "description": "Comments that provided in issue.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the issue comment."
+        },
+        {
+          "name": "issue_id",
+          "type": "STRING",
+          "description": "The ID of the issue."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the issue comment."
+        },
+        {
+          "name": "body",
+          "type": "STRING",
+          "description": "The content of the issue comment."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time when the issue comment was created."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Time when the issue comment was last updated."
+        },
+        {
+          "name": "jsd_public",
+          "type": "BOOL",
+          "description": "JsdPublic set to false does not hide comments in Service Desk projects."
+        },
+        {
+          "name": "author",
+          "type": "JSON",
+          "description": "The user information who added the issue comment."
+        },
+        {
+          "name": "update_author",
+          "type": "JSON",
+          "description": "The user information who updated the issue comment."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "issue_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "issue_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_issue_type",
+      "description": "Issue types distinguish different types of work in unique ways, and help you identify, categorize, and report on your team’s work across your Jira site.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the issue type."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the issue type."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the issue type details."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the issue type."
+        },
+        {
+          "name": "avatar_id",
+          "type": "INT",
+          "description": "The ID of the issue type's avatar."
+        },
+        {
+          "name": "entity_id",
+          "type": "INT",
+          "description": "Unique ID for next-gen projects."
+        },
+        {
+          "name": "hierarchy_level",
+          "type": "INT",
+          "description": "Hierarchy level of the issue type."
+        },
+        {
+          "name": "icon_url",
+          "type": "STRING",
+          "description": "The URL of the issue type's avatar."
+        },
+        {
+          "name": "subtask",
+          "type": "BOOL",
+          "description": "Whether this issue type is used to create subtasks."
+        },
+        {
+          "name": "scope",
+          "type": "JSON",
+          "description": "Details of the next-gen projects the issue type is available in."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_issue_worklog",
+      "description": "Jira worklog is a feature within the Jira software that allows users to record the amount of time they have spent working on various tasks or issues.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the worklog entry."
+        },
+        {
+          "name": "issue_id",
+          "type": "STRING",
+          "description": "The ID of the issue."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the worklogs."
+        },
+        {
+          "name": "comment",
+          "type": "STRING",
+          "description": "Any comments or descriptions added to the worklog entry."
+        },
+        {
+          "name": "started",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the worklog activity started."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the worklog entry was created."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the worklog entry was last updated."
+        },
+        {
+          "name": "time_spent",
+          "type": "STRING",
+          "description": "The duration of time logged for the task, often in hours or minutes."
+        },
+        {
+          "name": "time_spent_seconds",
+          "type": "INT",
+          "description": "The duration of time logged in seconds."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "The properties of each worklog."
+        },
+        {
+          "name": "author",
+          "type": "JSON",
+          "description": "Information about the user who created the worklog entry, often including their username, display name, and user account details."
+        },
+        {
+          "name": "update_author",
+          "type": "JSON",
+          "description": "Details of the user who last updated the worklog entry, similar to the author information."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "issue_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "updated",
+          "operators": [
+            "\u003e",
+            "\u003e="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "issue_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_priority",
+      "description": "Details of the issue priority.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the issue priority."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the issue priority."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the issue priority."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the issue priority."
+        },
+        {
+          "name": "icon_url",
+          "type": "STRING",
+          "description": "The URL of the icon for the issue priority."
+        },
+        {
+          "name": "status_color",
+          "type": "STRING",
+          "description": "The color used to indicate the issue priority."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_project",
+      "description": "Project is a collection of issues (stories, bugs, tasks, etc).",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the project."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of the project."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the project details."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A brief description of the project."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "An email address associated with the project."
+        },
+        {
+          "name": "lead_account_id",
+          "type": "STRING",
+          "description": "The user account id of the project lead."
+        },
+        {
+          "name": "lead_display_name",
+          "type": "STRING",
+          "description": "The user display name of the project lead."
+        },
+        {
+          "name": "project_type_key",
+          "type": "STRING",
+          "description": "The project type of the project. Valid values are software, service_desk and business."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "A link to information about this project, such as project documentation."
+        },
+        {
+          "name": "component_ids",
+          "type": "JSON",
+          "description": "List of the components contained in the project."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "This resource represents project properties, which provide for storing custom data against a project."
+        },
+        {
+          "name": "issue_types",
+          "type": "JSON",
+          "description": "List of the issue types available in the project."
+        },
+        {
+          "name": "project_category",
+          "type": "JSON",
+          "description": "The category the project belongs to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_type_key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_project_role",
+      "description": "Project Roles are a flexible way to associate users and/or groups with particular projects.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the project role."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project role."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL the project role details."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the project role."
+        },
+        {
+          "name": "actor_account_ids",
+          "type": "JSON",
+          "description": "The list of user ids who act in this role."
+        },
+        {
+          "name": "actor_names",
+          "type": "JSON",
+          "description": "The list of user ids who act in this role."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_sprint",
+      "description": "Sprint is a short period in which the development team implements and delivers a discrete and potentially shippable application increment.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the sprint."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the sprint."
+        },
+        {
+          "name": "board_id",
+          "type": "INT",
+          "description": "The ID of the board the sprint belongs to.z"
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the sprint details."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "Status of the sprint."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "The start timestamp of the sprint."
+        },
+        {
+          "name": "end_date",
+          "type": "TIMESTAMP",
+          "description": "The projected time of completion of the sprint."
+        },
+        {
+          "name": "complete_date",
+          "type": "TIMESTAMP",
+          "description": "Date the sprint was marked as complete."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_user",
+      "description": "User in the Jira cloud.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the user. Depending on the user's privacy setting, this may return an alternative value."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, 5b10ac8d82e05b22cc7d4ef5."
+        },
+        {
+          "name": "email_address",
+          "type": "STRING",
+          "description": "The email address of the user. Depending on the user's privacy setting, this may be returned as null."
+        },
+        {
+          "name": "account_type",
+          "type": "STRING",
+          "description": "The user account type. Can take the following values: atlassian, app, customer and unknown."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Indicates if user is active."
+        },
+        {
+          "name": "self",
+          "type": "STRING",
+          "description": "The URL of the user."
+        },
+        {
+          "name": "avatar_urls",
+          "type": "JSON",
+          "description": "The avatars of the user."
+        },
+        {
+          "name": "group_names",
+          "type": "JSON",
+          "description": "The groups that the user belongs to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jira_workflow",
+      "description": "A Jira workflow is a set of statuses and transitions that an issue moves through during its lifecycle, and typically represents a process within your organization.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "The unique identifier of the user login."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the workflow."
+        },
+        {
+          "name": "entity_id",
+          "type": "STRING",
+          "description": "The entity ID of the workflow."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the workflow."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "Whether this is the default workflow."
+        },
+        {
+          "name": "transitions",
+          "type": "JSON",
+          "description": "The transitions of the workflow."
+        },
+        {
+          "name": "statuses",
+          "type": "JSON",
+          "description": "The statuses of the workflow."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

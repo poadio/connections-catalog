@@ -398,3 +398,17 @@ actions:
         type: text
         required: true
         hint: The dispute ID (e.g., dp_...). Obtain it from List Disputes.
+# Plugin Steampipe (Apache-2.0, voir NOTICE) exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la
+# CI de ce dépôt depuis l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque
+# lancement ; ses tables sont décrites par steampipe/schema.json (écrit par le même script).
+steampipe:
+  plugin: stripe
+  repo: turbot/steampipe-plugin-stripe
+  version: v1.3.0
+  commit: dee585d9e0d23b14b837721b43e0df1f77db5d86
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "31727775124450cb9e8fe0b9d6575033114a48609b8c3269a5e1730ff4e96928"
+    linux_arm64: "6ce2deed4684cb99d922b798bf53bcd45debde289fdfe7cd81895b2bc186dbcc"
+  config:
+    api_key: "{{api_key}}"

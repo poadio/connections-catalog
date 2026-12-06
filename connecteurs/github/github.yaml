@@ -1041,3 +1041,17 @@ actions:
         type: text
         required: true
         hint: Repository name (without the owner prefix).
+# Plugin Steampipe (Apache-2.0, voir NOTICE) exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la
+# CI de ce dépôt depuis l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque
+# lancement ; ses tables sont décrites par steampipe/schema.json (écrit par le même script).
+steampipe:
+  plugin: github
+  repo: turbot/steampipe-plugin-github
+  version: v1.11.2
+  commit: 2cdcb718c86a672f5f8a056e82c8ab4c6c168c10
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "ffe3b258da39ecc23ca6fbd1a644469d89fcdce6ed7cff4860cac147786b113c"
+    linux_arm64: "50f6318dbbd977a8f1d030493abd5c186d8c4347aaf7dc4d452d66448da3f8a4"
+  config:
+    token: "{{api_key}}"

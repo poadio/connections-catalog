@@ -42,36 +42,41 @@ Les icônes dont « icon_source.origin » vaut simple-icons viennent de simple-i
 à leurs détenteurs.
 
 
-Steampipe (définitions de tables)
----------------------------------
+Steampipe (plugins exécutés tels quels)
+---------------------------------------
 
-Les tables d'API (connecteurs/<id>/tables/*.yaml) reprennent les définitions de tables (noms et descriptions de
-colonnes, colonnes clés, appels HTTP) de plugins Steampipe publiés sous licence permissive. Seules ces définitions
-sont reprises, converties en YAML par scripts/import-steampipe (analyse du code Go, jamais exécuté) ou réécrites à la
-main ; rien du moteur Steampipe (AGPL) n'est repris. Chaque table porte son attribution dans `source`
-(origin, plugin, author, version, commit, file, license) et, si elle a été modifiée, la nature du changement dans
-`source.changed`.
+Les types qui déclarent `steampipe:` font lire leurs tables par le plugin Steampipe de leur service, exécuté tel que
+publié par son auteur (engine 0.77.0). Le binaire est compilé par la CI de ce dépôt depuis l'étiquette et le commit
+épinglés (scripts/steampipe/build.sh), sans modification, et déposé sur la branche « plugins » ; son schéma
+(connecteurs/<id>/steampipe/schema.json) est celui que rend le plugin (GetSchema). Rien du moteur Steampipe (AGPL)
+n'est repris : ni sa CLI, ni son FDW. L'outil scripts/steampipe/schema utilise le protocole gRPC du SDK des plugins
+(turbot/steampipe-plugin-sdk, Apache 2.0).
 
 steampipe-plugin-ovh
   Auteur : François de Metz
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
-  https://github.com/francois2metz/steampipe-plugin-ovh (v0.14.0)
-  Tables : connecteurs/ovh/tables/
+  https://github.com/francois2metz/steampipe-plugin-ovh (v0.14.0, commit 65a9e0c131311401420136e6da4cf7c97824c2f3)
+  Type : connecteurs/ovh/
 
 steampipe-plugin-github
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
-  https://github.com/turbot/steampipe-plugin-github (v1.11.2)
-  Tables : connecteurs/github/tables/
+  https://github.com/turbot/steampipe-plugin-github (v1.11.2, commit 2cdcb718c86a672f5f8a056e82c8ab4c6c168c10)
+  Type : connecteurs/github/
 
 steampipe-plugin-jira
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
-  https://github.com/turbot/steampipe-plugin-jira (v2.0.5)
-  Tables : connecteurs/jira/tables/
+  https://github.com/turbot/steampipe-plugin-jira (v2.0.5, commit 20063acd4a86671c5126a838e2f0f27f5f98cc27)
+  Type : connecteurs/jira/
 
 steampipe-plugin-stripe
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
-  https://github.com/turbot/steampipe-plugin-stripe (v1.3.0)
-  Tables : connecteurs/stripe/tables/
+  https://github.com/turbot/steampipe-plugin-stripe (v1.3.0, commit dee585d9e0d23b14b837721b43e0df1f77db5d86)
+  Type : connecteurs/stripe/
+
+steampipe-plugin-sdk (protocole gRPC des plugins)
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-sdk (v6.3.0)
