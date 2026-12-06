@@ -13,11 +13,20 @@ icon_source:
   url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/linear.svg"
 docs: "https://github.com/turbot/steampipe-plugin-linear/blob/v1.3.0/docs/index.md"
 verified: false
-# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://api.linear.app"
 auth:
-  type: none
+  type: "header"
+  header: "Authorization"
+  secret: "token"
+headers:
+  Content-Type: "application/json"
+test:
+  method: GET
+  path: "/graphql?query=%7Bviewer%7Bid%7D%7D"
 provides:
-  - tabular
+  - http
 categories:
   - productivity
 hosts:

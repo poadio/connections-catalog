@@ -143,7 +143,6 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Todoist | `connecteurs/todoist/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (flux iCal) | `connecteurs/todoist-ical/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (OAuth) | `connecteurs/todoist-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
-| Trello | `connecteurs/trello/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/trello.svg) | CC0-1.0 |
 | TrueLayer | `connecteurs/truelayer/icon.svg` | poad | CC0-1.0 |
 | Twilio | `connecteurs/twilio/icon.svg` | poad | CC0-1.0 |
 | Typeform | `connecteurs/typeform/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/typeform.svg) | CC0-1.0 |
@@ -162,7 +161,6 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Wistia | `connecteurs/wistia/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/wistia.svg) | CC0-1.0 |
 | Woodpecker | `connecteurs/woodpecker/icon.svg` | poad | CC0-1.0 |
 | Xquik | `connecteurs/xquik/icon.svg` | poad | CC0-1.0 |
-| Zendesk | `connecteurs/zendesk/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/zendesk.svg) | CC0-1.0 |
 | Zeplin | `connecteurs/zeplin/icon.svg` | poad | CC0-1.0 |
 | AirOps | `connecteurs/air-ops/icon.svg` | poad | CC0-1.0 |
 | AltText.ai | `connecteurs/alt-text-ai/icon.svg` | poad | CC0-1.0 |

@@ -172,12 +172,6 @@ steampipe-plugin-tailscale
   https://github.com/turbot/steampipe-plugin-tailscale (v1.3.0, commit 4e6ec1796f7bd6fa78cf043b0936a28c3430f704)
   Type : connecteurs/tailscale/
 
-steampipe-plugin-trello
-  Auteur : Turbot
-  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
-  https://github.com/turbot/steampipe-plugin-trello (v1.3.0, commit 17c256125885de45826a6700d85c37b95a522651)
-  Type : connecteurs/trello/
-
 steampipe-plugin-twilio
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
@@ -189,12 +183,6 @@ steampipe-plugin-vercel
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-vercel (v1.3.0, commit df3e3a3b4b6cb15e48b700a31868099714f332a4)
   Type : connecteurs/vercel/
-
-steampipe-plugin-zendesk
-  Auteur : Turbot
-  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
-  https://github.com/turbot/steampipe-plugin-zendesk (v1.3.0, commit 505dbc2bfe1f3c9659ac9fa9373c15b212a1dbd2)
-  Type : connecteurs/zendesk/
 
 steampipe-plugin-sdk (protocole gRPC des plugins)
   Auteur : Turbot

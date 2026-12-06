@@ -15,7 +15,8 @@
     "test": "node --test test/*.test.mjs",
     "icons": "node scripts/icons.mjs",
     "icons:check": "node scripts/icons.mjs --check",
-    "import:activepieces": "node scripts/import-activepieces/index.mjs"
+    "import:activepieces": "node scripts/import-activepieces/index.mjs",
+    "meta-check": "node scripts/meta-check.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3",

@@ -7,6 +7,7 @@
 // poad), puis compilation reproductible (build.sh : sha256, schema.json des tables). Écrit PAQUETS.md.
 //
 //   node scripts/steampipe/import.mjs --paquet 1 [--only slack,openai] [--no-build] --simple-icons <dossier>
+//   node scripts/steampipe/import.mjs --paquet 1 --retest   (bloc HTTP et écarts seulement, depuis paquets.yaml)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,7 +22,7 @@ const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const paquet = arg('--paquet');
 const only = arg('--only')?.split(',') ?? null;
 const build = !args.includes('--no-build');
-const si = loadSimpleIcons(arg('--simple-icons'));
+const si = args.includes('--retest') ? null : loadSimpleIcons(arg('--simple-icons'));
 if (!paquet) {
   console.error('usage : import.mjs --paquet N [--only a,b] [--no-build] --simple-icons <dossier>');
   process.exit(2);
@@ -126,12 +127,15 @@ function fieldsOf(entry, insp, spc) {
     if (drop.has(f.name) || NOT_A_FIELD.test(f.name) || f.type.startsWith('[]') || f.type.startsWith('map[')) continue;
     const kind = f.type === 'bool' ? 'boolean' : /^u?int/.test(f.type) ? 'number' : SECRET.test(f.name) && !NOT_SECRET.test(f.name) ? 'secret' : 'text';
     const over = entry.fields?.[f.name] ?? {};
-    const out = { key: f.name, label: over.label ?? human(f.name), kind: over.kind ?? kind };
+    const key = entry.rename?.[f.name] ?? f.name;
+    const out = { key, from: f.name, label: over.label ?? human(key), kind: over.kind ?? kind };
     const ex = spc[f.name]?.example;
     if (over.placeholder ?? (ex && kind !== 'secret' && !/YOUR|<|>/.test(ex))) out.placeholder = over.placeholder ?? ex;
     for (const k of ['required', 'default', 'options', 'hint']) if (over[k] !== undefined) out[k] = over[k];
     fs.push(out);
   }
+  // Champs de la seule connexion HTTP (appel « Tester »), absents de la configuration du plugin
+  for (const f of entry.http?.fields ?? []) fs.push({ ...f, from: null });
   const secrets = fs.filter((f) => f.kind === 'secret');
   if (secrets.length === 1 && secrets[0].required === undefined) secrets[0].required = true;
   return fs;
@@ -202,6 +206,36 @@ function writeIcon(dir, name, plugin, cats) {
 
 // --- Paquet ------------------------------------------------------------------------------------------------------
 
+// Connexion HTTP du type : l'appel de « Tester » (obligatoire pour meta) et les appels REST de la connexion. Le secret
+// part par la sortie vers les seuls hôtes du type ; le plugin, lui, signe ses propres appels.
+const HTTP_BLOCK = /^# (Lu seulement par le plugin|Appel de « Tester »)[\s\S]*?\nprovides:\n(  - [\w-]+\n)+/m;
+function httpLines(h) {
+  if (!h?.test) throw new Error("pas d'appel « Tester » (http.test) dans paquets.yaml : un GET léger du service, sinon écarter le plugin");
+  const auth = h.auth ?? { type: 'none' };
+  return [
+    '# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers',
+    '# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.',
+    ...(h.base_url ? [`base_url: ${q(h.base_url)}`] : []),
+    ...(h.base_url_editable ? ['base_url_editable: true'] : []),
+    'auth:',
+    ...Object.entries(auth).map(([k, v]) => `  ${k}: ${q(v)}`),
+    ...(h.headers ? ['headers:', ...Object.entries(h.headers).map(([k, v]) => `  ${k}: ${q(v)}`)] : []),
+    'test:',
+    `  method: ${h.method ?? 'GET'}`,
+    `  path: ${q(h.test)}`,
+    // http : la connexion sert aussi aux appels REST ; ses tables viennent du plugin (la console les range dans Sources
+    // › Connecteurs par steampipe/schema.json), pas d'un bloc tabular
+    'provides:',
+    '  - http',
+    '',
+  ].join('\n');
+}
+const withHttp = (text, h) => {
+  if (!HTTP_BLOCK.test(text)) throw new Error('bloc auth/provides du type généré introuvable');
+  return text.replace(HTTP_BLOCK, httpLines(h));
+};
+const generated = (file) => existsSync(file) && readFileSync(file, 'utf8').startsWith('# Type écrit par scripts/steampipe/import.mjs');
+
 const doc = parseDocument(readFileSync(manifestPath, 'utf8'));
 const entries = doc.getIn(['paquets', Number(paquet)]);
 if (!entries) throw new Error(`paquet ${paquet} absent de paquets.yaml`);
@@ -209,9 +243,26 @@ const srcRoot = join(root, 'build/src');
 mkdirSync(srcRoot, { recursive: true });
 const report = [];
 const inspectBin = join(root, 'build/inspect');
-sh('go', ['build', '-o', inspectBin, '.'], { cwd: join(root, 'scripts/steampipe/inspect') });
+// --retest : réécrit seulement le bloc HTTP (appel « Tester ») des types générés du paquet, sans clone ni compilation
+const retest = args.includes('--retest');
+if (retest)
+  for (const node of entries.items) {
+    const e = node.toJSON();
+    const plugin = e.repo.split('/')[1].replace(/^steampipe-plugin-/, '');
+    const id = e.type ?? plugin;
+    const file = join(root, 'connecteurs', id, `${id}.yaml`);
+    const row = { plugin, repo: e.repo, version: e.version, type: id, status: e.excluded ? 'écarté' : e.type ? 'ajouté au type existant' : 'nouveau type', tables: 0, reason: e.excluded ?? '' };
+    report.push(row);
+    if (e.excluded) {
+      if (!e.type && generated(file)) rmSync(join(root, 'connecteurs', id), { recursive: true, force: true });
+      continue;
+    }
+    if (existsSync(join(root, 'connecteurs', id, 'steampipe/schema.json'))) row.tables = JSON.parse(readFileSync(join(root, 'connecteurs', id, 'steampipe/schema.json'), 'utf8')).tables.length;
+    if (!e.type) writeFileSync(file, withHttp(readFileSync(file, 'utf8'), e.http));
+  }
+else sh('go', ['build', '-o', inspectBin, '.'], { cwd: join(root, 'scripts/steampipe/inspect') });
 
-for (const [idx, node] of entries.items.entries()) {
+for (const [idx, node] of (retest ? [] : entries.items.entries())) {
   const entry = node.toJSON();
   const plugin = entry.repo.split('/')[1].replace(/^steampipe-plugin-/, '');
   if (only && !only.includes(plugin)) continue;
@@ -251,7 +302,7 @@ for (const [idx, node] of entries.items.entries()) {
     // Type existant du même service : désigné par type: dans paquets.yaml ; un id déjà pris par un type versionné
     // sans type: est une homonymie à trancher
     const existing = Boolean(entry.type);
-    if (!existing && sh('git', ['-C', root, 'ls-files', `connecteurs/${id}/${id}.yaml`]).trim()) throw new Error(`un type ${id} existe déjà : type: ${id} et config (correspondance) à préciser`);
+    if (!existing && !generated(file) && sh('git', ['-C', root, 'ls-files', `connecteurs/${id}/${id}.yaml`]).trim()) throw new Error(`un type ${id} existe déjà : type: ${id} et config (correspondance) à préciser`);
     let config = {};
     if (existing) {
       // Type existant du même service : seul le bloc steampipe s'ajoute ; ses champs ne changent pas
@@ -262,7 +313,8 @@ for (const [idx, node] of entries.items.entries()) {
       if (extra.length) throw new Error(`type ${id} existant : hôtes ${extra.join(', ')} absents de ses hosts`);
     } else {
       const fields = fieldsOf(entry, insp, spc);
-      config = Object.fromEntries(fields.map((f) => [f.key, `{{${f.key}}}`]));
+      httpLines(entry.http); // pas de type neuf sans appel « Tester »
+      config = Object.fromEntries(fields.filter((f) => f.from).map((f) => [f.from, `{{${f.key}}}`]));
       Object.assign(config, entry.config ?? {});
       const name = docs.display_name ?? docs.title ?? plugin;
       const cats = docs.category ?? [];
@@ -281,11 +333,7 @@ for (const [idx, node] of entries.items.entries()) {
         ...Object.entries(icon).map(([k, v]) => `  ${k}: ${q(v)}`),
         `docs: ${q(`https://github.com/${entry.repo}/blob/${entry.version}/docs/index.md`)}`,
         'verified: false',
-        '# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP',
-        'auth:',
-        '  type: none',
-        'provides:',
-        '  - tabular',
+        httpLines(entry.http).replace(/\n$/, ''),
         ...(entry.categories?.length ? ['categories:', ...entry.categories.map((c) => `  - ${c}`)] : []),
         'hosts:',
         ...hosts.map((h) => `  - ${q(h)}`),
@@ -309,9 +357,12 @@ for (const [idx, node] of entries.items.entries()) {
       if (!row.tables) throw new Error('aucune table sans configuration (schéma dynamique)');
       const gz = join(root, `build/plugins/${plugin}/${entry.version}/steampipe-plugin-${plugin}_linux_amd64.gz`);
       const size = Number(sh('wc', ['-c', gz]).trim().split(/\s+/)[0]);
+      // Binaires décompressés jetés : seuls les .gz servent (essai local, dépôt par la CI)
+      for (const a of ['amd64', 'arm64']) rmSync(join(root, `build/plugins/${plugin}/${entry.version}/steampipe-plugin-${plugin}_linux_${a}`), { force: true });
       if (size > 95 * 1024 * 1024) throw new Error(`binaire compressé de ${Math.round(size / 1048576)} Mo : au-delà de la limite de 100 Mo d'un fichier GitHub`);
     }
     row.status = existing ? 'ajouté au type existant' : 'nouveau type';
+    if (build) rmSync(src, { recursive: true, force: true });
   } catch (e) {
     row.status = 'échec';
     row.reason = String(e.message ?? e).split('\n')[0].slice(0, 300);

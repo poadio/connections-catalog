@@ -11,11 +11,17 @@ icon_source:
   license: "CC0-1.0"
 docs: "https://github.com/turbot/steampipe-plugin-ipinfo/blob/v1.3.0/docs/index.md"
 verified: false
-# Lu seulement par le plugin : pas de secret envoyé par la sortie (le plugin signe ses appels), pas de test HTTP
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://ipinfo.io"
 auth:
-  type: none
+  type: "bearer"
+  secret: "token"
+test:
+  method: GET
+  path: "/me"
 provides:
-  - tabular
+  - http
 categories:
   - developer-tools
 hosts:

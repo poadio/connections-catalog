@@ -31,6 +31,10 @@ jobs:
         run: npm run icons:check
       - name: Construire dist/catalog.json
         run: npm run build
+      # Le code même de meta (scripts/meta/engine-*/check.mjs) pour chaque engine qui lira ce catalogue : un catalogue
+      # que meta refuserait en ligne n'est jamais publié
+      - name: Vérification par meta (même code que le catalogue en ligne)
+        run: npm run meta-check
       - name: Garder le catalogue construit
         uses: actions/upload-artifact@v4
         with:
