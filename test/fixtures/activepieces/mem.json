@@ -1,0 +1,178 @@
+{
+  "id": "mem",
+  "piece": "mem",
+  "version": "0.3.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/collections",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_mem",
+      "cases": [
+        {
+          "params": {
+            "input": "valeur-input",
+            "instructions": "valeur-instructions",
+            "context": "valeur-context",
+            "timestamp": "2026-12-06T10:00:00.000Z"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/mem-it",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "input": "valeur-input",
+              "instructions": "valeur-instructions",
+              "context": "valeur-context",
+              "timestamp": "2026-12-06T10:00:00.000Z"
+            }
+          }
+        },
+        {
+          "params": {
+            "input": "valeur-input"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/mem-it",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "input": "valeur-input"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_collection",
+      "cases": [
+        {
+          "params": {
+            "title": "valeur-title",
+            "description": "valeur-description"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/collections",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title",
+              "description": "valeur-description"
+            }
+          }
+        },
+        {
+          "params": {
+            "title": "valeur-title"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/collections",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_collections",
+      "cases": [
+        {
+          "params": {
+            "order_by": "updated_at",
+            "created_after": "2026-12-06T10:00:00.000Z",
+            "created_before": "2026-12-06T10:00:00.000Z",
+            "updated_after": "2026-12-06T10:00:00.000Z",
+            "updated_before": "2026-12-06T10:00:00.000Z",
+            "limit": 42,
+            "page": "valeur-page"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections",
+            "query": [
+              [
+                "filter_by_created_after",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "filter_by_created_before",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "filter_by_updated_after",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "filter_by_updated_before",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "order_by",
+                "updated_at"
+              ],
+              [
+                "page",
+                "valeur-page"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/mem/mem.yaml"
+}

@@ -1,0 +1,97 @@
+# Converti depuis la pièce Activepieces « softr » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: softr
+name: Softr
+family: applications
+description: Softr
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.softr.io/softr-api/softr-database-api/authorisation
+source:
+  origin: activepieces
+  piece: softr
+  version: 0.3.3
+  license: MIT
+verified: false
+categories:
+  - content-files
+  - productivity
+base_url: https://tables-api.softr.io/api/v1
+base_url_editable: false
+hosts:
+  - tables-api.softr.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: Create a personal access token in Softr under **Workspace settings → API tokens** (see [Softr API setup](https://docs.softr.io/softr-api/softr-database-api/authorisation)). The token needs access to the workspace whose databases and apps you want to use.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Softr-Api-Key
+test:
+  method: GET
+  path: /databases
+provides:
+  - http
+actions:
+  - id: list_databases
+    version: 1.0.0
+    label: List Databases
+    label_en: List Databases
+    description: Lists the Softr databases the API key can access.
+    description_en: Lists the Softr databases the API key can access.
+    method: GET
+    path: /databases
+  - id: list_tables
+    version: 1.0.0
+    label: List Tables
+    label_en: List Tables
+    description: Lists the tables in a Softr database, including their fields.
+    description_en: Lists the tables in a Softr database, including their fields.
+    method: GET
+    path: /databases/{{database_id}}/tables
+    params:
+      - key: database_id
+        label: ID de la base de données
+        label_en: Database ID
+        type: text
+        required: true
+        hint: Select the database.
+        options_from:
+          path: /databases
+          items: data
+          value: id
+          label: name
+  - id: get_table
+    version: 1.0.0
+    label: Récupérer la table
+    label_en: Get Table
+    description: Retrieves a table and its field definitions.
+    description_en: Retrieves a table and its field definitions.
+    method: GET
+    path: /databases/{{database_id}}/tables/{{table_id}}
+    params:
+      - key: database_id
+        label: ID de la base de données
+        label_en: Database ID
+        type: text
+        required: true
+        hint: Select the database.
+        options_from:
+          path: /databases
+          items: data
+          value: id
+          label: name
+      - key: table_id
+        label: Table ID
+        label_en: Table ID
+        type: text
+        required: true
+        hint: Sélectionnez la table. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the table. Identifier, as the API expects it.

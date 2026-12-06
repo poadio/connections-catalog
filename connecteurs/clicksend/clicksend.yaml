@@ -1,0 +1,69 @@
+# Converti depuis la pièce Activepieces « clicksend » 0.3.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: clicksend
+name: ClickSend SMS
+family: applications
+description: Plateforme de messagerie basée sur le cloud pour envoyer des SMS, MMS, voix, courriels et plus encore.
+extends: generique-basic
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://developers.clicksend.com/docs/rest/v3/
+source:
+  origin: activepieces
+  piece: clicksend
+  version: 0.3.1
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://rest.clicksend.com/v3
+base_url_editable: false
+hosts:
+  - rest.clicksend.com
+fields:
+  - key: username
+    label: Nom d'utilisateur
+    kind: text
+    required: true
+    hint: Votre nom d'utilisateur ClickSend
+  - key: password
+    label: Clé API
+    kind: secret
+    required: true
+    hint: Votre clé API ClickSend
+auth:
+  type: basic
+  username: username
+  password: password
+test:
+  method: GET
+  path: /account
+provides:
+  - http
+actions:
+  - id: delete_contact
+    version: 1.0.0
+    label: Supprimer le contact
+    label_en: Delete Contact
+    description: Supprime un contact d'une liste de contacts.
+    description_en: Deletes a contact from a contact list.
+    method: DELETE
+    path: /lists/{{contact_list_id}}/contacts/{{contact_id}}
+    params:
+      - key: contact_list_id
+        label: Liste des contacts
+        label_en: Contact List
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: contact_id
+        label: Contacter
+        label_en: Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.

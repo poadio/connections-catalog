@@ -1,0 +1,154 @@
+{
+  "id": "retable",
+  "piece": "retable",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "get_workspaces",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/public/workspace",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_projects",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/public/workspace/valeur-workspace-id/project",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_retables",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/public/project/valeur-project-id/retable",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_workspace",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "desc": "valeur-desc"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/public/workspace",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "description": "valeur-desc"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/public/workspace",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_project",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "name": "valeur-name",
+            "desc": "valeur-desc",
+            "color": "valeur-color"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/public/workspace/valeur-workspace-id/project",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "description": "valeur-desc",
+              "color": "valeur-color"
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/public/workspace/valeur-workspace-id/project",
+            "query": [],
+            "auth": {
+              "header": "apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/retable/retable.yaml"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "meistertask",
+  "piece": "meistertask",
+  "version": "0.2.4",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/projects",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-jeton-oauth-0123"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_label",
+      "cases": [
+        {
+          "params": {
+            "project": "valeur-project",
+            "name": "valeur-name",
+            "color": "valeur-color"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/projects/valeur-project/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name",
+              "color": "valeur-color"
+            }
+          }
+        },
+        {
+          "params": {
+            "project": "valeur-project",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/projects/valeur-project/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_task_label",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id",
+            "label": "valeur-label"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/tasks/valeur-task-id/task_labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "label_id": "valeur-label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_task",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "section": "valeur-section",
+            "notes": "valeur-notes",
+            "assigned_to": "valeur-assigned-to",
+            "due_date": "2026-12-06T10:00:00.000Z"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/tasks",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name",
+              "section_id": "valeur-section",
+              "notes": "valeur-notes",
+              "assigned_to_id": "valeur-assigned-to",
+              "due": "2026-12-06T10:00:00.000Z"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name",
+            "section": "valeur-section"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/tasks",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name",
+              "section_id": "valeur-section"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_person",
+      "cases": [
+        {
+          "params": {
+            "person_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/persons/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/meistertask/meistertask.yaml"
+}

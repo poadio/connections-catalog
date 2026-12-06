@@ -1,0 +1,29 @@
+{
+  "id": "getresponse",
+  "piece": "getresponse",
+  "version": "0.1.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v3/campaigns",
+    "query": [
+      [
+        "page",
+        "1"
+      ],
+      [
+        "perPage",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "x-auth-token",
+      "value": "api-key faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/getresponse/getresponse.yaml"
+}

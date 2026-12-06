@@ -1,0 +1,77 @@
+{
+  "id": "softr",
+  "piece": "softr",
+  "version": "0.3.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/databases",
+    "query": [],
+    "auth": {
+      "header": "softr-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "list_databases",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/databases",
+            "query": [],
+            "auth": {
+              "header": "softr-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tables",
+      "cases": [
+        {
+          "params": {
+            "database_id": "valeur-database-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/databases/valeur-database-id/tables",
+            "query": [],
+            "auth": {
+              "header": "softr-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_table",
+      "cases": [
+        {
+          "params": {
+            "database_id": "valeur-database-id",
+            "table_id": "valeur-table-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/databases/valeur-database-id/tables/valeur-table-id",
+            "query": [],
+            "auth": {
+              "header": "softr-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/softr/softr.yaml"
+}

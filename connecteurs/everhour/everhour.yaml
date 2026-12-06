@@ -1,0 +1,90 @@
+# Converti depuis la pièce Activepieces « everhour » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: everhour
+name: Everhour
+family: applications
+description: Logiciel de suivi du temps qui s'intègre dans les outils de gestion de projet pour suivre les heures facturables, fixer les budgets et surveiller les dépenses.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/everhour
+source:
+  origin: activepieces
+  piece: everhour
+  version: 0.2.4
+  license: MIT
+verified: false
+base_url: https://api.everhour.com
+base_url_editable: false
+hosts:
+  - api.everhour.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez trouver votre clé API en allant dans **Paramètres -> API** dans Everhour.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Key
+test:
+  method: GET
+  path: /users/me
+provides:
+  - http
+actions:
+  - id: create_task
+    version: 1.0.0
+    label: Créer une tâche
+    label_en: Create Task
+    description: Crée une nouvelle tâche dans un projet.
+    description_en: Creates a new task in a project.
+    method: POST
+    path: /projects/{{project_id}}/tasks
+    body:
+      name: "{{name}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet dans lequel créer la tâche.
+        hint_en: The ID of the project to create the task in.
+      - key: name
+        label: Nom de la tâche
+        label_en: Task Name
+        type: text
+        required: true
+        hint: Le nom de la tâche.
+        hint_en: The name of the task.
+  - id: start_timer
+    version: 1.0.0
+    label: Démarrer le minuteur
+    label_en: Start Timer
+    description: Démarre un minuteur pour une tâche spécifique.
+    description_en: Starts a timer for a specific task.
+    method: POST
+    path: /timers
+    body:
+      task: "{{task_id}}"
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: L'ID de la tâche pour laquelle démarrer la minuterie.
+        hint_en: The ID of the task to start the timer for.
+  - id: stop_timer
+    version: 1.0.0
+    label: Arrêter minuteur
+    label_en: Stop Timer
+    description: Arrête le minuteur en cours d'exécution. Échoue si aucun minuteur n'est actuellement actif.
+    description_en: Stops the currently running timer. Fails if no timer is currently active.
+    method: DELETE
+    path: /timers/current

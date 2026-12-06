@@ -1,0 +1,81 @@
+# Converti depuis la pièce Activepieces « telnyx » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: telnyx
+name: Telnyx
+family: applications
+description: Plateforme API de télécommunications pour la messagerie SMS, les appels vocaux et les webhooks de messagerie.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/telnyx
+source:
+  origin: activepieces
+  piece: telnyx
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - communication
+  - developer-tools
+base_url: https://api.telnyx.com/v2
+base_url_editable: false
+hosts:
+  - api.telnyx.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Votre clé API Telnyx.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /messaging_profiles
+provides:
+  - http
+actions:
+  - id: send_sms
+    version: 1.0.0
+    label: Envoyer un SMS
+    label_en: Send SMS
+    description: Envoyez un message SMS en utilisant l'API Telnyx Messages.
+    description_en: Send an SMS message using the Telnyx Messages API.
+    method: POST
+    path: /messages
+    body:
+      from: "{{from}}"
+      to: "{{to}}"
+      text: "{{text}}"
+      messaging_profile_id: "{{messaging_profile_id}}"
+    params:
+      - key: from
+        label: A partir de
+        label_en: From
+        type: text
+        required: true
+        hint: Le numéro d'envoi ou l'identifiant de l'expéditeur.
+        hint_en: The sending number or sender ID.
+      - key: to
+        label: À
+        label_en: To
+        type: text
+        required: true
+        hint: Le numéro de téléphone de destination au format E.164.
+        hint_en: The destination phone number in E.164 format.
+      - key: text
+        label: Texte du texte
+        label_en: Text
+        type: textarea
+        required: true
+        hint: Le corps du message à envoyer.
+        hint_en: The message body to send.
+      - key: messaging_profile_id
+        label: ID du profil de messagerie
+        label_en: Messaging Profile ID
+        type: text
+        hint: ID de profil de messagerie Telnyx optionnel.
+        hint_en: Optional Telnyx messaging profile ID.

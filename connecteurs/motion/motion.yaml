@@ -1,0 +1,83 @@
+# Converti depuis la pièce Activepieces « motion » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: motion
+name: Motion
+family: applications
+description: Motion
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/motion
+source:
+  origin: activepieces
+  piece: motion
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.usemotion.com/v1
+base_url_editable: false
+hosts:
+  - api.usemotion.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir la clé API depuis [API Settings](https://app.usemotion.com/web/settings/api).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-API-Key
+test:
+  method: GET
+  path: /workspaces
+provides:
+  - http
+actions:
+  - id: get_task
+    version: 1.0.0
+    label: Obtenir une tâche
+    label_en: Get Task
+    description: Obtenir les détails d'une tâche spécifique par ID.
+    description_en: Get details of a specific task by ID.
+    method: GET
+    path: /tasks/{{task_id}}
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+  - id: move_task
+    version: 1.0.0
+    label: Déplacer la tâche
+    label_en: Move Task
+    description: Déplace une tâche vers un autre espace de travail.
+    description_en: Moves a task to a different workspace.
+    method: PATCH
+    path: /tasks/{{task_id}}/move
+    body:
+      workspaceId: "{{new_workspace_id}}"
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: new_workspace_id
+        label: Espace de travail cible
+        label_en: Target Workspace
+        type: text
+        required: true
+        options_from:
+          path: /workspaces
+          items: workspaces
+          value: id
+          label: name

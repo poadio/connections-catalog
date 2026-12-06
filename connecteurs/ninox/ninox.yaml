@@ -1,0 +1,182 @@
+# Converti depuis la pièce Activepieces « ninox » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: ninox
+name: Ninox
+family: applications
+description: Ninox
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/ninox
+source:
+  origin: activepieces
+  piece: ninox
+  version: 0.2.4
+  license: MIT
+verified: false
+base_url: https://api.ninox.com/v1
+base_url_editable: false
+hosts:
+  - api.ninox.com
+fields:
+  - key: api_key
+    label: Ninox API Key
+    hint: "**Entrez votre jeton d'accès personnel Ninox (clé API).** --- ### Comment obtenir votre clé API 1. Visitez [ninox.com](https://ninox.com) et connectez-vous. 2. Cliquez sur le bouton **Démarrer Ninox** pour ouvrir l'application web. 3. Dans le coin supérieur droit, cliquez sur l'icône d'engrenage **Actions**. 4. Sélectionnez **Intégrations** dans le menu déroulant. 5. Dans la fenêtre pop-up…"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /teams
+provides:
+  - http
+actions:
+  - id: delete_record
+    version: 1.0.0
+    label: Supprimer l'enregistrement
+    label_en: Delete Record
+    description: Supprime un enregistrement d'une table.
+    description_en: Deletes a record from a table.
+    method: DELETE
+    path: /teams/{{teamid}}/databases/{{dbid}}/tables/{{tid}}/records/{{record_id}}
+    params:
+      - key: teamid
+        label: ID d'équipe
+        label_en: Team ID
+        type: text
+        required: true
+        hint: Sélectionnez l'équipe contenant la base de données.
+        hint_en: Select the team containing the database.
+        options_from:
+          path: /teams
+          value: id
+          label: name
+      - key: dbid
+        label: ID de la base de données
+        label_en: Database ID
+        type: text
+        required: true
+        hint: Sélectionnez la base de données contenant la table.
+        hint_en: Select the database containing the table.
+        options_from:
+          path: /teams/{{teamid}}/databases
+          value: id
+          label: name
+      - key: tid
+        label: Table ID
+        label_en: Table ID
+        type: text
+        required: true
+        hint: Sélectionnez la table Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the table Identifier, as the API expects it.
+      - key: record_id
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: find_record
+    version: 1.0.0
+    label: Rechercher un enregistrement
+    label_en: Find Record
+    description: Trouve les enregistrements par valeur de champ.
+    description_en: Finds records by field values.
+    method: POST
+    path: /teams/{{teamid}}/databases/{{dbid}}/tables/{{tid}}/record
+    body:
+      filters:
+        "{{search_field}}": "{{search_value}}"
+    params:
+      - key: teamid
+        label: ID d'équipe
+        label_en: Team ID
+        type: text
+        required: true
+        hint: Sélectionnez l'équipe contenant la base de données.
+        hint_en: Select the team containing the database.
+        options_from:
+          path: /teams
+          value: id
+          label: name
+      - key: dbid
+        label: ID de la base de données
+        label_en: Database ID
+        type: text
+        required: true
+        hint: Sélectionnez la base de données contenant la table.
+        hint_en: Select the database containing the table.
+        options_from:
+          path: /teams/{{teamid}}/databases
+          value: id
+          label: name
+      - key: tid
+        label: Table ID
+        label_en: Table ID
+        type: text
+        required: true
+        hint: Sélectionnez la table Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the table Identifier, as the API expects it.
+      - key: search_field
+        label: Champ de table
+        label_en: Table Field
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: search_value
+        label: Valeur de la recherche
+        label_en: Search Value
+        type: text
+        required: true
+        hint: La valeur à rechercher dans le champ spécifié.
+        hint_en: The value to search for in the specified field.
+  - id: list_files_from_record
+    version: 1.0.0
+    label: Lister les fichiers de l'enregistrement
+    label_en: List Files from Record
+    description: Liste les fichiers attachés à un enregistrement spécifique (sans téléchargement) pour la gestion.
+    description_en: List files attached to a specific record (without downloading) for management.
+    method: GET
+    path: /teams/{{teamid}}/databases/{{dbid}}/tables/{{tid}}/records/{{rid}}/files
+    params:
+      - key: teamid
+        label: ID d'équipe
+        label_en: Team ID
+        type: text
+        required: true
+        hint: Sélectionnez l'équipe contenant la base de données.
+        hint_en: Select the team containing the database.
+        options_from:
+          path: /teams
+          value: id
+          label: name
+      - key: dbid
+        label: ID de la base de données
+        label_en: Database ID
+        type: text
+        required: true
+        hint: Sélectionnez la base de données contenant la table.
+        hint_en: Select the database containing the table.
+        options_from:
+          path: /teams/{{teamid}}/databases
+          value: id
+          label: name
+      - key: tid
+        label: Table ID
+        label_en: Table ID
+        type: text
+        required: true
+        hint: Sélectionnez la table Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the table Identifier, as the API expects it.
+      - key: rid
+        label: ID de l'enregistrement
+        label_en: Record ID
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.

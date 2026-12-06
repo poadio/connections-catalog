@@ -1,0 +1,83 @@
+{
+  "id": "everhour",
+  "piece": "everhour",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/users/me",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_task",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/projects/valeur-project-id/tasks",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "start_timer",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/timers",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "task": "valeur-task-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_timer",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "DELETE",
+            "path": "/timers/current",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/everhour/everhour.yaml"
+}

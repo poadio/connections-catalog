@@ -1,0 +1,138 @@
+# Converti depuis la pièce Activepieces « omnisend » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: omnisend
+name: Omnisend
+family: applications
+description: Plateforme de marketing e-commerce tout-en-un pour les campagnes de courriel, de SMS et de notification push avec une automatisation et une segmentation puissantes.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/omnisend
+source:
+  origin: activepieces
+  piece: omnisend
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+  - sales-crm
+base_url: https://api.omnisend.com/api
+base_url_editable: false
+hosts:
+  - api.omnisend.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your Omnisend API key: 1. Log in to your [Omnisend account](https://app.omnisend.com). 2. Go to **Store settings → Integrations & API → API Keys**. 3. Click **Create API Key**, give it a name. 4. Copy the generated key and paste it here."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "Omnisend-API-Key "
+headers:
+  Omnisend-Version: 2026-03-15
+test:
+  method: GET
+  path: /contacts
+provides:
+  - http
+actions:
+  - id: get_contact
+    version: 1.0.0
+    label: Obtenir un contact
+    label_en: Get Contact
+    description: Récupérer un contact par son ID de contact.
+    description_en: Retrieve a contact by their contact ID.
+    method: GET
+    path: /contacts/{{contact_id}}
+    params:
+      - key: contact_id
+        label: ID du contact
+        label_en: Contact ID
+        type: text
+        required: true
+  - id: list_contacts
+    version: 1.0.0
+    label: Lister les contacts
+    label_en: List Contacts
+    description: Récupérer une liste paginée de contacts depuis Omnisend.
+    description_en: Retrieve a paginated list of contacts from Omnisend.
+    method: GET
+    path: /contacts
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      email: "{{email}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Nombre de contacts à retourner (max 250).
+        hint_en: Number of contacts to return (max 250).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre de contacts à passer pour la pagination.
+        hint_en: Number of contacts to skip for pagination.
+      - key: email
+        label: Filtrer par email
+        label_en: Filter by Email
+        type: text
+        hint: Filtrer les contacts par adresse e-mail.
+        hint_en: Filter contacts by email address.
+  - id: list_campaigns
+    version: 1.0.0
+    label: Lister les campagnes
+    label_en: List Campaigns
+    description: Récupérer une liste de campagnes de courriel.
+    description_en: Retrieve a list of email campaigns.
+    method: GET
+    path: /campaigns
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      status: "{{status}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 25
+        hint: Nombre de campagnes à renvoyer.
+        hint_en: Number of campaigns to return.
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Nombre de campagnes à ignorer pour la pagination.
+        hint_en: Number of campaigns to skip for pagination.
+      - key: status
+        label: Statut
+        label_en: Status
+        type: select
+        options:
+          - value: draft
+            label: Brouillon
+            label_en: Draft
+          - value: scheduled
+            label: Planifié
+            label_en: Scheduled
+          - value: sending
+            label: Envoi en cours
+            label_en: Sending
+          - value: sent
+            label: Envoyé
+            label_en: Sent
+        hint: Filtrer les campagnes par statut.
+        hint_en: Filter campaigns by status.

@@ -1,0 +1,165 @@
+# Converti depuis la pièce Activepieces « mem » 0.3.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: mem
+name: Mem
+family: applications
+description: Capturez et organisez vos pensées en utilisant Mem.ai
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/mem
+source:
+  origin: activepieces
+  piece: mem
+  version: 0.3.2
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.mem.ai/v2
+base_url_editable: false
+hosts:
+  - api.mem.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Create an API key in Mem under **Settings → API** and paste it here.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /collections?limit=1
+provides:
+  - http
+actions:
+  - id: create_mem
+    version: 1.0.0
+    label: Créer Mém
+    label_en: Create Mem
+    description: Send raw content to Mem so it can process and file it for you. Returns only a request ID; the note appears in Mem a few seconds later.
+    description_en: Send raw content to Mem so it can process and file it for you. Returns only a request ID; the note appears in Mem a few seconds later.
+    method: POST
+    path: /mem-it
+    body:
+      input: "{{input}}"
+      instructions: "{{instructions}}"
+      context: "{{context}}"
+      timestamp: "{{timestamp}}"
+    params:
+      - key: input
+        label: Entrée
+        label_en: Input
+        type: textarea
+        required: true
+        hint: Raw content to remember, such as HTML, an email, a transcript or a simple note.
+      - key: instructions
+        label: Instructions
+        label_en: Instructions
+        type: textarea
+        hint: Optional guidance on how Mem should process or remember this content.
+      - key: context
+        label: Contexte
+        label_en: Context
+        type: textarea
+        hint: Additional background that relates this content to your existing knowledge.
+      - key: timestamp
+        label: Horodatage
+        label_en: Timestamp
+        type: datetime
+        hint: "Quand le contenu a été capturé. Par défaut : maintenant."
+        hint_en: When the content was captured. Defaults to now.
+  - id: create_collection
+    version: 1.0.0
+    label: Créer une collection
+    label_en: Create Collection
+    description: Créer une nouvelle collection pour regrouper des notes.
+    description_en: Create a new collection to group notes.
+    method: POST
+    path: /collections
+    body:
+      title: "{{title}}"
+      description: "{{description}}"
+    params:
+      - key: title
+        label: Titre
+        label_en: Title
+        type: text
+        required: true
+        hint: Titre de la collection (jusqu'à 1 000 caractères).
+        hint_en: Collection title (up to 1,000 characters).
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: textarea
+        hint: Description facultative de la collection.
+        hint_en: Optional collection description.
+  - id: list_collections
+    version: 1.0.0
+    label: Lister les collections
+    label_en: List Collections
+    description: Listez les collections par ordre chronologique, avec des filtres de date facultatifs.
+    description_en: List collections in chronological order, with optional date filters.
+    method: GET
+    path: /collections
+    query:
+      order_by: "{{order_by}}"
+      filter_by_created_after: "{{created_after}}"
+      filter_by_created_before: "{{created_before}}"
+      filter_by_updated_after: "{{updated_after}}"
+      filter_by_updated_before: "{{updated_before}}"
+      limit: "{{limit}}"
+      page: "{{page}}"
+    params:
+      - key: order_by
+        label: Trier par
+        label_en: Order By
+        type: select
+        options:
+          - value: updated_at
+            label: Updated At
+          - value: created_at
+            label: Créé le
+            label_en: Created At
+        hint: "Quel horodatage utiliser pour le tri. Par défaut : Updated At."
+        hint_en: Which timestamp to sort by. Defaults to Updated At.
+      - key: created_after
+        label: Créée après
+        label_en: Created After
+        type: datetime
+        hint: Inclure uniquement les éléments créés à partir de cette heure (inclus).
+        hint_en: Only include items created at or after this time (inclusive).
+      - key: created_before
+        label: Créée avant
+        label_en: Created Before
+        type: datetime
+        hint: Inclure uniquement les éléments créés jusqu'à cette heure (inclus).
+        hint_en: Only include items created at or before this time (inclusive).
+      - key: updated_after
+        label: Updated After
+        label_en: Updated After
+        type: datetime
+        hint: Inclure uniquement les éléments mis à jour à partir de cette heure (inclus).
+        hint_en: Only include items updated at or after this time (inclusive).
+      - key: updated_before
+        label: Modifié avant
+        label_en: Updated Before
+        type: datetime
+        hint: Inclure uniquement les éléments mis à jour jusqu'à cette heure (inclus).
+        hint_en: Only include items updated at or before this time (inclusive).
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: "Collections par page, 1 à 100. Par défaut : 50."
+        hint_en: Collections per page, 1 to 100. Defaults to 50.
+      - key: page
+        label: Curseur de page
+        label_en: Page Cursor
+        type: text
+        hint: La valeur next_page d'un appel précédent.
+        hint_en: The next_page value from a previous call.

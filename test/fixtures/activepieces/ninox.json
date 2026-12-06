@@ -1,0 +1,93 @@
+{
+  "id": "ninox",
+  "piece": "ninox",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/teams",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "delete_record",
+      "cases": [
+        {
+          "params": {
+            "teamid": "valeur-teamid",
+            "dbid": "valeur-dbid",
+            "tid": "valeur-tid",
+            "record_id": "valeur-record-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/teams/valeur-teamid/databases/valeur-dbid/tables/valeur-tid/records/valeur-record-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_record",
+      "cases": [
+        {
+          "params": {
+            "teamid": "valeur-teamid",
+            "dbid": "valeur-dbid",
+            "tid": "valeur-tid",
+            "search_field": "valeur-search-field",
+            "search_value": "valeur-search-value"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/teams/valeur-teamid/databases/valeur-dbid/tables/valeur-tid/record",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "filters": {
+                "valeur-search-field": "valeur-search-value"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_files_from_record",
+      "cases": [
+        {
+          "params": {
+            "teamid": "valeur-teamid",
+            "dbid": "valeur-dbid",
+            "tid": "valeur-tid",
+            "rid": "valeur-rid"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/teams/valeur-teamid/databases/valeur-dbid/tables/valeur-tid/records/valeur-rid/files",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/ninox/ninox.yaml"
+}
