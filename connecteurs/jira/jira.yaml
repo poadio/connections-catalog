@@ -1,0 +1,37 @@
+id: jira
+name: Jira
+family: applications
+description: Tickets et projets Jira Cloud, lus comme des tables (tables d'API), avec l'adresse e-mail du compte et un jeton d'API Atlassian.
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/jira.svg
+docs: https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/
+base_url: https://mon-entreprise.atlassian.net
+# L'adresse se saisit (celle du site Jira Cloud) ; le secret ne part qu'aux sous-domaines d'atlassian.net
+base_url_editable: true
+hosts: ["*.atlassian.net"]
+fields:
+  - key: email
+    label: Adresse e-mail du compte
+    kind: text
+    required: true
+  - key: api_token
+    label: Jeton d'API
+    kind: secret
+    required: true
+    hint: Créé sur id.atlassian.com/manage-profile/security/api-tokens.
+auth:
+  type: basic
+  username: email
+  password: api_token
+headers:
+  Accept: application/json
+test:
+  method: GET
+  path: /rest/api/3/myself
+rules:
+  rate: 5/s
+provides: [http]

@@ -23,10 +23,11 @@ try {
 }
 
 const types = entries
-  .map(({ type, dir, path }) => ({
+  .map(({ type, dir, path, tables }) => ({
     ...type,
     icon_svg: readFileSync(join(dir, type.icon), 'utf8').trim(),
     path,
+    ...(tables?.length ? { tables } : {}),
   }))
   .sort(
     (a, b) =>
@@ -37,5 +38,6 @@ const types = entries
 
 const out = join(root, 'dist', 'catalog.json');
 mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(out, `${JSON.stringify({ format: 1, schema_version: SCHEMA_VERSION, commit, types }, null, 2)}\n`);
-console.log(`dist/catalog.json écrit : ${types.length} types, schéma ${SCHEMA_VERSION}, commit ${commit}.`);
+writeFileSync(out, `${JSON.stringify({ format: 1, schema_version: SCHEMA_VERSION, commit, types }, null, 2)}
+`);
+console.log(`dist/catalog.json écrit : ${types.length} types, ${types.reduce((n, t) => n + (t.tables?.length ?? 0), 0)} tables d’API, schéma ${SCHEMA_VERSION}, commit ${commit}.`);

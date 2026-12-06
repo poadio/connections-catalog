@@ -1,0 +1,49 @@
+# Écrite à la main (le plugin passe par stripe-go) : colonnes et colonnes clés reprises du plugin, appels REST de Stripe.
+name: customers
+version: 1.0.0
+description: "Clients Stripe."
+source:
+  origin: steampipe-plugin-stripe
+  plugin: turbot/steampipe-plugin-stripe
+  author: Turbot
+  version: v1.3.0
+  commit: dee585d9e0d23b14b837721b43e0df1f77db5d86
+  file: stripe/table_stripe_customer.go
+  license: Apache-2.0
+  changed: "poad : API REST (GET /v1/customers) au lieu de stripe-go ; nom au pluriel ; dates en secondes Unix converties (transform unix)"
+key_columns:
+  - name: id
+  - name: created
+    operators: [">=", ">", "<=", "<"]
+    query:
+      ">=": { param: "created[gte]", format: unix }
+      ">": { param: "created[gt]", format: unix }
+      "<=": { param: "created[lte]", format: unix }
+      "<": { param: "created[lt]", format: unix }
+  - name: email
+    query: { "=": email }
+list:
+  path: /customers
+  query: { limit: "100" }
+  items: data
+  pagination: { type: cursor, param: starting_after, next_item: id, stop: "!has_more" }
+get:
+  key_columns: [id]
+  path: /customers/{id}
+limits:
+  max_calls: 100
+columns:
+  - { name: id, type: text, description: "Identifiant du client (cus_…)." }
+  - { name: email, type: text, description: "Adresse e-mail." }
+  - { name: name, type: text, description: "Nom." }
+  - { name: description, type: text, description: "Description." }
+  - { name: phone, type: text, description: "Téléphone." }
+  - { name: currency, type: text, description: "Devise par défaut." }
+  - { name: balance, type: bigint, description: "Solde, en plus petite unité de la devise." }
+  - { name: delinquent, type: boolean, description: "Dernier paiement en échec." }
+  - { name: livemode, type: boolean, description: "Mode réel (false : mode test)." }
+  - { name: address, type: jsonb, description: "Adresse." }
+  - { name: shipping, type: jsonb, description: "Adresse de livraison." }
+  - { name: invoice_prefix, type: text, description: "Préfixe des numéros de facture." }
+  - { name: metadata, type: jsonb, description: "Métadonnées." }
+  - { name: created, type: timestamptz, transform: unix, description: "Date de création." }

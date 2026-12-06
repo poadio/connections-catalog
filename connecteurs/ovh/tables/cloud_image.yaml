@@ -1,0 +1,39 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_image
+version: 1.0.0
+description: "An image is a pre-installed, ready-to-use operating system."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_image.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_image.go"
+key_columns:
+  - name: project_id
+    required: true
+    options: { table: cloud_project, value: id, label: name }
+  - name: id
+list:
+  path: /cloud/project/{project_id}/image
+get:
+  key_columns: [project_id, id]
+  path: /cloud/project/{project_id}/image/{id}
+columns:
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
+  - { name: id, type: text, description: "Image ID." }
+  - { name: name, type: text, description: "Image name." }
+  - { name: region, type: text, description: "Image region." }
+  - { name: visibility, type: text, description: "Image visibility." }
+  - { name: type, type: text, description: "Image type." }
+  - { name: min_disk, type: bigint, from: minDisk, description: "Minimum disks required to use image." }
+  - { name: min_ram, type: bigint, from: minRam, description: "Minimum RAM required to use image." }
+  - { name: size, type: "double precision", description: "Image size (in GiB)." }
+  - { name: created_at, type: timestamptz, from: creationDate, description: "Image creation date." }
+  - { name: status, type: text, description: "Image status." }
+  - { name: user, type: text, description: "User to connect with." }
+  - { name: flavor_type, type: text, from: flavorType, description: "Image usable only for this type of flavor if not null." }
+  - { name: tags, type: jsonb, description: "Tags about the image." }
+  - { name: plan_code, type: text, from: planCode, description: "Order plan code." }

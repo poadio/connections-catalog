@@ -1,0 +1,2172 @@
+{
+  "ovh": {
+    "origin": "steampipe-plugin-ovh",
+    "plugin": "francois2metz/steampipe-plugin-ovh",
+    "version": "v0.14.0",
+    "commit": "2d9bcb0d2c26885ffe46bc44fe819b524704cad6",
+    "license": "Apache-2.0",
+    "type": "ovh",
+    "tables": [
+      {
+        "steampipe": "ovh_bill",
+        "name": "bill",
+        "description": "Bills of your account.",
+        "file": "table_ovh_bill.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "ID of the bill.",
+            "from": "@item"
+          },
+          {
+            "name": "date",
+            "type": "timestamptz",
+            "description": "Date of the bill."
+          },
+          {
+            "name": "order_id",
+            "type": "bigint",
+            "description": "Order id.",
+            "from": "orderId"
+          },
+          {
+            "name": "category",
+            "type": "text",
+            "description": "Category of the bill (autorenew, earlyrenewal...)."
+          },
+          {
+            "name": "price_with_tax",
+            "type": "double precision",
+            "description": "Price with tax.",
+            "from": "priceWithTax.value"
+          },
+          {
+            "name": "price_without_tax",
+            "type": "double precision",
+            "description": "Price without tax.",
+            "from": "priceWithoutTax.value"
+          },
+          {
+            "name": "tax",
+            "type": "double precision",
+            "description": "Amount of the tax.",
+            "from": "tax.value"
+          }
+        ],
+        "list_keys": null,
+        "get_keys": [
+          "id"
+        ],
+        "list": {
+          "path": "/me/bill",
+          "ids": true
+        },
+        "each": {
+          "path": "/me/bill/{item}"
+        },
+        "get": {
+          "path": "/me/bill/{id}"
+        },
+        "notes": [
+          "url : colonne écartée (secret ou lien signé)",
+          "pdf_url : colonne écartée (secret ou lien signé)",
+          "password : colonne écartée (secret ou lien signé)"
+        ],
+        "status": "complete",
+        "written": "bill.yaml"
+      },
+      {
+        "steampipe": "ovh_bill_detail",
+        "name": "bill_detail",
+        "description": "Detail of a bill.",
+        "file": "table_ovh_bill_detail.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "ID of detail's bill.",
+            "from": "@item"
+          },
+          {
+            "name": "bill_id",
+            "type": "text",
+            "description": "ID of bill.",
+            "from": "@bill_id"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Description of detail."
+          },
+          {
+            "name": "domain",
+            "type": "text",
+            "description": "Domain."
+          },
+          {
+            "name": "period_start",
+            "type": "timestamptz",
+            "description": "Period start of the product detail.",
+            "from": "periodStart"
+          },
+          {
+            "name": "period_end",
+            "type": "timestamptz",
+            "description": "Period end of the product detail.",
+            "from": "periodEnd"
+          },
+          {
+            "name": "quantity",
+            "type": "text",
+            "description": "Quantity of detail."
+          },
+          {
+            "name": "total_price",
+            "type": "double precision",
+            "description": "Total price of this detail.",
+            "from": "totalPrice.value"
+          },
+          {
+            "name": "unit_price",
+            "type": "double precision",
+            "description": "Unit price of this detail.",
+            "from": "unitPrice.value"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "bill_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "bill",
+              "value": "id"
+            }
+          }
+        ],
+        "get_keys": [
+          "bill_id",
+          "id"
+        ],
+        "list": {
+          "path": "/me/bill/{bill_id}/details",
+          "ids": true
+        },
+        "each": {
+          "path": "/me/bill/{bill_id}/details/{item}"
+        },
+        "get": {
+          "path": "/me/bill/{bill_id}/details/{id}"
+        },
+        "notes": [
+          "period_start : fonction de conversion convertBillDetailDate non reprise (valeur lue telle quelle)",
+          "period_end : fonction de conversion convertBillDetailDate non reprise (valeur lue telle quelle)"
+        ],
+        "status": "complete",
+        "written": "bill_detail.yaml"
+      },
+      {
+        "steampipe": "ovh_ceph",
+        "name": "ceph",
+        "description": "Cephs services.",
+        "file": "table_ovh_ceph.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "ID of the ceph.",
+            "from": "@item"
+          },
+          {
+            "name": "ceph_mons",
+            "type": "jsonb",
+            "description": "Ceph monitors.",
+            "from": "cephMons"
+          },
+          {
+            "name": "ceph_version",
+            "type": "text",
+            "description": "Ceph version.",
+            "from": "cephVersion"
+          },
+          {
+            "name": "create_date",
+            "type": "text",
+            "description": "Creation date.",
+            "from": "createDate"
+          },
+          {
+            "name": "update_date",
+            "type": "text",
+            "description": "Last update date.",
+            "from": "updateDate"
+          },
+          {
+            "name": "service_name",
+            "type": "text",
+            "description": "Ceph Name.",
+            "from": "serviceName"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region where the Ceph cluster is located."
+          },
+          {
+            "name": "size",
+            "type": "bigint",
+            "description": "Size of the Ceph cluster in TB."
+          },
+          {
+            "name": "state",
+            "type": "text",
+            "description": "State of the Ceph cluster."
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Status of the Ceph cluster."
+          }
+        ],
+        "list_keys": null,
+        "get_keys": [
+          "id"
+        ],
+        "list": {
+          "path": "/dedicated/ceph",
+          "ids": true
+        },
+        "each": {
+          "path": "/dedicated/ceph/{item}"
+        },
+        "get": {
+          "path": "/dedicated/ceph/{id}"
+        },
+        "status": "complete",
+        "written": "ceph.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_ai_app",
+        "name": "cloud_ai_app",
+        "description": "OVHcloud AI Deploy lets you easily deploy machine learning models and applications to production, create your API access points effortlessly, and make effective predictions.",
+        "file": "table_ovh_cloud_ai_app.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "UUID of the app."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the app.",
+            "from": "spec.name"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region of the app.",
+            "from": "spec.region"
+          },
+          {
+            "name": "image",
+            "type": "text",
+            "description": "Docker image used by the app.",
+            "from": "spec.image"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Date when the app was created.",
+            "from": "createdAt"
+          },
+          {
+            "name": "state",
+            "type": "text",
+            "description": "State of the app.",
+            "from": "status.state"
+          },
+          {
+            "name": "replicas",
+            "type": "bigint",
+            "description": "Available replicas of the app.",
+            "from": "status.availableReplicas"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "description": "Access URL of the app.",
+            "from": "status.url"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/ai/app"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/ai/app/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_ai_app.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_ai_job",
+        "name": "cloud_ai_job",
+        "description": "OVHcloud AI Training lets you train your AI, machine learning and deep learning models efficiently and easily, and optimise your GPU usage.",
+        "file": "table_ovh_cloud_ai_job.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "UUID of the job."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the job.",
+            "from": "spec.name"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region of the job.",
+            "from": "spec.region"
+          },
+          {
+            "name": "image",
+            "type": "text",
+            "description": "Docker image used by the job.",
+            "from": "spec.image"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Date when the job was created.",
+            "from": "createdAt"
+          },
+          {
+            "name": "state",
+            "type": "text",
+            "description": "State of the job.",
+            "from": "status.state"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "description": "Access URL of the job.",
+            "from": "status.url"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/ai/job"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/ai/job/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_ai_job.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_ai_notebook",
+        "name": "cloud_ai_notebook",
+        "description": "OVHcloud AI Notebook gives a quick and simple start launching your Jupyter or VS Code notebooks in the cloud.",
+        "file": "table_ovh_cloud_ai_notebook.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "UUID of the notebook."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the notebook.",
+            "from": "spec.name"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region of the job.",
+            "from": "spec.region"
+          },
+          {
+            "name": "framework",
+            "type": "text",
+            "description": "Framework used by the notebook.",
+            "from": "spec.env.frameworkId"
+          },
+          {
+            "name": "version",
+            "type": "text",
+            "description": "Framework version used by the notebook.",
+            "from": "spec.env.frameworkVersion"
+          },
+          {
+            "name": "editor",
+            "type": "text",
+            "description": "Editor used by the notebook.",
+            "from": "spec.env.editorId"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Date when the notebook was created.",
+            "from": "createdAt"
+          },
+          {
+            "name": "state",
+            "type": "text",
+            "description": "State of the notebook.",
+            "from": "status.state"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "description": "Access URL of the notebook.",
+            "from": "status.url"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/ai/notebook"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/ai/notebook/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_ai_notebook.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_data_job",
+        "name": "cloud_data_job",
+        "description": "A data job is processed by OVH by Apache Spark.",
+        "file": "table_ovh_cloud_data_job.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "UUID of the job.",
+            "from": "@item"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "name of the job."
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Openstack region of the job."
+          },
+          {
+            "name": "container_name",
+            "type": "text",
+            "description": "Name of the container where the code and the log of the job is.",
+            "from": "containerName"
+          },
+          {
+            "name": "engine",
+            "type": "text",
+            "description": "Engine of the job."
+          },
+          {
+            "name": "engine_version",
+            "type": "text",
+            "description": "Version of the engine.",
+            "from": "engineVersion"
+          },
+          {
+            "name": "started_at",
+            "type": "timestamptz",
+            "description": "Start date of the job.",
+            "from": "startDate"
+          },
+          {
+            "name": "ended_at",
+            "type": "timestamptz",
+            "description": "End date of the job.",
+            "from": "endDate"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Creation date of the job.",
+            "from": "creationDate"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Current state of the job."
+          },
+          {
+            "name": "ttl",
+            "type": "text",
+            "description": "Maximum 'Time To Live' (in RFC3339 (duration)) of this job, after which it will be automatically terminated."
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/dataProcessing/jobs",
+          "ids": true
+        },
+        "each": {
+          "path": "/cloud/project/{project_id}/dataProcessing/jobs/{item}"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/dataProcessing/jobs/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_data_job.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_database",
+        "name": "cloud_database",
+        "description": "An hosted database service.",
+        "file": "table_ovh_cloud_database.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Service ID.",
+            "from": "@item"
+          },
+          {
+            "name": "engine",
+            "type": "text",
+            "description": "Name of the engine of the service."
+          },
+          {
+            "name": "plan",
+            "type": "text",
+            "description": "Plan of the cluster."
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Date of the creation of the cluster.",
+            "from": "createdAt"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Current status of the cluster."
+          },
+          {
+            "name": "node_number",
+            "type": "text",
+            "description": "Number of nodes in the cluster.",
+            "from": "nodeNumber"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Description of the cluster."
+          },
+          {
+            "name": "version",
+            "type": "text",
+            "description": "Version of the engine deployed on the cluster."
+          },
+          {
+            "name": "network_type",
+            "type": "text",
+            "description": "Type of network of the cluster.",
+            "from": "networkType"
+          },
+          {
+            "name": "flavor",
+            "type": "text",
+            "description": "The VM flavor used for this cluster."
+          },
+          {
+            "name": "backup_time",
+            "type": "text",
+            "description": "Time on which backups start every day.",
+            "from": "backupTime"
+          },
+          {
+            "name": "maintenance_time",
+            "type": "text",
+            "description": "Time on which maintenances can start every day.",
+            "from": "maintenanceTime"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/database/service",
+          "ids": true
+        },
+        "each": {
+          "path": "/cloud/project/{project_id}/database/service/{item}"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/database/service/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_database.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_flavor",
+        "name": "cloud_flavor",
+        "description": "A flavor is the instance model defining its characteristics in terms of resources.",
+        "file": "table_ovh_cloud_flavor.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Flavor ID."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Flavor name."
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Flavor region."
+          },
+          {
+            "name": "ram",
+            "type": "bigint",
+            "description": "Ram quantity (Gio)."
+          },
+          {
+            "name": "disk",
+            "type": "bigint",
+            "description": "Number of disk."
+          },
+          {
+            "name": "vcpus",
+            "type": "bigint",
+            "description": "Number of VCPUs."
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "description": "Flavor type."
+          },
+          {
+            "name": "os_type",
+            "type": "text",
+            "description": "OS to install on.",
+            "from": "osType"
+          },
+          {
+            "name": "inbound_bandwidth",
+            "type": "bigint",
+            "description": "Max capacity of inbound traffic in Mbit/s.",
+            "from": "inboundBandwidth"
+          },
+          {
+            "name": "outbound_bandwidth",
+            "type": "bigint",
+            "description": "Max capacity of outbound traffic in Mbit/s.",
+            "from": "outboundBandwidth"
+          },
+          {
+            "name": "available",
+            "type": "boolean",
+            "description": "Available in stock."
+          },
+          {
+            "name": "quota",
+            "type": "bigint",
+            "description": "Number instance you can spawn with your actual quota."
+          },
+          {
+            "name": "plan_codes_monthly",
+            "type": "text",
+            "description": "Plan code to order monthly instance",
+            "from": "planCodes.monthly"
+          },
+          {
+            "name": "plan_codes_hourly",
+            "type": "text",
+            "description": "Plan code to order hourly instance",
+            "from": "planCodes.hourly"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/flavor"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/flavor/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_flavor.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_image",
+        "name": "cloud_image",
+        "description": "An image is a pre-installed, ready-to-use operating system.",
+        "file": "table_ovh_cloud_image.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Image ID."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Image name."
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Image region."
+          },
+          {
+            "name": "visibility",
+            "type": "text",
+            "description": "Image visibility."
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "description": "Image type."
+          },
+          {
+            "name": "min_disk",
+            "type": "bigint",
+            "description": "Minimum disks required to use image.",
+            "from": "minDisk"
+          },
+          {
+            "name": "min_ram",
+            "type": "bigint",
+            "description": "Minimum RAM required to use image.",
+            "from": "minRam"
+          },
+          {
+            "name": "size",
+            "type": "double precision",
+            "description": "Image size (in GiB)."
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Image creation date.",
+            "from": "creationDate"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Image status."
+          },
+          {
+            "name": "user",
+            "type": "text",
+            "description": "User to connect with."
+          },
+          {
+            "name": "flavor_type",
+            "type": "text",
+            "description": "Image usable only for this type of flavor if not null.",
+            "from": "flavorType"
+          },
+          {
+            "name": "tags",
+            "type": "jsonb",
+            "description": "Tags about the image."
+          },
+          {
+            "name": "plan_code",
+            "type": "text",
+            "description": "Order plan code.",
+            "from": "planCode"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/image"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/image/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_image.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_instance",
+        "name": "cloud_instance",
+        "description": "An instance is a virtual server in the OVH cloud.",
+        "file": "table_ovh_cloud_instance.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Instance ID."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Instance name."
+          },
+          {
+            "name": "flavor_id",
+            "type": "text",
+            "description": "Instance flavor ID.",
+            "from": "flavorId"
+          },
+          {
+            "name": "image_id",
+            "type": "text",
+            "description": "Instance image ID.",
+            "from": "imageId"
+          },
+          {
+            "name": "ssh_key_id",
+            "type": "text",
+            "description": "Instance ssh key ID.",
+            "from": "sshKeyId"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Instance creation date.",
+            "from": "created"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region of the instance."
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Instance status."
+          },
+          {
+            "name": "plan_code",
+            "type": "text",
+            "description": "Order plan code.",
+            "from": "planCode"
+          },
+          {
+            "name": "current_month_outgoing_traffic",
+            "type": "bigint",
+            "description": "Instance outgoing network traffic for the current month (in bytes).",
+            "from": "currentMonthOutgoingTraffic"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/instance"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/instance/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_instance.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_postgres",
+        "name": "cloud_postgres",
+        "description": "An hosted PostgreSQL database.",
+        "file": "table_ovh_cloud_postgres.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Service ID.",
+            "from": "@item"
+          },
+          {
+            "name": "engine",
+            "type": "text",
+            "description": "Name of the engine of the service."
+          },
+          {
+            "name": "plan",
+            "type": "text",
+            "description": "Plan of the cluster."
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Date of the creation of the cluster.",
+            "from": "createdAt"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Current status of the cluster."
+          },
+          {
+            "name": "node_number",
+            "type": "text",
+            "description": "Number of nodes in the cluster.",
+            "from": "nodeNumber"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Description of the cluster."
+          },
+          {
+            "name": "version",
+            "type": "text",
+            "description": "Version of the engine deployed on the cluster."
+          },
+          {
+            "name": "network_type",
+            "type": "text",
+            "description": "Type of network of the cluster.",
+            "from": "networkType"
+          },
+          {
+            "name": "flavor",
+            "type": "text",
+            "description": "The VM flavor used for this cluster."
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/database/postgresql",
+          "ids": true
+        },
+        "each": {
+          "path": "/cloud/project/{project_id}/database/postgresql/{item}"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/database/postgresql/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_postgres.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_project",
+        "name": "cloud_project",
+        "description": "A cloud project is a way to regroup instance, storage, database, ... under a name.",
+        "file": "table_ovh_cloud_project.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@item"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Project name.",
+            "from": "projectName"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Project description."
+          },
+          {
+            "name": "plan_code",
+            "type": "text",
+            "description": "Order plan code.",
+            "from": "planCode"
+          },
+          {
+            "name": "order_id",
+            "type": "text",
+            "description": "Project order ID.",
+            "from": "orderId"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Project status (creating, deleted, deleting, ok, suspended)"
+          },
+          {
+            "name": "unleash",
+            "type": "boolean",
+            "description": "Project unleashed."
+          },
+          {
+            "name": "manual_quota",
+            "type": "boolean",
+            "description": "Manual quota prevent automatic quota upgrade.",
+            "from": "manualQuota"
+          },
+          {
+            "name": "expiration_at",
+            "type": "timestamptz",
+            "description": "Expiration date of your project. After this date, your project will be deleted.",
+            "from": "expiration"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Project creation date.",
+            "from": "creationDate"
+          },
+          {
+            "name": "iam",
+            "type": "jsonb",
+            "description": "IAM resource metadata."
+          }
+        ],
+        "list_keys": null,
+        "get_keys": [
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project",
+          "ids": true
+        },
+        "each": {
+          "path": "/cloud/project/{item}"
+        },
+        "get": {
+          "path": "/cloud/project/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_project.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_region",
+        "name": "cloud_region",
+        "description": "Regions available for a cloud project.",
+        "file": "table_ovh_cloud_region.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the region.",
+            "from": "@item"
+          },
+          {
+            "name": "continent_code",
+            "type": "text",
+            "description": "Region continent code.",
+            "from": "continentCode"
+          },
+          {
+            "name": "datacenter_location",
+            "type": "text",
+            "description": "Location of the datacenter where the region is.",
+            "from": "datacenterLocation"
+          },
+          {
+            "name": "ip_countries",
+            "type": "jsonb",
+            "description": "Allowed countries for failover ip.",
+            "from": "ipCountries"
+          },
+          {
+            "name": "services",
+            "type": "jsonb",
+            "description": "Details about components status."
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "OpenStack region status."
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "description": "Region type."
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "name"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/region",
+          "ids": true
+        },
+        "each": {
+          "path": "/cloud/project/{project_id}/region/{item}"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/region/{name}"
+        },
+        "status": "complete",
+        "written": "cloud_region.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_ssh_key",
+        "name": "cloud_ssh_key",
+        "description": "An ssh key allows you to connect to an instance.",
+        "file": "table_ovh_cloud_ssh_key.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "SSH Key ID."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "SSH Key name."
+          },
+          {
+            "name": "public_key",
+            "type": "text",
+            "description": "SSH public key.",
+            "from": "publicKey"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/sshkey"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/sshkey/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_ssh_key.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_storage_s3",
+        "name": "cloud_storage_s3",
+        "description": "A S3 storage is an object storage.",
+        "file": "table_ovh_cloud_storage_s3.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Container name."
+          },
+          {
+            "name": "virtual_host",
+            "type": "text",
+            "description": "Container virtual host.",
+            "from": "virtualHost"
+          },
+          {
+            "name": "owner_id",
+            "type": "bigint",
+            "description": "Container owner userID.",
+            "from": "ownerId"
+          },
+          {
+            "name": "objects_count",
+            "type": "bigint",
+            "description": "Container total objects count.",
+            "from": "objectsCount"
+          },
+          {
+            "name": "objects_size",
+            "type": "bigint",
+            "description": "Container total objects size (bytes).",
+            "from": "objectsSize"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region of the container."
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "The date and timestamp when the resource was created.",
+            "from": "createdAt"
+          },
+          {
+            "name": "encryption_sse_algorithm",
+            "type": "text",
+            "description": "Encryption configuration.",
+            "from": "encryption.sseAlgorithm"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          },
+          {
+            "name": "region",
+            "required": true,
+            "operators": [
+              "="
+            ]
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "region",
+          "name"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/region/{region}/storage"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/region/{region}/storage/{name}"
+        },
+        "status": "complete",
+        "written": "cloud_storage_s3.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_storage_swift",
+        "name": "cloud_storage_swift",
+        "description": "A Swift storage is the OpenStack object storage.",
+        "file": "table_ovh_cloud_storage_swift.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Container ID."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Container name."
+          },
+          {
+            "name": "stored_objects",
+            "type": "bigint",
+            "description": "Total objects stored.",
+            "from": "storedObjects"
+          },
+          {
+            "name": "stored_bytes",
+            "type": "bigint",
+            "description": "Total bytes stored.",
+            "from": "storedBytes"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Region of the container."
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/storage"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/storage/{id}"
+        },
+        "status": "complete",
+        "written": "cloud_storage_swift.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_volume",
+        "name": "cloud_volume",
+        "description": "A volume is an independent additional disk.",
+        "file": "table_ovh_cloud_volume.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Volume ID."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Volume name."
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Volume region."
+          },
+          {
+            "name": "attached_to",
+            "type": "jsonb",
+            "description": "Volume attached to instances ID.",
+            "from": "attachedTo"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "description": "Volume creation date.",
+            "from": "creationDate"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Volume description."
+          },
+          {
+            "name": "size",
+            "type": "bigint",
+            "description": "Volume size (in GB)."
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Volume status."
+          },
+          {
+            "name": "bootable",
+            "type": "boolean",
+            "description": "Volume bootable."
+          },
+          {
+            "name": "plan_code",
+            "type": "text",
+            "description": "Order plan code.",
+            "from": "planCode"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "description": "Volume type (classic, high-speed, high-speed-gen2"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/volume"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/volume/{id}"
+        },
+        "notes": [
+          "colonne « planCode » renommée plan_code (nom SQL simple)"
+        ],
+        "status": "complete",
+        "written": "cloud_volume.yaml"
+      },
+      {
+        "steampipe": "ovh_cloud_volume_snapshot",
+        "name": "cloud_volume_snapshot",
+        "description": "A volume snapshot a copy of the state of a storage volume at a particular point in time.",
+        "file": "table_ovh_cloud_volume_snapshot.go",
+        "columns": [
+          {
+            "name": "project_id",
+            "type": "text",
+            "description": "Project ID.",
+            "from": "@project_id"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Volume Snapshot ID."
+          },
+          {
+            "name": "creation_date",
+            "type": "timestamptz",
+            "description": "Volume Snapshot creation date.",
+            "from": "creationDate"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Volume Snapshot Name."
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Volume Snapshot Description."
+          },
+          {
+            "name": "size",
+            "type": "bigint",
+            "description": "Volume Snapshot size (in GB)."
+          },
+          {
+            "name": "volume_id",
+            "type": "text",
+            "description": "Volume Snapshot Source ID.",
+            "from": "volumeId"
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "Volume Snapshot Region."
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Volume Snapshot Status. (available, creating, deleting, error, error_deleting)."
+          },
+          {
+            "name": "plan_code",
+            "type": "text",
+            "description": "Volume Snapshot Plan Code.",
+            "from": "planCode"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "project_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "cloud_project",
+              "value": "id",
+              "label": "name"
+            }
+          }
+        ],
+        "get_keys": [
+          "project_id",
+          "id"
+        ],
+        "list": {
+          "path": "/cloud/project/{project_id}/volume/snapshot"
+        },
+        "get": {
+          "path": "/cloud/project/{project_id}/volume/snapshot/{id}"
+        },
+        "notes": [
+          "colonne « creationDate » renommée creation_date (nom SQL simple)",
+          "colonne « volumeId » renommée volume_id (nom SQL simple)",
+          "colonne « planCode » renommée plan_code (nom SQL simple)"
+        ],
+        "status": "complete",
+        "written": "cloud_volume_snapshot.yaml"
+      },
+      {
+        "steampipe": "ovh_dedicated_server",
+        "name": "dedicated_server",
+        "description": "OVH Dedicated Server inventory with hardware and configuration details.",
+        "file": "table_ovh_dedicated_server.go",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "description": "The name/hostname of the dedicated server.",
+            "from": "@item"
+          },
+          {
+            "name": "server_id",
+            "type": "bigint",
+            "description": "The unique server ID.",
+            "from": "serverId"
+          },
+          {
+            "name": "ip",
+            "type": "inet",
+            "description": "The main IP address of the server."
+          },
+          {
+            "name": "reverse",
+            "type": "text",
+            "description": "The reverse DNS hostname for the IP."
+          },
+          {
+            "name": "state",
+            "type": "text",
+            "description": "The current state of the server (ok, error, etc.)."
+          },
+          {
+            "name": "power_state",
+            "type": "text",
+            "description": "The power state of the server (poweron, poweroff, etc.).",
+            "from": "powerState"
+          },
+          {
+            "name": "monitoring",
+            "type": "boolean",
+            "description": "Whether monitoring is enabled for this server."
+          },
+          {
+            "name": "os",
+            "type": "text",
+            "description": "The operating system installed on the server."
+          },
+          {
+            "name": "datacenter",
+            "type": "text",
+            "description": "The datacenter where the server is located."
+          },
+          {
+            "name": "region",
+            "type": "text",
+            "description": "The region where the server is located."
+          },
+          {
+            "name": "availability_zone",
+            "type": "text",
+            "description": "The availability zone of the server.",
+            "from": "availabilityZone"
+          },
+          {
+            "name": "rack",
+            "type": "text",
+            "description": "The physical rack location of the server."
+          },
+          {
+            "name": "commercial_range",
+            "type": "text",
+            "description": "The commercial range/model of the server.",
+            "from": "commercialRange"
+          },
+          {
+            "name": "link_speed",
+            "type": "bigint",
+            "description": "The network link speed in Mbps.",
+            "from": "linkSpeed"
+          },
+          {
+            "name": "support_level",
+            "type": "text",
+            "description": "The support level for this server.",
+            "from": "supportLevel"
+          },
+          {
+            "name": "professional_use",
+            "type": "boolean",
+            "description": "Whether the server is for professional use.",
+            "from": "professionalUse"
+          },
+          {
+            "name": "no_intervention",
+            "type": "boolean",
+            "description": "Whether interventions are disabled on this server.",
+            "from": "noIntervention"
+          },
+          {
+            "name": "boot_id",
+            "type": "bigint",
+            "description": "The boot configuration ID.",
+            "from": "bootId"
+          },
+          {
+            "name": "boot_script",
+            "type": "text",
+            "description": "The boot script configuration.",
+            "from": "bootScript"
+          },
+          {
+            "name": "root_device",
+            "type": "text",
+            "description": "The root device configuration.",
+            "from": "rootDevice"
+          },
+          {
+            "name": "rescue_ssh_key",
+            "type": "text",
+            "description": "SSH key for rescue mode.",
+            "from": "rescueSshKey"
+          },
+          {
+            "name": "rescue_mail",
+            "type": "text",
+            "description": "Email address for rescue notifications.",
+            "from": "rescueMail"
+          },
+          {
+            "name": "new_upgrade_system",
+            "type": "boolean",
+            "description": "Whether the new upgrade system is enabled.",
+            "from": "newUpgradeSystem"
+          },
+          {
+            "name": "efi_bootloader_path",
+            "type": "text",
+            "description": "The EFI bootloader path if configured.",
+            "from": "efiBootloaderPath"
+          },
+          {
+            "name": "iam_display_name",
+            "type": "text",
+            "description": "The IAM display name for the server.",
+            "from": "iam.displayName"
+          },
+          {
+            "name": "iam_id",
+            "type": "text",
+            "description": "The IAM ID for the server.",
+            "from": "iam.id"
+          },
+          {
+            "name": "iam_urn",
+            "type": "text",
+            "description": "The IAM URN for the server.",
+            "from": "iam.urn"
+          }
+        ],
+        "list_keys": null,
+        "get_keys": [
+          "name"
+        ],
+        "list": {
+          "path": "/dedicated/server",
+          "ids": true
+        },
+        "get": {
+          "path": "/dedicated/server/{name}"
+        },
+        "manual": [
+          "la liste rend des identifiants mais aucune lecture d'élément n'est reconnue"
+        ],
+        "status": "manual"
+      },
+      {
+        "steampipe": "ovh_iam_resource",
+        "name": "iam_resource",
+        "description": "IAM resources in the OVH account.",
+        "file": "table_ovh_iam_resource.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "Resource unique identifier (UUID)."
+          },
+          {
+            "name": "urn",
+            "type": "text",
+            "description": "Unique resource name used in policies."
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Resource name."
+          },
+          {
+            "name": "display_name",
+            "type": "text",
+            "description": "Resource display name.",
+            "from": "displayName"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "description": "Resource type."
+          },
+          {
+            "name": "owner",
+            "type": "text",
+            "description": "Resource owner."
+          },
+          {
+            "name": "tags",
+            "type": "jsonb",
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:."
+          }
+        ],
+        "list_keys": null,
+        "get_keys": null,
+        "list": {
+          "path": "/v2/iam/resource"
+        },
+        "manual": [
+          "API v2 (/v2/iam/resource) : hors de l'adresse de base du type (/1.0), à écrire à la main"
+        ],
+        "status": "manual"
+      },
+      {
+        "steampipe": "ovh_log_self",
+        "name": "log_self",
+        "description": "Logs of your account.",
+        "file": "table_ovh_log_self.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "ID of the log.",
+            "from": "@item"
+          },
+          {
+            "name": "date",
+            "type": "timestamptz",
+            "description": "Date of the log."
+          },
+          {
+            "name": "account",
+            "type": "text",
+            "description": "User performing the action."
+          },
+          {
+            "name": "ip",
+            "type": "text",
+            "description": "Origin IP of the action."
+          },
+          {
+            "name": "method",
+            "type": "text",
+            "description": "Method requested."
+          },
+          {
+            "name": "route",
+            "type": "text",
+            "description": "Route used for the action."
+          },
+          {
+            "name": "path",
+            "type": "text",
+            "description": "Path used for the action with project and object IDs."
+          }
+        ],
+        "list_keys": null,
+        "get_keys": [
+          "id"
+        ],
+        "list": {
+          "path": "/me/api/logs/self",
+          "ids": true
+        },
+        "each": {
+          "path": "/me/api/logs/self/{item}"
+        },
+        "get": {
+          "path": "/me/api/logs/self/{id}"
+        },
+        "status": "complete",
+        "written": "log_self.yaml"
+      },
+      {
+        "steampipe": "ovh_refund",
+        "name": "refund",
+        "description": "Refunds of your account.",
+        "file": "table_ovh_refund.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "ID of the refund.",
+            "from": "@item"
+          },
+          {
+            "name": "date",
+            "type": "timestamptz",
+            "description": "Date of the refund."
+          },
+          {
+            "name": "order_id",
+            "type": "bigint",
+            "description": "Order id.",
+            "from": "orderId"
+          },
+          {
+            "name": "original_bill_id",
+            "type": "text",
+            "description": "Original Bill id.",
+            "from": "originalBillId"
+          },
+          {
+            "name": "price_with_tax",
+            "type": "double precision",
+            "description": "Price with tax.",
+            "from": "priceWithTax.value"
+          },
+          {
+            "name": "price_without_tax",
+            "type": "double precision",
+            "description": "Price without tax.",
+            "from": "priceWithoutTax.value"
+          },
+          {
+            "name": "tax",
+            "type": "double precision",
+            "description": "Amount of the tax.",
+            "from": "tax.value"
+          }
+        ],
+        "list_keys": null,
+        "get_keys": [
+          "id"
+        ],
+        "list": {
+          "path": "/me/refund",
+          "ids": true
+        },
+        "each": {
+          "path": "/me/refund/{item}"
+        },
+        "get": {
+          "path": "/me/refund/{id}"
+        },
+        "notes": [
+          "url : colonne écartée (secret ou lien signé)",
+          "pdf_url : colonne écartée (secret ou lien signé)",
+          "password : colonne écartée (secret ou lien signé)"
+        ],
+        "status": "complete",
+        "written": "refund.yaml"
+      },
+      {
+        "steampipe": "ovh_refund_detail",
+        "name": "refund_detail",
+        "description": "Detail of a refund.",
+        "file": "table_ovh_refund_detail.go",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "description": "ID of detail's refund.",
+            "from": "@item"
+          },
+          {
+            "name": "refund_id",
+            "type": "text",
+            "description": "ID of refund detail.",
+            "from": "@refund_id"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Description of detail."
+          },
+          {
+            "name": "domain",
+            "type": "text",
+            "description": "Domain."
+          },
+          {
+            "name": "quantity",
+            "type": "text",
+            "description": "Quantity of detail."
+          },
+          {
+            "name": "total_price",
+            "type": "double precision",
+            "description": "Total price of this detail.",
+            "from": "totalPrice.value"
+          },
+          {
+            "name": "unit_price",
+            "type": "double precision",
+            "description": "Unit price of this detail.",
+            "from": "unitPrice.value"
+          }
+        ],
+        "list_keys": [
+          {
+            "name": "refund_id",
+            "required": true,
+            "operators": [
+              "="
+            ],
+            "options": {
+              "table": "refund",
+              "value": "id"
+            }
+          }
+        ],
+        "get_keys": [
+          "refund_id",
+          "id"
+        ],
+        "list": {
+          "path": "/me/refund/{refund_id}/details",
+          "ids": true
+        },
+        "each": {
+          "path": "/me/refund/{refund_id}/details/{item}"
+        },
+        "get": {
+          "path": "/me/refund/{refund_id}/details/{id}"
+        },
+        "status": "complete",
+        "written": "refund_detail.yaml"
+      }
+    ],
+    "complete": 22,
+    "manual": 2,
+    "rejected": 0
+  }
+}

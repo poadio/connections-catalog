@@ -40,3 +40,38 @@ simple-icons
 Les icônes dont « icon_source.origin » vaut simple-icons viennent de simple-icons (https://simpleicons.org, version
 épinglée dans scripts/import-activepieces/icons.mjs), sous licence CC0-1.0. Les marques représentées appartiennent
 à leurs détenteurs.
+
+
+Steampipe (définitions de tables)
+---------------------------------
+
+Les tables d'API (connecteurs/<id>/tables/*.yaml) reprennent les définitions de tables (noms et descriptions de
+colonnes, colonnes clés, appels HTTP) de plugins Steampipe publiés sous licence permissive. Seules ces définitions
+sont reprises, converties en YAML par scripts/import-steampipe (analyse du code Go, jamais exécuté) ou réécrites à la
+main ; rien du moteur Steampipe (AGPL) n'est repris. Chaque table porte son attribution dans `source`
+(origin, plugin, author, version, commit, file, license) et, si elle a été modifiée, la nature du changement dans
+`source.changed`.
+
+steampipe-plugin-ovh
+  Auteur : François de Metz
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/francois2metz/steampipe-plugin-ovh (v0.14.0)
+  Tables : connecteurs/ovh/tables/
+
+steampipe-plugin-github
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-github (v1.11.2)
+  Tables : connecteurs/github/tables/
+
+steampipe-plugin-jira
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-jira (v2.0.5)
+  Tables : connecteurs/jira/tables/
+
+steampipe-plugin-stripe
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-stripe (v1.3.0)
+  Tables : connecteurs/stripe/tables/

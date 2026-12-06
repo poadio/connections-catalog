@@ -1,0 +1,39 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_data_job
+version: 1.0.0
+description: "A data job is processed by OVH by Apache Spark."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_data_job.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_data_job.go"
+key_columns:
+  - name: project_id
+    required: true
+    options: { table: cloud_project, value: id, label: name }
+  - name: id
+list:
+  path: /cloud/project/{project_id}/dataProcessing/jobs
+  each:
+    path: /cloud/project/{project_id}/dataProcessing/jobs/{item}
+    max: 1000
+get:
+  key_columns: [project_id, id]
+  path: /cloud/project/{project_id}/dataProcessing/jobs/{id}
+columns:
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
+  - { name: id, type: text, from: "@item", description: "UUID of the job." }
+  - { name: name, type: text, description: "name of the job." }
+  - { name: region, type: text, description: "Openstack region of the job." }
+  - { name: container_name, type: text, from: containerName, description: "Name of the container where the code and the log of the job is." }
+  - { name: engine, type: text, description: "Engine of the job." }
+  - { name: engine_version, type: text, from: engineVersion, description: "Version of the engine." }
+  - { name: started_at, type: timestamptz, from: startDate, description: "Start date of the job." }
+  - { name: ended_at, type: timestamptz, from: endDate, description: "End date of the job." }
+  - { name: created_at, type: timestamptz, from: creationDate, description: "Creation date of the job." }
+  - { name: status, type: text, description: "Current state of the job." }
+  - { name: ttl, type: text, description: "Maximum 'Time To Live' (in RFC3339 (duration)) of this job, after which it will be automatically terminated." }

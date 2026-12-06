@@ -1,0 +1,40 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_database
+version: 1.0.0
+description: "An hosted database service."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_database.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_database.go"
+key_columns:
+  - name: project_id
+    required: true
+    options: { table: cloud_project, value: id, label: name }
+  - name: id
+list:
+  path: /cloud/project/{project_id}/database/service
+  each:
+    path: /cloud/project/{project_id}/database/service/{item}
+    max: 1000
+get:
+  key_columns: [project_id, id]
+  path: /cloud/project/{project_id}/database/service/{id}
+columns:
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
+  - { name: id, type: text, from: "@item", description: "Service ID." }
+  - { name: engine, type: text, description: "Name of the engine of the service." }
+  - { name: plan, type: text, description: "Plan of the cluster." }
+  - { name: created_at, type: timestamptz, from: createdAt, description: "Date of the creation of the cluster." }
+  - { name: status, type: text, description: "Current status of the cluster." }
+  - { name: node_number, type: text, from: nodeNumber, description: "Number of nodes in the cluster." }
+  - { name: description, type: text, description: "Description of the cluster." }
+  - { name: version, type: text, description: "Version of the engine deployed on the cluster." }
+  - { name: network_type, type: text, from: networkType, description: "Type of network of the cluster." }
+  - { name: flavor, type: text, description: "The VM flavor used for this cluster." }
+  - { name: backup_time, type: text, from: backupTime, description: "Time on which backups start every day." }
+  - { name: maintenance_time, type: text, from: maintenanceTime, description: "Time on which maintenances can start every day." }

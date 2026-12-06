@@ -1,0 +1,35 @@
+# Généré par scripts/import-steampipe : ne pas modifier à la main sans retirer cette ligne.
+name: cloud_instance
+version: 1.0.0
+description: "An instance is a virtual server in the OVH cloud."
+source:
+  origin: steampipe-plugin-ovh
+  plugin: francois2metz/steampipe-plugin-ovh
+  author: "François de Metz"
+  version: v0.14.0
+  commit: 2d9bcb0d2c26885ffe46bc44fe819b524704cad6
+  file: ovh/table_ovh_cloud_instance.go
+  license: Apache-2.0
+  url: "https://github.com/francois2metz/steampipe-plugin-ovh/blob/2d9bcb0d2c26885ffe46bc44fe819b524704cad6/ovh/table_ovh_cloud_instance.go"
+key_columns:
+  - name: project_id
+    required: true
+    options: { table: cloud_project, value: id, label: name }
+  - name: id
+list:
+  path: /cloud/project/{project_id}/instance
+get:
+  key_columns: [project_id, id]
+  path: /cloud/project/{project_id}/instance/{id}
+columns:
+  - { name: project_id, type: text, from: "@project_id", description: "Project ID." }
+  - { name: id, type: text, description: "Instance ID." }
+  - { name: name, type: text, description: "Instance name." }
+  - { name: flavor_id, type: text, from: flavorId, description: "Instance flavor ID." }
+  - { name: image_id, type: text, from: imageId, description: "Instance image ID." }
+  - { name: ssh_key_id, type: text, from: sshKeyId, description: "Instance ssh key ID." }
+  - { name: created_at, type: timestamptz, from: created, description: "Instance creation date." }
+  - { name: region, type: text, description: "Region of the instance." }
+  - { name: status, type: text, description: "Instance status." }
+  - { name: plan_code, type: text, from: planCode, description: "Order plan code." }
+  - { name: current_month_outgoing_traffic, type: bigint, from: currentMonthOutgoingTraffic, description: "Instance outgoing network traffic for the current month (in bytes)." }
