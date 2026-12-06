@@ -86,9 +86,9 @@ describe('actions', () => {
     const byId = new Map(entries.map((e) => [e.type.id, e]));
     const ids = (id) => resolveType(id, byId).actions.map((a) => a.id);
     assert.deepEqual(ids('todoist'), ['http_request', 'create_task', 'close_task', 'filter_tasks']);
-    // Schéma 4 : le mode OAuth de Todoist (ancien type todoist-oauth) étend todoist, donc garde ses actions
-    const oauth = modeTypes(byId.get('todoist').type).find((t) => t.id === 'todoist-oauth');
-    assert.equal(oauth?.extends, 'todoist', 'todoist-oauth est le mode oauth de todoist');
+    // Schéma 4 : le mode OAuth de Todoist se résout comme un type qui étend todoist, donc garde ses actions
+    const oauth = modeTypes(byId.get('todoist').type)[0];
+    assert.equal(oauth?.extends, 'todoist', 'le mode oauth étend todoist');
     for (const id of ['openai', 'anthropic', 'mistral', 'gemini']) assert.ok(ids(id).includes('generate_text'), id);
     for (const id of ['notion', 'airtable', 'nocodb', 'google-sheets', 'calendly']) assert.ok(ids(id).length >= 2, id);
   });

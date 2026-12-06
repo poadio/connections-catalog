@@ -23,7 +23,7 @@ test:
   method: GET
   path: /projects
 # Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
-# que ce qui change. Une connexion enregistre son mode ; alias : l’ancien type (schéma 3), toujours reconnu.
+# que ce qui change. Une connexion enregistre son mode (auth_mode).
 auth_modes:
   - id: token
     label: Jeton
@@ -31,8 +31,6 @@ auth_modes:
   - id: oauth
     label: OAuth
     label_en: OAuth
-    alias: todoist-oauth
-    name: Todoist (OAuth)
     description: Tâches, projets et étiquettes Todoist lus comme des tables, autorisés par OAuth 2 ; en option, chaque utilisateur de l'application branche son propre compte. Webhooks Todoist vérifiés (signature HMAC).
     docs: https://developer.todoist.com/guides/#authorization
     base_url: https://api.todoist.com/api/v1

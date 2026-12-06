@@ -153,7 +153,7 @@
     "auth_modes": {
       "type": "array",
       "minItems": 2,
-      "description": "Modes d'authentification d'un même service (schéma 4, engine 0.81.0) : le premier est le type tel que décrit (id, label seulement) ; chacun des suivants ne donne que ce qui change (champs, auth, test, hôtes…). La connexion enregistre son mode. alias : l'ancien type d'avant la fusion (todoist-oauth), toujours reconnu, et le type publié dans le catalogue du schéma 3.",
+      "description": "Modes d'authentification d'un même service (schéma 4, engine 0.81.0) : le premier est le type tel que décrit (id, label seulement) ; chacun des suivants ne donne que ce qui change (champs, auth, test, hôtes…). Une seule fiche par service ; la connexion enregistre son mode (auth_mode).",
       "items": { "$ref": "#/$defs/auth_mode" }
     },
     "actions": {
@@ -171,8 +171,6 @@
         "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$" },
         "label": { "type": "string", "minLength": 1, "maxLength": 40 },
         "label_en": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "alias": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
-        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
         "description": { "type": "string", "minLength": 1, "maxLength": 300 },
         "docs": { "$ref": "#/properties/docs" },
         "base_url": { "$ref": "#/properties/base_url" },
