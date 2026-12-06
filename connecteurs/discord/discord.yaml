@@ -1,0 +1,111 @@
+# Converti depuis la pièce Activepieces « discord » 0.9.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: discord
+name: Discord
+family: applications
+description: Messagerie instantanée et plateforme sociale VoIP
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/discord.svg
+docs: https://www.activepieces.com/pieces/discord
+source:
+  origin: activepieces
+  piece: discord
+  version: 0.9.1
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://discord.com/api/v9
+base_url_editable: false
+hosts:
+  - discord.com
+fields:
+  - key: api_key
+    label: Bot Token
+    hint: 1. Open https://discord.com/developers/applications and select or create an application. 2. In **Bot**, click **Reset Token** and copy the token. 3. Still in **Bot**, enable **Server Members Intent** and **Message Content Intent**. 4. In **OAuth2 → URL Generator**, pick the **bot** scope and the permissions you need, open the URL and add the bot to your server.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "Bot "
+test:
+  method: GET
+  path: /users/@me/guilds
+provides:
+  - http
+actions:
+  - id: delete_channel
+    version: 1.0.0
+    label: Delete Channel
+    label_en: Delete Channel
+    description: Permanently delete a channel and all of its messages.
+    description_en: Permanently delete a channel and all of its messages.
+    method: DELETE
+    path: /channels/{{channel_id}}
+    params:
+      - key: channel_id
+        label: Chaîne
+        label_en: Channel
+        type: text
+        required: true
+        hint: Channels from every server the bot has joined. Only channels where the bot has the View Channel permission are listed. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Channels from every server the bot has joined. Only channels where the bot has the View Channel permission are listed. Identifier, as the API expects it.
+  - id: get_channel
+    version: 1.0.0
+    label: Obtenir le canal
+    label_en: Get Channel
+    description: Fetch the details of a single channel.
+    description_en: Fetch the details of a single channel.
+    method: GET
+    path: /channels/{{channel_id}}
+    params:
+      - key: channel_id
+        label: ID du canal
+        label_en: Channel ID
+        type: text
+        required: true
+        hint: The numeric channel ID.
+  - id: get_member
+    version: 1.0.0
+    label: Get Member
+    label_en: Get Member
+    description: Fetch a single guild member by user ID.
+    description_en: Fetch a single guild member by user ID.
+    method: GET
+    path: /guilds/{{guild_id}}/members/{{user_id}}
+    params:
+      - key: guild_id
+        label: ID de guilde
+        label_en: Guild ID
+        type: text
+        required: true
+        hint: The numeric guild (server) ID.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: The numeric user ID. Resolve from a username with Find Member.
+  - id: get_user
+    version: 1.0.0
+    label: Obtenir un utilisateur
+    label_en: Get User
+    description: Fetch a global Discord user object by ID.
+    description_en: Fetch a global Discord user object by ID.
+    method: GET
+    path: /users/{{user_id}}
+    params:
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: The numeric user ID.

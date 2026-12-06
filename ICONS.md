@@ -11,15 +11,29 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Type | Fichier | Origine | Licence |
 |---|---|---|---|
 | Airtable | `connecteurs/airtable/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/airtable.svg) | CC0-1.0 |
+| Asana | `connecteurs/asana/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/asana.svg) | CC0-1.0 |
 | Calendly | `connecteurs/calendly/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/calendly.svg) | CC0-1.0 |
+| Discord | `connecteurs/discord/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/discord.svg) | CC0-1.0 |
+| GitHub | `connecteurs/github/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/github.svg) | CC0-1.0 |
+| GitLab | `connecteurs/gitlab/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gitlab.svg) | CC0-1.0 |
+| Gmail | `connecteurs/gmail/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gmail.svg) | CC0-1.0 |
+| Google Calendar | `connecteurs/google-calendar/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlecalendar.svg) | CC0-1.0 |
 | Google Sheets | `connecteurs/google-sheets/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg) | CC0-1.0 |
 | Google Sheets (OAuth) | `connecteurs/google-sheets-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg) | CC0-1.0 |
+| HubSpot | `connecteurs/hubspot/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/hubspot.svg) | CC0-1.0 |
 | NocoDB | `connecteurs/nocodb/icon.svg` | poad | CC0-1.0 |
 | Notion | `connecteurs/notion/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg) | CC0-1.0 |
 | Notion (OAuth) | `connecteurs/notion-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg) | CC0-1.0 |
+| PagerDuty | `connecteurs/pagerduty/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pagerduty.svg) | CC0-1.0 |
+| Postmark | `connecteurs/postmark/icon.svg` | poad | CC0-1.0 |
+| Resend | `connecteurs/resend/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/resend.svg) | CC0-1.0 |
+| Slack | `connecteurs/slack/icon.svg` | poad | CC0-1.0 |
+| Stripe | `connecteurs/stripe/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/stripe.svg) | CC0-1.0 |
 | Todoist | `connecteurs/todoist/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (flux iCal) | `connecteurs/todoist-ical/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (OAuth) | `connecteurs/todoist-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
+| Typeform | `connecteurs/typeform/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/typeform.svg) | CC0-1.0 |
+| Webflow | `connecteurs/webflow/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/webflow.svg) | CC0-1.0 |
 | Anthropic | `connecteurs/anthropic/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/anthropic.svg) | CC0-1.0 |
 | Gemini | `connecteurs/gemini/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlegemini.svg) | CC0-1.0 |
 | Mistral AI | `connecteurs/mistral/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mistralai.svg) | CC0-1.0 |

@@ -1,0 +1,34 @@
+# Converti depuis la pièce Activepieces « openai » 0.13.5 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: openai
+name: OpenAI
+family: ia
+description: Chat, images, audio et embeddings avec les modèles OpenAI.
+extends: generique-bearer
+docs: https://www.activepieces.com/pieces/openai
+source:
+  origin: activepieces
+  piece: openai
+  version: 0.13.5
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.openai.com/v1
+base_url_editable: false
+hosts:
+  - api.openai.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API : 1. Rendez-vous sur https://platform.openai.com/api-keys 2. Cliquez sur **Create new secret key** et copiez la clé. Ajoutez d'abord du crédit à votre compte OpenAI, sinon chaque requête échouera avec une erreur de quota 429."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides:
+  - http

@@ -1,0 +1,872 @@
+# Converti depuis la pièce Activepieces « resend » 0.6.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: resend
+name: Resend
+family: applications
+description: L'API email pour les développeurs
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/resend.svg
+docs: https://www.activepieces.com/pieces/resend
+source:
+  origin: activepieces
+  piece: resend
+  version: 0.6.3
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://api.resend.com
+base_url_editable: false
+hosts:
+  - api.resend.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API : 1. Connectez-vous à votre [Renvoyer le tableau de bord](https://resend.com/overview) 2. Allez à **clés API** dans la barre latérale gauche 3. Cliquez sur **Créer une clé API**, donnez-lui un nom et copiez la clé"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /api-keys
+provides:
+  - http
+actions:
+  - id: get_email_status
+    version: 1.0.0
+    label: Obtenir le statut de l'e-mail
+    label_en: Get Email Status
+    description: Récupérer le statut de livraison d'un e-mail envoyé
+    description_en: Retrieve the delivery status of a sent email
+    method: GET
+    path: /emails/{{email_id}}
+    params:
+      - key: email_id
+        label: Email ID
+        label_en: Email ID
+        type: text
+        required: true
+        hint: The ID returned by Send Email or List Sent Emails.
+  - id: cancel_scheduled_email
+    version: 1.0.0
+    label: Annuler l'e-mail programmé
+    label_en: Cancel Scheduled Email
+    description: Annuler un e-mail programmé avant qu'il ne soit envoyé
+    description_en: Cancel a scheduled email before it is sent
+    method: POST
+    path: /emails/{{email_id}}/cancel
+    params:
+      - key: email_id
+        label: Email ID
+        label_en: Email ID
+        type: text
+        required: true
+        hint: The ID returned by Send Email or List Sent Emails.
+  - id: reschedule_email
+    version: 1.0.0
+    label: Replanifier l'e-mail
+    label_en: Reschedule Email
+    description: Mettre à jour l'heure d'envoi d'un email programmé
+    description_en: Update the send time of a scheduled email
+    method: PATCH
+    path: /emails/{{email_id}}
+    body:
+      scheduled_at: "{{scheduled_at}}"
+    params:
+      - key: email_id
+        label: Email ID
+        label_en: Email ID
+        type: text
+        required: true
+        hint: The ID returned by Send Email or List Sent Emails.
+      - key: scheduled_at
+        label: Nouveau délai d'envoi
+        label_en: New Send Time
+        type: text
+        required: true
+        hint: Date and time in ISO 8601 format.
+  - id: create_contact
+    version: 1.0.0
+    label: Créer un contact
+    label_en: Create Contact
+    description: Ajouter un contact à un public de Renvoyer
+    description_en: Add a contact to a Resend audience
+    method: POST
+    path: /audiences/{{audience_id}}/contacts
+    body:
+      email: "{{email}}"
+      first_name: "{{first_name}}"
+      last_name: "{{last_name}}"
+      unsubscribed: "{{unsubscribed}}"
+    params:
+      - key: audience_id
+        label: Audience
+        label_en: Audience
+        type: text
+        required: true
+        options_from:
+          path: /audiences
+          items: data
+          value: id
+          label: name
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        required: true
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+      - key: unsubscribed
+        label: Désabonné
+        label_en: Unsubscribed
+        type: boolean
+        default: false
+        hint: Turn on to add the contact as unsubscribed from broadcasts.
+  - id: delete_contact
+    version: 1.0.0
+    label: Supprimer le contact
+    label_en: Delete Contact
+    description: Supprimer un contact d'un public
+    description_en: Remove a contact from an audience
+    method: DELETE
+    path: /audiences/{{audience_id}}/contacts/{{contact_id}}
+    params:
+      - key: audience_id
+        label: Audience
+        label_en: Audience
+        type: text
+        required: true
+        options_from:
+          path: /audiences
+          items: data
+          value: id
+          label: name
+      - key: contact_id
+        label: Contacter
+        label_en: Contact
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: list_contacts
+    version: 1.0.0
+    label: Lister les contacts
+    label_en: List Contacts
+    description: Récupérer tous les contacts dans un public
+    description_en: Retrieve all contacts in an audience
+    method: GET
+    path: /audiences/{{audience_id}}/contacts
+    params:
+      - key: audience_id
+        label: Audience
+        label_en: Audience
+        type: text
+        required: true
+        options_from:
+          path: /audiences
+          items: data
+          value: id
+          label: name
+  - id: list_domains
+    version: 1.0.0
+    label: Liste des domaines
+    label_en: List Domains
+    description: Récupérer tous les domaines ajoutés à votre compte de renvoi
+    description_en: Retrieve all domains added to your Resend account
+    method: GET
+    path: /domains
+  - id: create_domain
+    version: 1.0.0
+    label: Créer un domaine
+    label_en: Create Domain
+    description: Add a sending domain and get the DNS records to verify it.
+    description_en: Add a sending domain and get the DNS records to verify it.
+    method: POST
+    path: /domains
+    body:
+      name: "{{name}}"
+      region: "{{region}}"
+    params:
+      - key: name
+        label: Nom de domaine
+        label_en: Domain Name
+        type: text
+        required: true
+        hint: The domain or subdomain you will send from.
+      - key: region
+        label: Région
+        label_en: Region
+        type: select
+        options:
+          - value: us-east-1
+            label: US East (N. Virginie)
+            label_en: US East (N. Virginia)
+          - value: eu-west-1
+            label: UE Ouest (Irlande)
+            label_en: EU West (Ireland)
+          - value: ap-northeast-1
+            label: Asia Pacific (Tokyo)
+          - value: sa-east-1
+            label: Amérique du Sud (Sa<unk> o Paulo)
+            label_en: South America (São Paulo)
+        hint: Where Resend sends from. Empty uses US East.
+  - id: delete_domain
+    version: 1.0.0
+    label: Supprimer le domaine
+    label_en: Delete Domain
+    description: Retirer un domaine de votre compte de renvoi
+    description_en: Remove a domain from your Resend account
+    method: DELETE
+    path: /domains/{{domain_id}}
+    params:
+      - key: domain_id
+        label: Domaine
+        label_en: Domain
+        type: text
+        required: true
+        options_from:
+          path: /domains
+          items: data
+          value: id
+          label: name
+  - id: verify_domain
+    version: 1.0.0
+    label: Vérifier le domaine
+    label_en: Verify Domain
+    description: Déclencher une vérification DNS pour un domaine
+    description_en: Trigger a DNS verification check for a domain
+    method: POST
+    path: /domains/{{domain_id}}/verify
+    params:
+      - key: domain_id
+        label: Domaine
+        label_en: Domain
+        type: text
+        required: true
+        options_from:
+          path: /domains
+          items: data
+          value: id
+          label: name
+  - id: list_audiences
+    version: 1.0.0
+    label: Liste des audiences
+    label_en: List Audiences
+    description: Récupérer tous les publics de contact dans votre compte de renvoi
+    description_en: Retrieve all contact audiences in your Resend account
+    method: GET
+    path: /audiences
+  - id: create_audience
+    version: 1.0.0
+    label: Créer un public
+    label_en: Create Audience
+    description: Créer un nouvel auditoire de contact dans Renvoyer
+    description_en: Create a new contact audience in Resend
+    method: POST
+    path: /audiences
+    body:
+      name: "{{name}}"
+    params:
+      - key: name
+        label: Nom du public
+        label_en: Audience Name
+        type: text
+        required: true
+  - id: delete_audience
+    version: 1.0.0
+    label: Supprimer l'audience
+    label_en: Delete Audience
+    description: Supprimer définitivement un public et tous ses contacts
+    description_en: Permanently delete an audience and all its contacts
+    method: DELETE
+    path: /audiences/{{audience_id}}
+    params:
+      - key: audience_id
+        label: Audience
+        label_en: Audience
+        type: text
+        required: true
+        options_from:
+          path: /audiences
+          items: data
+          value: id
+          label: name
+  - id: list_broadcasts
+    version: 1.0.0
+    label: Liste des diffusions
+    label_en: List Broadcasts
+    description: Récupérer toutes les diffusions dans votre compte de renvoi
+    description_en: Retrieve all broadcasts in your Resend account
+    method: GET
+    path: /broadcasts
+  - id: delete_broadcast
+    version: 1.0.0
+    label: Supprimer la diffusion
+    label_en: Delete Broadcast
+    description: Supprimer définitivement une diffusion de votre compte de renvoi
+    description_en: Permanently delete a broadcast from your Resend account
+    method: DELETE
+    path: /broadcasts/{{broadcast_id}}
+    params:
+      - key: broadcast_id
+        label: Diffusion
+        label_en: Broadcast
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: get_broadcast
+    version: 1.0.0
+    label: Recevoir la diffusion
+    label_en: Get Broadcast
+    description: Retrieve a single broadcast by its ID
+    description_en: Retrieve a single broadcast by its ID
+    method: GET
+    path: /broadcasts/{{broadcast_id}}
+    params:
+      - key: broadcast_id
+        label: Diffusion
+        label_en: Broadcast
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: get_contact
+    version: 1.0.0
+    label: Obtenir un contact
+    label_en: Get Contact
+    description: Retrieve a single contact by ID or email, across all audiences
+    description_en: Retrieve a single contact by ID or email, across all audiences
+    method: GET
+    path: /contacts/{{contact_identifier}}
+    params:
+      - key: contact_identifier
+        label: Contact ID or Email
+        label_en: Contact ID or Email
+        type: text
+        required: true
+        hint: The contact's Resend ID, or their email address.
+  - id: add_contact_to_segment
+    version: 1.0.0
+    label: Add Contact To Segment
+    label_en: Add Contact To Segment
+    description: Add a contact to a segment
+    description_en: Add a contact to a segment
+    method: POST
+    path: /contacts/{{contact_identifier}}/segments/{{segment_id}}
+    params:
+      - key: contact_identifier
+        label: Contact ID or Email
+        label_en: Contact ID or Email
+        type: text
+        required: true
+        hint: The contact's Resend ID, or their email address.
+      - key: segment_id
+        label: Segment
+        label_en: Segment
+        type: text
+        required: true
+        options_from:
+          path: /segments
+          items: data
+          value: id
+          label: name
+  - id: remove_contact_from_segment
+    version: 1.0.0
+    label: Remove Contact From Segment
+    label_en: Remove Contact From Segment
+    description: Remove a contact from a segment
+    description_en: Remove a contact from a segment
+    method: DELETE
+    path: /contacts/{{contact_identifier}}/segments/{{segment_id}}
+    params:
+      - key: contact_identifier
+        label: Contact ID or Email
+        label_en: Contact ID or Email
+        type: text
+        required: true
+        hint: The contact's Resend ID, or their email address.
+      - key: segment_id
+        label: Segment
+        label_en: Segment
+        type: text
+        required: true
+        options_from:
+          path: /segments
+          items: data
+          value: id
+          label: name
+  - id: list_contact_segments
+    version: 1.0.0
+    label: List Contact Segments
+    label_en: List Contact Segments
+    description: List the segments a contact belongs to
+    description_en: List the segments a contact belongs to
+    method: GET
+    path: /contacts/{{contact_identifier}}/segments
+    params:
+      - key: contact_identifier
+        label: Contact ID or Email
+        label_en: Contact ID or Email
+        type: text
+        required: true
+        hint: The contact's Resend ID, or their email address.
+  - id: list_contact_topics
+    version: 1.0.0
+    label: List Contact Topics
+    label_en: List Contact Topics
+    description: List a contact's topic subscriptions
+    description_en: List a contact's topic subscriptions
+    method: GET
+    path: /contacts/{{contact_identifier}}/topics
+    params:
+      - key: contact_identifier
+        label: Contact ID or Email
+        label_en: Contact ID or Email
+        type: text
+        required: true
+        hint: The contact's Resend ID, or their email address.
+  - id: get_contact_property
+    version: 1.0.0
+    label: Get Contact Property
+    label_en: Get Contact Property
+    description: Retrieve a single custom contact field by ID
+    description_en: Retrieve a single custom contact field by ID
+    method: GET
+    path: /contact-properties/{{contact_property_id}}
+    params:
+      - key: contact_property_id
+        label: Contact Property
+        label_en: Contact Property
+        type: text
+        required: true
+        options_from:
+          path: /contact-properties
+          items: data
+          value: id
+          label: key
+  - id: list_contact_properties
+    version: 1.0.0
+    label: List Contact Properties
+    label_en: List Contact Properties
+    description: Retrieve all custom contact fields defined on the account
+    description_en: Retrieve all custom contact fields defined on the account
+    method: GET
+    path: /contact-properties
+  - id: delete_contact_property
+    version: 1.0.0
+    label: Delete Contact Property
+    label_en: Delete Contact Property
+    description: Permanently remove a custom contact field
+    description_en: Permanently remove a custom contact field
+    method: DELETE
+    path: /contact-properties/{{contact_property_id}}
+    params:
+      - key: contact_property_id
+        label: Contact Property
+        label_en: Contact Property
+        type: text
+        required: true
+        options_from:
+          path: /contact-properties
+          items: data
+          value: id
+          label: key
+  - id: create_segment
+    version: 1.0.0
+    label: Create Segment
+    label_en: Create Segment
+    description: Create a new segment for grouping contacts
+    description_en: Create a new segment for grouping contacts
+    method: POST
+    path: /segments
+    body:
+      name: "{{name}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: A label for this segment.
+  - id: get_segment
+    version: 1.0.0
+    label: Get Segment
+    label_en: Get Segment
+    description: Retrieve a single segment by its ID
+    description_en: Retrieve a single segment by its ID
+    method: GET
+    path: /segments/{{segment_id}}
+    params:
+      - key: segment_id
+        label: Segment
+        label_en: Segment
+        type: text
+        required: true
+        options_from:
+          path: /segments
+          items: data
+          value: id
+          label: name
+  - id: list_segments
+    version: 1.0.0
+    label: List Segments
+    label_en: List Segments
+    description: Retrieve all segments in your Resend account
+    description_en: Retrieve all segments in your Resend account
+    method: GET
+    path: /segments
+  - id: delete_segment
+    version: 1.0.0
+    label: Delete Segment
+    label_en: Delete Segment
+    description: Permanently delete a segment
+    description_en: Permanently delete a segment
+    method: DELETE
+    path: /segments/{{segment_id}}
+    params:
+      - key: segment_id
+        label: Segment
+        label_en: Segment
+        type: text
+        required: true
+        options_from:
+          path: /segments
+          items: data
+          value: id
+          label: name
+  - id: create_topic
+    version: 1.0.0
+    label: Créer un sujet
+    label_en: Create Topic
+    description: Create a new topic to segment audience preferences
+    description_en: Create a new topic to segment audience preferences
+    method: POST
+    path: /topics
+    body:
+      name: "{{name}}"
+      default_subscription: "{{default_subscription}}"
+      description: "{{description}}"
+      visibility: "{{visibility}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Topic identifier, up to 50 characters.
+      - key: default_subscription
+        label: Default Subscription
+        label_en: Default Subscription
+        type: select
+        options:
+          - value: opt_in
+            label: Opted In
+          - value: opt_out
+            label: Opted Out
+        required: true
+        hint: Initial preference for new contacts. Cannot be changed after creation.
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: textarea
+        hint: Explanation shown to contacts, up to 200 characters.
+      - key: visibility
+        label: Visibilité
+        label_en: Visibility
+        type: select
+        options:
+          - value: public
+            label: Publique
+            label_en: Public
+          - value: private
+            label: Privé
+            label_en: Private
+        hint: Whether all contacts or only opted-in contacts see this topic on the unsubscribe page. Defaults to private.
+  - id: get_topic
+    version: 1.0.0
+    label: Get Topic
+    label_en: Get Topic
+    description: Retrieve a single topic by its ID
+    description_en: Retrieve a single topic by its ID
+    method: GET
+    path: /topics/{{topic_id}}
+    params:
+      - key: topic_id
+        label: Sujet
+        label_en: Topic
+        type: text
+        required: true
+        options_from:
+          path: /topics
+          items: data
+          value: id
+          label: name
+  - id: list_topics
+    version: 1.0.0
+    label: List Topics
+    label_en: List Topics
+    description: Retrieve all topics in your Resend account
+    description_en: Retrieve all topics in your Resend account
+    method: GET
+    path: /topics
+  - id: delete_topic
+    version: 1.0.0
+    label: Delete Topic
+    label_en: Delete Topic
+    description: Permanently delete a topic
+    description_en: Permanently delete a topic
+    method: DELETE
+    path: /topics/{{topic_id}}
+    params:
+      - key: topic_id
+        label: Sujet
+        label_en: Topic
+        type: text
+        required: true
+        options_from:
+          path: /topics
+          items: data
+          value: id
+          label: name
+  - id: create_template
+    version: 1.0.0
+    label: Create Template
+    label_en: Create Template
+    description: Create a new reusable email template
+    description_en: Create a new reusable email template
+    method: POST
+    path: /templates
+    body:
+      name: "{{name}}"
+      html: "{{html}}"
+      alias: "{{alias}}"
+      from: "{{from}}"
+      subject: "{{subject}}"
+      reply_to: "{{reply_to}}"
+      text: "{{text}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+      - key: html
+        label: HTML Body
+        label_en: HTML Body
+        type: textarea
+        required: true
+      - key: alias
+        label: Alias
+        label_en: Alias
+        type: text
+        hint: Optional short alias that can be used instead of the template ID in other calls.
+      - key: from
+        label: A partir de
+        label_en: From
+        type: text
+        hint: Default sender address. Must be from a verified domain.
+      - key: subject
+        label: Default Subject
+        label_en: Default Subject
+        type: text
+      - key: reply_to
+        label: Répondre à
+        label_en: Reply To
+        type: text
+      - key: text
+        label: Text Body
+        label_en: Text Body
+        type: textarea
+        hint: Plain text version. Auto-generated from the HTML body if left blank.
+  - id: get_template
+    version: 1.0.0
+    label: Get Template
+    label_en: Get Template
+    description: Retrieve a single template by ID or alias
+    description_en: Retrieve a single template by ID or alias
+    method: GET
+    path: /templates/{{template_id}}
+    params:
+      - key: template_id
+        label: Gabarit
+        label_en: Template
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: list_templates
+    version: 1.0.0
+    label: List Templates
+    label_en: List Templates
+    description: Retrieve all email templates in your Resend account
+    description_en: Retrieve all email templates in your Resend account
+    method: GET
+    path: /templates
+  - id: delete_template
+    version: 1.0.0
+    label: Delete Template
+    label_en: Delete Template
+    description: Permanently remove an email template
+    description_en: Permanently remove an email template
+    method: DELETE
+    path: /templates/{{template_id}}
+    params:
+      - key: template_id
+        label: Gabarit
+        label_en: Template
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: publish_template
+    version: 1.0.0
+    label: Publish Template
+    label_en: Publish Template
+    description: Make a template's latest version live
+    description_en: Make a template's latest version live
+    method: POST
+    path: /templates/{{template_id}}/publish
+    params:
+      - key: template_id
+        label: Gabarit
+        label_en: Template
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: duplicate_template
+    version: 1.0.0
+    label: Duplication de modèle
+    label_en: Duplicate Template
+    description: Create a copy of an existing template
+    description_en: Create a copy of an existing template
+    method: POST
+    path: /templates/{{template_id}}/duplicate
+    params:
+      - key: template_id
+        label: Gabarit
+        label_en: Template
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+  - id: create_webhook
+    version: 1.0.0
+    label: Create Webhook
+    label_en: Create Webhook
+    description: Create a webhook subscription for Resend events
+    description_en: Create a webhook subscription for Resend events
+    method: POST
+    path: /webhooks
+    body:
+      endpoint: "{{endpoint}}"
+      events: "{{events}}"
+    params:
+      - key: endpoint
+        label: Endpoint URL
+        label_en: Endpoint URL
+        type: text
+        required: true
+        hint: The URL Resend will send event payloads to.
+      - key: events
+        label: Évènements
+        label_en: Events
+        type: list
+        items: text
+        required: true
+        hint: Event types to subscribe to, e.g. email.sent, email.bounced, contact.created.
+  - id: get_webhook
+    version: 1.0.0
+    label: Get Webhook
+    label_en: Get Webhook
+    description: Retrieve a single webhook by its ID
+    description_en: Retrieve a single webhook by its ID
+    method: GET
+    path: /webhooks/{{webhook_id}}
+    params:
+      - key: webhook_id
+        label: Webhook
+        label_en: Webhook
+        type: text
+        required: true
+        options_from:
+          path: /webhooks
+          items: data
+          value: id
+          label: endpoint
+  - id: list_webhooks
+    version: 1.0.0
+    label: List Webhooks
+    label_en: List Webhooks
+    description: Retrieve all webhooks configured on your Resend account
+    description_en: Retrieve all webhooks configured on your Resend account
+    method: GET
+    path: /webhooks
+  - id: delete_webhook
+    version: 1.0.0
+    label: Supprimer le Webhook
+    label_en: Delete Webhook
+    description: Permanently remove a webhook subscription
+    description_en: Permanently remove a webhook subscription
+    method: DELETE
+    path: /webhooks/{{webhook_id}}
+    params:
+      - key: webhook_id
+        label: Webhook
+        label_en: Webhook
+        type: text
+        required: true
+        options_from:
+          path: /webhooks
+          items: data
+          value: id
+          label: endpoint
+  - id: get_email_attachment
+    version: 1.0.0
+    label: Get Email Attachment
+    label_en: Get Email Attachment
+    description: Retrieve a single attachment from a sent email
+    description_en: Retrieve a single attachment from a sent email
+    method: GET
+    path: /emails/{{email_id}}/attachments/{{attachment_id}}
+    params:
+      - key: email_id
+        label: Email ID
+        label_en: Email ID
+        type: text
+        required: true
+        hint: The ID of the sent email. Obtain from Get Email Status or List Sent Emails.
+      - key: attachment_id
+        label: ID de la pièce jointe
+        label_en: Attachment ID
+        type: text
+        required: true
+  - id: list_email_attachments
+    version: 1.0.0
+    label: List Email Attachments
+    label_en: List Email Attachments
+    description: Retrieve all attachments on a sent email
+    description_en: Retrieve all attachments on a sent email
+    method: GET
+    path: /emails/{{email_id}}/attachments
+    params:
+      - key: email_id
+        label: Email ID
+        label_en: Email ID
+        type: text
+        required: true
+        hint: The ID of the sent email. Obtain from Get Email Status or List Sent Emails.

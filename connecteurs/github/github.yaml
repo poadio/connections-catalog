@@ -1,0 +1,1043 @@
+# Converti depuis la pièce Activepieces « github » 0.12.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: github
+name: GitHub
+family: applications
+description: Plateforme de développement qui permet aux développeurs de créer, stocker, gérer et partager leur code
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/github.svg
+docs: https://www.activepieces.com/pieces/github
+source:
+  origin: activepieces
+  piece: github
+  version: 0.12.2
+  license: MIT
+verified: false
+categories:
+  - developer-tools
+base_url: https://api.github.com
+base_url_editable: false
+hosts:
+  - api.github.com
+fields:
+  - key: api_key
+    label: Personal Access Token
+    hint: Authenticate with a GitHub personal access token (classic or fine-grained). Generate one at Settings → Developer settings → Personal access tokens. Grant it the scopes/permissions required by the actions and triggers you intend to run (e.g. `repo` and `admin:repo_hook` for a classic token).
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /user
+provides:
+  - http
+actions:
+  - id: raw_graphql_query
+    version: 1.0.0
+    label: Requête GraphQL brute
+    label_en: Raw GraphQL Query
+    description: Sends a GraphQL query or mutation to GitHub.
+    description_en: Sends a GraphQL query or mutation to GitHub.
+    method: POST
+    path: /graphql
+    body:
+      query: "{{query}}"
+      variables: "{{variables}}"
+    params:
+      - key: query
+        label: Requête
+        label_en: Query
+        type: textarea
+        required: true
+        hint: A query or mutation in GraphQL syntax.
+      - key: variables
+        label: Variables
+        label_en: Variables
+        type: object
+        hint: Values for the $variables your query declares.
+  - id: find_user
+    version: 1.0.0
+    label: Trouver un utilisateur
+    label_en: Find User
+    description: Looks up a GitHub user by username.
+    description_en: Looks up a GitHub user by username.
+    method: GET
+    path: /users/{{username}}
+    params:
+      - key: username
+        label: Nom d'utilisateur
+        label_en: Username
+        type: text
+        required: true
+        hint: The name after github.com/ in their profile URL.
+  - id: create_gist
+    version: 1.0.0
+    label: Créer un Gist
+    label_en: Create Gist
+    description: Creates a gist with one file.
+    description_en: Creates a gist with one file.
+    method: POST
+    path: /gists
+    body:
+      description: "{{description}}"
+      public: "{{public}}"
+      files:
+        "{{filename}}":
+          content: "{{content}}"
+    params:
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: text
+        hint: Shown above the file on the gist page.
+      - key: public
+        label: Publique
+        label_en: Public
+        type: boolean
+        default: true
+        hint: Turn off for a secret gist. Anyone with the link can still open it.
+      - key: filename
+        label: Nom du fichier
+        label_en: Filename
+        type: text
+        required: true
+        hint: Include the extension so GitHub highlights the code.
+      - key: content
+        label: Contenu du fichier
+        label_en: File Content
+        type: textarea
+        required: true
+  - id: get_issue_ai
+    version: 1.0.0
+    label: Get Issue (Agent)
+    label_en: Get Issue (Agent)
+    description: Fetches the full details of a single issue by number.
+    description_en: Fetches the full details of a single issue by number.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories or Search Repositories.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue (or pull request) number. Resolve via List Repository Issues or Search Issues and Pull Requests.
+  - id: create_issue_comment_ai
+    version: 1.0.0
+    label: Create Issue Comment (Agent)
+    label_en: Create Issue Comment (Agent)
+    description: Posts a comment on an issue or pull request.
+    description_en: Posts a comment on an issue or pull request.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}/comments
+    body:
+      body: "{{body}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories or Search Repositories.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue or pull request number to comment on. Resolve via List Repository Issues / List Pull Requests.
+      - key: body
+        label: Corps du commentaire
+        label_en: Comment Body
+        type: textarea
+        required: true
+        hint: The comment text to add.
+  - id: unlock_issue_ai
+    version: 1.0.0
+    label: Unlock Issue (Agent)
+    label_en: Unlock Issue (Agent)
+    description: Removes the conversation lock from an issue or pull request.
+    description_en: Removes the conversation lock from an issue or pull request.
+    method: DELETE
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}/lock
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories or Search Repositories.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue or pull request number to unlock. Resolve via List Repository Issues.
+  - id: add_labels_to_issue_ai
+    version: 1.0.0
+    label: Add Labels to Issue (Agent)
+    label_en: Add Labels to Issue (Agent)
+    description: Adds labels to an issue without removing existing ones.
+    description_en: Adds labels to an issue without removing existing ones.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}/labels
+    body:
+      labels: "{{labels}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories or Search Repositories.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue or pull request number. Resolve via List Repository Issues.
+      - key: labels
+        label: Étiquettes
+        label_en: Labels
+        type: list
+        items: text
+        required: true
+        hint: Label names to add. Resolve via List Repository Labels.
+  - id: remove_label_from_issue
+    version: 1.0.0
+    label: Remove Label from Issue (Agent)
+    label_en: Remove Label from Issue (Agent)
+    description: Detaches a single label from an issue or pull request.
+    description_en: Detaches a single label from an issue or pull request.
+    method: DELETE
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}/labels/{{name}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue or pull request number. Resolve via List Repository Issues.
+      - key: name
+        label: Label Name
+        label_en: Label Name
+        type: text
+        required: true
+        hint: The label to remove. Resolve current labels via List Issue Labels.
+  - id: set_issue_labels
+    version: 1.0.0
+    label: Set Issue Labels (Agent)
+    label_en: Set Issue Labels (Agent)
+    description: Replaces the entire label set on an issue or pull request.
+    description_en: Replaces the entire label set on an issue or pull request.
+    method: PUT
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}/labels
+    body:
+      labels: "{{labels}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue or pull request number. Resolve via List Repository Issues.
+      - key: labels
+        label: Étiquettes
+        label_en: Labels
+        type: list
+        items: text
+        required: true
+        hint: The complete label set to apply (replaces existing). Empty clears all. Resolve names via List Repository Labels.
+  - id: add_assignees_to_issue
+    version: 1.0.0
+    label: Add Assignees to Issue (Agent)
+    label_en: Add Assignees to Issue (Agent)
+    description: Assigns users to an issue or pull request.
+    description_en: Assigns users to an issue or pull request.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/issues/{{issue_number}}/assignees
+    body:
+      assignees: "{{assignees}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: issue_number
+        label: Numéro du ticket
+        label_en: Issue Number
+        type: number
+        required: true
+        hint: The issue or pull request number. Resolve via List Repository Issues.
+      - key: assignees
+        label: Assignés
+        label_en: Assignees
+        type: list
+        items: text
+        required: true
+        hint: User logins to assign (max 10). Resolve via List Assignees.
+  - id: create_label
+    version: 1.0.0
+    label: Create Label (Agent)
+    label_en: Create Label (Agent)
+    description: Defines a new label in a repository.
+    description_en: Defines a new label in a repository.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/labels
+    body:
+      name: "{{name}}"
+      color: "{{color}}"
+      description: "{{description}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: The label name.
+      - key: color
+        label: Couleur
+        label_en: Color
+        type: text
+        hint: Six-character hex color code without the leading "#" (e.g. "f29513").
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: text
+        hint: Short description of the label.
+  - id: create_pull_request
+    version: 1.0.0
+    label: Create Pull Request (Agent)
+    label_en: Create Pull Request (Agent)
+    description: Opens a pull request between two branches.
+    description_en: Opens a pull request between two branches.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/pulls
+    body:
+      title: "{{title}}"
+      head: "{{head}}"
+      base: "{{base}}"
+      body: "{{body}}"
+      draft: "{{draft}}"
+      maintainer_can_modify: "{{maintainer_can_modify}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: title
+        label: Titre de la page
+        label_en: Title
+        type: text
+        required: true
+      - key: head
+        label: Head Branch
+        label_en: Head Branch
+        type: text
+        required: true
+        hint: The branch with your changes (e.g. "feature/x"). For a fork use "fork-owner:branch".
+      - key: base
+        label: Base Branch
+        label_en: Base Branch
+        type: text
+        required: true
+        hint: The branch to merge into (e.g. "main").
+      - key: body
+        label: Corps
+        label_en: Body
+        type: textarea
+      - key: draft
+        label: Brouillon
+        label_en: Draft
+        type: boolean
+        hint: Open as a draft pull request.
+      - key: maintainer_can_modify
+        label: Maintainer Can Modify
+        label_en: Maintainer Can Modify
+        type: boolean
+        hint: Allow maintainers to edit the head branch.
+  - id: get_pull_request
+    version: 1.0.0
+    label: Get Pull Request (Agent)
+    label_en: Get Pull Request (Agent)
+    description: Fetches a single pull request by number.
+    description_en: Fetches a single pull request by number.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/pulls/{{pull_number}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: pull_number
+        label: Numéro de la demande d'ajout
+        label_en: Pull Request Number
+        type: number
+        required: true
+        hint: The pull request number. Resolve via List Pull Requests.
+  - id: create_pull_request_review_comment_ai
+    version: 1.0.0
+    label: Create Pull Request Review Comment (Agent)
+    label_en: Create Pull Request Review Comment (Agent)
+    description: Posts an inline review comment on a pull request.
+    description_en: Posts an inline review comment on a pull request.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/pulls/{{pull_number}}/comments
+    body:
+      commit_id: "{{commit_id}}"
+      path: "{{path}}"
+      body: "{{body}}"
+      position: "{{position}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories or Search Repositories.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: pull_number
+        label: Numéro de la demande d'ajout
+        label_en: Pull Request Number
+        type: number
+        required: true
+        hint: The pull request number. Resolve via List Pull Requests.
+      - key: commit_id
+        label: SHA de commit
+        label_en: Commit SHA
+        type: text
+        required: true
+        hint: The SHA of the commit to comment on. Get via Get Pull Request (head.sha) or List Pull Request Commits.
+      - key: path
+        label: Chemin du fichier
+        label_en: File Path
+        type: text
+        required: true
+        hint: The relative path of the file to comment on. Get via List Pull Request Files.
+      - key: body
+        label: Corps du commentaire
+        label_en: Comment Body
+        type: textarea
+        required: true
+        hint: Le contenu du commentaire de révision.
+        hint_en: The content of the review comment.
+      - key: position
+        label: Position
+        label_en: Position
+        type: number
+        required: true
+        hint: The line index in the diff (counting from the first @@ hunk header) where the comment is placed.
+  - id: get_repository
+    version: 1.0.0
+    label: Get Repository (Agent)
+    label_en: Get Repository (Agent)
+    description: Fetches metadata for a single repository.
+    description_en: Fetches metadata for a single repository.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+  - id: create_repository
+    version: 1.0.0
+    label: Create Repository (Agent)
+    label_en: Create Repository (Agent)
+    description: Creates a new repository for the authenticated user.
+    description_en: Creates a new repository for the authenticated user.
+    method: POST
+    path: /user/repos
+    body:
+      name: "{{name}}"
+      description: "{{description}}"
+      private: "{{private}}"
+      auto_init: "{{auto_init}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: The repository name.
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: text
+      - key: private
+        label: Privé
+        label_en: Private
+        type: boolean
+        hint: Create as a private repository.
+      - key: auto_init
+        label: Auto Init
+        label_en: Auto Init
+        type: boolean
+        hint: Initialize with an empty README so the repo has a default branch.
+  - id: create_organization_repository
+    version: 1.0.0
+    label: Create Organization Repository (Agent)
+    label_en: Create Organization Repository (Agent)
+    description: Creates a new repository inside an organization.
+    description_en: Creates a new repository inside an organization.
+    method: POST
+    path: /orgs/{{org}}/repos
+    body:
+      name: "{{name}}"
+      description: "{{description}}"
+      private: "{{private}}"
+    params:
+      - key: org
+        label: Organisation
+        label_en: Organization
+        type: text
+        required: true
+        hint: The organization login that will own the repository.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: The repository name.
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: text
+      - key: private
+        label: Privé
+        label_en: Private
+        type: boolean
+        hint: Create as a private repository.
+  - id: get_branch
+    version: 1.0.0
+    label: Get Branch (Agent)
+    label_en: Get Branch (Agent)
+    description: Fetches a single branch including its tip commit.
+    description_en: Fetches a single branch including its tip commit.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/branches/{{branch}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: branch
+        label: Branch
+        label_en: Branch
+        type: text
+        required: true
+        hint: The branch name. Resolve via List Branches.
+  - id: get_commit
+    version: 1.0.0
+    label: Get Commit (Agent)
+    label_en: Get Commit (Agent)
+    description: Fetches a single commit including its file changes.
+    description_en: Fetches a single commit including its file changes.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/commits/{{ref}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: ref
+        label: Ref
+        label_en: Ref
+        type: text
+        required: true
+        hint: Commit SHA, branch name, or tag. Resolve via List Commits.
+  - id: list_languages
+    version: 1.0.0
+    label: List Languages (Agent)
+    label_en: List Languages (Agent)
+    description: Returns the language byte-count map for a repository.
+    description_en: Returns the language byte-count map for a repository.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/languages
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+  - id: get_reference
+    version: 1.0.0
+    label: Get Reference (Agent)
+    label_en: Get Reference (Agent)
+    description: Resolves a git ref to its commit SHA.
+    description_en: Resolves a git ref to its commit SHA.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/git/ref/{{ref}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: ref
+        label: Ref
+        label_en: Ref
+        type: text
+        required: true
+        hint: The ref without the "refs/" prefix, e.g. "heads/main".
+  - id: delete_branch_ai
+    version: 1.0.0
+    label: Delete Branch (Agent)
+    label_en: Delete Branch (Agent)
+    description: Supprime une branche d'un référentiel.
+    description_en: Deletes a branch from a repository.
+    method: DELETE
+    path: /repos/{{owner}}/{{repo}}/git/refs/heads/{{branch}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories or Search Repositories.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: branch
+        label: Branch
+        label_en: Branch
+        type: text
+        required: true
+        hint: The name of the branch to delete (e.g. "feature/old"). Resolve via List Branches.
+  - id: get_authenticated_user
+    version: 1.0.0
+    label: Get Authenticated User (Agent)
+    label_en: Get Authenticated User (Agent)
+    description: Returns the profile of the connected account.
+    description_en: Returns the profile of the connected account.
+    method: GET
+    path: /user
+  - id: get_user
+    version: 1.0.0
+    label: Get User (Agent)
+    label_en: Get User (Agent)
+    description: Fetches a user's public profile by login.
+    description_en: Fetches a user's public profile by login.
+    method: GET
+    path: /users/{{username}}
+    params:
+      - key: username
+        label: Nom d'utilisateur
+        label_en: Username
+        type: text
+        required: true
+        hint: The user or organization login.
+  - id: create_release
+    version: 1.0.0
+    label: Create Release (Agent)
+    label_en: Create Release (Agent)
+    description: Creates a release for a tag.
+    description_en: Creates a release for a tag.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/releases
+    body:
+      tag_name: "{{tag_name}}"
+      name: "{{name}}"
+      body: "{{body}}"
+      target_commitish: "{{target_commitish}}"
+      draft: "{{draft}}"
+      prerelease: "{{prerelease}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: tag_name
+        label: Nom de l'étiquette
+        label_en: Tag Name
+        type: text
+        required: true
+        hint: The git tag for this release (e.g. "v1.2.0").
+      - key: name
+        label: Release Name
+        label_en: Release Name
+        type: text
+      - key: body
+        label: Corps
+        label_en: Body
+        type: textarea
+        hint: Release notes.
+      - key: target_commitish
+        label: Target Commitish
+        label_en: Target Commitish
+        type: text
+        hint: Branch or SHA the tag is created from if it does not exist.
+      - key: draft
+        label: Brouillon
+        label_en: Draft
+        type: boolean
+      - key: prerelease
+        label: Prerelease
+        label_en: Prerelease
+        type: boolean
+  - id: get_release
+    version: 1.0.0
+    label: Get Release (Agent)
+    label_en: Get Release (Agent)
+    description: Fetches a single release by its id.
+    description_en: Fetches a single release by its id.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/releases/{{release_id}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: release_id
+        label: Release ID
+        label_en: Release ID
+        type: number
+        required: true
+        hint: The numeric release id. Resolve via List Releases.
+  - id: get_latest_release
+    version: 1.0.0
+    label: Get Latest Release (Agent)
+    label_en: Get Latest Release (Agent)
+    description: Fetches the latest published release.
+    description_en: Fetches the latest published release.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/releases/latest
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+  - id: remove_collaborator
+    version: 1.0.0
+    label: Remove Collaborator (Agent)
+    label_en: Remove Collaborator (Agent)
+    description: Revokes a user's collaborator access to a repository.
+    description_en: Revokes a user's collaborator access to a repository.
+    method: DELETE
+    path: /repos/{{owner}}/{{repo}}/collaborators/{{username}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: username
+        label: Nom d'utilisateur
+        label_en: Username
+        type: text
+        required: true
+        hint: The user login to remove. Resolve via List Collaborators.
+  - id: create_milestone
+    version: 1.0.0
+    label: Create Milestone (Agent)
+    label_en: Create Milestone (Agent)
+    description: Creates a milestone in a repository.
+    description_en: Creates a milestone in a repository.
+    method: POST
+    path: /repos/{{owner}}/{{repo}}/milestones
+    body:
+      title: "{{title}}"
+      description: "{{description}}"
+      state: "{{state}}"
+      due_on: "{{due_on}}"
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: title
+        label: Titre de la page
+        label_en: Title
+        type: text
+        required: true
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: textarea
+      - key: state
+        label: État
+        label_en: State
+        type: select
+        options:
+          - value: open
+            label: Ouvert
+            label_en: Open
+          - value: closed
+            label: Fermé
+            label_en: Closed
+      - key: due_on
+        label: Due On
+        label_en: Due On
+        type: text
+        hint: ISO 8601 timestamp for the due date.
+  - id: get_milestone
+    version: 1.0.0
+    label: Get Milestone (Agent)
+    label_en: Get Milestone (Agent)
+    description: Fetches a single milestone by number.
+    description_en: Fetches a single milestone by number.
+    method: GET
+    path: /repos/{{owner}}/{{repo}}/milestones/{{milestone_number}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+      - key: milestone_number
+        label: Milestone Number
+        label_en: Milestone Number
+        type: number
+        required: true
+        hint: The milestone number. Resolve via List Milestones.
+  - id: star_repository
+    version: 1.0.0
+    label: Star Repository (Agent)
+    label_en: Star Repository (Agent)
+    description: Stars a repository for the connected user.
+    description_en: Stars a repository for the connected user.
+    method: PUT
+    path: /user/starred/{{owner}}/{{repo}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+  - id: unstar_repository
+    version: 1.0.0
+    label: Unstar Repository (Agent)
+    label_en: Unstar Repository (Agent)
+    description: Removes a star from a repository for the connected user.
+    description_en: Removes a star from a repository for the connected user.
+    method: DELETE
+    path: /user/starred/{{owner}}/{{repo}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).
+  - id: check_repository_starred
+    version: 1.0.0
+    label: Check Repository Starred (Agent)
+    label_en: Check Repository Starred (Agent)
+    description: Checks whether the connected user has starred a repository.
+    description_en: Checks whether the connected user has starred a repository.
+    method: GET
+    path: /user/starred/{{owner}}/{{repo}}
+    params:
+      - key: owner
+        label: Propriétaire
+        label_en: Owner
+        type: text
+        required: true
+        hint: Repository owner login (user or org). Resolve via List My Repositories, Search Repositories, or Get Authenticated User.
+      - key: repo
+        label: Dépôt
+        label_en: Repository
+        type: text
+        required: true
+        hint: Repository name (without the owner prefix).

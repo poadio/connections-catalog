@@ -1,0 +1,13 @@
+# Paquets de connecteurs convertis depuis Activepieces, publiés dans l'ordre : d'abord les services les plus connus.
+# Une pièce n'entre dans un paquet que si le convertisseur la convertit (voir import-report.json) ; chaque paquet fait
+# l'objet d'un commit qui passe npm ci, validate, test, icons:check et build.
+paquets:
+  - numero: 1
+    nom: Développement, messagerie et paiement
+    pieces: [github, gitlab, slack, discord, stripe, resend, postmark, pagerduty, asana, webflow, hubspot, gmail, google-calendar, typeform]
+  - numero: 2
+    nom: IA, courriel marketing et analyse d'audience
+    pieces: [groq, cohere, open-router, firecrawl, tavily, convertkit, klaviyo, mailer-lite, sendinblue, attio, clockify, plausible, umami, bitly, dub, ticktick, heygen, wistia]
+  - numero: 3
+    nom: Productivité, formulaires et messagerie
+    pieces: [emailoctopus, sendfox, getresponse, omnisend, typefully, feedhive, pushbullet, retable, softr, glide, ninox, clicksend, telnyx, everhour, motion, mem, savvycal, tidycal, fillout-forms, meistertask]

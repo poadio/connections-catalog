@@ -1,0 +1,475 @@
+{
+  "id": "stripe",
+  "piece": "stripe",
+  "version": "0.9.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/customers",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "retrieve_customer",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/customers/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_invoice",
+      "cases": [
+        {
+          "params": {
+            "invoice_id": "valeur-invoice-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/invoices/valeur-invoice-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_payout",
+      "cases": [
+        {
+          "params": {
+            "payout_id": "valeur-payout-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/payouts/valeur-payout-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_payment_intent",
+      "cases": [
+        {
+          "params": {
+            "payment_intent_id": "valeur-payment-intent-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/payment_intents/valeur-payment-intent-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_invoice",
+      "cases": [
+        {
+          "params": {
+            "invoice_id": "valeur-invoice-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/invoices/valeur-invoice-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_customer",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/customers/valeur-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment_intent",
+      "cases": [
+        {
+          "params": {
+            "payment_intent_id": "valeur-payment-intent-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/payment_intents/valeur-payment-intent-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_invoice",
+      "cases": [
+        {
+          "params": {
+            "invoice_id": "valeur-invoice-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/invoices/valeur-invoice-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payout",
+      "cases": [
+        {
+          "params": {
+            "payout_id": "valeur-payout-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/payouts/valeur-payout-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_charge",
+      "cases": [
+        {
+          "params": {
+            "charge_id": "valeur-charge-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/charges/valeur-charge-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_refund",
+      "cases": [
+        {
+          "params": {
+            "refund_id": "valeur-refund-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/refunds/valeur-refund-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_product",
+      "cases": [
+        {
+          "params": {
+            "product_id": "valeur-product-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/products/valeur-product-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_price",
+      "cases": [
+        {
+          "params": {
+            "price_id": "valeur-price-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/prices/valeur-price-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_subscription",
+      "cases": [
+        {
+          "params": {
+            "subscription_id": "valeur-subscription-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/subscriptions/valeur-subscription-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment_link",
+      "cases": [
+        {
+          "params": {
+            "payment_link_id": "valeur-payment-link-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/payment_links/valeur-payment-link-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_checkout_session",
+      "cases": [
+        {
+          "params": {
+            "session_id": "valeur-session-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/checkout/sessions/valeur-session-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_payment_method",
+      "cases": [
+        {
+          "params": {
+            "payment_method_id": "valeur-payment-method-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/payment_methods/valeur-payment-method-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_coupon",
+      "cases": [
+        {
+          "params": {
+            "coupon_id": "valeur-coupon-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/coupons/valeur-coupon-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_promotion_code",
+      "cases": [
+        {
+          "params": {
+            "promotion_code_id": "valeur-promotion-code-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/promotion_codes/valeur-promotion-code-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve_balance",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/balance",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_tax_rate",
+      "cases": [
+        {
+          "params": {
+            "tax_rate_id": "valeur-tax-rate-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/tax_rates/valeur-tax-rate-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_credit_note",
+      "cases": [
+        {
+          "params": {
+            "credit_note_id": "valeur-credit-note-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/credit_notes/valeur-credit-note-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_event",
+      "cases": [
+        {
+          "params": {
+            "event_id": "valeur-event-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/events/valeur-event-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_dispute",
+      "cases": [
+        {
+          "params": {
+            "dispute_id": "valeur-dispute-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/disputes/valeur-dispute-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/stripe/stripe.yaml"
+}

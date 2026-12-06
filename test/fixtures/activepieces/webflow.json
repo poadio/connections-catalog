@@ -1,0 +1,1776 @@
+{
+  "id": "webflow",
+  "piece": "webflow",
+  "version": "0.4.2",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "delete_collection_item",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "collection_item_id": "valeur-collection-item-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/collections/valeur-collection-id/items/valeur-collection-item-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_collection_item",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "collection_item_id": "valeur-collection-item-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id/items/valeur-collection-item-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unfulfill_order",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "order_id": "valeur-order-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/sites/valeur-site-id/orders/valeur-order-id/unfulfill",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund_order",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "order_id": "valeur-order-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/sites/valeur-site-id/orders/valeur-order-id/refund",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_order",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "order_id": "valeur-order-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/orders/valeur-order-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "publish_collection_item",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "collection_item_id": "valeur-collection-item-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/collections/valeur-collection-id/items/publish",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "itemIds": [
+                "valeur-collection-item-id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_sites",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_collections",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/collections",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_authorized_user",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/token/authorized_by",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_token_info",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/token/introspect",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_google_tag",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "tag_id": "valeur-tag-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/sites/valeur-site-id/integrations/google_tags/valeur-tag-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_google_tags",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/sites/valeur-site-id/integrations/google_tags",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_site",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_custom_domains",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_domains",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_google_tags",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/integrations/google_tags",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_collection_field",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "field_id": "valeur-field-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/collections/valeur-collection-id/fields/valeur-field-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_collection",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/collections/valeur-collection-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_collection",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_live_collection_item",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "item_id": "valeur-item-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id/items/valeur-item-id/live",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_collection_items",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "name": "valeur-name",
+            "slug": "valeur-slug",
+            "sort_by": "lastPublished",
+            "sort_order": "asc",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id/items",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "name",
+                "valeur-name"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "slug",
+                "valeur-slug"
+              ],
+              [
+                "sortBy",
+                "lastPublished"
+              ],
+              [
+                "sortOrder",
+                "asc"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id/items",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_live_collection_items",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "name": "valeur-name",
+            "slug": "valeur-slug",
+            "sort_by": "lastPublished",
+            "sort_order": "asc",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id/items/live",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "name",
+                "valeur-name"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "slug",
+                "valeur-slug"
+              ],
+              [
+                "sortBy",
+                "lastPublished"
+              ],
+              [
+                "sortOrder",
+                "asc"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/collections/valeur-collection-id/items/live",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unpublish_live_collection_item",
+      "cases": [
+        {
+          "params": {
+            "collection_id": "valeur-collection-id",
+            "item_id": "valeur-item-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/collections/valeur-collection-id/items/valeur-item-id/live",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_comment_reply",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "comment_thread_id": "valeur-comment-thread-id",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/sites/valeur-site-id/comments/valeur-comment-thread-id/replies",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "content": "valeur-content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_comment_thread",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "comment_thread_id": "valeur-comment-thread-id",
+            "locale_id": "valeur-locale-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/comments/valeur-comment-thread-id",
+            "query": [
+              [
+                "localeId",
+                "valeur-locale-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "comment_thread_id": "valeur-comment-thread-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/comments/valeur-comment-thread-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_comment_replies",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "comment_thread_id": "valeur-comment-thread-id",
+            "limit": 42,
+            "offset": 42,
+            "locale_id": "valeur-locale-id",
+            "sort_by": "createdOn",
+            "sort_order": "asc"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/comments/valeur-comment-thread-id/replies",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "localeId",
+                "valeur-locale-id"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sortBy",
+                "createdOn"
+              ],
+              [
+                "sortOrder",
+                "asc"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "comment_thread_id": "valeur-comment-thread-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/comments/valeur-comment-thread-id/replies",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_comment_threads",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/comments",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/comments",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_page_content",
+      "cases": [
+        {
+          "params": {
+            "page_id": "valeur-page-id",
+            "limit": 42,
+            "offset": 42,
+            "locale_id": "valeur-locale-id",
+            "translatable": "valeur-translatable"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/pages/valeur-page-id/dom",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "localeId",
+                "valeur-locale-id"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "translatable",
+                "valeur-translatable"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "page_id": "valeur-page-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/pages/valeur-page-id/dom",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_page",
+      "cases": [
+        {
+          "params": {
+            "page_id": "valeur-page-id",
+            "locale_id": "valeur-locale-id",
+            "translatable": "valeur-translatable"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/pages/valeur-page-id",
+            "query": [
+              [
+                "localeId",
+                "valeur-locale-id"
+              ],
+              [
+                "translatable",
+                "valeur-translatable"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "page_id": "valeur-page-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/pages/valeur-page-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_pages",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/pages",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/pages",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_component_content",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "component_id": "valeur-component-id",
+            "limit": 42,
+            "offset": 42,
+            "locale_id": "valeur-locale-id",
+            "translatable": "valeur-translatable",
+            "branch_id": "valeur-branch-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/components/valeur-component-id/dom",
+            "query": [
+              [
+                "branchId",
+                "valeur-branch-id"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "localeId",
+                "valeur-locale-id"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "translatable",
+                "valeur-translatable"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "component_id": "valeur-component-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/components/valeur-component-id/dom",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_component_properties",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "component_id": "valeur-component-id",
+            "limit": 42,
+            "offset": 42,
+            "locale_id": "valeur-locale-id",
+            "translatable": "valeur-translatable",
+            "branch_id": "valeur-branch-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/components/valeur-component-id/properties",
+            "query": [
+              [
+                "branchId",
+                "valeur-branch-id"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "localeId",
+                "valeur-locale-id"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "translatable",
+                "valeur-translatable"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "component_id": "valeur-component-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/components/valeur-component-id/properties",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_components",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/components",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/components",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_page_custom_code",
+      "cases": [
+        {
+          "params": {
+            "page_id": "valeur-page-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/pages/valeur-page-id/custom_code",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_site_custom_code",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/sites/valeur-site-id/custom_code",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_page_custom_code",
+      "cases": [
+        {
+          "params": {
+            "page_id": "valeur-page-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/pages/valeur-page-id/custom_code",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_site_custom_code",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_code",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_custom_code_blocks",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_code/blocks",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_code/blocks",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_registered_scripts",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/registered_scripts",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_asset",
+      "cases": [
+        {
+          "params": {
+            "asset_id": "valeur-asset-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/assets/valeur-asset-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_asset",
+      "cases": [
+        {
+          "params": {
+            "asset_id": "valeur-asset-id",
+            "locale_id": "valeur-locale-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/assets/valeur-asset-id",
+            "query": [
+              [
+                "localeId",
+                "valeur-locale-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "asset_id": "valeur-asset-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/assets/valeur-asset-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_assets",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/assets",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/assets",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_asset_folder",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "display_name": "valeur-display-name",
+            "parent_folder": "valeur-parent-folder"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/sites/valeur-site-id/asset_folders",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "displayName": "valeur-display-name",
+              "parentFolder": "valeur-parent-folder"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "display_name": "valeur-display-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/sites/valeur-site-id/asset_folders",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "displayName": "valeur-display-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_asset_folder",
+      "cases": [
+        {
+          "params": {
+            "asset_folder_id": "valeur-asset-folder-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/asset_folders/valeur-asset-folder-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_asset_folders",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/asset_folders",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_custom_font",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "font_id": "valeur-font-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/sites/valeur-site-id/custom_fonts/valeur-font-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_custom_font",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "font_id": "valeur-font-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_fonts/valeur-font-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_custom_fonts",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_fonts",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/custom_fonts",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_form_submission",
+      "cases": [
+        {
+          "params": {
+            "form_submission_id": "valeur-form-submission-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/form_submissions/valeur-form-submission-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_form_submission",
+      "cases": [
+        {
+          "params": {
+            "form_submission_id": "valeur-form-submission-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/form_submissions/valeur-form-submission-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_form",
+      "cases": [
+        {
+          "params": {
+            "form_id": "valeur-form-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/forms/valeur-form-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_form_submissions",
+      "cases": [
+        {
+          "params": {
+            "form_id": "valeur-form-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/forms/valeur-form-id/submissions",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "form_id": "valeur-form-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/forms/valeur-form-id/submissions",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_forms",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/forms",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/forms",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_site_form_submissions",
+      "cases": [
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "element_id": "valeur-element-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/form_submissions",
+            "query": [
+              [
+                "elementId",
+                "valeur-element-id"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {
+            "site_id": "valeur-site-id",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/sites/valeur-site-id/form_submissions",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/webflow/webflow.yaml"
+}

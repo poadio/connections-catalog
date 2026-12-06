@@ -1,0 +1,358 @@
+# Converti depuis la pièce Activepieces « todoist » 0.6.14 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: todoist
+name: Todoist
+family: applications
+description: Liste de tâches à faire et gestionnaire de tâches
+extends: generique-oauth2
+docs: https://www.activepieces.com/pieces/todoist
+source:
+  origin: activepieces
+  piece: todoist
+  version: 0.6.14
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.todoist.com/api/v1
+base_url_editable: false
+hosts:
+  - api.todoist.com
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret client OAuth
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://todoist.com/oauth/authorize
+  token_url: https://todoist.com/oauth/access_token
+  scopes:
+    - data:read_write
+  pkce: false
+test:
+  method: GET
+  path: /user
+provides:
+  - http
+actions:
+  - id: mark_task_completed
+    version: 1.0.0
+    label: Marquer la tâche comme terminée
+    label_en: Mark Task as Completed
+    description: Complete a task. A recurring task moves to its next date.
+    description_en: Complete a task. A recurring task moves to its next date.
+    method: POST
+    path: /tasks/{{task_id}}/close
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: The task's ID, from a Create Task or Find Task step.
+  - id: complete_task
+    version: 1.0.0
+    label: Complete Task
+    label_en: Complete Task
+    description: Mark an active task as completed.
+    description_en: Mark an active task as completed.
+    method: POST
+    path: /tasks/{{task_id}}/close
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: The ID of the task to complete (obtain from Find Task, Filter Tasks, or Get Task).
+  - id: delete_task
+    version: 1.0.0
+    label: Supprimer la tâche
+    label_en: Delete Task
+    description: Permanently delete a task.
+    description_en: Permanently delete a task.
+    method: DELETE
+    path: /tasks/{{task_id}}
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: The ID of the task to delete (obtain from Find Task, Filter Tasks, or Get Task).
+  - id: reopen_task
+    version: 1.0.0
+    label: Reopen Task
+    label_en: Reopen Task
+    description: Uncomplete a previously completed task.
+    description_en: Uncomplete a previously completed task.
+    method: POST
+    path: /tasks/{{task_id}}/reopen
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: The ID of the completed task to reopen (obtain from a completed-task list or Get Task).
+  - id: get_task
+    version: 1.0.0
+    label: Obtenir une tâche
+    label_en: Get Task
+    description: Fetch a single task by its ID.
+    description_en: Fetch a single task by its ID.
+    method: GET
+    path: /tasks/{{task_id}}
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: The ID of the task to fetch (e.g. from a trigger payload, Find Task, or Filter Tasks).
+  - id: get_project
+    version: 1.0.0
+    label: Obtenir le projet
+    label_en: Get Project
+    description: Get a single Todoist project by its ID.
+    description_en: Get a single Todoist project by its ID.
+    method: GET
+    path: /projects/{{project_id}}
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: ID of the project to fetch. Resolve via List Projects or Search Projects.
+  - id: unarchive_project
+    version: 1.0.0
+    label: Unarchive Project
+    label_en: Unarchive Project
+    description: Restore an archived Todoist project to active.
+    description_en: Restore an archived Todoist project to active.
+    method: POST
+    path: /projects/{{project_id}}/unarchive
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: ID of the archived project to restore. Resolve via List Archived Projects.
+  - id: update_section
+    version: 1.0.0
+    label: Update Section
+    label_en: Update Section
+    description: Rename an existing Todoist section.
+    description_en: Rename an existing Todoist section.
+    method: POST
+    path: /sections/{{section_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: section_id
+        label: Section ID
+        label_en: Section ID
+        type: text
+        required: true
+        hint: ID of the section to rename. Resolve via List Sections or Search Sections.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: New name for the section.
+  - id: get_section
+    version: 1.0.0
+    label: Get Section
+    label_en: Get Section
+    description: Get a single Todoist section by its ID.
+    description_en: Get a single Todoist section by its ID.
+    method: GET
+    path: /sections/{{section_id}}
+    params:
+      - key: section_id
+        label: Section ID
+        label_en: Section ID
+        type: text
+        required: true
+        hint: ID of the section to fetch. Resolve via List Sections or Search Sections.
+  - id: delete_section
+    version: 1.0.0
+    label: Delete Section
+    label_en: Delete Section
+    description: Delete a Todoist section and all tasks inside it.
+    description_en: Delete a Todoist section and all tasks inside it.
+    method: DELETE
+    path: /sections/{{section_id}}
+    params:
+      - key: section_id
+        label: Section ID
+        label_en: Section ID
+        type: text
+        required: true
+        hint: ID of the section to delete. Resolve via List Sections or Search Sections.
+  - id: get_label
+    version: 1.0.0
+    label: Get Label
+    label_en: Get Label
+    description: Gets a single personal label by ID in Todoist.
+    description_en: Gets a single personal label by ID in Todoist.
+    method: GET
+    path: /labels/{{label_id}}
+    params:
+      - key: label_id
+        label: Label ID
+        label_en: Label ID
+        type: text
+        required: true
+        hint: The ID of the personal label to fetch. Obtain it via List Labels or Search Labels.
+  - id: delete_label
+    version: 1.0.0
+    label: Delete Label
+    label_en: Delete Label
+    description: Deletes a personal label in Todoist.
+    description_en: Deletes a personal label in Todoist.
+    method: DELETE
+    path: /labels/{{label_id}}
+    params:
+      - key: label_id
+        label: Label ID
+        label_en: Label ID
+        type: text
+        required: true
+        hint: The ID of the personal label to delete. Obtain it via List Labels or Search Labels.
+  - id: rename_shared_label
+    version: 1.0.0
+    label: Rename Shared Label
+    label_en: Rename Shared Label
+    description: Renames a shared (workspace) label across all tasks in Todoist.
+    description_en: Renames a shared (workspace) label across all tasks in Todoist.
+    method: POST
+    path: /labels/shared/rename
+    body:
+      name: "{{name}}"
+      new_name: "{{new_name}}"
+    params:
+      - key: name
+        label: Current Name
+        label_en: Current Name
+        type: text
+        required: true
+        hint: The existing shared label name to rename. Resolve it via List Shared Labels.
+      - key: new_name
+        label: New Name
+        label_en: New Name
+        type: text
+        required: true
+        hint: The new name to apply to the shared label.
+  - id: remove_shared_label
+    version: 1.0.0
+    label: Remove Shared Label
+    label_en: Remove Shared Label
+    description: Removes a shared (workspace) label from all tasks in Todoist.
+    description_en: Removes a shared (workspace) label from all tasks in Todoist.
+    method: POST
+    path: /labels/shared/remove
+    body:
+      name: "{{name}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: The shared label name to remove from all tasks. Resolve it via List Shared Labels.
+  - id: create_task_comment
+    version: 1.0.0
+    label: Créer un commentaire de tâche
+    label_en: Create Task Comment
+    description: Adds a comment to a Todoist task.
+    description_en: Adds a comment to a Todoist task.
+    method: POST
+    path: /comments
+    body:
+      task_id: "{{task_id}}"
+      content: "{{content}}"
+      attachment: "{{attachment}}"
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: The ID of the task to comment on (e.g. "6X4Vv2hfXjqWf3wj"). Obtain it from Find Task or List Tasks.
+      - key: content
+        label: Contenu
+        label_en: Content
+        type: textarea
+        required: true
+        hint: The comment text, 1 to 15000 characters. May contain markdown-formatted text and hyperlinks.
+      - key: attachment
+        label: Pièce jointe
+        label_en: Attachment
+        type: object
+        hint: 'Optional pre-formed attachment object (e.g. { "resource_type": "file", "file_url": "https://...", "file_name": "doc.pdf", "file_type": "application/pdf" }).'
+  - id: create_project_comment
+    version: 1.0.0
+    label: Create Project Comment
+    label_en: Create Project Comment
+    description: Adds a comment to a Todoist project.
+    description_en: Adds a comment to a Todoist project.
+    method: POST
+    path: /comments
+    body:
+      project_id: "{{project_id}}"
+      content: "{{content}}"
+      attachment: "{{attachment}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: The ID of the project to comment on (e.g. "6X4Vv2hfXjqWf3wj"). Obtain it from List Projects.
+      - key: content
+        label: Contenu
+        label_en: Content
+        type: textarea
+        required: true
+        hint: The comment text, 1 to 15000 characters. May contain markdown-formatted text and hyperlinks.
+      - key: attachment
+        label: Pièce jointe
+        label_en: Attachment
+        type: object
+        hint: 'Optional pre-formed attachment object (e.g. { "resource_type": "file", "file_url": "https://...", "file_name": "doc.pdf", "file_type": "application/pdf" }).'
+  - id: get_comment
+    version: 1.0.0
+    label: Get Comment
+    label_en: Get Comment
+    description: Fetches a single Todoist comment by its ID.
+    description_en: Fetches a single Todoist comment by its ID.
+    method: GET
+    path: /comments/{{comment_id}}
+    params:
+      - key: comment_id
+        label: ID du commentaire
+        label_en: Comment ID
+        type: text
+        required: true
+        hint: The ID of the comment to retrieve (e.g. "2992679862"). Obtain it from List Comments.
+  - id: get_productivity_stats
+    version: 1.0.0
+    label: Get Productivity Stats
+    label_en: Get Productivity Stats
+    description: Retrieves the authenticated user's Todoist productivity statistics.
+    description_en: Retrieves the authenticated user's Todoist productivity statistics.
+    method: GET
+    path: /tasks/completed/stats

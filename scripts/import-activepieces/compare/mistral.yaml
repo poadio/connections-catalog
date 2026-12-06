@@ -1,0 +1,43 @@
+# Converti depuis la pièce Activepieces « mistral-ai » 0.5.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: mistral
+name: Mistral AI
+family: ia
+description: Mistral AI fournit des modèles de langage à poids ouvert et hébergé à la fine pointe de la technologie pour la génération de texte, l'intégration et les tâches de raisonnement.
+extends: generique-bearer
+docs: https://www.activepieces.com/pieces/mistral-ai
+source:
+  origin: activepieces
+  piece: mistral-ai
+  version: 0.5.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.mistral.ai/v1
+base_url_editable: false
+hosts:
+  - api.mistral.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: You can obtain your API key from the Mistral AI dashboard. Go to https://console.mistral.ai, generate an API key, and paste it here.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides:
+  - http
+actions:
+  - id: list_models
+    version: 1.0.0
+    label: Lister les modèles
+    label_en: List Models
+    description: Récupère une liste des modèles Mistral AI disponibles.
+    description_en: Retrieves a list of available Mistral AI models.
+    method: GET
+    path: /models

@@ -1,0 +1,90 @@
+{
+  "id": "discord",
+  "piece": "discord",
+  "version": "0.9.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "delete_channel",
+      "cases": [
+        {
+          "params": {
+            "channel_id": "valeur-channel-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v9/channels/valeur-channel-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bot faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_channel",
+      "cases": [
+        {
+          "params": {
+            "channel_id": "valeur-channel-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v9/channels/valeur-channel-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bot faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_member",
+      "cases": [
+        {
+          "params": {
+            "guild_id": "valeur-guild-id",
+            "user_id": "valeur-user-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v9/guilds/valeur-guild-id/members/valeur-user-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bot faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_user",
+      "cases": [
+        {
+          "params": {
+            "user_id": "valeur-user-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v9/users/valeur-user-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bot faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/discord/discord.yaml"
+}

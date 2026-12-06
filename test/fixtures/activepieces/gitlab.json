@@ -1,0 +1,23 @@
+{
+  "id": "gitlab",
+  "piece": "gitlab",
+  "version": "0.4.5",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v4/user",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-jeton-oauth-0123"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/gitlab/gitlab.yaml"
+}

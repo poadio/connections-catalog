@@ -1,0 +1,973 @@
+{
+  "id": "github",
+  "piece": "github",
+  "version": "0.12.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/user",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "raw_graphql_query",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "variables": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/graphql",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "variables": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "query": "valeur-query"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/graphql",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_user",
+      "cases": [
+        {
+          "params": {
+            "username": "valeur-username"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/users/valeur-username",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_gist",
+      "cases": [
+        {
+          "params": {
+            "description": "valeur-description",
+            "public": true,
+            "filename": "valeur-filename",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/gists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "description": "valeur-description",
+              "public": true,
+              "files": {
+                "valeur-filename": {
+                  "content": "valeur-content"
+                }
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "public": true,
+            "filename": "valeur-filename",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/gists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "public": true,
+              "files": {
+                "valeur-filename": {
+                  "content": "valeur-content"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_issue_ai",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_issue_comment_ai",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42,
+            "body": "valeur-body"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42/comments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "body": "valeur-body"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unlock_issue_ai",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42/lock",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_labels_to_issue_ai",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42,
+            "labels": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "labels": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_label_from_issue",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42,
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42/labels/valeur-name",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_issue_labels",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42,
+            "labels": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "labels": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_assignees_to_issue",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "issue_number": 42,
+            "assignees": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/issues/42/assignees",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "assignees": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_label",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "name": "valeur-name",
+            "color": "valeur-color",
+            "description": "valeur-description"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "color": "valeur-color",
+              "description": "valeur-description"
+            }
+          }
+        },
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/labels",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_pull_request",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "title": "valeur-title",
+            "head": "valeur-head",
+            "base": "valeur-base",
+            "body": "valeur-body",
+            "draft": true,
+            "maintainer_can_modify": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/pulls",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title",
+              "head": "valeur-head",
+              "base": "valeur-base",
+              "body": "valeur-body",
+              "draft": true,
+              "maintainer_can_modify": true
+            }
+          }
+        },
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "title": "valeur-title",
+            "head": "valeur-head",
+            "base": "valeur-base"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/pulls",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title",
+              "head": "valeur-head",
+              "base": "valeur-base"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_pull_request",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "pull_number": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/pulls/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_pull_request_review_comment_ai",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "pull_number": 42,
+            "commit_id": "valeur-commit-id",
+            "path": "valeur-path",
+            "body": "valeur-body",
+            "position": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/pulls/42/comments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "commit_id": "valeur-commit-id",
+              "path": "valeur-path",
+              "body": "valeur-body",
+              "position": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_repository",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_repository",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "description": "valeur-description",
+            "private": true,
+            "auto_init": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/user/repos",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "description": "valeur-description",
+              "private": true,
+              "auto_init": true
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/user/repos",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_organization_repository",
+      "cases": [
+        {
+          "params": {
+            "org": "valeur-org",
+            "name": "valeur-name",
+            "description": "valeur-description",
+            "private": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/orgs/valeur-org/repos",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "description": "valeur-description",
+              "private": true
+            }
+          }
+        },
+        {
+          "params": {
+            "org": "valeur-org",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/orgs/valeur-org/repos",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_branch",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "branch": "valeur-branch"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/branches/valeur-branch",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_commit",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "ref": "valeur-ref"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/commits/valeur-ref",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_languages",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/languages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_reference",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "ref": "valeur-ref"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/git/ref/valeur-ref",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_branch_ai",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "branch": "valeur-branch"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/repos/valeur-owner/valeur-repo/git/refs/heads/valeur-branch",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_authenticated_user",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/user",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_user",
+      "cases": [
+        {
+          "params": {
+            "username": "valeur-username"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/users/valeur-username",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_release",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "tag_name": "valeur-tag-name",
+            "name": "valeur-name",
+            "body": "valeur-body",
+            "target_commitish": "valeur-target-commitish",
+            "draft": true,
+            "prerelease": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/releases",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "tag_name": "valeur-tag-name",
+              "name": "valeur-name",
+              "body": "valeur-body",
+              "target_commitish": "valeur-target-commitish",
+              "draft": true,
+              "prerelease": true
+            }
+          }
+        },
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "tag_name": "valeur-tag-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/releases",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "tag_name": "valeur-tag-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_release",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "release_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/releases/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_latest_release",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/releases/latest",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_collaborator",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "username": "valeur-username"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/repos/valeur-owner/valeur-repo/collaborators/valeur-username",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_milestone",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "title": "valeur-title",
+            "description": "valeur-description",
+            "state": "open",
+            "due_on": "valeur-due-on"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/milestones",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title",
+              "description": "valeur-description",
+              "state": "open",
+              "due_on": "valeur-due-on"
+            }
+          }
+        },
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "title": "valeur-title"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/repos/valeur-owner/valeur-repo/milestones",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "title": "valeur-title"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_milestone",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo",
+            "milestone_number": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/repos/valeur-owner/valeur-repo/milestones/42",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "star_repository",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/user/starred/valeur-owner/valeur-repo",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unstar_repository",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/user/starred/valeur-owner/valeur-repo",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check_repository_starred",
+      "cases": [
+        {
+          "params": {
+            "owner": "valeur-owner",
+            "repo": "valeur-repo"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/user/starred/valeur-owner/valeur-repo",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/github/github.yaml"
+}

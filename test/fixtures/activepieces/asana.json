@@ -1,0 +1,1209 @@
+{
+  "id": "asana",
+  "piece": "asana",
+  "version": "0.8.2",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "get_current_user",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/users/me",
+            "query": [
+              [
+                "opt_fields",
+                "name,email,workspaces.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_task",
+      "cases": [
+        {
+          "params": {
+            "task": "valeur-task"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/tasks/valeur-task",
+            "query": [
+              [
+                "opt_fields",
+                "name,resource_subtype,notes,completed,completed_at,created_at,modified_at,due_on,due_at,start_on,start_at,assignee.name,assignee.email,parent.name,projects.name,memberships.project.name,memberships.section.name,tags.name,followers.name,workspace.name,num_subtasks,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_task",
+      "cases": [
+        {
+          "params": {
+            "task": "valeur-task"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/tasks/valeur-task",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_job",
+      "cases": [
+        {
+          "params": {
+            "job": "valeur-job"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/jobs/valeur-job",
+            "query": [
+              [
+                "opt_fields",
+                "resource_subtype,status,new_task.name,new_project.name,new_project_template.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_task_from_project",
+      "cases": [
+        {
+          "params": {
+            "task": "valeur-task",
+            "project": "valeur-project"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/tasks/valeur-task/removeProject",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "project": "valeur-project"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_story",
+      "cases": [
+        {
+          "params": {
+            "story": "valeur-story"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/stories/valeur-story",
+            "query": [
+              [
+                "opt_fields",
+                "created_at,created_by.name,resource_subtype,type,text,html_text,is_pinned,is_edited,is_editable,sticker_name,target.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_comment",
+      "cases": [
+        {
+          "params": {
+            "story": "valeur-story"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/stories/valeur-story",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_project",
+      "cases": [
+        {
+          "params": {
+            "project": "valeur-project"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/projects/valeur-project",
+            "query": [
+              [
+                "opt_fields",
+                "name,archived,color,completed,completed_at,created_at,modified_at,default_view,due_on,start_on,notes,owner.name,privacy_setting,team.name,workspace.name,current_status_update.title,current_status_update.status_type,project_brief,members.name,followers.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_project",
+      "cases": [
+        {
+          "params": {
+            "project": "valeur-project"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/projects/valeur-project",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_section",
+      "cases": [
+        {
+          "params": {
+            "section": "valeur-section"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/sections/valeur-section",
+            "query": [
+              [
+                "opt_fields",
+                "name,created_at,project.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_section",
+      "cases": [
+        {
+          "params": {
+            "section": "valeur-section"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/sections/valeur-section",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_membership",
+      "cases": [
+        {
+          "params": {
+            "parent": "valeur-parent",
+            "member": "valeur-member",
+            "access_level": "admin"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/memberships",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "parent": "valeur-parent",
+                "member": "valeur-member",
+                "access_level": "admin"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "parent": "valeur-parent",
+            "member": "valeur-member"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/memberships",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "parent": "valeur-parent",
+                "member": "valeur-member"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_membership",
+      "cases": [
+        {
+          "params": {
+            "membership": "valeur-membership"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/memberships/valeur-membership",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_membership",
+      "cases": [
+        {
+          "params": {
+            "membership": "valeur-membership"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/memberships/valeur-membership",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_status_update",
+      "cases": [
+        {
+          "params": {
+            "parent": "valeur-parent",
+            "status_type": "on_track",
+            "text": "valeur-text",
+            "title": "valeur-title",
+            "html_text": "valeur-html-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/status_updates",
+            "query": [
+              [
+                "opt_fields",
+                "title,text,status_type,resource_subtype,created_at,modified_at,author.name,created_by.name,parent.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "parent": "valeur-parent",
+                "status_type": "on_track",
+                "text": "valeur-text",
+                "title": "valeur-title",
+                "html_text": "valeur-html-text"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "parent": "valeur-parent",
+            "status_type": "on_track",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/status_updates",
+            "query": [
+              [
+                "opt_fields",
+                "title,text,status_type,resource_subtype,created_at,modified_at,author.name,created_by.name,parent.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "parent": "valeur-parent",
+                "status_type": "on_track",
+                "text": "valeur-text"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_status_update",
+      "cases": [
+        {
+          "params": {
+            "status_update": "valeur-status-update"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/status_updates/valeur-status-update",
+            "query": [
+              [
+                "opt_fields",
+                "title,text,status_type,resource_subtype,created_at,modified_at,author.name,created_by.name,parent.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_status_update",
+      "cases": [
+        {
+          "params": {
+            "status_update": "valeur-status-update"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/status_updates/valeur-status-update",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_project_brief",
+      "cases": [
+        {
+          "params": {
+            "project_brief": "valeur-project-brief"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/project_briefs/valeur-project-brief",
+            "query": [
+              [
+                "opt_fields",
+                "title,text,html_text,permalink_url,project.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_project_brief",
+      "cases": [
+        {
+          "params": {
+            "project_brief": "valeur-project-brief"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/project_briefs/valeur-project-brief",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_tag",
+      "cases": [
+        {
+          "params": {
+            "workspace": "valeur-workspace",
+            "name": "valeur-name",
+            "color": "dark-pink",
+            "notes": "valeur-notes"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/tags",
+            "query": [
+              [
+                "opt_fields",
+                "name,color,notes,created_at,followers.name,workspace.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "workspace": "valeur-workspace",
+                "name": "valeur-name",
+                "color": "dark-pink",
+                "notes": "valeur-notes"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace": "valeur-workspace",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/tags",
+            "query": [
+              [
+                "opt_fields",
+                "name,color,notes,created_at,followers.name,workspace.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "workspace": "valeur-workspace",
+                "name": "valeur-name"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_tag",
+      "cases": [
+        {
+          "params": {
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/tags/valeur-tag",
+            "query": [
+              [
+                "opt_fields",
+                "name,color,notes,created_at,followers.name,workspace.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_tag",
+      "cases": [
+        {
+          "params": {
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/tags/valeur-tag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_tag_to_task",
+      "cases": [
+        {
+          "params": {
+            "task": "valeur-task",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/tasks/valeur-task/addTag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "tag": "valeur-tag"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_tag_from_task",
+      "cases": [
+        {
+          "params": {
+            "task": "valeur-task",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/tasks/valeur-task/removeTag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "tag": "valeur-tag"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_user",
+      "cases": [
+        {
+          "params": {
+            "user": "valeur-user"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/users/valeur-user",
+            "query": [
+              [
+                "opt_fields",
+                "name,email,workspaces.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_workspace",
+      "cases": [
+        {
+          "params": {
+            "workspace": "valeur-workspace"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/workspaces/valeur-workspace",
+            "query": [
+              [
+                "opt_fields",
+                "name,is_organization,email_domains"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_workspace_membership",
+      "cases": [
+        {
+          "params": {
+            "workspace_membership": "valeur-workspace-membership"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/workspace_memberships/valeur-workspace-membership",
+            "query": [
+              [
+                "opt_fields",
+                "user.name,workspace.name,is_active,is_admin,is_guest,is_view_only,created_at"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_user_to_workspace",
+      "cases": [
+        {
+          "params": {
+            "workspace": "valeur-workspace",
+            "user": "valeur-user"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/workspaces/valeur-workspace/addUser",
+            "query": [
+              [
+                "opt_fields",
+                "name,email"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "user": "valeur-user"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_user_from_workspace",
+      "cases": [
+        {
+          "params": {
+            "workspace": "valeur-workspace",
+            "user": "valeur-user"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/workspaces/valeur-workspace/removeUser",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "user": "valeur-user"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_team",
+      "cases": [
+        {
+          "params": {
+            "organization": "valeur-organization",
+            "name": "valeur-name",
+            "description": "valeur-description",
+            "visibility": "public"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/teams",
+            "query": [
+              [
+                "opt_fields",
+                "name,description,html_description,visibility,endorsed,organization.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "organization": "valeur-organization",
+                "name": "valeur-name",
+                "description": "valeur-description",
+                "visibility": "public"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "organization": "valeur-organization",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/teams",
+            "query": [
+              [
+                "opt_fields",
+                "name,description,html_description,visibility,endorsed,organization.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "organization": "valeur-organization",
+                "name": "valeur-name"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_team",
+      "cases": [
+        {
+          "params": {
+            "team": "valeur-team"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/teams/valeur-team",
+            "query": [
+              [
+                "opt_fields",
+                "name,description,html_description,visibility,endorsed,organization.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_user_to_team",
+      "cases": [
+        {
+          "params": {
+            "team": "valeur-team",
+            "user": "valeur-user"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/teams/valeur-team/addUser",
+            "query": [
+              [
+                "opt_fields",
+                "user.name,team.name,is_admin,is_guest,is_limited_access"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "user": "valeur-user"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_user_from_team",
+      "cases": [
+        {
+          "params": {
+            "team": "valeur-team",
+            "user": "valeur-user"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/teams/valeur-team/removeUser",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "user": "valeur-user"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_team_membership",
+      "cases": [
+        {
+          "params": {
+            "team_membership": "valeur-team-membership"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/team_memberships/valeur-team-membership",
+            "query": [
+              [
+                "opt_fields",
+                "user.name,team.name,is_admin,is_guest,is_limited_access"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_attachment",
+      "cases": [
+        {
+          "params": {
+            "attachment": "valeur-attachment"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/attachments/valeur-attachment",
+            "query": [
+              [
+                "opt_fields",
+                "name,resource_subtype,created_at,size,host,download_url,permanent_url,view_url,connected_to_app,parent.name,parent.resource_subtype"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_attachment",
+      "cases": [
+        {
+          "params": {
+            "attachment": "valeur-attachment"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/attachments/valeur-attachment",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_access_request",
+      "cases": [
+        {
+          "params": {
+            "target": "valeur-target",
+            "message": "valeur-message"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/access_requests",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "target": "valeur-target",
+                "message": "valeur-message"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "target": "valeur-target"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/access_requests",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "target": "valeur-target"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "approve_access_request",
+      "cases": [
+        {
+          "params": {
+            "access_request": "valeur-access-request"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/access_requests/valeur-access-request/approve",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject_access_request",
+      "cases": [
+        {
+          "params": {
+            "access_request": "valeur-access-request"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/access_requests/valeur-access-request/reject",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_custom_field",
+      "cases": [
+        {
+          "params": {
+            "custom_field": "valeur-custom-field"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/custom_fields/valeur-custom-field",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_portfolio",
+      "cases": [
+        {
+          "params": {
+            "portfolio": "valeur-portfolio"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/portfolios/valeur-portfolio",
+            "query": [
+              [
+                "opt_fields",
+                "name,archived,color,created_at,created_by.name,owner.name,workspace.name,start_on,due_on,privacy_setting,default_access_level,current_status_update.title,members.name,permalink_url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_portfolio_item",
+      "cases": [
+        {
+          "params": {
+            "portfolio": "valeur-portfolio",
+            "item": "valeur-item"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/1.0/portfolios/valeur-portfolio/removeItem",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "data": {
+                "item": "valeur-item"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_time_period",
+      "cases": [
+        {
+          "params": {
+            "time_period": "valeur-time-period"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/time_periods/valeur-time-period",
+            "query": [
+              [
+                "opt_fields",
+                "display_name,period,start_on,end_on,parent.display_name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_allocation",
+      "cases": [
+        {
+          "params": {
+            "allocation": "valeur-allocation"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/1.0/allocations/valeur-allocation",
+            "query": [
+              [
+                "opt_fields",
+                "resource_subtype,start_date,end_date,effort.type,effort.value,assignee.name,parent.name,created_by.name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_allocation",
+      "cases": [
+        {
+          "params": {
+            "allocation": "valeur-allocation"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/1.0/allocations/valeur-allocation",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/asana/asana.yaml"
+}
