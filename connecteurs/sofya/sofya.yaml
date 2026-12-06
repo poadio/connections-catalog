@@ -1,0 +1,132 @@
+# Converti depuis la pièce Activepieces « sofya » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: sofya
+name: Sofya
+family: ia
+description: "Web tools for AI agents: search the web, fetch pages as clean markdown, extract structured data with AI, and run deep multi-source research."
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/sofya
+source:
+  origin: activepieces
+  piece: sofya
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://sofya.co/v1
+base_url_editable: false
+hosts:
+  - sofya.co
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Follow these steps to obtain your Sofya API Key: 1. Visit [Sofya](https://sofya.co) and create an account (sign up with GitHub for 1,000 free credits per month on most accounts). 2. Open your [dashboard](https://sofya.co/dashboard). 3. Copy your API key (it starts with `ay_live_`)."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /auth/me
+provides:
+  - http
+actions:
+  - id: fetch
+    version: 1.0.0
+    label: Fetch URL Content
+    label_en: Fetch URL Content
+    description: Fetch URLs and return clean markdown. Supports web pages, PDFs, and documents.
+    description_en: Fetch URLs and return clean markdown. Supports web pages, PDFs, and documents.
+    method: POST
+    path: /fetch
+    body:
+      urls: "{{urls}}"
+      include_raw_html: "{{include_raw_html}}"
+    params:
+      - key: urls
+        label: URLs
+        label_en: URLs
+        type: list
+        items: text
+        required: true
+        hint: The URLs to fetch (max 10).
+      - key: include_raw_html
+        label: Include Raw HTML
+        label_en: Include Raw HTML
+        type: boolean
+        default: false
+        hint: Also include the raw HTML source in each result (null for non-HTML content such as PDFs).
+  - id: extract
+    version: 1.0.0
+    label: Extract Data from Page
+    label_en: Extract Data from Page
+    description: Use AI to pull specific data from a webpage — pricing, specs, contacts, and more.
+    description_en: Use AI to pull specific data from a webpage — pricing, specs, contacts, and more.
+    method: POST
+    path: /extract
+    body:
+      url: "{{url}}"
+      prompt: "{{prompt}}"
+    params:
+      - key: url
+        label: URL
+        label_en: URL
+        type: text
+        required: true
+        hint: The URL to extract information from.
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        required: true
+        hint: What information to extract (e.g. "list all pricing tiers with features").
+  - id: research
+    version: 1.0.0
+    label: Deep Research
+    label_en: Deep Research
+    description: Research any topic — searches up to 30 sources and synthesizes a cited report.
+    description_en: Research any topic — searches up to 30 sources and synthesizes a cited report.
+    method: POST
+    path: /research
+    body:
+      query: "{{query}}"
+      topic: "{{topic}}"
+      max_sources: "{{max_sources}}"
+      freshness: "{{freshness}}"
+    params:
+      - key: query
+        label: Requête
+        label_en: Query
+        type: textarea
+        required: true
+        hint: The research question or topic.
+      - key: topic
+        label: Sujet
+        label_en: Topic
+        type: select
+        options:
+          - value: general
+            label: Général
+            label_en: General
+          - value: news
+            label: Actualités
+            label_en: News
+        default: general
+        hint: Use "news" to prioritize recent news articles.
+      - key: max_sources
+        label: Maximum Sources
+        label_en: Maximum Sources
+        type: number
+        default: 20
+        hint: Maximum number of sources to use (5-30).
+      - key: freshness
+        label: Période
+        label_en: Freshness
+        type: text
+        hint: 'Filter by recency: "day", "week", "month", "year", or a range "YYYY-MM-DD:YYYY-MM-DD".'

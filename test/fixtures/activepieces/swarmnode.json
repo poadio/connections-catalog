@@ -1,0 +1,40 @@
+{
+  "id": "swarmnode",
+  "piece": "swarmnode",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/agents/",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_execution",
+      "cases": [
+        {
+          "params": {
+            "job_id": "valeur-job-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/executions/valeur-job-id/",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/swarmnode/swarmnode.yaml"
+}

@@ -23,3 +23,6 @@ paquets:
   - numero: 7
     nom: Formulaires, rendez-vous et outils d'équipe
     pieces: [kizeo-forms, add-event, waitwhile, deftform, surveytale, uscreen, intruder, ninety, appfollow, bonjoro, editionguard, timelines-ai, slidespeak, presentation, wafeq, sendr, promotekit]
+  - numero: 8
+    nom: Assistants IA et agents
+    pieces: [air-ops, chatling, chatnode, chatsistant, chaindesk, aidbase, guidelite, raia-ai, swarmnode, cody, promptmate, prompthub, openmic-ai, fliqr-ai, sofya, strale, lobstermail, fragment]

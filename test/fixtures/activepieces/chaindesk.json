@@ -1,0 +1,87 @@
+{
+  "id": "chaindesk",
+  "piece": "chaindesk",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/conversations",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "query_agent",
+      "cases": [
+        {
+          "params": {
+            "agent_id": "valeur-agent-id",
+            "query": "valeur-query",
+            "conversation_id": "valeur-conversation-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/agents/valeur-agent-id/query",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "conversationId": "valeur-conversation-id"
+            }
+          }
+        },
+        {
+          "params": {
+            "agent_id": "valeur-agent-id",
+            "query": "valeur-query"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/agents/valeur-agent-id/query",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "query_datastore",
+      "cases": [
+        {
+          "params": {
+            "datastore_id": "valeur-datastore-id",
+            "query": "valeur-query"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/datastores/valeur-datastore-id/query",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/chaindesk/chaindesk.yaml"
+}

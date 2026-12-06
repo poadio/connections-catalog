@@ -1,0 +1,105 @@
+{
+  "id": "lobstermail",
+  "piece": "lobstermail",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "get_inbox",
+      "cases": [
+        {
+          "params": {
+            "inbox_id": "valeur-inbox-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/inboxes/valeur-inbox-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_inbox",
+      "cases": [
+        {
+          "params": {
+            "inbox_id": "valeur-inbox-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v1/inboxes/valeur-inbox-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_inboxes",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/inboxes",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_email",
+      "cases": [
+        {
+          "params": {
+            "inbox_id": "valeur-inbox-id",
+            "email_id": "valeur-email-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/inboxes/valeur-inbox-id/emails/valeur-email-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_account",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/account",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/lobstermail/lobstermail.yaml"
+}

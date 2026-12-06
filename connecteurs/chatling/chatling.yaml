@@ -1,0 +1,69 @@
+# Converti depuis la pièce Activepieces « chatling » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: chatling
+name: Chatling
+family: ia
+description: Construire des chatbots AI entraînés sur vos données.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/chatling
+source:
+  origin: activepieces
+  piece: chatling
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.chatling.ai/v2
+base_url_editable: false
+hosts:
+  - api.chatling.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your API key: 1. Go to your [Chatling account](https://app.chatling.ai) 2. Open **Project Settings** 3. Click the **API Keys** tab 4. Press **New API key** and generate a new key 5. Copy the key (it's only shown once)"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /project/settings
+provides:
+  - http
+actions:
+  - id: create_chatbot
+    version: 1.0.0
+    label: Créer un Chatbot
+    label_en: Create Chatbot
+    description: Créer un nouveau chatbot en utilisant un modèle ou à partir de zéro.
+    description_en: Create a new chatbot using a template or from scratch.
+    method: POST
+    path: /chatbots
+    body:
+      name: "{{name}}"
+      template_id: "{{template_id}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nom du chatbot
+        hint_en: The name of the chatbot
+      - key: template_id
+        label: Gabarit
+        label_en: Template
+        type: text
+        hint: Utiliser un modèle pour créer le chatbot
+        hint_en: Use a template to create the chatbot
+        options_from:
+          path: /chatbot-templates
+          items: data.templates
+          value: id
+          label: name

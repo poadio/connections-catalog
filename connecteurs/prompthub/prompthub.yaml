@@ -1,0 +1,36 @@
+# Converti depuis la pièce Activepieces « prompthub » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: prompthub
+name: PromptHub
+family: applications
+description: Intégrez des projets PromptHub, récupérez des têtes et exécutez des invite de commandes.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/prompthub
+source:
+  origin: activepieces
+  piece: prompthub
+  version: 0.2.4
+  license: MIT
+verified: false
+base_url: https://app.prompthub.us/api/v1
+base_url_editable: false
+hosts:
+  - app.prompthub.us
+fields:
+  - key: api_key
+    label: API Key
+    hint: PromptHub API token
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /me
+provides:
+  - http

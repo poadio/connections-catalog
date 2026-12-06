@@ -1,0 +1,125 @@
+# Converti depuis la pièce Activepieces « openmic-ai » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: openmic-ai
+name: OpenMic AI
+family: applications
+description: Une plateforme propulsée par l'IA qui automatise les appels téléphoniques à l'aide de modèles de langue avancés.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.openmic.ai/post-call-webhook
+source:
+  origin: activepieces
+  piece: openmic-ai
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://api.openmic.ai/v1
+base_url_editable: false
+hosts:
+  - api.openmic.ai
+fields:
+  - key: api_key
+    label: Openmic AI API Key
+    hint: "To get your Openmic AI API key: 1. Log in to your Openmic dashboard at https://app.openmic.ai 2. Navigate to API Keys section in the left Navigation 3. Generate a new API key 4. Copy and paste the key here"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /calls
+provides:
+  - http
+actions:
+  - id: create_phone_call
+    version: 1.0.0
+    label: Créer un appel téléphonique
+    label_en: Create Phone Call
+    description: Créer un nouvel appel téléphonique sortant en utilisant OpenMic AI
+    description_en: Create a new outbound phone call using OpenMic AI
+    method: POST
+    path: /create-phone-call
+    body:
+      from_number: "{{from_number}}"
+      to_number: "{{to_number}}"
+      override_agent_id: "{{override_agent_id}}"
+      customer_id: "{{customer_id}}"
+      dynamic_variables: "{{dynamic_variables}}"
+      callback_url: "{{callback_url}}"
+    params:
+      - key: from_number
+        label: À partir du numéro
+        label_en: From Number
+        type: text
+        required: true
+        hint: Le numéro que vous possédez au format E.164 (par exemple, +1234567890)
+        hint_en: The number you own in E.164 format (e.g., +1234567890)
+      - key: to_number
+        label: Vers le numéro
+        label_en: To Number
+        type: text
+        required: true
+        hint: Le numéro que vous souhaitez appeler au format E.164 (par exemple, +0987654321)
+        hint_en: The number you want to call in E.164 format (e.g., +0987654321)
+      - key: override_agent_id
+        label: ID de l'agent
+        label_en: Agent ID
+        type: text
+        hint: L'UID du bot pour remplacer l'agent par défaut
+        hint_en: The bot UID to override the default agent
+      - key: customer_id
+        label: ID du client
+        label_en: Customer ID
+        type: text
+        hint: Identifiant du client pour le suivi
+        hint_en: Customer identifier for tracking
+      - key: dynamic_variables
+        label: Variables dynamiques
+        label_en: Dynamic Variables
+        type: object
+        hint: Paires clé-valeur à remplacer dans l'invite
+        hint_en: Key-value pairs to replace in the prompt
+      - key: callback_url
+        label: Callback URL
+        label_en: Callback URL
+        type: text
+        hint: URL de rappel pour recevoir les événements d'appel
+        hint_en: Callback URL to receive call events
+  - id: find_bot
+    version: 1.0.0
+    label: Trouver le Bot
+    label_en: Find Bot
+    description: Récupérer les détails d'un bot spécifique par son UID
+    description_en: Retrieve details of a specific bot by its UID
+    method: GET
+    path: /bots/{{uid}}
+    params:
+      - key: uid
+        label: UID du bot
+        label_en: Bot UID
+        type: text
+        required: true
+        hint: L'identifiant unique du bot
+        hint_en: The unique identifier of the bot
+  - id: find_call
+    version: 1.0.0
+    label: Trouver un appel
+    label_en: Find Call
+    description: Récupérer les détails d'un appel spécifique par son ID
+    description_en: Retrieve details of a specific call by its ID
+    method: GET
+    path: /call/{{call_id}}
+    params:
+      - key: call_id
+        label: ID de l'appel
+        label_en: Call ID
+        type: text
+        required: true
+        hint: L'identifiant unique de l'appel
+        hint_en: The unique identifier of the call

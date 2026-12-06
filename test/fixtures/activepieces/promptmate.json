@@ -1,0 +1,282 @@
+{
+  "id": "promptmate",
+  "piece": "promptmate",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/apps",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "list_apps",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/apps",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_app",
+      "cases": [
+        {
+          "params": {
+            "app_id": "valeur-app-id",
+            "data": [
+              "un",
+              "deux"
+            ],
+            "call_back_url": "valeur-call-back-url",
+            "no_mail_on_finish": true,
+            "config": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/app-jobs",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "appId": "valeur-app-id",
+              "data": [
+                "un",
+                "deux"
+              ],
+              "callBackUrl": "valeur-call-back-url",
+              "noMailOnFinish": true,
+              "config": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "app_id": "valeur-app-id",
+            "data": [
+              "un",
+              "deux"
+            ],
+            "no_mail_on_finish": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/app-jobs",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "appId": "valeur-app-id",
+              "data": [
+                "un",
+                "deux"
+              ],
+              "noMailOnFinish": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_job_status",
+      "cases": [
+        {
+          "params": {
+            "app_id": "valeur-app-id",
+            "job_id": "valeur-job-id",
+            "only_default_result_fields": true
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/app-jobs",
+            "query": [
+              [
+                "appId",
+                "valeur-app-id"
+              ],
+              [
+                "jobId",
+                "valeur-job-id"
+              ],
+              [
+                "onlyDefaultResultFields",
+                "true"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_app_details",
+      "cases": [
+        {
+          "params": {
+            "app_id": "valeur-app-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/app",
+            "query": [
+              [
+                "appId",
+                "valeur-app-id"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_last_results",
+      "cases": [
+        {
+          "params": {
+            "app_id": "valeur-app-id",
+            "only_default_result_fields": true,
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/app-results",
+            "query": [
+              [
+                "appId",
+                "valeur-app-id"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "onlyDefaultResultFields",
+                "true"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "app_id": "valeur-app-id",
+            "only_default_result_fields": true,
+            "limit": 20
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/app-results",
+            "query": [
+              [
+                "appId",
+                "valeur-app-id"
+              ],
+              [
+                "limit",
+                "20"
+              ],
+              [
+                "onlyDefaultResultFields",
+                "true"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "use_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/templates/use",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "templateId": "valeur-template-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_user_info",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/userInfo",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_projects",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v1/projects",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/promptmate/promptmate.yaml"
+}

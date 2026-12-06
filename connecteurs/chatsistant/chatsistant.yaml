@@ -1,0 +1,36 @@
+# Converti depuis la pièce Activepieces « chatsistant » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: chatsistant
+name: Chatsistant
+family: applications
+description: Chatsistant
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/chatsistant
+source:
+  origin: activepieces
+  piece: chatsistant
+  version: 0.2.3
+  license: MIT
+verified: false
+base_url: https://app.chatsistant.com/api/v1
+base_url_editable: false
+hosts:
+  - app.chatsistant.com
+fields:
+  - key: api_key
+    label: Chatsistant API Key
+    hint: 'To get your API Key: 1. Go to [Chatsistant platform](https://app.chatsistant.com/) 2. Sign up or log in to your account 3. Click on the "Account" menu in the navigation bar 4. Navigate to the "API Keys" section 5. Click "Generate new key" 6. Enter a description for your key and click "Generate" 7. Copy and save your API key securely'
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /chatbots
+provides:
+  - http

@@ -1,0 +1,51 @@
+# Converti depuis la pièce Activepieces « swarmnode » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: swarmnode
+name: SwarmNode
+family: applications
+description: SwarmNode
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/swarmnode
+source:
+  origin: activepieces
+  piece: swarmnode
+  version: 0.2.2
+  license: MIT
+verified: false
+base_url: https://api.swarmnode.ai/v1
+base_url_editable: false
+hosts:
+  - api.swarmnode.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API auprès de [Settings](https://app.swarmnode.ai/settings/api-keys/).
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /agents/
+provides:
+  - http
+actions:
+  - id: get_execution
+    version: 1.0.0
+    label: Obtenir l'exécution
+    label_en: Get Execution
+    description: Obtient les détails de l'exécution de l'Agent IA.
+    description_en: Gets AI Agent's execution details.
+    method: GET
+    path: /executions/{{job_id}}/
+    params:
+      - key: job_id
+        label: ID tâche de l'Agent Executor
+        label_en: Agent Executor Job ID
+        type: text
+        required: true

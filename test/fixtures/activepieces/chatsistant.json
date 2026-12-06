@@ -1,0 +1,20 @@
+{
+  "id": "chatsistant",
+  "piece": "chatsistant",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/chatbots",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/chatsistant/chatsistant.yaml"
+}

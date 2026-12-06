@@ -1,0 +1,66 @@
+{
+  "id": "guidelite",
+  "piece": "guidelite",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/external-api/v1/assistant/list",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "send_aprompt",
+      "cases": [
+        {
+          "params": {
+            "assistant_id": "valeur-assistant-id",
+            "message": "valeur-message",
+            "conversation_id": "valeur-conversation-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/external-api/v1/interface-assistant/chat",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "assistantId": "valeur-assistant-id",
+              "message": "valeur-message",
+              "conversationId": "valeur-conversation-id"
+            }
+          }
+        },
+        {
+          "params": {
+            "assistant_id": "valeur-assistant-id",
+            "message": "valeur-message"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/external-api/v1/interface-assistant/chat",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "assistantId": "valeur-assistant-id",
+              "message": "valeur-message"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/guidelite/guidelite.yaml"
+}

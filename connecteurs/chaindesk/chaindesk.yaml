@@ -1,0 +1,96 @@
+# Converti depuis la pièce Activepieces « chaindesk » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: chaindesk
+name: Chaindesk
+family: ia
+description: Chaindesk
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/chaindesk
+source:
+  origin: activepieces
+  piece: chaindesk
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://app.askli.co/api
+base_url_editable: false
+hosts:
+  - app.askli.co
+fields:
+  - key: api_key
+    label: API Key
+    hint: You can obtain API key from [API Keys settings](https://app.askli.co/settings/api-keys).
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /conversations
+provides:
+  - http
+actions:
+  - id: query_agent
+    version: 1.0.0
+    label: Agent de requête
+    label_en: Query Agent
+    description: Pose une question à votre Agent.
+    description_en: Asks question to your Agent.
+    method: POST
+    path: /agents/{{agent_id}}/query
+    body:
+      query: "{{query}}"
+      conversationId: "{{conversation_id}}"
+    params:
+      - key: agent_id
+        label: ID de l'agent
+        label_en: Agent ID
+        type: text
+        required: true
+        options_from:
+          path: /agents
+          value: id
+          label: name
+      - key: query
+        label: Requête
+        label_en: Query
+        type: textarea
+        required: true
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: textarea
+        hint: ID de la conversation (si elle n'est pas fournie, une nouvelle conversation est créée).
+        hint_en: ID of the conversation (If not provided a new conversation is created).
+  - id: query_datastore
+    version: 1.0.0
+    label: Datastore de la requête
+    label_en: Query Datastore
+    description: Pose une question à votre Datastore.
+    description_en: Asks question to your Datastore.
+    method: POST
+    path: /datastores/{{datastore_id}}/query
+    body:
+      query: "{{query}}"
+    params:
+      - key: datastore_id
+        label: Datastore ID
+        label_en: Datastore ID
+        type: text
+        required: true
+        options_from:
+          path: /datastores
+          value: id
+          label: name
+      - key: query
+        label: Requête
+        label_en: Query
+        type: textarea
+        required: true

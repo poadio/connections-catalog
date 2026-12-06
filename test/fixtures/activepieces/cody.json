@@ -1,0 +1,731 @@
+{
+  "id": "cody",
+  "piece": "cody",
+  "version": "0.3.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/bots",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_document_from_text",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "folder_id": "valeur-folder-id",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/documents",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "folder_id": "valeur-folder-id",
+              "content": "valeur-content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_message",
+      "cases": [
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/messages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "conversation_id": "valeur-conversation-id",
+              "content": "valeur-content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_conversation",
+      "cases": [
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "name": "valeur-name",
+            "document_ids": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/conversations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "bot_id": "valeur-bot-id",
+              "name": "valeur-name",
+              "document_ids": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/conversations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "bot_id": "valeur-bot-id",
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_bots",
+      "cases": [
+        {
+          "params": {
+            "keyword": "valeur-keyword"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/bots",
+            "query": [
+              [
+                "keyword",
+                "valeur-keyword"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/bots",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_conversation_ai",
+      "cases": [
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "name": "valeur-name",
+            "document_ids": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/conversations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "bot_id": "valeur-bot-id",
+              "name": "valeur-name",
+              "document_ids": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/conversations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "bot_id": "valeur-bot-id",
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_message_ai",
+      "cases": [
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/messages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "conversation_id": "valeur-conversation-id",
+              "content": "valeur-content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_conversations",
+      "cases": [
+        {
+          "params": {
+            "bot_id": "valeur-bot-id",
+            "keyword": "valeur-keyword"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/conversations",
+            "query": [
+              [
+                "bot_id",
+                "valeur-bot-id"
+              ],
+              [
+                "keyword",
+                "valeur-keyword"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/conversations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_text_document",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "folder_id": "valeur-folder-id",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/documents",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "folder_id": "valeur-folder-id",
+              "content": "valeur-content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_conversation",
+      "cases": [
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id",
+            "includes": "valeur-includes"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/conversations/valeur-conversation-id",
+            "query": [
+              [
+                "includes",
+                "valeur-includes"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/conversations/valeur-conversation-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_conversation",
+      "cases": [
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id",
+            "name": "valeur-name",
+            "bot_id": "valeur-bot-id",
+            "document_ids": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/conversations/valeur-conversation-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "bot_id": "valeur-bot-id",
+              "document_ids": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id",
+            "name": "valeur-name",
+            "bot_id": "valeur-bot-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/conversations/valeur-conversation-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "bot_id": "valeur-bot-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_conversation",
+      "cases": [
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/conversations/valeur-conversation-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_messages",
+      "cases": [
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id",
+            "page": 42,
+            "per_page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/messages",
+            "query": [
+              [
+                "conversation_id",
+                "valeur-conversation-id"
+              ],
+              [
+                "page",
+                "42"
+              ],
+              [
+                "per_page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "conversation_id": "valeur-conversation-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/messages",
+            "query": [
+              [
+                "conversation_id",
+                "valeur-conversation-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_message",
+      "cases": [
+        {
+          "params": {
+            "message_id": "valeur-message-id",
+            "includes": "valeur-includes"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/messages/valeur-message-id",
+            "query": [
+              [
+                "includes",
+                "valeur-includes"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "message_id": "valeur-message-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/messages/valeur-message-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_folders",
+      "cases": [
+        {
+          "params": {
+            "keyword": "valeur-keyword",
+            "page": 42,
+            "per_page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/folders",
+            "query": [
+              [
+                "keyword",
+                "valeur-keyword"
+              ],
+              [
+                "page",
+                "42"
+              ],
+              [
+                "per_page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/folders",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_folder",
+      "cases": [
+        {
+          "params": {
+            "folder_id": "valeur-folder-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/folders/valeur-folder-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_folder",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/folders",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rename_folder",
+      "cases": [
+        {
+          "params": {
+            "folder_id": "valeur-folder-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/folders/valeur-folder-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_documents",
+      "cases": [
+        {
+          "params": {
+            "folder_id": "valeur-folder-id",
+            "conversation_id": "valeur-conversation-id",
+            "keyword": "valeur-keyword",
+            "page": 42,
+            "per_page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/documents",
+            "query": [
+              [
+                "conversation_id",
+                "valeur-conversation-id"
+              ],
+              [
+                "folder_id",
+                "valeur-folder-id"
+              ],
+              [
+                "keyword",
+                "valeur-keyword"
+              ],
+              [
+                "page",
+                "42"
+              ],
+              [
+                "per_page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/documents",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_document_from_webpage",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "folder_id": "valeur-folder-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/documents/webpage",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "folder_id": "valeur-folder-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_document",
+      "cases": [
+        {
+          "params": {
+            "document_id": "valeur-document-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/documents/valeur-document-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_document",
+      "cases": [
+        {
+          "params": {
+            "document_id": "valeur-document-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/documents/valeur-document-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/cody/cody.yaml"
+}
