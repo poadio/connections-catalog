@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { mergeActions, resolveType, loadCatalog, validateCatalog } from '../scripts/lib/catalog.mjs';
+import { mergeActions, modeTypes, resolveType, loadCatalog, validateCatalog } from '../scripts/lib/catalog.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>';
@@ -86,7 +86,9 @@ describe('actions', () => {
     const byId = new Map(entries.map((e) => [e.type.id, e]));
     const ids = (id) => resolveType(id, byId).actions.map((a) => a.id);
     assert.deepEqual(ids('todoist'), ['http_request', 'create_task', 'close_task', 'filter_tasks']);
-    assert.ok(ids('todoist-oauth').includes('create_task'), 'todoist-oauth hérite des actions de todoist');
+    // Schéma 4 : le mode OAuth de Todoist (ancien type todoist-oauth) étend todoist, donc garde ses actions
+    const oauth = modeTypes(byId.get('todoist').type).find((t) => t.id === 'todoist-oauth');
+    assert.equal(oauth?.extends, 'todoist', 'todoist-oauth est le mode oauth de todoist');
     for (const id of ['openai', 'anthropic', 'mistral', 'gemini']) assert.ok(ids(id).includes('generate_text'), id);
     for (const id of ['notion', 'airtable', 'nocodb', 'google-sheets', 'calendly']) assert.ok(ids(id).length >= 2, id);
   });

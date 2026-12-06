@@ -103,6 +103,39 @@ Un connecteur part le plus souvent d'un générique et n'en redit que ce qui cha
 
 `dist/catalog.json` garde les types **tels que déclarés** : c'est poad qui résout `extends`.
 
+### `auth_modes` : un service, plusieurs façons de s'authentifier (schéma 4, engine 0.81.0)
+
+Un service qui accepte un jeton **et** OAuth est un seul type, avec un mode par façon de s'authentifier. La console
+montre une seule fiche « Todoist » et un groupe de boutons « Jeton | OAuth » ; la connexion enregistre son mode
+(`auth_mode: oauth` dans `poad/connections/<nom>.yaml`). Actions, tables, plugin Steampipe et serveur MCP sont
+communs : une seule connexion sert partout, quel que soit son mode.
+
+```yaml
+id: todoist
+fields: [ { key: token, … } ]          # le premier mode : le type tel que décrit
+auth: { type: bearer, secret: token }
+auth_modes:
+  - { id: token, label: Jeton, label_en: Token }
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+    alias: todoist-oauth                # l'ancien type, toujours reconnu par poad
+    fields: [ { key: client_id, … }, { key: client_secret, kind: secret, … } ]
+    per_user_default: true
+    auth: { type: oauth2, … }
+    test: { method: GET, path: /projects }
+```
+
+- Le premier mode ne donne que `id`, `label` et `label_en` : c'est le type lui-même.
+- Un autre mode ne donne que ce qui change parmi `name`, `description`, `docs`, `base_url`, `base_url_editable`,
+  `hosts`, `fields`, `auth`, `headers`, `test`, `rules`, `per_user`, `per_user_default`, `webhooks` ; il se
+  résout comme un `extends` du service (même fusion), et chaque mode résolu passe les mêmes règles qu'un type.
+- `alias` : l'id de l'ancien type séparé (`todoist-oauth`). Sans alias, le mode a l'id `<type>-<mode>`. Ni l'un ni
+  l'autre ne peut être l'id d'un autre type.
+- Les engines d'avant la 0.81 lisent le schéma 3 : `npm run build` écrit aussi `dist/catalog.json`, où chaque mode
+  redevient un type qui étend le service (`todoist-oauth`, `notion-oauth`, `google-sheets-oauth`), à l'identique
+  de ce qui était publié avant la fusion.
+
 ### Hôtes autorisés : la règle de sécurité
 
 > **La sortie de poad n'envoie le secret qu'aux hôtes déclarés par le type, y compris après une redirection.**
@@ -454,6 +487,12 @@ est la plus petite version d'engine qui le lit, à reprendre dans le permalink (
 | 1 | 0.76.0 | catalogue en ligne, versions des actions, provenance |
 | 2 | 0.77.0 | tables d'API |
 | 3 | 0.78.0 | `mcp` : serveur MCP distant du service |
+| 4 | 0.81.0 | `auth_modes` : modes d'authentification d'un même service |
+
+`npm run build` écrit deux fichiers : `dist/catalog-schema-4.json` (schéma 4) et `dist/catalog.json` (schéma 3, pour
+les engines déjà déployées, sans `auth_modes`). Tant que la CI ne publie que `dist/catalog.json`, le schéma 4 n'est
+livré qu'embarqué dans l'engine 0.81 (`services/meta/connections-catalog/catalog.json`, construit au commit de
+`VERSION`) ; un engine 0.81 ne prend pas en ligne un catalogue d'un schéma plus ancien que celui qu'il embarque.
 
 ### Catalogue embarqué
 
