@@ -296,6 +296,41 @@ requête qu'enverrait le code d'Activepieces avec des valeurs d'essai factices. 
 chaque action comme poad la rend, l'envoie par une émulation de la sortie à un faux serveur HTTP local et compare
 méthode, chemin, paramètres d'URL, authentification, en-têtes et corps. Les pièces publiées sont choisies par paquets
 dans `scripts/import-activepieces/paquets.yaml`, un commit par paquet.
+## Tables d'API
+
+Une table d'API se lit en SQL comme une table Postgres, sans rien importer : chaque requête appelle l'API du service
+par la sortie de l'engine, avec la connexion du projet (ou, pour un type par utilisateur, le jeton OAuth de
+l'utilisateur qui fait la requête). Une même connexion sert aux tables et aux actions des flows.
+
+```sql
+select number, title, author, created_at from github.issues where repository = 'poadio/connectors' and state = 'open';
+select description, total_price from ovh.bill_detail where bill_id = 'FR12345678';
+select name, status, region from ovh.cloud_instance where project_id = '0123abcd…';
+```
+
+Une table vit dans `connecteurs/<id>/tables/<nom>.yaml` (schéma : `schema/table.schema.json`) ; `npm run build` la range
+sous `tables` de son type dans `dist/catalog.json` (schéma de catalogue 2, engine 0.77 au moins).
+
+| Clé | Rôle |
+|---|---|
+| `key_columns` | Colonnes clés : `required` (sans elle, la requête est refusée avec « précisez … »), `operators`, `pattern` (forme contrôlée avant tout appel), `query` (opérateur → paramètre de l'API, `format` rfc3339, date, unix ou quoted, `template`, `join`), `options` (saisie guidée d'après une autre table) |
+| `list` | Appel de liste : `path` (`{colonne}` remplacé par la valeur filtrée), `query` fixe, `items`, `skip`, `pagination` (cursor, offset, page, link, `next_item`, `stop`), `each` (un appel par identifiant rendu, `{item}`) |
+| `get` | Appel « lire un élément », choisi quand toutes ses `key_columns` sont données par une égalité |
+| `columns` | Colonnes typées et décrites ; `from` : chemin JSON, `@<colonne clé>` ou `@item` ; `transform: unix` pour des secondes Unix |
+| `limits.max_calls` | Appels au plus par requête (100 par défaut, 2000 au plus) : au-delà, la lecture s'arrête avec un message clair |
+| `source` | Attribution : `origin`, `plugin`, `author`, `version`, `commit`, `file`, `license`, et `changed` si la table a été modifiée |
+
+Les tables sont reprises des plugins Steampipe sous licence Apache 2.0, MIT ou BSD (jamais du moteur, AGPL) :
+`scripts/import-steampipe` lit le code Go du plugin sans l'exécuter, écrit les tables qu'il déduit sans ambiguïté et
+liste les autres dans `import-report.json` (avancement : `PROGRESS.md`, attributions : `NOTICE`). Une table écrite ou
+reprise à la main remplace sa première ligne générée par un commentaire : le convertisseur ne la réécrit plus.
+
+```sh
+cd scripts/import-steampipe
+go run . -plugin <clone du plugin> -package ovh -type ovh -origin steampipe-plugin-ovh -author "François de Metz" \
+  -version v0.14.0 -commit <sha> -repo francois2metz/steampipe-plugin-ovh -prefix ovh_ \
+  -hosts eu.api.ovh.com,ca.api.ovh.com,api.us.ovhcloud.com -out ../../connecteurs/ovh/tables -report ../../import-report.json
+```
 
 ## Proposer un connecteur
 
