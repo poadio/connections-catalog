@@ -35,8 +35,8 @@
 | turbot/steampipe-plugin-azure | v1.19.0 | azure | nouveau type | 181 |  |
 | turbot/steampipe-plugin-gcp | v1.15.0 | gcp | nouveau type | 123 |  |
 | turbot/steampipe-plugin-azuread | v1.11.1 | azuread | nouveau type | 32 |  |
-| turbot/steampipe-plugin-microsoft365 | v1.3.0 | microsoft365 | nouveau type | 22 |  |
-| turbot/steampipe-plugin-googleworkspace | v1.4.0 | googleworkspace | nouveau type | 15 |  |
+| turbot/steampipe-plugin-microsoft365 | v1.3.0 | microsoft365 | ajouté au type existant (06/12/2026 : type écrit à la main, OAuth + produits) | 22 |  |
+| turbot/steampipe-plugin-googleworkspace | v1.4.0 | google | ajouté au type existant (06/12/2026 : type google, mode Compte de service) | 15 |  |
 | ellisvalentiner/steampipe-plugin-confluence | v0.0.12 | confluence | nouveau type | 7 |  |
 | turbot/steampipe-plugin-salesforce | v1.3.1 | salesforce | nouveau type | 24 |  |
 | turbot/steampipe-plugin-servicenow | v1.3.1 | servicenow | nouveau type | 19 |  |

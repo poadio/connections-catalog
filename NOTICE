@@ -188,7 +188,7 @@ steampipe-plugin-googleworkspace
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-googleworkspace (v1.4.0, commit 449ed730bb96d41732181dda607d8c13e337a7e0)
-  Type : connecteurs/googleworkspace/
+  Type : connecteurs/google/ (tables du mode Compte de service)
 
 steampipe-plugin-hackernews
   Auteur : Turbot

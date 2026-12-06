@@ -156,6 +156,26 @@
       "description": "Modes d'authentification d'un même service (schéma 4, engine 0.81.0) : le premier est le type tel que décrit (id, label seulement) ; chacun des suivants ne donne que ce qui change (champs, auth, test, hôtes…). Une seule fiche par service ; la connexion enregistre son mode (auth_mode).",
       "items": { "$ref": "#/$defs/auth_mode" }
     },
+    "plugin_unavailable": { "type": "string", "minLength": 1, "description": "Engine 0.84.0 : comme la clé d'un mode, pour le premier mode (le type tel que décrit) ; propre à ce mode, jamais hérité par les autres (Google en OAuth : les tables demandent le mode Compte de service)" },
+    "apis": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 30,
+      "description": "Engine 0.84.0 : adresses de base nommées d'un service réparti sur plusieurs hôtes (Google : gmail, docs, drive…). Une action (ou le test) nomme la sienne (api: docs) ; chaque hôte est couvert par hosts. La connexion reste une seule (même secret, même jeton).",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,30}$" },
+      "additionalProperties": { "type": "string", "pattern": "^https?://[^\\s?#{}]+$", "maxLength": 300 }
+    },
+    "scope_groups": {
+      "type": "object",
+      "required": ["groups"],
+      "additionalProperties": false,
+      "description": "Engine 0.84.0 : produits du service, cochés à la création de la connexion (scope_groups: [gmail, drive:full]) ; la connexion ne demande que leurs portées (OAuth 2, ou compte de service). Une action citée par un produit n'est servie que s'il est coché ; ajouter un produit relance le consentement OAuth.",
+      "properties": {
+        "notice": { "type": "string", "maxLength": 900, "description": "Bandeau d'information de l'écran de connexion (portées restreintes…)" },
+        "notice_en": { "type": "string", "maxLength": 900 },
+        "groups": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/scope_group" } }
+      }
+    },
     "actions": {
       "type": "array",
       "description": "Actions utilisables dans une étape de flow : une requête décrite, jamais du code (README, « Actions »).",
@@ -163,6 +183,42 @@
     }
   },
   "$defs": {
+    "scope_group": {
+      "type": "object",
+      "required": ["id", "label"],
+      "additionalProperties": false,
+      "description": "Un produit : ses portées, ou ses niveaux (le premier, le moins sensible, pris par défaut)",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,30}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "label_en": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "description_en": { "type": "string", "maxLength": 300 },
+        "scopes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9_.:/\\-]{1,200}$" } },
+        "restricted": { "type": "boolean", "description": "Portée restreinte chez le fournisseur (Google : vérification et audit CASA pour une application publique)" },
+        "actions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" } },
+        "levels": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/scope_level" } }
+      },
+      "oneOf": [
+        { "required": ["scopes"], "not": { "required": ["levels"] } },
+        { "required": ["levels"], "not": { "anyOf": [{ "required": ["scopes"] }, { "required": ["restricted"] }] } }
+      ]
+    },
+    "scope_level": {
+      "type": "object",
+      "required": ["id", "label", "scopes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,30}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "label_en": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "description_en": { "type": "string", "maxLength": 300 },
+        "scopes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9_.:/\\-]{1,200}$" } },
+        "restricted": { "type": "boolean" },
+        "actions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" } }
+      }
+    },
     "auth_mode": {
       "type": "object",
       "required": ["id", "label"],
@@ -217,7 +273,54 @@
         "params": { "type": "array", "items": { "$ref": "#/$defs/action_param" } },
         "pagination": { "$ref": "#/$defs/action_pagination" },
         "output": { "$ref": "#/$defs/action_output" },
-        "errors": { "type": "array", "items": { "$ref": "#/$defs/action_error" } }
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/action_error" } },
+        "api": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$", "description": "Engine 0.84.0 : adresse nommée du type (apis) où part la requête" },
+        "message": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "description": "Engine 0.84.0 : message RFC 5322 composé par poad (pièces jointes lues dans le Stockage) ; {{$message}} (base64url) dans le corps",
+          "properties": {
+            "from": { "type": "string", "maxLength": 300 },
+            "to": { "type": "string", "maxLength": 300 },
+            "cc": { "type": "string", "maxLength": 300 },
+            "bcc": { "type": "string", "maxLength": 300 },
+            "reply_to": { "type": "string", "maxLength": 300 },
+            "subject": { "type": "string", "maxLength": 300 },
+            "text": { "type": "string", "maxLength": 300 },
+            "html": { "type": "string", "maxLength": 300 },
+            "attachments": { "type": "string", "maxLength": 300 },
+            "in_reply_to": { "type": "string", "maxLength": 300 },
+            "references": { "type": "string", "maxLength": 300 }
+          }
+        },
+        "upload": {
+          "type": "object",
+          "required": ["file", "as"],
+          "additionalProperties": false,
+          "description": "Engine 0.84.0 : corps = un fichier du Stockage (paramètre file) ; multipart : métadonnées (body) puis le fichier",
+          "properties": { "file": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" }, "as": { "type": "string", "enum": ["multipart", "raw"] } }
+        },
+        "download": {
+          "type": "object",
+          "required": ["to"],
+          "additionalProperties": false,
+          "description": "Engine 0.84.0 : la réponse (un fichier) est écrite dans le Stockage, au chemin du paramètre file « to »",
+          "properties": { "to": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" } }
+        },
+        "then": {
+          "type": "object",
+          "required": ["method", "path"],
+          "additionalProperties": false,
+          "description": "Engine 0.84.0 : seconde requête après la première réussie ; {{$prev.<chemin>}} lit sa réponse ; la sortie de l'action est la sienne",
+          "properties": {
+            "api": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$" },
+            "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+            "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
+            "query": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 300 } },
+            "body": {}
+          }
+        }
       }
     },
     "action_param": {
@@ -230,9 +333,10 @@
         "label_en": { "type": "string", "minLength": 1, "maxLength": 80 },
         "type": {
           "type": "string",
-          "enum": ["text", "textarea", "number", "integer", "boolean", "date", "datetime", "select", "list", "object", "path"]
+          "enum": ["text", "textarea", "number", "integer", "boolean", "date", "datetime", "select", "list", "object", "path", "file"]
         },
-        "items": { "type": "string", "enum": ["text", "number", "object"] },
+        "items": { "type": "string", "enum": ["text", "number", "object", "file"] },
+        "shape": { "description": "Engine 0.84.0 : gabarit de chaque élément (liste : {{$item}}) ou de chaque fichier ({{$name}}, {{$content_type}}, {{$size}}, {{$base64}})" },
         "required": { "type": "boolean" },
         "default": {},
         "placeholder": { "type": "string", "maxLength": 200 },
@@ -351,6 +455,7 @@
         "application_secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
         "consumer_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
         "service_account": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "subject": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$", "description": "Engine 0.84.0, google-service-account : champ non secret qui nomme le compte délégué (claim sub)" },
         "client_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
         "client_secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
         "authorize_url": { "$ref": "#/$defs/templateable" },
@@ -378,7 +483,8 @@
         "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
         "body": { "type": "object" },
         "kind": { "type": "string", "enum": ["http", "postgres", "mysql", "plugin"] },
-        "table": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,80}$", "description": "kind plugin (engine 0.79.1) : table lue (une ligne) par « Tester »" }
+        "table": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,80}$", "description": "kind plugin (engine 0.79.1) : table lue (une ligne) par « Tester »" },
+        "api": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$", "description": "Engine 0.84.0 : adresse nommée du type (apis) sur laquelle « Tester » appelle path" }
       }
     },
     "pagination": {

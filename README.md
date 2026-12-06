@@ -136,6 +136,41 @@ auth_modes:
   (`PRIVATE-TOKEN`), son mode OAuth sert aux actions seulement.
 - Les engines d'avant la 0.81 refusent la clé `auth_modes` : le catalogue passe au schéma 4 (`min_engine` 0.81.0) ;
   elles gardent le catalogue qu'elles ont.
+- `plugin_unavailable` peut aussi se poser à la racine (engine 0.84.0) : il vaut alors pour le premier mode seul ;
+  un mode ne l'hérite jamais d'un autre. Google : le mode OAuth sert les actions, le plugin `googleworkspace` lit avec
+  le compte de service.
+
+### Produits à cocher, adresses nommées, actions à fichiers (engine 0.84.0)
+
+Un service à plusieurs produits (Google, Microsoft 365) est un seul type. `scope_groups` liste ses produits : chacun
+porte ses portées (`scopes`) ou des niveaux (`levels`, le premier = le moins sensible, choisi par défaut),
+`restricted: true` pour une portée restreinte chez le fournisseur, et les `actions` qu'il sert. La connexion écrit
+`scope_groups: [gmail, drive:full]` et ne demande que ces portées ; une action d'un produit non coché est refusée.
+`notice` / `notice_en` : l'avertissement montré au-dessus des produits.
+
+```yaml
+apis:                       # adresses de base nommées, hôtes couverts par hosts
+  gmail: https://gmail.googleapis.com/gmail/v1
+scope_groups:
+  notice: Gmail en lecture/écriture et Drive complet sont des portées restreintes…
+  groups:
+    - id: gmail
+      label: Gmail
+      levels:
+        - { id: send, label: Envoi seul, scopes: [https://www.googleapis.com/auth/gmail.send], actions: [gmail_send] }
+        - { id: full, label: Lecture et écriture, scopes: [https://www.googleapis.com/auth/gmail.modify], restricted: true, actions: [gmail_list_messages] }
+```
+
+Actions : `api: gmail` (adresse nommée) ; paramètre `type: file` (chemin `bucket/chemin` du Stockage du projet) ou
+`list` d'`items: file` ; `message` (courriel RFC 5322 rendu en `{{$message}}`, pièces jointes = paramètres fichiers) ;
+`upload: { file, as: multipart|raw }` ; `download: { to }` (réponse écrite dans le Stockage) ; `then` (seconde
+requête, `{{$prev.x}}`) ; corps `{ $each: "{{champs}}", item }` (`{{$field}}`, `{{$value}}`) ; `shape` d'un paramètre
+liste (`{{$item}}`, `{{$name}}`, `{{$base64}}`…). `auth.subject` (signature Google) : champ de l'utilisateur dont le
+compte de service prend l'identité. Le schéma reste le 4 ; `min_engine` passe à 0.84.0.
+
+Les anciens types `gmail`, `google-calendar`, `google-sheets`, `google-bigquery` et `googleworkspace` sont retirés
+pour de bon (le contrôle de compatibilité le signale une fois, au commit qui les retire) : leurs actions sont celles
+du type `google`, produit coché.
 
 ### Hôtes autorisés : la règle de sécurité
 

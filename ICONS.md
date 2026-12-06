@@ -64,11 +64,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | GitHub | `connecteurs/github/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/github.svg) | CC0-1.0 |
 | GitLab | `connecteurs/gitlab/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gitlab.svg) | CC0-1.0 |
 | Glide | `connecteurs/glide/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/glide.svg) | CC0-1.0 |
-| Gmail | `connecteurs/gmail/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gmail.svg) | CC0-1.0 |
-| Google BigQuery | `connecteurs/google-bigquery/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlebigquery.svg) | CC0-1.0 |
-| Google Calendar | `connecteurs/google-calendar/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlecalendar.svg) | CC0-1.0 |
-| Google Sheets | `connecteurs/google-sheets/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlesheets.svg) | CC0-1.0 |
-| Google Workspace | `connecteurs/googleworkspace/icon.svg` | poad | CC0-1.0 |
+| Google | `connecteurs/google/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/google.svg) | CC0-1.0 |
 | Granola | `connecteurs/granola/icon.svg` | poad | CC0-1.0 |
 | Hacker News | `connecteurs/hackernews/icon.svg` | poad | CC0-1.0 |
 | Hootsuite | `connecteurs/hootsuite/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/hootsuite.svg) | CC0-1.0 |

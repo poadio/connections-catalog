@@ -5,7 +5,8 @@ paquets:
   - numero: 1
     nom: Développement, messagerie et paiement
     # gitlab : écrit à la main depuis le 06/12/2026 (modes Jeton | OAuth, plugin Steampipe) ; publié dans ce paquet
-    pieces: [github, slack, discord, stripe, resend, postmark, pagerduty, asana, webflow, hubspot, gmail, google-calendar, typeform]
+    # gmail, google-calendar : remplacés le 06/12/2026 par le type google écrit à la main (produits à cocher) ; publiés dans ce paquet
+    pieces: [github, slack, discord, stripe, resend, postmark, pagerduty, asana, webflow, hubspot, typeform]
   - numero: 2
     nom: IA, courriel marketing et analyse d'audience
     pieces: [groq, cohere, open-router, firecrawl, tavily, convertkit, klaviyo, mailer-lite, sendinblue, attio, clockify, plausible, umami, bitly, dub, ticktick, heygen, wistia]
@@ -14,7 +15,8 @@ paquets:
     pieces: [emailoctopus, sendfox, getresponse, omnisend, typefully, feedhive, pushbullet, retable, softr, glide, ninox, clicksend, telnyx, everhour, motion, mem, savvycal, tidycal, fillout-forms, meistertask]
   - numero: 4
     nom: "Services connus : agenda, données, ventes et communication"
-    pieces: [cal-com, google-bigquery, surveymonkey, hootsuite, constant-contact, salesloft, aircall, webex, grok-xai, clay, smartlead, acuity-scheduling, sage-accounting, lokalise, missive, knock, vapi, buttondown, circle]
+    # google-bigquery : remplacé le 06/12/2026 par le produit BigQuery du type google ; publié dans ce paquet
+    pieces: [cal-com, surveymonkey, hootsuite, constant-contact, salesloft, aircall, webex, grok-xai, clay, smartlead, acuity-scheduling, sage-accounting, lokalise, missive, knock, vapi, buttondown, circle]
   - numero: 5
     nom: IA, voix et extraction de données
     pieces: [clarifai, chatbase, gladia, murf-api, photoroom, browse-ai, skyvern, supadata, cometapi, straico, image-router, griptape, valyu, vlm-run, camb-ai, scrapegrapghai, alt-text-ai, parseur, enrichlayer]
