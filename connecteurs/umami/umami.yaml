@@ -1,0 +1,75 @@
+# Converti depuis la pièce Activepieces « umami » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: umami
+name: Umami
+family: applications
+description: Analytique web open-source respectueuse de la vie privée.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/umami
+source:
+  origin: activepieces
+  piece: umami
+  version: 0.3.3
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+base_url: https://api.umami.is/v1
+base_url_editable: false
+hosts:
+  - api.umami.is
+fields:
+  - key: api_key
+    label: Umami Cloud (API Key)
+    hint: Connect to Umami Cloud using an API key. Create one in **Settings → API Keys**.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-umami-api-key
+test:
+  method: GET
+  path: /websites?pageSize=1
+provides:
+  - http
+actions:
+  - id: get_active_visitors
+    version: 1.0.0
+    label: Obtenir les visiteurs actifs
+    label_en: Get Active Visitors
+    description: Renvoie le nombre de personnes qui naviguent actuellement sur un site en temps réel.
+    description_en: Returns the number of people currently browsing a website in real time.
+    method: GET
+    path: /websites/{{website_id}}/active
+    params:
+      - key: website_id
+        label: Site web
+        label_en: Website
+        type: text
+        required: true
+        hint: Sélectionnez le site web à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the website to use. Identifier, as the API expects it.
+  - id: list_websites
+    version: 1.0.0
+    label: Lister les sites web
+    label_en: List Websites
+    description: Renvoie tous les sites web suivis dans votre compte Umami.
+    description_en: Returns all websites tracked in your Umami account.
+    method: GET
+    path: /websites
+    query:
+      pageSize: "{{limit}}"
+    params:
+      - key: limit
+        label: Résultats max
+        label_en: Max Results
+        type: number
+        default: 100
+        hint: Nombre maximum de sites web à renvoyer.
+        hint_en: Maximum number of websites to return.

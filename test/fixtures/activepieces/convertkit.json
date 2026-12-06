@@ -1,0 +1,142 @@
+{
+  "id": "convertkit",
+  "piece": "convertkit",
+  "version": "0.4.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v3/account",
+    "query": [],
+    "auth": {
+      "query": [
+        "api_secret",
+        "faux-secret-0123456789"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "kit_get_account",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/account",
+            "query": [],
+            "auth": {
+              "query": [
+                "api_secret",
+                "faux-secret-0123456789"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_list_tags",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/tags",
+            "query": [],
+            "auth": {
+              "query": [
+                "api_secret",
+                "faux-secret-0123456789"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_list_forms",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/forms",
+            "query": [],
+            "auth": {
+              "query": [
+                "api_secret",
+                "faux-secret-0123456789"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_list_sequences",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/sequences",
+            "query": [],
+            "auth": {
+              "query": [
+                "api_secret",
+                "faux-secret-0123456789"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_list_custom_fields",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/custom_fields",
+            "query": [],
+            "auth": {
+              "query": [
+                "api_secret",
+                "faux-secret-0123456789"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_create_custom_field",
+      "cases": [
+        {
+          "params": {
+            "label": "valeur-label"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/custom_fields",
+            "query": [],
+            "auth": {
+              "query": [
+                "api_secret",
+                "faux-secret-0123456789"
+              ]
+            },
+            "body": {
+              "label": "valeur-label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/convertkit/convertkit.yaml"
+}

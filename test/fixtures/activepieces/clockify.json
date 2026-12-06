@@ -1,0 +1,1108 @@
+{
+  "id": "clockify",
+  "piece": "clockify",
+  "version": "0.3.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/user",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "find_running_timer",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/time-entries/status/in-progress",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_user_to_group",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_group_id": "valeur-user-group-id",
+            "user_id": "valeur-user-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/user-groups/valeur-user-group-id/users",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "userId": "valeur-user-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_client",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "name": "valeur-name",
+            "email": "valeur-email",
+            "address": "valeur-address",
+            "note": "valeur-note"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/clients",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name",
+              "email": "valeur-email",
+              "address": "valeur-address",
+              "note": "valeur-note"
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/clients",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_project_from_template",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "template_project_id": "valeur-template-project-id",
+            "name": "valeur-name",
+            "client_id": "valeur-client-id",
+            "color": "valeur-color",
+            "is_public": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/from-template",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "templateProjectId": "valeur-template-project-id",
+              "name": "valeur-name",
+              "clientId": "valeur-client-id",
+              "color": "valeur-color",
+              "isPublic": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "template_project_id": "valeur-template-project-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/from-template",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "templateProjectId": "valeur-template-project-id",
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_tag",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/tags",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_user_group",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/workspaces/valeur-workspace-id/user-groups",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_client",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "client_id": "valeur-client-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/clients/valeur-client-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_holiday",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "holiday_id": "valeur-holiday-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/holidays/valeur-holiday-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_project",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_tag",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "tag_id": "valeur-tag-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/tags/valeur-tag-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_task",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/tasks/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_template",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/templates/valeur-template-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_time_entry",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "time_entry_id": "valeur-time-entry-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/time-entries/valeur-time-entry-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_user_group",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_group_id": "valeur-user-group-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/user-groups/valeur-user-group-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_client",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "client_id": "valeur-client-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/clients/valeur-client-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_member_profile",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/member-profile/valeur-user-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_project",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_tag",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "tag_id": "valeur-tag-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/tags/valeur-tag-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_task",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/tasks/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_workspace",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_user_managers",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "page": 42,
+            "page_size": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/managers",
+            "query": [
+              [
+                "page-size",
+                "42"
+              ],
+              [
+                "page",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "page": 1,
+            "page_size": 50
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/managers",
+            "query": [
+              [
+                "page-size",
+                "50"
+              ],
+              [
+                "page",
+                "1"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_workspaces",
+      "cases": [
+        {
+          "params": {
+            "role": "OWNER"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces",
+            "query": [
+              [
+                "roles",
+                "OWNER"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/workspaces",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_user_from_group",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_group_id": "valeur-user-group-id",
+            "user_id": "valeur-user-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/v1/workspaces/valeur-workspace-id/user-groups/valeur-user-group-id/users/valeur-user-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_project_template",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "is_template": true
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/template",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "isTemplate": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_project_user_billable_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "user_id": "valeur-user-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/users/valeur-user-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "user_id": "valeur-user-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/users/valeur-user-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_project_user_cost_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "user_id": "valeur-user-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/users/valeur-user-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "user_id": "valeur-user-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/users/valeur-user-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_task_billable_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/tasks/valeur-task-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/tasks/valeur-task-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_task_cost_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/tasks/valeur-task-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/projects/valeur-project-id/tasks/valeur-task-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_template",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "template_id": "valeur-template-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/api/v1/workspaces/valeur-workspace-id/templates/valeur-template-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_user_billable_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_user_cost_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_user_custom_field",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "custom_field_id": "valeur-custom-field-id",
+            "value": "valeur-value"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id/custom-field/valeur-custom-field-id/value",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "value": "valeur-value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_user_group",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_group_id": "valeur-user-group-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/user-groups/valeur-user-group-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_user_status",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "user_id": "valeur-user-id",
+            "status": "ACTIVE"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/users/valeur-user-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "status": "ACTIVE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_workspace_billable_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "amount": 42,
+            "currency": "valeur-currency",
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "currency": "valeur-currency",
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "amount": 42,
+            "currency": "valeur-currency"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/hourly-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "currency": "valeur-currency"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_workspace_cost_rate",
+      "cases": [
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "amount": 42,
+            "since": "2026-12-06T10:00:00.000Z",
+            "include_approved": true
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42,
+              "since": "2026-12-06T10:00:00.000Z",
+              "includeApproved": true
+            }
+          }
+        },
+        {
+          "params": {
+            "workspace_id": "valeur-workspace-id",
+            "amount": 42
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/workspaces/valeur-workspace-id/cost-rate",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "amount": 42
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/clockify/clockify.yaml"
+}

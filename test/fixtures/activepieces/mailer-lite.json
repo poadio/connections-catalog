@@ -1,0 +1,161 @@
+{
+  "id": "mailer-lite",
+  "piece": "mailer-lite",
+  "version": "0.10.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "delete_group",
+      "cases": [
+        {
+          "params": {
+            "group_id": "valeur-group-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/groups/valeur-group-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_segment",
+      "cases": [
+        {
+          "params": {
+            "segment_id": "valeur-segment-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/segments/valeur-segment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_field",
+      "cases": [
+        {
+          "params": {
+            "field_id": "valeur-field-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/fields/valeur-field-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_automation",
+      "cases": [
+        {
+          "params": {
+            "automation_id": "valeur-automation-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/automations/valeur-automation-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": "valeur-campaign-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/campaigns/valeur-campaign-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_campaign_languages",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/campaigns/languages",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_webhook",
+      "cases": [
+        {
+          "params": {
+            "webhook_id": "valeur-webhook-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/webhooks/valeur-webhook-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_timezones",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/timezones",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/mailer-lite/mailer-lite.yaml"
+}

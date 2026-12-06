@@ -1,0 +1,36 @@
+# Converti depuis la pièce Activepieces « cohere » 0.2.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: cohere
+name: Cohere
+family: applications
+description: Générer du texte en utilisant les modèles de langage Cohere AI
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/cohere
+source:
+  origin: activepieces
+  piece: cohere
+  version: 0.2.0
+  license: MIT
+verified: false
+base_url: https://api.cohere.com/v2
+base_url_editable: false
+hosts:
+  - api.cohere.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To obtain your Cohere API Key: 1. Go to the [Cohere Dashboard](https://dashboard.cohere.com/api-keys). 2. Sign in or create a free account. 3. Navigate to **API Keys** in the left sidebar. 4. Click **Create Trial Key** (free) or use a production key. 5. Copy the key and paste it below."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides:
+  - http

@@ -1,0 +1,745 @@
+{
+  "id": "sendinblue",
+  "piece": "sendinblue",
+  "version": "0.6.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "find_contact",
+      "cases": [
+        {
+          "params": {
+            "identifier": "valeur-identifier",
+            "identifier_type": "email_id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/contacts/valeur-identifier",
+            "query": [
+              [
+                "identifierType",
+                "email_id"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_contact",
+      "cases": [
+        {
+          "params": {
+            "identifier": "valeur-identifier",
+            "identifier_type": "email_id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v3/contacts/valeur-identifier",
+            "query": [
+              [
+                "identifierType",
+                "email_id"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_import_process",
+      "cases": [
+        {
+          "params": {
+            "process_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/processes/42",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contact_attributes",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/contacts/attributes",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_contact_lists",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42,
+            "sort": "asc"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/contacts/lists",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sort",
+                "asc"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 10,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/contacts/lists",
+            "query": [
+              [
+                "limit",
+                "10"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_contact_list",
+      "cases": [
+        {
+          "params": {
+            "list_id": 42,
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/contacts/lists/42",
+            "query": [
+              [
+                "endDate",
+                "valeur-end-date"
+              ],
+              [
+                "startDate",
+                "valeur-start-date"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "list_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/contacts/lists/42",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company",
+      "cases": [
+        {
+          "params": {
+            "company_id": "valeur-company-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/companies/valeur-company-id",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_company",
+      "cases": [
+        {
+          "params": {
+            "company_id": "valeur-company-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v3/companies/valeur-company-id",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_crm_notes",
+      "cases": [
+        {
+          "params": {
+            "entity": "companies",
+            "entity_ids": "valeur-entity-ids",
+            "date_from": 42,
+            "date_to": 42,
+            "limit": 42,
+            "offset": 42,
+            "sort": "asc"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/crm/notes",
+            "query": [
+              [
+                "dateFrom",
+                "42"
+              ],
+              [
+                "dateTo",
+                "42"
+              ],
+              [
+                "entity",
+                "companies"
+              ],
+              [
+                "entityIds",
+                "valeur-entity-ids"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sort",
+                "asc"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/crm/notes",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_senders",
+      "cases": [
+        {
+          "params": {
+            "ip": "valeur-ip",
+            "domain": "valeur-domain"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/senders",
+            "query": [
+              [
+                "domain",
+                "valeur-domain"
+              ],
+              [
+                "ip",
+                "valeur-ip"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/senders",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_sender_domains",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/senders/domains",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_email_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": "valeur-template-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/smtp/templates/valeur-template-id",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_email_templates",
+      "cases": [
+        {
+          "params": {
+            "template_status": true,
+            "limit": 42,
+            "offset": 42,
+            "sort": "asc"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/smtp/templates",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sort",
+                "asc"
+              ],
+              [
+                "templateStatus",
+                "true"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/smtp/templates",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_email_template",
+      "cases": [
+        {
+          "params": {
+            "template_id": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v3/smtp/templates/42",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_email_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": 42,
+            "statistics": "globalStats"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/emailCampaigns/42",
+            "query": [
+              [
+                "statistics",
+                "globalStats"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "campaign_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/emailCampaigns/42",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_email_campaigns",
+      "cases": [
+        {
+          "params": {
+            "type": "classic",
+            "status": "suspended",
+            "start_date": "2026-12-06T10:00:00.000Z",
+            "end_date": "2026-12-06T10:00:00.000Z",
+            "limit": 42,
+            "offset": 42,
+            "sort": "asc",
+            "exclude_html_content": true
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/emailCampaigns",
+            "query": [
+              [
+                "endDate",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "excludeHtmlContent",
+                "true"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sort",
+                "asc"
+              ],
+              [
+                "startDate",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "status",
+                "suspended"
+              ],
+              [
+                "type",
+                "classic"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/emailCampaigns",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_email_campaign_now",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v3/emailCampaigns/42/sendNow",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_sms_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/smsCampaigns/42",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_sms_campaigns",
+      "cases": [
+        {
+          "params": {
+            "status": "sent",
+            "start_date": "2026-12-06T10:00:00.000Z",
+            "end_date": "2026-12-06T10:00:00.000Z",
+            "limit": 42,
+            "offset": 42,
+            "sort": "asc"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/smsCampaigns",
+            "query": [
+              [
+                "endDate",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sort",
+                "asc"
+              ],
+              [
+                "startDate",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "status",
+                "sent"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 500,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/smsCampaigns",
+            "query": [
+              [
+                "limit",
+                "500"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_sms_campaign",
+      "cases": [
+        {
+          "params": {
+            "campaign_id": 42
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v3/smsCampaigns/42",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_account_info",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v3/account",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sendinblue/sendinblue.yaml"
+}

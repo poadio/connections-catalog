@@ -1,0 +1,40 @@
+{
+  "id": "dub",
+  "piece": "dub",
+  "version": "0.1.5",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/folders",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "delete_link",
+      "cases": [
+        {
+          "params": {
+            "link_id": "valeur-link-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/links/valeur-link-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/dub/dub.yaml"
+}

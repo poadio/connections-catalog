@@ -1,0 +1,224 @@
+# Converti depuis la pièce Activepieces « firecrawl » 0.7.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: firecrawl
+name: Firecrawl
+family: ia
+description: The context API to search, scrape, and interact with the web at scale.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/firecrawl
+source:
+  origin: activepieces
+  piece: firecrawl
+  version: 0.7.4
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.firecrawl.dev/v2
+base_url_editable: false
+hosts:
+  - api.firecrawl.dev
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Follow these steps to obtain your Firecrawl API Key: 1. Sign in or create an account at [Firecrawl](https://www.firecrawl.dev/app/api-keys?utm_source=activepieces&utm_medium=integration). 2. Copy your API key from the API Keys page."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /team/credit-usage
+provides:
+  - http
+actions:
+  - id: map
+    version: 1.0.0
+    label: Map Website
+    label_en: Map Website
+    description: List the links found on a website.
+    description_en: List the links found on a website.
+    method: POST
+    path: /map
+    body:
+      url: "{{url}}"
+      sitemap: include
+      includeSubdomains: "{{subdomain}}"
+      limit: "{{limit}}"
+      origin: activepieces
+    params:
+      - key: url
+        label: URL du site web
+        label_en: Website URL
+        type: text
+        required: true
+        hint: The site to list links from.
+      - key: subdomain
+        label: Include Subdomains
+        label_en: Include Subdomains
+        type: boolean
+        default: false
+        hint: Also list pages on subdomains, like blog.example.com.
+      - key: limit
+        label: Max Links
+        label_en: Max Links
+        type: number
+        default: 5000
+        hint: Most links to return, up to 100,000.
+  - id: get_crawl_results
+    version: 1.0.0
+    label: Get Crawl Results
+    label_en: Get Crawl Results
+    description: Get the status and accumulated page results of a crawl job by its ID.
+    description_en: Get the status and accumulated page results of a crawl job by its ID.
+    method: GET
+    path: /crawl/{{crawl_id}}
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: The ID of the crawl job to check. Obtain it from the Crawl Website action result or from List Active Crawls.
+  - id: map_website
+    version: 1.0.0
+    label: Map Website
+    label_en: Map Website
+    description: Discover and return the list of URLs reachable from a website.
+    description_en: Discover and return the list of URLs reachable from a website.
+    method: POST
+    path: /map
+    body:
+      url: "{{url}}"
+      sitemap: include
+      includeSubdomains: "{{include_subdomains}}"
+      limit: "{{limit}}"
+      origin: activepieces
+      search: "{{search}}"
+    params:
+      - key: url
+        label: URL du site web
+        label_en: Website URL
+        type: text
+        required: true
+        hint: The website URL to map (e.g. https://example.com).
+      - key: include_subdomains
+        label: Include Subdomains
+        label_en: Include Subdomains
+        type: boolean
+        default: false
+        hint: Include pages from subdomains (e.g. blog.example.com) in addition to the main domain.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 5000
+        hint: "Maximum number of links to return (max: 100,000)."
+      - key: search
+        label: Filtre de recherche
+        label_en: Search Filter
+        type: text
+        hint: Optional keyword to filter the discovered URLs (e.g. "blog" to return only blog paths).
+  - id: get_batch_scrape_results
+    version: 1.0.0
+    label: Get Batch Scrape Results
+    label_en: Get Batch Scrape Results
+    description: Get the status and accumulated page results of a batch scrape job by its ID.
+    description_en: Get the status and accumulated page results of a batch scrape job by its ID.
+    method: GET
+    path: /batch/scrape/{{job_id}}
+    params:
+      - key: job_id
+        label: Batch Scrape Job ID
+        label_en: Batch Scrape Job ID
+        type: text
+        required: true
+        hint: The ID of the batch scrape job to check. Obtain it from the Batch Scrape action result.
+  - id: get_batch_scrape_errors
+    version: 1.0.0
+    label: Get Batch Scrape Errors
+    label_en: Get Batch Scrape Errors
+    description: List the URLs that failed in a batch scrape job.
+    description_en: List the URLs that failed in a batch scrape job.
+    method: GET
+    path: /batch/scrape/{{job_id}}/errors
+    params:
+      - key: job_id
+        label: Batch Scrape Job ID
+        label_en: Batch Scrape Job ID
+        type: text
+        required: true
+        hint: The ID of the batch scrape job whose errors to list. Obtain it from the Batch Scrape action result.
+  - id: cancel_batch_scrape
+    version: 1.0.0
+    label: Cancel Batch Scrape
+    label_en: Cancel Batch Scrape
+    description: Cancel an in-flight batch scrape job by its ID.
+    description_en: Cancel an in-flight batch scrape job by its ID.
+    method: DELETE
+    path: /batch/scrape/{{job_id}}
+    params:
+      - key: job_id
+        label: Batch Scrape Job ID
+        label_en: Batch Scrape Job ID
+        type: text
+        required: true
+        hint: The ID of the batch scrape job to cancel. Obtain it from the Batch Scrape action result.
+  - id: get_crawl_errors
+    version: 1.0.0
+    label: Get Crawl Errors
+    label_en: Get Crawl Errors
+    description: List the URLs that failed or were blocked in a crawl job.
+    description_en: List the URLs that failed or were blocked in a crawl job.
+    method: GET
+    path: /crawl/{{crawl_id}}/errors
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: The ID of the crawl job whose errors to list. Obtain it from the Crawl Website action result or List Active Crawls.
+  - id: cancel_crawl
+    version: 1.0.0
+    label: Cancel Crawl
+    label_en: Cancel Crawl
+    description: Cancel an in-flight crawl job by its ID.
+    description_en: Cancel an in-flight crawl job by its ID.
+    method: DELETE
+    path: /crawl/{{crawl_id}}
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: The ID of the crawl job to cancel. Obtain it from the Crawl Website action result or List Active Crawls.
+  - id: list_active_crawls
+    version: 1.0.0
+    label: List Active Crawls
+    label_en: List Active Crawls
+    description: List the account's in-flight crawl jobs.
+    description_en: List the account's in-flight crawl jobs.
+    method: GET
+    path: /crawl/active
+  - id: get_agent_status
+    version: 1.0.0
+    label: Get Agent Status
+    label_en: Get Agent Status
+    description: Get the status and result of a Firecrawl (FIRE-1) agent job by its ID.
+    description_en: Get the status and result of a Firecrawl (FIRE-1) agent job by its ID.
+    method: GET
+    path: /agent/{{job_id}}
+    params:
+      - key: job_id
+        label: Agent Job ID
+        label_en: Agent Job ID
+        type: text
+        required: true
+        hint: The ID of the agent job to check. Obtain it from the Start Agent action result.

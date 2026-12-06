@@ -1,0 +1,95 @@
+# Converti depuis la pièce Activepieces « heygen » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: heygen
+name: HeyGen
+family: ia
+description: Générer et gérer les vidéos des avatars AI à l'aide de HeyGen.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/heygen
+source:
+  origin: activepieces
+  piece: heygen
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.heygen.com/v1
+base_url_editable: false
+hosts:
+  - api.heygen.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API en accédant à vos paramètres d'espace dans l'application HeyGen.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Key
+test:
+  method: GET
+  path: /user/me
+provides:
+  - http
+actions:
+  - id: retrieve_video_status
+    version: 1.0.0
+    label: Récupérer l'état de la vidéo
+    label_en: Retrieve Video Status
+    description: Récupérez le statut et les détails d'une vidéo en utilisant son ID.
+    description_en: Retrieve the status and details of a video using its ID.
+    method: GET
+    path: /video_status.get
+    query:
+      video_id: "{{video_id}}"
+    params:
+      - key: video_id
+        label: ID Vidéo
+        label_en: Video ID
+        type: text
+        required: true
+        hint: L'ID de la vidéo pour laquelle récupérer le statut.
+        hint_en: The ID of the video to retrieve the status for.
+  - id: retrieve_sharable_video_url
+    version: 1.0.0
+    label: Récupérer l'URL de la vidéo partageable
+    label_en: Retrieve Sharable Video URL
+    description: Génère une URL publique pour une vidéo, permettant de la partager et d'y accéder publiquement.
+    description_en: Generates a public URL for a video, allowing it to be shared and accessed publicly.
+    method: POST
+    path: /video/share
+    body:
+      video_id: "{{video_id}}"
+    params:
+      - key: video_id
+        label: ID Vidéo
+        label_en: Video ID
+        type: text
+        required: true
+        hint: L'ID de la vidéo pour générer une URL partageable.
+        hint_en: The ID of the video to generate a shareable URL for.
+  - id: list_videos
+    version: 1.0.0
+    label: Lister les vidéos
+    label_en: List Videos
+    description: Récupère une liste de toutes les vidéos générées.
+    description_en: Retrieve a list of all generated videos.
+    method: GET
+    path: /video.list
+    query:
+      limit: "{{limit}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 20
+        hint: Nombre maximum de vidéos à récupérer (max 100).
+        hint_en: Maximum number of videos to retrieve (max 100).

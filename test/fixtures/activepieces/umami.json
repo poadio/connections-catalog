@@ -1,0 +1,88 @@
+{
+  "id": "umami",
+  "piece": "umami",
+  "version": "0.3.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/websites",
+    "query": [
+      [
+        "pageSize",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "x-umami-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_active_visitors",
+      "cases": [
+        {
+          "params": {
+            "website_id": "valeur-website-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/websites/valeur-website-id/active",
+            "query": [],
+            "auth": {
+              "header": "x-umami-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_websites",
+      "cases": [
+        {
+          "params": {
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/websites",
+            "query": [
+              [
+                "pageSize",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "x-umami-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 100
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/websites",
+            "query": [
+              [
+                "pageSize",
+                "100"
+              ]
+            ],
+            "auth": {
+              "header": "x-umami-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/umami/umami.yaml"
+}

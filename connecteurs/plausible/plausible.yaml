@@ -1,0 +1,374 @@
+# Converti depuis la pièce Activepieces « plausible » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: plausible
+name: Plausible Analytics
+family: applications
+description: Analyses de sites web respectueuses de la vie privée
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/plausibleanalytics.svg
+docs: https://www.activepieces.com/pieces/plausible
+source:
+  origin: activepieces
+  piece: plausible
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://plausible.io/api/v1
+base_url_editable: false
+hosts:
+  - plausible.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API : 1. Connectez-vous à votre compte Analytiques Plausible 2. Cliquez sur le nom de votre compte dans le menu en haut à droite et allez dans **Paramètres** 3. Allez à **clés API** dans la barre latérale gauche 4. Cliquez sur **Nouvelle clé API**, choisissez **API des statistiques** ou **API des sites**, et enregistrez la clé"
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /sites
+provides:
+  - http
+actions:
+  - id: get_realtime_visitors
+    version: 1.0.0
+    label: Obtenir des visiteurs en temps réel
+    label_en: Get Realtime Visitors
+    description: Obtenir le nombre de visiteurs actuels sur votre site
+    description_en: Get the number of current visitors on your site
+    method: GET
+    path: /stats/realtime/visitors
+    query:
+      site_id: "{{site_id}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+  - id: get_breakdown
+    version: 1.0.0
+    label: Obtenir une ventilation du trafic
+    label_en: Get Traffic Breakdown
+    description: Décomposer le trafic par page, source, pays ou autre dimension
+    description_en: Break down traffic by page, source, country, or other dimensions
+    method: GET
+    path: /stats/breakdown
+    query:
+      site_id: "{{site_id}}"
+      period: "{{period}}"
+      property: "{{property}}"
+      limit: "{{limit}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+      - key: period
+        label: Période
+        label_en: Period
+        type: select
+        options:
+          - value: day
+            label: Aujourd'hui
+            label_en: Today
+          - value: 7d
+            label: Les 7 derniers jours
+            label_en: Last 7 days
+          - value: 30d
+            label: Les 30 derniers jours
+            label_en: Last 30 days
+          - value: month
+            label: Ce mois-ci
+            label_en: This month
+          - value: 6mo
+            label: Les 6 derniers mois
+            label_en: Last 6 months
+          - value: 12mo
+            label: Les 12 derniers mois
+            label_en: Last 12 months
+        required: true
+      - key: property
+        label: Répartition par
+        label_en: Breakdown By
+        type: select
+        options:
+          - value: event:page
+            label: Page
+          - value: visit:source
+            label: Source
+          - value: visit:country
+            label: Pays
+            label_en: Country
+          - value: visit:browser
+            label: Navigateur
+            label_en: Browser
+          - value: visit:os
+            label: Système d'exploitation
+            label_en: OS
+          - value: visit:device
+            label: Appareil
+            label_en: Device
+        required: true
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+  - id: list_sites
+    version: 1.0.0
+    label: Lister les sites
+    label_en: List Sites
+    description: Obtenez une liste de sites auxquels votre compte Plausible peut accéder
+    description_en: Get a list of sites your Plausible account can access
+    method: GET
+    path: /sites
+  - id: get_site
+    version: 1.0.0
+    label: Obtenir le site
+    label_en: Get Site
+    description: Obtenir les détails d'un site incluant la configuration du script tracker
+    description_en: Get details of a site including tracker script configuration
+    method: GET
+    path: /sites/{{site_id}}
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+  - id: delete_site
+    version: 1.0.0
+    label: Supprimer le site
+    label_en: Delete Site
+    description: Supprimer un site et toutes ses données de votre compte plausible. Cette action est permanente et peut prendre jusqu'à 48 heures pour compléter.
+    description_en: Delete a site and all its data from your Plausible account. This action is permanent and may take up to 48 hours to complete.
+    method: DELETE
+    path: /sites/{{site_id}}
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+  - id: create_shared_link
+    version: 1.0.0
+    label: Créer un lien partagé
+    label_en: Create Shared Link
+    description: Trouver ou créer un lien partagé pour un site
+    description_en: Find or create a shared link for a site
+    method: PUT
+    path: /sites/shared-links
+    body:
+      site_id: "{{site_id}}"
+      name: "{{name}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+      - key: name
+        label: Nom du lien
+        label_en: Link Name
+        type: text
+        required: true
+        hint: Nom du lien partagé (par exemple, Wordpress)
+        hint_en: Name of the shared link (e.g., Wordpress)
+  - id: list_goals
+    version: 1.0.0
+    label: Lister les objectifs
+    label_en: List Goals
+    description: Obtenir une liste de buts pour un site
+    description_en: Get a list of goals for a site
+    method: GET
+    path: /sites/goals
+    query:
+      site_id: "{{site_id}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+  - id: list_custom_properties
+    version: 1.0.0
+    label: Liste des propriétés personnalisées
+    label_en: List Custom Properties
+    description: Obtenir une liste de propriétés personnalisées pour un site
+    description_en: Get a list of custom properties for a site
+    method: GET
+    path: /sites/custom-props
+    query:
+      site_id: "{{site_id}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+  - id: create_custom_property
+    version: 1.0.0
+    label: Créer une propriété personnalisée
+    label_en: Create Custom Property
+    description: Créer une propriété personnalisée pour un site
+    description_en: Create a custom property for a site
+    method: PUT
+    path: /sites/custom-props
+    body:
+      site_id: "{{site_id}}"
+      property: "{{property}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+      - key: property
+        label: Nom de la propriété
+        label_en: Property Name
+        type: text
+        required: true
+        hint: Nom de la propriété personnalisée
+        hint_en: Name of the custom property
+  - id: list_guests
+    version: 1.0.0
+    label: Liste des invités
+    label_en: List Guests
+    description: Obtenir une liste d'invités pour un site
+    description_en: Get a list of guests for a site
+    method: GET
+    path: /sites/guests
+    query:
+      site_id: "{{site_id}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+  - id: invite_guest
+    version: 1.0.0
+    label: Inviter un invité
+    label_en: Invite Guest
+    description: Invitez un invité à accéder à un site ou à trouver une invitation existante
+    description_en: Invite a guest to access a site or find an existing invitation
+    method: PUT
+    path: /sites/guests
+    body:
+      site_id: "{{site_id}}"
+      email: "{{email}}"
+      role: "{{role}}"
+    params:
+      - key: site_id
+        label: Site
+        label_en: Site
+        type: text
+        required: true
+        hint: Sélectionnez un site
+        hint_en: Select a site
+        options_from:
+          path: /sites
+          items: sites
+          value: domain
+          label: domain
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        required: true
+        hint: Adresse e-mail de l'invité
+        hint_en: Guest's email address
+      - key: role
+        label: Rôle
+        label_en: Role
+        type: select
+        options:
+          - value: viewer
+            label: Viewer
+          - value: editor
+            label: Editor
+        required: true
+        hint: Rôle à assigner à l'invité
+        hint_en: Role to assign to the guest
+  - id: list_teams
+    version: 1.0.0
+    label: Lister les équipes
+    label_en: List Teams
+    description: Obtenez une liste des équipes auxquelles votre compte Plausible peut accéder
+    description_en: Get a list of teams your Plausible account can access
+    method: GET
+    path: /sites/teams

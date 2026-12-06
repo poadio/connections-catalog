@@ -1,0 +1,1112 @@
+# Converti depuis la pièce Activepieces « clockify » 0.3.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: clockify
+name: Clockify
+family: applications
+description: Clockify
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/clockify.svg
+docs: https://www.activepieces.com/pieces/clockify
+source:
+  origin: activepieces
+  piece: clockify
+  version: 0.3.4
+  license: MIT
+verified: false
+base_url: https://api.clockify.me/api/v1
+base_url_editable: false
+hosts:
+  - api.clockify.me
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API en accédant à **Preferences->Advanced**.
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Api-Key
+test:
+  method: GET
+  path: /user
+provides:
+  - http
+actions:
+  - id: find_running_timer
+    version: 1.0.0
+    label: Trouver le minuteur en cours
+    label_en: Find Running Timer
+    description: Trouve le minuteur en cours d'exécution sur l'espace de travail spécifié.
+    description_en: Finds currently running timer on specified workspace.
+    method: GET
+    path: /workspaces/{{workspace_id}}/time-entries/status/in-progress
+    params:
+      - key: workspace_id
+        label: Espace de travail
+        label_en: Workspace
+        type: text
+        required: true
+        options_from:
+          path: /workspaces
+          value: id
+          label: name
+  - id: add_user_to_group
+    version: 1.0.0
+    label: Add User to Group
+    label_en: Add User to Group
+    description: Adds a workspace member to a user group.
+    description_en: Adds a workspace member to a user group.
+    method: POST
+    path: /workspaces/{{workspace_id}}/user-groups/{{user_group_id}}/users
+    body:
+      userId: "{{user_id}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_group_id
+        label: User Group ID
+        label_en: User Group ID
+        type: text
+        required: true
+        hint: User group ID. Use List User Groups to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+  - id: create_client
+    version: 1.0.0
+    label: Créer un client
+    label_en: Create Client
+    description: Creates a client in a workspace.
+    description_en: Creates a client in a workspace.
+    method: POST
+    path: /workspaces/{{workspace_id}}/clients
+    body:
+      name: "{{name}}"
+      email: "{{email}}"
+      address: "{{address}}"
+      note: "{{note}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Client name, unique in the workspace.
+      - key: email
+        label: E-mail
+        label_en: Email
+        type: text
+      - key: address
+        label: Adresse
+        label_en: Address
+        type: textarea
+      - key: note
+        label: Note
+        label_en: Note
+        type: textarea
+  - id: create_project_from_template
+    version: 1.0.0
+    label: Create Project from Template
+    label_en: Create Project from Template
+    description: Creates a project from a template project.
+    description_en: Creates a project from a template project.
+    method: POST
+    path: /workspaces/{{workspace_id}}/projects/from-template
+    body:
+      templateProjectId: "{{template_project_id}}"
+      name: "{{name}}"
+      clientId: "{{client_id}}"
+      color: "{{color}}"
+      isPublic: "{{is_public}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: template_project_id
+        label: Template Project ID
+        label_en: Template Project ID
+        type: text
+        required: true
+        hint: ID of a template project. Use List Projects with Template = Yes.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+      - key: client_id
+        label: ID client
+        label_en: Client ID
+        type: text
+        hint: Optional client ID. Use List Clients to find it.
+      - key: color
+        label: Couleur
+        label_en: Color
+        type: text
+        hint: "Hex color, for example #03A9F4."
+      - key: is_public
+        label: Publique
+        label_en: Public
+        type: boolean
+        hint: Every workspace member can track time on it. Default false.
+  - id: create_tag
+    version: 1.0.0
+    label: Créer une étiquette
+    label_en: Create Tag
+    description: Creates a tag in a workspace.
+    description_en: Creates a tag in a workspace.
+    method: POST
+    path: /workspaces/{{workspace_id}}/tags
+    body:
+      name: "{{name}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Tag name, unique in the workspace.
+  - id: create_user_group
+    version: 1.0.0
+    label: Create User Group
+    label_en: Create User Group
+    description: Creates a user group in a workspace.
+    description_en: Creates a user group in a workspace.
+    method: POST
+    path: /workspaces/{{workspace_id}}/user-groups
+    body:
+      name: "{{name}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Name of the group, unique in the workspace.
+  - id: delete_client
+    version: 1.0.0
+    label: Delete Client
+    label_en: Delete Client
+    description: Deletes an archived client.
+    description_en: Deletes an archived client.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/clients/{{client_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: client_id
+        label: ID client
+        label_en: Client ID
+        type: text
+        required: true
+        hint: Client ID. Use List Clients to find it.
+  - id: delete_holiday
+    version: 1.0.0
+    label: Delete Holiday
+    label_en: Delete Holiday
+    description: Deletes a holiday.
+    description_en: Deletes a holiday.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/holidays/{{holiday_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: holiday_id
+        label: Holiday ID
+        label_en: Holiday ID
+        type: text
+        required: true
+        hint: Holiday ID. Use List Holidays to find it.
+  - id: delete_project
+    version: 1.0.0
+    label: Supprimer le projet
+    label_en: Delete Project
+    description: Deletes an archived project.
+    description_en: Deletes an archived project.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+  - id: delete_tag
+    version: 1.0.0
+    label: Delete Tag
+    label_en: Delete Tag
+    description: Deletes a tag.
+    description_en: Deletes a tag.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/tags/{{tag_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: tag_id
+        label: Tag ID
+        label_en: Tag ID
+        type: text
+        required: true
+        hint: Tag ID. Use List Tags to find it.
+  - id: delete_task
+    version: 1.0.0
+    label: Supprimer la tâche
+    label_en: Delete Task
+    description: Deletes a task marked Done.
+    description_en: Deletes a task marked Done.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/tasks/{{task_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: Task ID. Use List Tasks to find it.
+  - id: delete_template
+    version: 1.0.0
+    label: Delete Template
+    label_en: Delete Template
+    description: Deletes a timesheet template.
+    description_en: Deletes a timesheet template.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/templates/{{template_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: Timesheet template ID. Use List Templates to find it.
+  - id: delete_time_entry
+    version: 1.0.0
+    label: Delete Time Entry
+    label_en: Delete Time Entry
+    description: Deletes a time entry.
+    description_en: Deletes a time entry.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/time-entries/{{time_entry_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: time_entry_id
+        label: Time Entry ID
+        label_en: Time Entry ID
+        type: text
+        required: true
+        hint: Time entry ID. Use List Time Entries to find it.
+  - id: delete_user_group
+    version: 1.0.0
+    label: Delete User Group
+    label_en: Delete User Group
+    description: Deletes a user group.
+    description_en: Deletes a user group.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/user-groups/{{user_group_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_group_id
+        label: User Group ID
+        label_en: User Group ID
+        type: text
+        required: true
+        hint: User group ID. Use List User Groups to find it.
+  - id: get_client
+    version: 1.0.0
+    label: Get Client
+    label_en: Get Client
+    description: Gets a client by ID.
+    description_en: Gets a client by ID.
+    method: GET
+    path: /workspaces/{{workspace_id}}/clients/{{client_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: client_id
+        label: ID client
+        label_en: Client ID
+        type: text
+        required: true
+        hint: Client ID. Use List Clients to find it.
+  - id: get_member_profile
+    version: 1.0.0
+    label: Get Member Profile
+    label_en: Get Member Profile
+    description: Gets a workspace member's profile.
+    description_en: Gets a workspace member's profile.
+    method: GET
+    path: /workspaces/{{workspace_id}}/member-profile/{{user_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+  - id: get_project
+    version: 1.0.0
+    label: Obtenir le projet
+    label_en: Get Project
+    description: Gets a project by ID.
+    description_en: Gets a project by ID.
+    method: GET
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+  - id: get_tag
+    version: 1.0.0
+    label: Get Tag
+    label_en: Get Tag
+    description: Gets a tag by ID.
+    description_en: Gets a tag by ID.
+    method: GET
+    path: /workspaces/{{workspace_id}}/tags/{{tag_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: tag_id
+        label: Tag ID
+        label_en: Tag ID
+        type: text
+        required: true
+        hint: Tag ID. Use List Tags to find it.
+  - id: get_task
+    version: 1.0.0
+    label: Obtenir une tâche
+    label_en: Get Task
+    description: Gets a task by ID.
+    description_en: Gets a task by ID.
+    method: GET
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/tasks/{{task_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: Task ID. Use List Tasks to find it.
+  - id: get_workspace
+    version: 1.0.0
+    label: Obtenir un espace de travail
+    label_en: Get Workspace
+    description: Gets a workspace by ID.
+    description_en: Gets a workspace by ID.
+    method: GET
+    path: /workspaces/{{workspace_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+  - id: list_user_managers
+    version: 1.0.0
+    label: List User Managers
+    label_en: List User Managers
+    description: Lists a user's team managers.
+    description_en: Lists a user's team managers.
+    method: GET
+    path: /workspaces/{{workspace_id}}/users/{{user_id}}/managers
+    query:
+      page: "{{page}}"
+      page-size: "{{page_size}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: Page number, starting at 1. Default 1.
+      - key: page_size
+        label: Taille de page
+        label_en: Page Size
+        type: number
+        default: 50
+        hint: Items per page, 1 to 5000. Default 50.
+  - id: list_workspaces
+    version: 1.0.0
+    label: Lister les espaces de travail
+    label_en: List Workspaces
+    description: Lists the workspaces you belong to.
+    description_en: Lists the workspaces you belong to.
+    method: GET
+    path: /workspaces
+    query:
+      roles: "{{role}}"
+    params:
+      - key: role
+        label: Rôle
+        label_en: Role
+        type: select
+        options:
+          - value: OWNER
+            label: Propriétaire
+            label_en: Owner
+          - value: WORKSPACE_ADMIN
+            label: Workspace Admin
+          - value: TEAM_MANAGER
+            label: Team Manager
+          - value: PROJECT_MANAGER
+            label: Gestionnaire de projet
+            label_en: Project Manager
+        hint: "Optional: only workspaces where the connected user has this role."
+  - id: remove_user_from_group
+    version: 1.0.0
+    label: Remove User from Group
+    label_en: Remove User from Group
+    description: Removes a member from a user group.
+    description_en: Removes a member from a user group.
+    method: DELETE
+    path: /workspaces/{{workspace_id}}/user-groups/{{user_group_id}}/users/{{user_id}}
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_group_id
+        label: User Group ID
+        label_en: User Group ID
+        type: text
+        required: true
+        hint: User group ID. Use List User Groups to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+  - id: update_project_template
+    version: 1.0.0
+    label: Update Project Template
+    label_en: Update Project Template
+    description: Marks a project as a template or not.
+    description_en: Marks a project as a template or not.
+    method: PATCH
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/template
+    body:
+      isTemplate: "{{is_template}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: is_template
+        label: Is Template
+        label_en: Is Template
+        type: boolean
+        required: true
+        hint: true = make it a template, false = a regular project.
+  - id: update_project_user_billable_rate
+    version: 1.0.0
+    label: Update Project User Billable Rate
+    label_en: Update Project User Billable Rate
+    description: Sets a member billable rate on one project.
+    description_en: Sets a member billable rate on one project.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/users/{{user_id}}/hourly-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_project_user_cost_rate
+    version: 1.0.0
+    label: Update Project User Cost Rate
+    label_en: Update Project User Cost Rate
+    description: Sets a member cost rate on one project.
+    description_en: Sets a member cost rate on one project.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/users/{{user_id}}/cost-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_task_billable_rate
+    version: 1.0.0
+    label: Update Task Billable Rate
+    label_en: Update Task Billable Rate
+    description: Sets the billable rate of a task.
+    description_en: Sets the billable rate of a task.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/tasks/{{task_id}}/hourly-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: Task ID. Use List Tasks to find it.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_task_cost_rate
+    version: 1.0.0
+    label: Update Task Cost Rate
+    label_en: Update Task Cost Rate
+    description: Sets the cost rate of a task.
+    description_en: Sets the cost rate of a task.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/projects/{{project_id}}/tasks/{{task_id}}/cost-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Project ID. Use List Projects to find it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: Task ID. Use List Tasks to find it.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_template
+    version: 1.0.0
+    label: Update Template
+    label_en: Update Template
+    description: Renames a timesheet template.
+    description_en: Renames a timesheet template.
+    method: PATCH
+    path: /workspaces/{{workspace_id}}/templates/{{template_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: Timesheet template ID. Use List Templates to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+  - id: update_user_billable_rate
+    version: 1.0.0
+    label: Update User Billable Rate
+    label_en: Update User Billable Rate
+    description: Sets a user's billable rate in a workspace.
+    description_en: Sets a user's billable rate in a workspace.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/users/{{user_id}}/hourly-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_user_cost_rate
+    version: 1.0.0
+    label: Update User Cost Rate
+    label_en: Update User Cost Rate
+    description: Sets a user's cost rate in a workspace.
+    description_en: Sets a user's cost rate in a workspace.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/users/{{user_id}}/cost-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_user_custom_field
+    version: 1.0.0
+    label: Update User Custom Field
+    label_en: Update User Custom Field
+    description: Sets the value of a user's custom field.
+    description_en: Sets the value of a user's custom field.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/users/{{user_id}}/custom-field/{{custom_field_id}}/value
+    body:
+      value: "{{value}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: custom_field_id
+        label: Custom Field ID
+        label_en: Custom Field ID
+        type: text
+        required: true
+        hint: Custom field ID. Use List Custom Fields to find it.
+      - key: value
+        label: Valeur
+        label_en: Value
+        type: text
+        required: true
+        hint: The new value of the field.
+  - id: update_user_group
+    version: 1.0.0
+    label: Update User Group
+    label_en: Update User Group
+    description: Renames a user group.
+    description_en: Renames a user group.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/user-groups/{{user_group_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_group_id
+        label: User Group ID
+        label_en: User Group ID
+        type: text
+        required: true
+        hint: User group ID. Use List User Groups to find it.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: New name of the group.
+  - id: update_user_status
+    version: 1.0.0
+    label: Update User Status
+    label_en: Update User Status
+    description: Activates or deactivates a workspace member.
+    description_en: Activates or deactivates a workspace member.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/users/{{user_id}}
+    body:
+      status: "{{status}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: user_id
+        label: Identifiant de l'utilisateur
+        label_en: User ID
+        type: text
+        required: true
+        hint: User ID. Use List Users, or Get Current User for yourself.
+      - key: status
+        label: Statut
+        label_en: Status
+        type: select
+        options:
+          - value: ACTIVE
+            label: Actif
+            label_en: Active
+          - value: INACTIVE
+            label: Inactif
+            label_en: Inactive
+        required: true
+  - id: update_workspace_billable_rate
+    version: 1.0.0
+    label: Update Workspace Billable Rate
+    label_en: Update Workspace Billable Rate
+    description: Sets the default billable rate of a workspace.
+    description_en: Sets the default billable rate of a workspace.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/hourly-rate
+    body:
+      amount: "{{amount}}"
+      currency: "{{currency}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: currency
+        label: Devise
+        label_en: Currency
+        type: text
+        required: true
+        hint: Currency code, for example USD.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.
+  - id: update_workspace_cost_rate
+    version: 1.0.0
+    label: Update Workspace Cost Rate
+    label_en: Update Workspace Cost Rate
+    description: Sets the default cost rate of a workspace.
+    description_en: Sets the default cost rate of a workspace.
+    method: PUT
+    path: /workspaces/{{workspace_id}}/cost-rate
+    body:
+      amount: "{{amount}}"
+      since: "{{since}}"
+      includeApproved: "{{include_approved}}"
+    params:
+      - key: workspace_id
+        label: ID de l'espace de travail
+        label_en: Workspace ID
+        type: text
+        required: true
+        hint: Workspace ID. Use List Workspaces to find it.
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Rate in cents, for example 2500 for 25.00.
+      - key: since
+        label: Apply Since
+        label_en: Apply Since
+        type: datetime
+        hint: Optional ISO 8601 datetime, for example 2026-01-01T00:00:00Z. Time entries from this moment on get the new rate. Empty = only new time entries.
+      - key: include_approved
+        label: Include Approved Entries
+        label_en: Include Approved Entries
+        type: boolean
+        hint: When Apply Since is set, also re-rate time entries that were already approved. Default false.

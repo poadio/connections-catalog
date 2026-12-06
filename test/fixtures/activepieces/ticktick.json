@@ -1,0 +1,656 @@
+{
+  "id": "ticktick",
+  "piece": "ticktick",
+  "version": "0.3.3",
+  "auth": {
+    "token": "faux-jeton-oauth-0123"
+  },
+  "fields": {
+    "client_id": "faux-client",
+    "client_secret": "faux-secret-client"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "get_task",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/valeur-project-id/task/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_task",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/open/v1/project/valeur-project-id/task/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "complete_task",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project/valeur-project-id/task/valeur-task-id/complete",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_project",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/valeur-project-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_projects",
+      "cases": [
+        {
+          "params": {
+            "offset": 42,
+            "limit": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_project_data",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/valeur-project-id/data",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_project_members",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/valeur-project-id/members",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_project",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "color": "valeur-color",
+            "sort_order": 42,
+            "view_mode": "list",
+            "kind": "TASK"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name",
+              "color": "valeur-color",
+              "sortOrder": 42,
+              "viewMode": "list",
+              "kind": "TASK"
+            }
+          }
+        },
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_project",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/open/v1/project/valeur-project-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_project_groups",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/group",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_project_group",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project/group",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_project_group",
+      "cases": [
+        {
+          "params": {
+            "project_group_id": "valeur-project-group-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project/group/valeur-project-group-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_project_group",
+      "cases": [
+        {
+          "params": {
+            "project_group_id": "valeur-project-group-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/open/v1/project/group/valeur-project-group-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_columns",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/valeur-project-id/column",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_column",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project/valeur-project-id/column",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_column",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "column_id": "valeur-column-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project/valeur-project-id/column/valeur-column-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "name": "valeur-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "assign_task",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "assignee_username": "valeur-assignee-username"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/task/assign",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "projectId": "valeur-project-id",
+              "taskId": "valeur-task-id",
+              "assigneeUsername": "valeur-assignee-username"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unassign_task",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/task/unassign",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "projectId": "valeur-project-id",
+              "taskId": "valeur-task-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_task_comments",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/project/valeur-project-id/task/valeur-task-id/comments",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "add_task_comment",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "title": "valeur-title"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/project/valeur-project-id/task/valeur-task-id/comment",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            },
+            "body": {
+              "title": "valeur-title"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_task_comment",
+      "cases": [
+        {
+          "params": {
+            "project_id": "valeur-project-id",
+            "task_id": "valeur-task-id",
+            "comment_id": "valeur-comment-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/open/v1/project/valeur-project-id/task/valeur-task-id/comment/valeur-comment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tags",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/tag",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_countdowns",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/countdown",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_user_preferences",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "POST",
+            "path": "/open/v1/preference",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_focus",
+      "cases": [
+        {
+          "params": {
+            "focus_id": "valeur-focus-id",
+            "type": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/focus/valeur-focus-id",
+            "query": [
+              [
+                "type",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_focus",
+      "cases": [
+        {
+          "params": {
+            "focus_id": "valeur-focus-id",
+            "type": 0
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/open/v1/focus/valeur-focus-id",
+            "query": [
+              [
+                "type",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_habits",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/habit",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_habit_sections",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/habit/sections",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_habit",
+      "cases": [
+        {
+          "params": {
+            "habit_id": "valeur-habit-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/open/v1/habit/valeur-habit-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-jeton-oauth-0123"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/ticktick/ticktick.yaml"
+}

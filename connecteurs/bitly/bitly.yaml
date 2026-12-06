@@ -1,0 +1,74 @@
+# Converti depuis la pièce Activepieces « bitly » 0.3.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: bitly
+name: Bitly
+family: applications
+description: Plateforme de raccourcissement des URL et de gestion des liens avec des analyses.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/bitly.svg
+docs: https://www.activepieces.com/pieces/bitly
+source:
+  origin: activepieces
+  piece: bitly
+  version: 0.3.0
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api-ssl.bitly.com/v4
+base_url_editable: false
+hosts:
+  - api-ssl.bitly.com
+fields:
+  - key: access_token
+    label: Jeton d'accès
+    kind: secret
+    required: true
+auth:
+  secret: access_token
+test:
+  method: GET
+  path: /user
+provides:
+  - http
+actions:
+  - id: archive_bitlink
+    version: 1.0.0
+    label: Archiver Bitlink
+    label_en: Archive Bitlink
+    description: Archiver un Bitlink pour arrêter les redirections.
+    description_en: Archive a Bitlink to stop redirects.
+    method: PATCH
+    path: /bitlinks/{{bitlink}}
+    body:
+      archived: true
+    params:
+      - key: bitlink
+        label: Bitlink
+        label_en: Bitlink
+        type: text
+        required: true
+        hint: Pick a link from the group's most recent Bitlinks. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Pick a link from the group's most recent Bitlinks. Identifier, as the API expects it.
+  - id: get_bitlink_details
+    version: 1.0.0
+    label: Obtenir les détails Bitlink
+    label_en: Get Bitlink Details
+    description: Récupérer les métadonnées pour un Bitlink.
+    description_en: Retrieve metadata for a Bitlink.
+    method: GET
+    path: /bitlinks/{{bitlink}}
+    params:
+      - key: bitlink
+        label: Bitlink
+        label_en: Bitlink
+        type: text
+        required: true
+        hint: Pick a link from the group's most recent Bitlinks. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Pick a link from the group's most recent Bitlinks. Identifier, as the API expects it.

@@ -1,0 +1,669 @@
+# Converti depuis la pièce Activepieces « ticktick » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: ticktick
+name: TickTick
+family: applications
+description: TickTick
+extends: generique-oauth2
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/ticktick.svg
+docs: https://www.activepieces.com/pieces/ticktick
+source:
+  origin: activepieces
+  piece: ticktick
+  version: 0.3.3
+  license: MIT
+verified: false
+base_url: https://api.ticktick.com/open/v1
+base_url_editable: false
+hosts:
+  - api.ticktick.com
+fields:
+  - key: client_id
+    label: Identifiant client OAuth
+    kind: text
+    required: true
+    hint: L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.
+  - key: client_secret
+    label: Secret client OAuth
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  client_id: client_id
+  client_secret: client_secret
+  authorize_url: https://ticktick.com/oauth/authorize
+  token_url: https://ticktick.com/oauth/token
+  scopes:
+    - tasks:read
+    - tasks:write
+  pkce: false
+test:
+  method: GET
+  path: /project/group
+provides:
+  - http
+actions:
+  - id: get_task
+    version: 1.0.0
+    label: Obtenir une tâche
+    label_en: Get Task
+    description: Récupère les détails d'une tâche spécifique.
+    description_en: Retrieves the details of a specific task.
+    method: GET
+    path: /project/{{project_id}}/task/{{task_id}}
+    params:
+      - key: project_id
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: La liste à laquelle appartient la tâche. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The list the task belongs to. Identifier, as the API expects it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: L'ID de la tâche à récupérer.
+        hint_en: The ID of the task to retrieve.
+        options_from:
+          path: /project/{{project_id}}/data
+          items: tasks
+          value: id
+          label: title
+  - id: delete_task
+    version: 1.0.0
+    label: Supprimer la tâche
+    label_en: Delete Task
+    description: Supprime une tâche existante.
+    description_en: Deletes an existing task.
+    method: DELETE
+    path: /project/{{project_id}}/task/{{task_id}}
+    params:
+      - key: project_id
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: La liste à laquelle appartient la tâche. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The list the task belongs to. Identifier, as the API expects it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: L'ID de la tâche à supprimer.
+        hint_en: The ID of the task to delete.
+        options_from:
+          path: /project/{{project_id}}/data
+          items: tasks
+          value: id
+          label: title
+  - id: complete_task
+    version: 1.0.0
+    label: Complete Task
+    label_en: Complete Task
+    description: Marque une tâche existante comme terminée.
+    description_en: Marks an existing task as completed.
+    method: POST
+    path: /project/{{project_id}}/task/{{task_id}}/complete
+    params:
+      - key: project_id
+        label: Liste
+        label_en: List
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+        hint: L'ID de la tâche à accomplir.
+        hint_en: The ID of the task to complete.
+        options_from:
+          path: /project/{{project_id}}/data
+          items: tasks
+          value: id
+          label: title
+  - id: get_project
+    version: 1.0.0
+    label: Obtenir la liste des tâches
+    label_en: Get Task List
+    description: Récupère les détails d'une liste de tâches spécifique par ID.
+    description_en: Retrieves the details of a specific task list by ID.
+    method: GET
+    path: /project/{{project_id}}
+    params:
+      - key: project_id
+        label: ID de la liste
+        label_en: List ID
+        type: text
+        required: true
+        hint: Sélectionnez la liste pour laquelle récupérer les détails.
+        hint_en: Select the list to retrieve details for.
+  - id: list_projects
+    version: 1.0.0
+    label: Lister les projets
+    label_en: List Projects
+    description: Liste les projets TickTick (listes) du compte connecté.
+    description_en: Lists the TickTick projects (lists) of the connected account.
+    method: GET
+    path: /project
+    query:
+      offset: "{{offset}}"
+      limit: "{{limit}}"
+    params:
+      - key: offset
+        label: Offset
+        label_en: Offset
+        type: number
+        hint: Décalage de résultat basé sur zéro. Omettez pour utiliser la valeur par défaut du fournisseur.
+        hint_en: Zero-based result offset. Omit to use the vendor default.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        hint: Nombre maximum de projets à retourner. La valeur par défaut du fournisseur est 200.
+        hint_en: Maximum number of projects to return. The vendor default is 200.
+  - id: get_project_data
+    version: 1.0.0
+    label: Obtenir le projet avec tâches
+    label_en: Get Project With Tasks
+    description: Récupère un projet TickTick avec ses tâches incomplètes et ses colonnes kanban.
+    description_en: Retrieves a TickTick project together with its incomplete tasks and kanban columns.
+    method: GET
+    path: /project/{{project_id}}/data
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet, provenant de l'action Lister les projets. Utilisez "inbox" pour la boîte de réception.
+        hint_en: The project ID, from the List Projects action. Use "inbox" for the Inbox.
+  - id: list_project_members
+    version: 1.0.0
+    label: Lister les membres du projet
+    label_en: List Project Members
+    description: Liste les membres d'un projet TickTick.
+    description_en: Lists the members of a TickTick project.
+    method: GET
+    path: /project/{{project_id}}/members
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet, provenant de l'action Lister les projets.
+        hint_en: The project ID, from the List Projects action.
+  - id: create_project
+    version: 1.0.0
+    label: Créer un projet
+    label_en: Create Project
+    description: Crée un nouveau projet TickTick (liste).
+    description_en: Creates a new TickTick project (list).
+    method: POST
+    path: /project
+    body:
+      name: "{{name}}"
+      color: "{{color}}"
+      sortOrder: "{{sort_order}}"
+      viewMode: "{{view_mode}}"
+      kind: "{{kind}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nom du projet.
+        hint_en: The project name.
+      - key: color
+        label: Couleur
+        label_en: Color
+        type: text
+        hint: Couleur hexadécimale, par exemple "#F18181".
+        hint_en: Hex color, for example "#F18181".
+      - key: sort_order
+        label: Ordre de tri
+        label_en: Sort Order
+        type: number
+        hint: Valeur de l'ordre de tri du projet.
+        hint_en: Sort order value of the project.
+      - key: view_mode
+        label: Mode d'affichage
+        label_en: View Mode
+        type: select
+        options:
+          - value: list
+            label: Liste
+            label_en: List
+          - value: kanban
+            label: Kanban
+          - value: timeline
+            label: Échéancier
+            label_en: Timeline
+      - key: kind
+        label: Type
+        label_en: Kind
+        type: select
+        options:
+          - value: TASK
+            label: Tâche
+            label_en: Task
+          - value: NOTE
+            label: Note
+  - id: delete_project
+    version: 1.0.0
+    label: Supprimer le projet
+    label_en: Delete Project
+    description: Supprime un projet TickTick.
+    description_en: Deletes a TickTick project.
+    method: DELETE
+    path: /project/{{project_id}}
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet, provenant de l'action Lister les projets.
+        hint_en: The project ID, from the List Projects action.
+  - id: list_project_groups
+    version: 1.0.0
+    label: Lister les groupes de projet
+    label_en: List Project Groups
+    description: Liste les groupes de projet (dossiers) du compte connecté.
+    description_en: Lists the project groups (folders) of the connected account.
+    method: GET
+    path: /project/group
+  - id: create_project_group
+    version: 1.0.0
+    label: Créer un groupe de projet
+    label_en: Create Project Group
+    description: Crée un nouveau groupe de projet (dossier).
+    description_en: Creates a new project group (folder).
+    method: POST
+    path: /project/group
+    body:
+      name: "{{name}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nom du groupe (64 caractères max).
+        hint_en: The group name (max 64 characters).
+  - id: update_project_group
+    version: 1.0.0
+    label: Mettre à jour le groupe de projet
+    label_en: Update Project Group
+    description: Renomme un groupe de projet.
+    description_en: Renames a project group.
+    method: POST
+    path: /project/group/{{project_group_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: project_group_id
+        label: ID du groupe de projet
+        label_en: Project Group ID
+        type: text
+        required: true
+        hint: L'ID du groupe, provenant de l'action Lister les groupes de projet.
+        hint_en: The group ID, from the List Project Groups action.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nouveau nom du groupe (64 caractères max).
+        hint_en: The new group name (max 64 characters).
+  - id: delete_project_group
+    version: 1.0.0
+    label: Supprimer le groupe de projet
+    label_en: Delete Project Group
+    description: Supprime un groupe de projet.
+    description_en: Deletes a project group.
+    method: DELETE
+    path: /project/group/{{project_group_id}}
+    params:
+      - key: project_group_id
+        label: ID du groupe de projet
+        label_en: Project Group ID
+        type: text
+        required: true
+        hint: L'ID du groupe, provenant de l'action Lister les groupes de projet.
+        hint_en: The group ID, from the List Project Groups action.
+  - id: list_columns
+    version: 1.0.0
+    label: Liste des colonnes
+    label_en: List Columns
+    description: Liste les colonnes kanban d'un projet TickTick.
+    description_en: Lists the kanban columns of a TickTick project.
+    method: GET
+    path: /project/{{project_id}}/column
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet kanban, provenant de l'action Lister les projets.
+        hint_en: The kanban project ID, from the List Projects action.
+  - id: create_column
+    version: 1.0.0
+    label: Créer une colonne
+    label_en: Create Column
+    description: Crée une colonne kanban dans un projet TickTick.
+    description_en: Creates a kanban column in a TickTick project.
+    method: POST
+    path: /project/{{project_id}}/column
+    body:
+      name: "{{name}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet kanban, provenant de l'action Lister les projets.
+        hint_en: The kanban project ID, from the List Projects action.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nom de la colonne (1000 caractères max).
+        hint_en: The column name (max 1000 characters).
+  - id: update_column
+    version: 1.0.0
+    label: Mettre à jour la colonne
+    label_en: Update Column
+    description: Renomme une colonne kanban.
+    description_en: Renames a kanban column.
+    method: POST
+    path: /project/{{project_id}}/column/{{column_id}}
+    body:
+      name: "{{name}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: L'ID du projet kanban, provenant de l'action Lister les projets.
+        hint_en: The kanban project ID, from the List Projects action.
+      - key: column_id
+        label: ID de colonne
+        label_en: Column ID
+        type: text
+        required: true
+        hint: L'ID de la colonne, provenant de l'action Lister les colonnes.
+        hint_en: The column ID, from the List Columns action.
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Le nouveau nom de la colonne (1000 caractères max).
+        hint_en: The new column name (max 1000 characters).
+  - id: assign_task
+    version: 1.0.0
+    label: Assigner la tâche
+    label_en: Assign Task
+    description: Assigne une tâche à un membre de son projet.
+    description_en: Assigns a task to a member of its project.
+    method: POST
+    path: /task/assign
+    body:
+      projectId: "{{project_id}}"
+      taskId: "{{task_id}}"
+      assigneeUsername: "{{assignee_username}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Le projet contenant la tâche.
+        hint_en: The project containing the task.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+      - key: assignee_username
+        label: Nom d'utilisateur de l'assigné
+        label_en: Assignee Username
+        type: text
+        required: true
+        hint: Nom d'utilisateur d'un membre du projet, provenant de l'action Lister les membres du projet.
+        hint_en: Username of a project member, from the List Project Members action.
+  - id: unassign_task
+    version: 1.0.0
+    label: Désassigner la tâche
+    label_en: Unassign Task
+    description: Retire l'assigné d'une tâche.
+    description_en: Removes the assignee from a task.
+    method: POST
+    path: /task/unassign
+    body:
+      projectId: "{{project_id}}"
+      taskId: "{{task_id}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Le projet contenant la tâche.
+        hint_en: The project containing the task.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+  - id: list_task_comments
+    version: 1.0.0
+    label: Lister les commentaires de la tâche
+    label_en: List Task Comments
+    description: Liste les commentaires d'une tâche.
+    description_en: Lists the comments on a task.
+    method: GET
+    path: /project/{{project_id}}/task/{{task_id}}/comments
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Le projet contenant la tâche.
+        hint_en: The project containing the task.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+  - id: add_task_comment
+    version: 1.0.0
+    label: Ajouter un commentaire à la tâche
+    label_en: Add Task Comment
+    description: Ajoute un commentaire à une tâche.
+    description_en: Adds a comment to a task.
+    method: POST
+    path: /project/{{project_id}}/task/{{task_id}}/comment
+    body:
+      title: "{{title}}"
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Le projet contenant la tâche.
+        hint_en: The project containing the task.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+      - key: title
+        label: Commentaire
+        label_en: Comment
+        type: textarea
+        required: true
+        hint: Le texte du commentaire.
+        hint_en: The comment text.
+  - id: delete_task_comment
+    version: 1.0.0
+    label: Supprimer le commentaire de la tâche
+    label_en: Delete Task Comment
+    description: Supprime un commentaire d'une tâche.
+    description_en: Deletes a comment from a task.
+    method: DELETE
+    path: /project/{{project_id}}/task/{{task_id}}/comment/{{comment_id}}
+    params:
+      - key: project_id
+        label: ID du projet
+        label_en: Project ID
+        type: text
+        required: true
+        hint: Le projet contenant la tâche.
+        hint_en: The project containing the task.
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true
+      - key: comment_id
+        label: ID du commentaire
+        label_en: Comment ID
+        type: text
+        required: true
+        hint: L'ID du commentaire, provenant de l'action Lister les commentaires de la tâche.
+        hint_en: The comment ID, from the List Task Comments action.
+  - id: list_tags
+    version: 1.0.0
+    label: Lister les tags
+    label_en: List Tags
+    description: Liste les tags du compte connecté.
+    description_en: Lists the tags of the connected account.
+    method: GET
+    path: /tag
+  - id: list_countdowns
+    version: 1.0.0
+    label: Lister les comptes à rebours
+    label_en: List Countdowns
+    description: Liste les comptes à rebours du compte connecté.
+    description_en: Lists the countdowns of the connected account.
+    method: GET
+    path: /countdown
+  - id: get_user_preferences
+    version: 1.0.0
+    label: Obtenir les préférences de l'utilisateur
+    label_en: Get User Preferences
+    description: Récupère les préférences du compte connecté.
+    description_en: Retrieves the preferences of the connected account.
+    method: POST
+    path: /preference
+  - id: get_focus
+    version: 1.0.0
+    label: Obtenir l'enregistrement de focus
+    label_en: Get Focus Record
+    description: Récupère un enregistrement de focus par son ID.
+    description_en: Retrieves a focus record by its ID.
+    method: GET
+    path: /focus/{{focus_id}}
+    query:
+      type: "{{type}}"
+    params:
+      - key: focus_id
+        label: ID de focus
+        label_en: Focus ID
+        type: text
+        required: true
+        hint: L'ID de l'enregistrement de focus, provenant de l'action Lister les enregistrements de focus.
+        hint_en: The focus record ID, from the List Focus Records action.
+      - key: type
+        label: Type de texte
+        label_en: Type
+        type: integer
+        options:
+          - value: "0"
+            label: Pomodoro
+          - value: "1"
+            label: Minutage
+            label_en: Timing
+        required: true
+  - id: delete_focus
+    version: 1.0.0
+    label: Supprimer l'enregistrement de focus
+    label_en: Delete Focus Record
+    description: Supprime un enregistrement de focus.
+    description_en: Deletes a focus record.
+    method: DELETE
+    path: /focus/{{focus_id}}
+    query:
+      type: "{{type}}"
+    params:
+      - key: focus_id
+        label: ID de focus
+        label_en: Focus ID
+        type: text
+        required: true
+        hint: L'ID de l'enregistrement de focus, provenant de l'action Lister les enregistrements de focus.
+        hint_en: The focus record ID, from the List Focus Records action.
+      - key: type
+        label: Type de texte
+        label_en: Type
+        type: integer
+        options:
+          - value: "0"
+            label: Pomodoro
+          - value: "1"
+            label: Minutage
+            label_en: Timing
+        required: true
+  - id: list_habits
+    version: 1.0.0
+    label: Lister les habitudes
+    label_en: List Habits
+    description: Liste les habitudes du compte connecté.
+    description_en: Lists the habits of the connected account.
+    method: GET
+    path: /habit
+  - id: list_habit_sections
+    version: 1.0.0
+    label: Lister les sections d'habitude
+    label_en: List Habit Sections
+    description: Liste les sections d'habitude (telles que matin, après-midi, nuit) du compte connecté.
+    description_en: Lists the habit sections (such as morning, afternoon, night) of the connected account.
+    method: GET
+    path: /habit/sections
+  - id: get_habit
+    version: 1.0.0
+    label: Obtenir l'habitude
+    label_en: Get Habit
+    description: Récupère une habitude par son ID.
+    description_en: Retrieves a habit by its ID.
+    method: GET
+    path: /habit/{{habit_id}}
+    params:
+      - key: habit_id
+        label: ID de l'habitude
+        label_en: Habit ID
+        type: text
+        required: true
+        hint: L'ID de l'habitude, provenant de l'action Lister les habitudes.
+        hint_en: The habit ID, from the List Habits action.

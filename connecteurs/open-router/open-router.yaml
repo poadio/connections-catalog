@@ -1,0 +1,65 @@
+# Converti depuis la pièce Activepieces « open-router » 0.4.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: open-router
+name: OpenRouter
+family: ia
+description: Utilisez n'importe quel modèle IA pour générer du code, du texte ou des images via OpenRouter.ai.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: 16.39.0
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/openrouter.svg
+docs: https://www.activepieces.com/pieces/open-router
+source:
+  origin: activepieces
+  piece: open-router
+  version: 0.4.2
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://openrouter.ai/api/v1
+base_url_editable: false
+hosts:
+  - openrouter.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: 1. Open [openrouter.ai/keys](https://openrouter.ai/keys) and sign in. 2. Click **Create Key**, name it and copy the key. 3. Paste it here. It starts with `sk-or-`.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /auth/key
+provides:
+  - http
+actions:
+  - id: list_providers
+    version: 1.0.0
+    label: Lister les fournisseurs
+    label_en: List Providers
+    description: Liste les fournisseurs de modèles d'IA en amont acheminés via OpenRouter.
+    description_en: Lists the upstream AI model providers routed through OpenRouter.
+    method: GET
+    path: /providers
+  - id: get_credits
+    version: 1.0.0
+    label: Obtenir les crédits
+    label_en: Get Credits
+    description: Obtient le solde actuel de crédits API de ce compte et l'utilisation totale.
+    description_en: Gets this account's current API credit balance and total usage.
+    method: GET
+    path: /credits
+  - id: get_current_key
+    version: 1.0.0
+    label: Obtenir l'utilisation de la clé API
+    label_en: Get API Key Usage
+    description: Obtient des informations sur l'utilisation, la limite de dépenses et le rate limit pour votre clé API connectée.
+    description_en: Gets usage, spend limit, and rate-limit info for your connected API key.
+    method: GET
+    path: /key

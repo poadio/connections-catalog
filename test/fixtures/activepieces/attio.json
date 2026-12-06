@@ -1,0 +1,1105 @@
+{
+  "id": "attio",
+  "piece": "attio",
+  "version": "0.3.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_note",
+      "cases": [
+        {
+          "params": {
+            "parent_object": "valeur-parent-object",
+            "parent_record_id": "valeur-parent-record-id",
+            "title": "valeur-title",
+            "format": "plaintext",
+            "content": "valeur-content"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/notes",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "parent_object": "valeur-parent-object",
+                "parent_record_id": "valeur-parent-record-id",
+                "title": "valeur-title",
+                "format": "plaintext",
+                "content": "valeur-content"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_call_transcript",
+      "cases": [
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id",
+            "call_recording_id": "valeur-call-recording-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings/valeur-meeting-id/call_recordings/valeur-call-recording-id/transcript",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_task",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/tasks/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_task",
+      "cases": [
+        {
+          "params": {
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/tasks/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_list",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "api_slug": "valeur-api-slug",
+            "parent_object": "valeur-parent-object",
+            "workspace_access": "full-access"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/lists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "name": "valeur-name",
+                "api_slug": "valeur-api-slug",
+                "parent_object": "valeur-parent-object",
+                "workspace_access": "full-access",
+                "workspace_member_access": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_object",
+      "cases": [
+        {
+          "params": {
+            "api_slug": "valeur-api-slug",
+            "singular_noun": "valeur-singular-noun",
+            "plural_noun": "valeur-plural-noun"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/objects",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "api_slug": "valeur-api-slug",
+                "singular_noun": "valeur-singular-noun",
+                "plural_noun": "valeur-plural-noun"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_select_option",
+      "cases": [
+        {
+          "params": {
+            "target": "objects",
+            "identifier": "valeur-identifier",
+            "attribute": "valeur-attribute",
+            "title": "valeur-title"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/objects/valeur-identifier/attributes/valeur-attribute/options",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "title": "valeur-title"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_call_recording",
+      "cases": [
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id",
+            "call_recording_id": "valeur-call-recording-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/meetings/valeur-meeting-id/call_recordings/valeur-call-recording-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_comment",
+      "cases": [
+        {
+          "params": {
+            "comment_id": "valeur-comment-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/comments/valeur-comment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_file",
+      "cases": [
+        {
+          "params": {
+            "file_id": "valeur-file-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/files/valeur-file-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_list_entry",
+      "cases": [
+        {
+          "params": {
+            "list": "valeur-list",
+            "entry_id": "valeur-entry-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/lists/valeur-list/entries/valeur-entry-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_meeting",
+      "cases": [
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/meetings/valeur-meeting-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_note",
+      "cases": [
+        {
+          "params": {
+            "note_id": "valeur-note-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/notes/valeur-note-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_object",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/objects/valeur-object",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_record",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object",
+            "record_id": "valeur-record-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/v2/objects/valeur-object/records/valeur-record-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_attribute",
+      "cases": [
+        {
+          "params": {
+            "target": "objects",
+            "identifier": "valeur-identifier",
+            "attribute": "valeur-attribute"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/objects/valeur-identifier/attributes/valeur-attribute",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_call_recording",
+      "cases": [
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id",
+            "call_recording_id": "valeur-call-recording-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings/valeur-meeting-id/call_recordings/valeur-call-recording-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_comment",
+      "cases": [
+        {
+          "params": {
+            "comment_id": "valeur-comment-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/comments/valeur-comment-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_file",
+      "cases": [
+        {
+          "params": {
+            "file_id": "valeur-file-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/files/valeur-file-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_list_entry",
+      "cases": [
+        {
+          "params": {
+            "list": "valeur-list",
+            "entry_id": "valeur-entry-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/lists/valeur-list/entries/valeur-entry-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_list",
+      "cases": [
+        {
+          "params": {
+            "list": "valeur-list"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/lists/valeur-list",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_meeting",
+      "cases": [
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings/valeur-meeting-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_note",
+      "cases": [
+        {
+          "params": {
+            "note_id": "valeur-note-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/notes/valeur-note-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_object",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/objects/valeur-object",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_self",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/self",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_workspace_member",
+      "cases": [
+        {
+          "params": {
+            "workspace_member_id": "valeur-workspace-member-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/workspace_members/valeur-workspace-member-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_call_recordings",
+      "cases": [
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id",
+            "limit": 42,
+            "cursor": "valeur-cursor"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings/valeur-meeting-id/call_recordings",
+            "query": [
+              [
+                "cursor",
+                "valeur-cursor"
+              ],
+              [
+                "limit",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "meeting_id": "valeur-meeting-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings/valeur-meeting-id/call_recordings",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_files",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object",
+            "record_id": "valeur-record-id",
+            "parent_folder_id": "valeur-parent-folder-id",
+            "storage_provider": "attio",
+            "limit": 42,
+            "cursor": "valeur-cursor"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/files",
+            "query": [
+              [
+                "cursor",
+                "valeur-cursor"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "object",
+                "valeur-object"
+              ],
+              [
+                "parent_folder_id",
+                "valeur-parent-folder-id"
+              ],
+              [
+                "record_id",
+                "valeur-record-id"
+              ],
+              [
+                "storage_provider",
+                "attio"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "object": "valeur-object",
+            "record_id": "valeur-record-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/files",
+            "query": [
+              [
+                "object",
+                "valeur-object"
+              ],
+              [
+                "record_id",
+                "valeur-record-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_lists",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/lists",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_meetings",
+      "cases": [
+        {
+          "params": {
+            "linked_object": "valeur-linked-object",
+            "linked_record_id": "valeur-linked-record-id",
+            "participants": "valeur-participants",
+            "ends_from": "2026-12-06T10:00:00.000Z",
+            "starts_before": "2026-12-06T10:00:00.000Z",
+            "sort": "start_asc",
+            "limit": 42,
+            "cursor": "valeur-cursor"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings",
+            "query": [
+              [
+                "cursor",
+                "valeur-cursor"
+              ],
+              [
+                "ends_from",
+                "2026-12-06T10:00:00.000Z"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "linked_object",
+                "valeur-linked-object"
+              ],
+              [
+                "linked_record_id",
+                "valeur-linked-record-id"
+              ],
+              [
+                "participants",
+                "valeur-participants"
+              ],
+              [
+                "sort",
+                "start_asc"
+              ],
+              [
+                "starts_before",
+                "2026-12-06T10:00:00.000Z"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/meetings",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_notes",
+      "cases": [
+        {
+          "params": {
+            "parent_object": "valeur-parent-object",
+            "parent_record_id": "valeur-parent-record-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/notes",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "parent_object",
+                "valeur-parent-object"
+              ],
+              [
+                "parent_record_id",
+                "valeur-parent-record-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/notes",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_objects",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/objects",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_record_entries",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object",
+            "record_id": "valeur-record-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/objects/valeur-object/records/valeur-record-id/entries",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "object": "valeur-object",
+            "record_id": "valeur-record-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/objects/valeur-object/records/valeur-record-id/entries",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_tasks",
+      "cases": [
+        {
+          "params": {
+            "linked_object": "valeur-linked-object",
+            "linked_record_id": "valeur-linked-record-id",
+            "assignee": "valeur-assignee",
+            "is_completed": "true",
+            "sort": "created_at:asc",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/tasks",
+            "query": [
+              [
+                "assignee",
+                "valeur-assignee"
+              ],
+              [
+                "is_completed",
+                "true"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "linked_object",
+                "valeur-linked-object"
+              ],
+              [
+                "linked_record_id",
+                "valeur-linked-record-id"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "sort",
+                "created_at:asc"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/tasks",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_threads",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object",
+            "record_id": "valeur-record-id",
+            "list": "valeur-list",
+            "entry_id": "valeur-entry-id",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/threads",
+            "query": [
+              [
+                "entry_id",
+                "valeur-entry-id"
+              ],
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "list",
+                "valeur-list"
+              ],
+              [
+                "object",
+                "valeur-object"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "record_id",
+                "valeur-record-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/threads",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_workspace_members",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/workspace_members",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "merge_records",
+      "cases": [
+        {
+          "params": {
+            "object": "valeur-object",
+            "primary_record_id": "valeur-primary-record-id",
+            "secondary_record_id": "valeur-secondary-record-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/objects/valeur-object/records/merge",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "primary_record_id": "valeur-primary-record-id",
+                "secondary_record_id": "valeur-secondary-record-id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "overwrite_list_entry",
+      "cases": [
+        {
+          "params": {
+            "list": "valeur-list",
+            "entry_id": "valeur-entry-id",
+            "entry_values": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/v2/lists/valeur-list/entries/valeur-entry-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "entry_values": {
+                  "cle": "valeur"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_list_entry",
+      "cases": [
+        {
+          "params": {
+            "list": "valeur-list",
+            "entry_id": "valeur-entry-id",
+            "entry_values": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "PATCH",
+            "path": "/v2/lists/valeur-list/entries/valeur-entry-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "data": {
+                "entry_values": {
+                  "cle": "valeur"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/attio/attio.yaml"
+}
