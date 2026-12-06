@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Tout l'historique : le contrôle de compatibilité compare à la version publiée (origin/main ou HEAD^)
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22.20.0
@@ -20,7 +23,9 @@ jobs:
       - run: npm ci
       - name: Valider les types
         run: npm run validate
-      - name: Tests du validateur
+      - name: Compatibilité des actions avec la version publiée
+        run: npm run compat
+      - name: Tests du validateur, du convertisseur et des actions converties
         run: npm test
       - name: Provenance des icônes à jour (ICONS.md)
         run: npm run icons:check
@@ -31,3 +36,59 @@ jobs:
         with:
           name: catalog
           path: dist/catalog.json
+
+  # Publication : à chaque poussée verte sur main, le catalogue construit est déposé sur la branche « publication »
+  # sous <commit>/catalog.json, avec latest.json = { commit, sha256, schema, built_at }. Les dépôts précédents restent
+  # (jamais de force-push) : l'adresse d'un commit publié ne change jamais. Seul le GITHUB_TOKEN sert.
+  publish:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: build
+      - name: Déposer sur la branche publication
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test -s build/catalog.json
+          SHA256=$(sha256sum build/catalog.json | cut -d' ' -f1)
+          SCHEMA=$(node -e 'const c=JSON.parse(require("fs").readFileSync("build/catalog.json","utf8")); if (c.commit !== process.env.COMMIT) { console.error("commit du catalogue construit inattendu : " + c.commit); process.exit(1) } process.stdout.write(String(c.schema_version))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin publication >/dev/null; then
+            git fetch --depth=1 origin publication
+            git worktree add pub FETCH_HEAD
+            git -C pub switch -c publication
+          else
+            # Première publication : branche orpheline, sans l'historique de main
+            git worktree add --detach pub
+            git -C pub switch --orphan publication
+          fi
+          for attempt in 1 2 3; do
+            mkdir -p "pub/$COMMIT"
+            cp build/catalog.json "pub/$COMMIT/catalog.json"
+            printf '{\n  "commit": "%s",\n  "sha256": "%s",\n  "schema": %s,\n  "built_at": "%s"\n}\n' "$COMMIT" "$SHA256" "$SCHEMA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > pub/latest.json
+            git -C pub add "$COMMIT/catalog.json" latest.json
+            git -C pub diff --cached --quiet || git -C pub commit -qm "Publication du catalogue $COMMIT"
+            if git -C pub push origin publication; then
+              echo "Publié : https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/publication/$COMMIT/catalog.json (sha256 $SHA256)"
+              exit 0
+            fi
+            # Une autre publication est passée entre-temps : on repart de la branche distante, sans rien effacer
+            git -C pub fetch --depth=1 origin publication
+            git -C pub reset -q --hard FETCH_HEAD
+          done
+          echo "Publication impossible après 3 essais" >&2
+          exit 1
