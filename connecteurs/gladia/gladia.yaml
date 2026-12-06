@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « gladia » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: gladia
+name: Gladia
+family: ia
+description: Gladia
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/gladia
+source:
+  origin: activepieces
+  piece: gladia
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.gladia.io/v2
+base_url_editable: false
+hosts:
+  - api.gladia.io
+fields:
+  - key: api_key
+    label: Gladia API Key
+    hint: Enter your Gladia API Key. You can find it in your Gladia account (https://app.gladia.io/apikeys).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-gladia-key
+test:
+  method: GET
+  path: /transcription
+provides:
+  - http

@@ -105,7 +105,31 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | buttondown | `connecteurs/buttondown` | SecretText | 0 | 3 | 3 |
 | circle | `connecteurs/circle` | SecretText | 5 | 1 | 2 |
 
-71 pièces publiées en 4 paquets.
+### Paquet 5 : IA, voix et extraction de données
+
+| Pièce | Connecteur | Authentification | Actions converties | Actions écartées | Déclencheurs |
+|---|---|---|---|---|---|
+| clarifai | `connecteurs/clarifai` | SecretText | 0 | 9 | 0 |
+| chatbase | `connecteurs/chatbase` | SecretText | 3 | 1 | 0 |
+| gladia | `connecteurs/gladia` | SecretText | 0 | 2 | 0 |
+| murf-api | `connecteurs/murf-api` | SecretText | 2 | 2 | 0 |
+| photoroom | `connecteurs/photoroom` | CustomAuth | 1 | 3 | 0 |
+| browse-ai | `connecteurs/browse-ai` | SecretText | 2 | 1 | 2 |
+| skyvern | `connecteurs/skyvern` | SecretText | 3 | 2 | 0 |
+| supadata | `connecteurs/supadata` | SecretText | 0 | 15 | 0 |
+| cometapi | `connecteurs/cometapi` | SecretText | 0 | 1 | 0 |
+| straico | `connecteurs/straico` | SecretText | 0 | 16 | 0 |
+| image-router | `connecteurs/image-router` | SecretText | 5 | 5 | 0 |
+| griptape | `connecteurs/griptape` | SecretText | 2 | 2 | 4 |
+| valyu | `connecteurs/valyu` | SecretText | 1 | 5 | 0 |
+| vlm-run | `connecteurs/vlm-run` | SecretText | 0 | 5 | 0 |
+| camb-ai | `connecteurs/camb-ai` | SecretText | 0 | 4 | 0 |
+| scrapegrapghai | `connecteurs/scrapegrapghai` | SecretText | 16 | 7 | 0 |
+| alt-text-ai | `connecteurs/alt-text-ai` | SecretText | 0 | 1 | 0 |
+| parseur | `connecteurs/parseur` | SecretText | 15 | 15 | 5 |
+| enrichlayer | `connecteurs/enrichlayer` | SecretText | 25 | 0 | 0 |
+
+90 pièces publiées en 5 paquets.
 
 ## Connecteurs faits main : versions comparées
 
@@ -215,6 +239,6 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 ## À faire
 
-- 91 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, truelayer, enrichlayer, cody, whatsscale, pubrio, scrapegrapghai, parseur, promotekit, linkupapi, produktly, promptmate, image-router, lobstermail, sendr, deftform, fathom-analytics, quizell, chatbase, elastic-email, fragment, openmic-ai, skyvern, socialkit, sofya, timelines-ai, waitwhile, add-event, appfollow, browse-ai, chaindesk, fliqr-ai, griptape, murf-api, reachinbox, respond-io, robolly, sardis, senja, tidely, wafeq, woodpecker, zeplin, beamer, chatling, chatnode, editionguard, guidelite, intruder, katana, ninety, photoroom, plunk, raia-ai, sessions-us, slidespeak, swarmnode, tapfiliate, valyu, aidbase, air-ops, alt-text-ai, bonjoro, camb-ai, chatsistant, clarifai, cometapi, fathom, floqer, frill, gender-api, gladia, granola, kizeo-forms, peekshot, placid, presentation, prompthub, saastic, serpstat, slite, straico, strale, supadata, surveytale, time-ops, uscreen, uxsniff, validatedmails, vlm-run, xquik.
+- 72 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, truelayer, cody, whatsscale, pubrio, promotekit, linkupapi, produktly, promptmate, lobstermail, sendr, deftform, fathom-analytics, quizell, elastic-email, fragment, openmic-ai, socialkit, sofya, timelines-ai, waitwhile, add-event, appfollow, chaindesk, fliqr-ai, reachinbox, respond-io, robolly, sardis, senja, tidely, wafeq, woodpecker, zeplin, beamer, chatling, chatnode, editionguard, guidelite, intruder, katana, ninety, plunk, raia-ai, sessions-us, slidespeak, swarmnode, tapfiliate, aidbase, air-ops, bonjoro, chatsistant, fathom, floqer, frill, gender-api, granola, kizeo-forms, peekshot, placid, presentation, prompthub, saastic, serpstat, slite, strale, surveytale, time-ops, uscreen, uxsniff, validatedmails, xquik.
 - Déclencheurs (webhooks entrants, sondage) : lot suivant, listés par pièce dans `import-report.json`.
 - Pièces écartées : voir les raisons ci-dessus et le détail de chaque pièce dans `import-report.json`.

@@ -1,0 +1,174 @@
+# Converti depuis la pièce Activepieces « chatbase » 0.3.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: chatbase
+name: Chatbase
+family: ia
+description: Construisez et gérez des chatbots AI avec des sources personnalisées.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/chatbase
+source:
+  origin: activepieces
+  piece: chatbase
+  version: 0.3.0
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://www.chatbase.co/api/v1
+base_url_editable: false
+hosts:
+  - www.chatbase.co
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your API key: 1. Open your [Chatbase dashboard](https://www.chatbase.co/dashboard). 2. Go to **Workspace Settings** → **API Keys**. 3. Create a key and copy it here. API access needs a Chatbase Basic plan or higher."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /get-chatbots
+provides:
+  - http
+actions:
+  - id: create_chatbot
+    version: 1.0.0
+    label: Créer un Chatbot
+    label_en: Create Chatbot
+    description: Creates a new chatbot, optionally trained on text you paste.
+    description_en: Creates a new chatbot, optionally trained on text you paste.
+    method: POST
+    path: /create-chatbot
+    body:
+      chatbotName: "{{chatbot_name}}"
+      sourceText: "{{source_text}}"
+    params:
+      - key: chatbot_name
+        label: Nom du Chatbot
+        label_en: Chatbot Name
+        type: text
+        required: true
+        hint: At least 3 characters.
+      - key: source_text
+        label: Texte source
+        label_en: Source Text
+        type: textarea
+        hint: Text the chatbot learns from. Add more sources in Chatbase later.
+  - id: message_chatbot
+    version: 1.0.0
+    label: Envoyer une invitation à Chatbot
+    label_en: Send Prompt to Chatbot
+    description: Sends a prompt to a chatbot and returns its reply.
+    description_en: Sends a prompt to a chatbot and returns its reply.
+    method: POST
+    path: /chat
+    body:
+      chatbotId: "{{chatbot_id}}"
+      messages:
+        - content: "{{message}}"
+          role: user
+      temperature: "{{temperature}}"
+      conversationId: "{{conversation_id}}"
+      model: "{{model}}"
+    params:
+      - key: chatbot_id
+        label: Chatbot
+        label_en: Chatbot
+        type: text
+        required: true
+        hint: Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Identifier, as the API expects it.
+      - key: message
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        required: true
+      - key: temperature
+        label: Température
+        label_en: Temperature
+        type: number
+        default: 0
+        hint: 0 gives consistent answers, 1 the most varied.
+      - key: conversation_id
+        label: ID de la conversation
+        label_en: Conversation ID
+        type: text
+        hint: "Same ID keeps messages in one saved conversation. Empty: not saved."
+      - key: model
+        label: Model
+        label_en: Model
+        type: select
+        options:
+          - value: auto
+            label: Auto
+          - value: gpt-oss-120b
+            label: gpt-oss-120b
+          - value: gpt-oss-20b
+            label: gpt-oss-20b
+          - value: gpt-5.2
+            label: gpt-5.2
+          - value: gpt-5.5
+            label: gpt-5.5
+          - value: gpt-5.6-terra
+            label: gpt-5.6-terra
+          - value: gpt-6-luna
+            label: gpt-6-luna
+          - value: gpt-6.1-sol
+            label: gpt-6.1-sol
+          - value: gpt-6.1-terra
+            label: gpt-6.1-terra
+          - value: claude-opus-5-5
+            label: claude-opus-5-5
+          - value: claude-sonnet-5-5
+            label: claude-sonnet-5-5
+          - value: claude-haiku-5-5
+            label: claude-haiku-5-5
+          - value: gemini-2.5-pro
+            label: gemini-2.5-pro
+          - value: gemini-3-flash
+            label: gemini-3-flash
+          - value: gemini-3.1-flash-lite
+            label: gemini-3.1-flash-lite
+          - value: gemini-3.1-pro
+            label: gemini-3.1-pro
+          - value: gemini-3.5-flash-lite
+            label: gemini-3.5-flash-lite
+          - value: gemini-3.6-flash
+            label: gemini-3.6-flash
+          - value: gemini-3.8-flash
+            label: gemini-3.8-flash
+          - value: grok-4.7
+            label: grok-4.7
+          - value: DeepSeek-V3.1
+            label: DeepSeek-V3.1
+          - value: DeepSeek-R1
+            label: DeepSeek-R1
+          - value: DeepSeek-V4-Flash
+            label: DeepSeek-V4-Flash
+          - value: DeepSeek-V4.1-Flash
+            label: DeepSeek-V4.1-Flash
+          - value: kimi-k2.6
+            label: kimi-k2.6
+          - value: mistral-medium-3.5
+            label: mistral-medium-3.5
+          - value: mistral-small-2603
+            label: mistral-small-2603
+          - value: glm-5.2
+            label: glm-5.2
+          - value: glm-5.3-flash
+            label: glm-5.3-flash
+        hint: Empty uses the chatbot's own model.
+  - id: list_chatbots
+    version: 1.0.0
+    label: Lister tous les Chatbots
+    label_en: List All Chatbots
+    description: Lists every chatbot in your Chatbase account.
+    description_en: Lists every chatbot in your Chatbase account.
+    method: GET
+    path: /get-chatbots

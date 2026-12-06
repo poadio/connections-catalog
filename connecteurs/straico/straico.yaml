@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « straico » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: straico
+name: Straico
+family: ia
+description: Plateforme IA génératrice tout-en-un
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/straico
+source:
+  origin: activepieces
+  piece: straico
+  version: 0.3.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.straico.com/v1
+base_url_editable: false
+hosts:
+  - api.straico.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: 'Follow these instructions to get your Straico API Key: 1. Visit the following website: https://platform.straico.com/user-settings. 2. Once on the website, locate "Connect with Straico API" and click on the copy API Key.'
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides:
+  - http

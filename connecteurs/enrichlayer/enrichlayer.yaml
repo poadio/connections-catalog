@@ -1,0 +1,2169 @@
+# Converti depuis la pièce Activepieces « enrichlayer » 0.1.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: enrichlayer
+name: Enrich Layer
+family: applications
+description: API d'enrichissement de données de réseau professionnel — profils d'entreprise, données personnelles, e-mails de travail, et plus encore.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/enrichlayer
+source:
+  origin: activepieces
+  piece: enrichlayer
+  version: 0.1.4
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+base_url: https://enrichlayer.com
+base_url_editable: false
+hosts:
+  - enrichlayer.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API dans [Paramètres du tableau de bord](https://enrichlayer.com/dashboard/api-key/).
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /api/v2/credit-balance
+provides:
+  - http
+actions:
+  - id: get_company_profile
+    version: 1.0.0
+    label: Obtenir le profil de la société
+    label_en: Get Company Profile
+    description: Obtenir des données structurées d'un profil d'entreprise à partir d'une URL de réseau professionnel (1 crédit)
+    description_en: Get structured data of a Company Profile from a professional network URL (1 credit)
+    method: GET
+    path: /api/v2/company
+    query:
+      url: "{{url}}"
+      categories: "{{categories}}"
+      funding_data: "{{funding_data}}"
+      exit_data: "{{exit_data}}"
+      acquisitions: "{{acquisitions}}"
+      extra: "{{extra}}"
+      use_cache: "{{use_cache}}"
+      fallback_to_cache: "{{fallback_to_cache}}"
+    params:
+      - key: url
+        label: URL de la société
+        label_en: Company URL
+        type: text
+        required: true
+        hint: URL de la société de réseau professionnel à enrichir (par exemple, https://www.linkedin.com/company/google/)
+        hint_en: Professional network company URL to enrich (e.g., https://www.linkedin.com/company/google/)
+      - key: categories
+        label: Inclure les catégories
+        label_en: Include Categories
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Ajouter des données de catégorie pour cette entreprise (+1 crédit)
+        hint_en: Append category data for this company (+1 credit)
+      - key: funding_data
+        label: Inclure les données de financement
+        label_en: Include Funding Data
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Renvoyer une liste de tours de financement (+1 crédit)
+        hint_en: Return a list of funding rounds (+1 credit)
+      - key: exit_data
+        label: Inclure les données de sortie
+        label_en: Include Exit Data
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Retourner les sorties du portefeuille d'investissement (+1 crédit)
+        hint_en: Return investment portfolio exits (+1 credit)
+      - key: acquisitions
+        label: Inclure les acquisitions
+        label_en: Include Acquisitions
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Renvoyer les données d'acquisition enrichies (+1 crédit)
+        hint_en: Return enriched acquisition data (+1 credit)
+      - key: extra
+        label: Inclure les données supplémentaires
+        label_en: Include Extra Data
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Enrichissez avec le classement Crunchbase, les coordonnées, les comptes sociaux, les détails du financement, le statut de l'IPO (+1 crédit)
+        hint_en: Enrich with Crunchbase ranking, contact info, social accounts, funding details, IPO status (+1 credit)
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1 crédit)
+            label_en: If Recent (+1 credit)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+      - key: fallback_to_cache
+        label: Revenir à la cache
+        label_en: Fallback to Cache
+        type: select
+        options:
+          - value: on-error
+            label: Sur erreur (par défaut)
+            label_en: On Error (default)
+          - value: never
+            label: Never
+        hint: Comportement de repli si la récupération d'un nouveau profil échoue
+        hint_en: Fallback behavior if fetching a fresh profile fails
+  - id: get_person_profile
+    version: 1.0.0
+    label: Obtenir le profil de personne
+    label_en: Get Person Profile
+    description: Obtenir des données structurées d'un profil de personne à partir d'une URL de réseau professionnel (1 crédit)
+    description_en: Get structured data of a Person Profile from a professional network URL (1 credit)
+    method: GET
+    path: /api/v2/profile
+    query:
+      profile_url: "{{profile_url}}"
+      twitter_profile_url: "{{twitter_profile_url}}"
+      facebook_profile_url: "{{facebook_profile_url}}"
+      extra: "{{extra}}"
+      github_profile_id: "{{github_profile_id}}"
+      facebook_profile_id: "{{facebook_profile_id}}"
+      twitter_profile_id: "{{twitter_profile_id}}"
+      personal_contact_number: "{{personal_contact_number}}"
+      personal_email: "{{personal_email}}"
+      skills: "{{skills}}"
+      inferred_salary: "{{inferred_salary}}"
+      use_cache: "{{use_cache}}"
+      fallback_to_cache: "{{fallback_to_cache}}"
+      live_fetch: "{{live_fetch}}"
+    params:
+      - key: profile_url
+        label: URL du profil
+        label_en: Profile URL
+        type: text
+        hint: URL de profil professionnel (par exemple, https://linkedin.com/in/johnrmarty/). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Professional network profile URL (e.g., https://linkedin.com/in/johnrmarty/). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: twitter_profile_url
+        label: URL du profil Twitter/X
+        label_en: Twitter/X Profile URL
+        type: text
+        hint: URL du profil Twitter/X (par exemple, https://x.com/johnrmarty/). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Twitter/X profile URL (e.g., https://x.com/johnrmarty/). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: facebook_profile_url
+        label: URL du profil Facebook
+        label_en: Facebook Profile URL
+        type: text
+        hint: URL du profil Facebook (par exemple, https://facebook.com/johnrmarty/). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Facebook profile URL (e.g., https://facebook.com/johnrmarty/). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: extra
+        label: Inclure les données supplémentaires
+        label_en: Include Extra Data
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Enrichissez avec le sexe, la date de naissance, l'industrie et les intérêts (+1 crédit)
+        hint_en: Enrich with gender, birth date, industry, and interests (+1 credit)
+      - key: github_profile_id
+        label: Inclure l'ID du profil GitHub
+        label_en: Include GitHub Profile ID
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Enrichir avec GitHub ID (+1 crédit)
+        hint_en: Enrich with GitHub ID (+1 credit)
+      - key: facebook_profile_id
+        label: Inclure l'ID du profil Facebook
+        label_en: Include Facebook Profile ID
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Enrichissez avec Facebook ID (+1 crédit)
+        hint_en: Enrich with Facebook ID (+1 credit)
+      - key: twitter_profile_id
+        label: Inclure l'ID du profil Twitter
+        label_en: Include Twitter Profile ID
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Enrichissez avec Twitter ID (+1 crédit)
+        hint_en: Enrich with Twitter ID (+1 credit)
+      - key: personal_contact_number
+        label: Inclure les numéros de contact personnels
+        label_en: Include Personal Contact Numbers
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit par numéro)
+            label_en: Include (+1 credit per number)
+        hint: Enrichissez avec des numéros personnels (+1 crédit par nombre)
+        hint_en: Enrich with personal numbers (+1 credit per number)
+      - key: personal_email
+        label: Inclure les e-mails personnels
+        label_en: Include Personal Emails
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit par email)
+            label_en: Include (+1 credit per email)
+        hint: Enrichissez avec des e-mails personnels (+1 crédit par e-mail)
+        hint_en: Enrich with personal emails (+1 credit per email)
+      - key: skills
+        label: Inclure les compétences
+        label_en: Include Skills
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (pas de crédit supplémentaire)
+            label_en: Include (no extra credit)
+        hint: Inclure les données de compétences (sans crédit supplémentaire)
+        hint_en: Include skills data (no extra credit)
+      - key: inferred_salary
+        label: Inclure le salaire infernal (obsolète)
+        label_en: Include Inferred Salary (Deprecated)
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Inclure les tranches de salaire déduites (+1 crédit)
+        hint_en: Include inferred salary range (+1 credit)
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1 crédit)
+            label_en: If Recent (+1 credit)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+      - key: fallback_to_cache
+        label: Revenir à la cache
+        label_en: Fallback to Cache
+        type: select
+        options:
+          - value: on-error
+            label: Sur erreur (par défaut)
+            label_en: On Error (default)
+          - value: never
+            label: Never
+        hint: Comportement de repli si la récupération d'un nouveau profil échoue
+        hint_en: Fallback behavior if fetching a fresh profile fails
+      - key: live_fetch
+        label: Récupération en direct
+        label_en: Live Fetch
+        type: select
+        options:
+          - value: default
+            label: Par défaut
+            label_en: Default
+          - value: force
+            label: Forcer (+9 crédits)
+            label_en: Force (+9 credits)
+        hint: Forcer une nouvelle récupération de profil (+9 crédits)
+        hint_en: Force a fresh profile fetch (+9 credits)
+  - id: get_school_profile
+    version: 1.0.0
+    label: Obtenir le profil de l'école
+    label_en: Get School Profile
+    description: Obtenir des données structurées d'un profil scolaire à partir d'une URL de réseau professionnel (1 crédit)
+    description_en: Get structured data of a School Profile from a professional network URL (1 credit)
+    method: GET
+    path: /api/v2/school
+    query:
+      url: "{{url}}"
+      use_cache: "{{use_cache}}"
+      live_fetch: "{{live_fetch}}"
+    params:
+      - key: url
+        label: URL de l'école
+        label_en: School URL
+        type: text
+        required: true
+        hint: URL du réseau professionnel de l'école à enrichir (par exemple, https://www.linkedin.com/school/national-university-of-singapore)
+        hint_en: Professional network school URL to enrich (e.g., https://www.linkedin.com/school/national-university-of-singapore)
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1 crédit)
+            label_en: If Recent (+1 credit)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+      - key: live_fetch
+        label: Récupération en direct
+        label_en: Live Fetch
+        type: select
+        options:
+          - value: default
+            label: Par défaut
+            label_en: Default
+          - value: force
+            label: Forcer (+9 crédits)
+            label_en: Force (+9 credits)
+        hint: Forcer une nouvelle récupération de profil (+9 crédits)
+        hint_en: Force a fresh profile fetch (+9 credits)
+  - id: get_company_lookup
+    version: 1.0.0
+    label: Rechercher la société
+    label_en: Look Up Company
+    description: Résoudre un profil d'entreprise à partir du nom de la société, du domaine ou de l'emplacement (2 crédits)
+    description_en: Resolve a Company Profile from company name, domain, or location (2 credits)
+    method: GET
+    path: /api/v2/company/resolve
+    query:
+      company_name: "{{company_name}}"
+      company_domain: "{{company_domain}}"
+      company_location: "{{company_location}}"
+      enrich_profile: "{{enrich_profile}}"
+    params:
+      - key: company_name
+        label: Nom de l’entreprise
+        label_en: Company Name
+        type: text
+        hint: Nom de l'entreprise. Nécessite soit le nom de la société, soit le domaine de la société.
+        hint_en: Name of the company. Requires either Company Name or Company Domain.
+      - key: company_domain
+        label: Domaine de la société
+        label_en: Company Domain
+        type: text
+        hint: Le site Web de la société ou le domaine (par exemple, accenture.com).
+        hint_en: Company website or domain (e.g., accenture.com). Requires either Company Name or Company Domain.
+      - key: company_location
+        label: Lieu de l'entreprise
+        label_en: Company Location
+        type: text
+        hint: Code pays ISO 3166-1 alpha-2 (par exemple, sg, us)
+        hint_en: ISO 3166-1 alpha-2 country code (e.g., sg, us)
+      - key: enrich_profile
+        label: Enrichir le profil
+        label_en: Enrich Profile
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit)
+            label_en: Enrich (+1 credit)
+        hint: Enrichissez le résultat avec les données du profil de société en cache (+1 crédit)
+        hint_en: Enrich the result with cached company profile data (+1 credit)
+  - id: get_company_id_lookup
+    version: 1.0.0
+    label: Rechercher une entreprise par ID numérique
+    label_en: Look Up Company by Numeric ID
+    description: Résoudre l'ID de vanité d'une entreprise à partir de son ID numérique (0 crédits)
+    description_en: Resolve the vanity ID of a company from its numeric ID (0 credits)
+    method: GET
+    path: /api/v2/company/resolve-id
+    query:
+      id: "{{id}}"
+    params:
+      - key: id
+        label: ID de la société numérique
+        label_en: Numeric Company ID
+        type: text
+        required: true
+        hint: L'identifiant numérique interne et immuable de la société (par exemple, 1441 pour Google)
+        hint_en: The company's internal, immutable numeric ID (e.g., 1441 for Google)
+  - id: get_person_lookup
+    version: 1.0.0
+    label: Chercher une personne
+    label_en: Look Up Person
+    description: Rechercher une personne par nom et par société (2 crédits)
+    description_en: Look up a person by name and company information (2 credits)
+    method: GET
+    path: /api/v2/profile/resolve
+    query:
+      first_name: "{{first_name}}"
+      company_domain: "{{company_domain}}"
+      last_name: "{{last_name}}"
+      title: "{{title}}"
+      location: "{{location}}"
+      enrich_profile: "{{enrich_profile}}"
+      similarity_checks: "{{similarity_checks}}"
+    params:
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+        required: true
+        hint: "Prénom de la personne (ex: facture)"
+        hint_en: First name of the person (e.g., Bill)
+      - key: company_domain
+        label: Nom de la société ou domaine
+        label_en: Company Name or Domain
+        type: text
+        required: true
+        hint: Nom de la société ou domaine (par exemple, gatesfoundation.org)
+        hint_en: Company name or domain (e.g., gatesfoundation.org)
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+        hint: "Nom de famille de la personne (ex: Gates)"
+        hint_en: Last name of the person (e.g., Gates)
+      - key: title
+        label: Titre
+        label_en: Title
+        type: text
+        hint: Titrer le titre de la personne à son emploi actuel (par exemple, coprésidente)
+        hint_en: Title the person holds at their current job (e.g., Co-chair)
+      - key: location
+        label: Localisation
+        label_en: Location
+        type: text
+        hint: "Nom du pays, de la ville ou de l'État (ex. : Seattle)"
+        hint_en: Country, city, or state name (e.g., Seattle)
+      - key: enrich_profile
+        label: Enrichir le profil
+        label_en: Enrich Profile
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit)
+            label_en: Enrich (+1 credit)
+        hint: Enrichir le résultat avec les données de profil mises en cache (+1 crédit)
+        hint_en: Enrich the result with cached profile data (+1 credit)
+      - key: similarity_checks
+        label: Vérifications de similitude
+        label_en: Similarity Checks
+        type: select
+        options:
+          - value: include
+            label: Inclure (par défaut)
+            label_en: Include (default)
+          - value: skip
+            label: Ignorer (pas de crédits si aucun résultat)
+            label_en: Skip (no credits if no result)
+        hint: Effectuez des vérifications de similitude pour éliminer les faux positifs. Les crédits sont déduits même si null est retourné.
+        hint_en: Perform similarity checks to eliminate false positives. Credits are deducted even if null is returned.
+  - id: get_role_lookup
+    version: 1.0.0
+    label: Rechercher le rôle dans la société
+    label_en: Look Up Role at Company
+    description: Trouvez la personne qui correspond le plus à un rôle spécifié dans une entreprise (3 crédits)
+    description_en: Find the person who most closely matches a specified role at a company (3 credits)
+    method: GET
+    path: /api/v2/find/company/role/
+    query:
+      company_name: "{{company_name}}"
+      role: "{{role}}"
+      enrich_profile: "{{enrich_profile}}"
+    params:
+      - key: company_name
+        label: Nom de l’entreprise
+        label_en: Company Name
+        type: text
+        required: true
+        hint: "Nom de l'entreprise (ex: enrichissement)"
+        hint_en: Name of the company (e.g., enrichlayer)
+      - key: role
+        label: Rôle
+        label_en: Role
+        type: text
+        required: true
+        hint: Rôle à rechercher (par exemple, ceo, cto, vp d'ingénierie)
+        hint_en: Role to look up (e.g., ceo, cto, vp of engineering)
+      - key: enrich_profile
+        label: Enrichir le profil
+        label_en: Enrich Profile
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit)
+            label_en: Enrich (+1 credit)
+        hint: Enrichir le résultat avec les données de profil mises en cache (+1 crédit)
+        hint_en: Enrich the result with cached profile data (+1 credit)
+  - id: get_employee_listing
+    version: 1.0.0
+    label: Liste des employés de l'entreprise
+    label_en: List Company Employees
+    description: Obtenir une liste d'employés d'une entreprise (3 crédits par employé retourné)
+    description_en: Get a list of employees of a company (3 credits per employee returned)
+    method: GET
+    path: /api/v2/company/employees/
+    query:
+      url: "{{url}}"
+      page_size: "{{page_size}}"
+      employment_status: "{{employment_status}}"
+      enrich_profiles: "{{enrich_profiles}}"
+      boolean_role_search: "{{boolean_role_search}}"
+      role_search: "{{role_search}}"
+      country: "{{country}}"
+      sort_by: "{{sort_by}}"
+      coy_name_match: "{{coy_name_match}}"
+      resolve_numeric_id: "{{resolve_numeric_id}}"
+      use_cache: "{{use_cache}}"
+    params:
+      - key: url
+        label: URL de la société
+        label_en: Company URL
+        type: text
+        required: true
+        hint: URL de la société de réseau professionnel (par exemple, https://www.linkedin.com/company/microsoft)
+        hint_en: Professional network company URL (e.g., https://www.linkedin.com/company/microsoft)
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Résultats maximum par appel (1-9999, par défaut: 10)"
+        hint_en: "Maximum results per call (1-9999, default: 10)"
+      - key: employment_status
+        label: Statut de l'emploi
+        label_en: Employment Status
+        type: select
+        options:
+          - value: current
+            label: Actuel (par défaut)
+            label_en: Current (default)
+          - value: past
+            label: Passé
+            label_en: Past
+          - value: all
+            label: Tous
+            label_en: All
+        hint: Filtrer par employés actuels, passés ou tous les employés
+        hint_en: Filter by current, past, or all employees
+      - key: enrich_profiles
+        label: Enrich Profiles
+        label_en: Enrich Profiles
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit chacun)
+            label_en: Enrich (+1 credit each)
+        hint: Renvoie les profils complets au lieu de simples URLs (+1 crédit chacun)
+        hint_en: Return full profiles instead of just URLs (+1 credit each)
+      - key: boolean_role_search
+        label: Recherche de rôle booléen
+        label_en: Boolean Role Search
+        type: text
+        hint: "Filtrer les employés par titre en utilisant une expression booléenne (par exemple, « fondateur » OU « co-fondateur »). Coût de base: 10 crédits + 3 par correspondance."
+        hint_en: 'Filter employees by title using boolean expression (e.g., "founder" OR "co-founder"). Base cost: 10 credits + 3 per match.'
+      - key: role_search
+        label: Recherche de rôle (obsolète)
+        label_en: Role Search (Deprecated)
+        type: text
+        hint: Filtrer les employés par titre en utilisant des expressions régulières. Préférer la recherche de rôle booléen à la place.
+        hint_en: Filter employees by title using regex. Prefer Boolean Role Search instead.
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Filtrer par pays (ISO 3166-1 code alpha-2, par exemple). +3 crédits par résultat.
+        hint_en: Filter by country (ISO 3166-1 alpha-2 code, e.g., us). +3 credits per result.
+      - key: sort_by
+        label: Trier par
+        label_en: Sort By
+        type: select
+        options:
+          - value: none
+            label: Aucun (par défaut)
+            label_en: None (default)
+          - value: recently-joined
+            label: Récemment rejoint
+            label_en: Recently Joined
+          - value: recently-left
+            label: Récemment à gauche
+            label_en: Recently Left
+          - value: oldest
+            label: Plus ancien
+            label_en: Oldest
+        hint: Trier les employés (+50 crédits de base + 10 par employé retourné)
+        hint_en: Sort employees (+50 credits base + 10 per employee returned)
+      - key: coy_name_match
+        label: Correspondance du nom de la société
+        label_en: Company Name Match
+        type: select
+        options:
+          - value: include
+            label: Inclure (par défaut)
+            label_en: Include (default)
+          - value: exclude
+            label: Exclure
+            label_en: Exclude
+        hint: Inclure les profils qui correspondent au nom de la société en plus de l'URL
+        hint_en: Include profiles that match the company name in addition to URL
+      - key: resolve_numeric_id
+        label: Résoudre l'ID numérique
+        label_en: Resolve Numeric ID
+        type: select
+        options:
+          - value: "false"
+            label: Faux (par défaut)
+            label_en: False (default)
+          - value: "true"
+            label: Vrai (+2 crédits)
+            label_en: True (+2 credits)
+        hint: Activer le support des URL de l'entreprise avec des identifiants numériques (+2 crédits)
+        hint_en: Enable support for company URLs with numerical IDs (+2 credits)
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1-2 crédits par résultat)
+            label_en: If Recent (+1-2 credits per result)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+  - id: get_employee_count
+    version: 1.0.0
+    label: Obtenir le nombre d'employés
+    label_en: Get Employee Count
+    description: Obtenir le nombre total d'employés d'une entreprise (1 crédit)
+    description_en: Get the total number of employees of a company (1 credit)
+    method: GET
+    path: /api/v2/company/employees/count
+    query:
+      url: "{{url}}"
+      employment_status: "{{employment_status}}"
+      coy_name_match: "{{coy_name_match}}"
+      estimated_employee_count: "{{estimated_employee_count}}"
+      at_date: "{{at_date}}"
+      use_cache: "{{use_cache}}"
+    params:
+      - key: url
+        label: URL de la société
+        label_en: Company URL
+        type: text
+        required: true
+        hint: URL de la société de réseau professionnel (par exemple, https://www.linkedin.com/company/apple/)
+        hint_en: Professional network company URL (e.g., https://www.linkedin.com/company/apple/)
+      - key: employment_status
+        label: Statut de l'emploi
+        label_en: Employment Status
+        type: select
+        options:
+          - value: current
+            label: Actuel (par défaut)
+            label_en: Current (default)
+          - value: past
+            label: Passé
+            label_en: Past
+          - value: all
+            label: Tous
+            label_en: All
+        hint: Compter les employés actuels, passés ou tous les employés
+        hint_en: Count current, past, or all employees
+      - key: coy_name_match
+        label: Correspondance du nom de la société
+        label_en: Company Name Match
+        type: select
+        options:
+          - value: include
+            label: Inclure (par défaut)
+            label_en: Include (default)
+          - value: exclude
+            label: Exclure
+            label_en: Exclude
+        hint: Inclure les profils qui correspondent au nom de la société en plus de l'URL
+        hint_en: Include profiles that match the company name in addition to URL
+      - key: estimated_employee_count
+        label: Inclure le nombre estimé
+        label_en: Include Estimated Count
+        type: select
+        options:
+          - value: exclude
+            label: Exclure (par défaut)
+            label_en: Exclude (default)
+          - value: include
+            label: Inclure (+1 crédit)
+            label_en: Include (+1 credit)
+        hint: Inclure le nombre estimé d'employés dans le profil de l'entreprise (+1 crédit)
+        hint_en: Include estimated employee count from the company profile (+1 credit)
+      - key: at_date
+        label: À la date
+        label_en: At Date
+        type: text
+        hint: Obtenir le nombre d'employés à une date spécifique (format AAAA-MM-JJ). +1-5 crédits.
+        hint_en: Get employee count at a specific date (YYYY-MM-DD format). +1-5 credits.
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1 crédit)
+            label_en: If Recent (+1 credit)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+  - id: get_employee_search
+    version: 1.0.0
+    label: Rechercher des employés de l'entreprise
+    label_en: Search Company Employees
+    description: Rechercher les employés d'une entreprise par titre d'emploi en utilisant des mots-clés booléens ou regex (10 crédits de base + 3 par match)
+    description_en: Search employees of a company by job title using boolean or regex keywords (10 credits base + 3 per match)
+    method: GET
+    path: /api/v2/company/employee/search/
+    query:
+      company_profile_url: "{{company_profile_url}}"
+      keyword_boolean: "{{keyword_boolean}}"
+      keyword_regex: "{{keyword_regex}}"
+      page_size: "{{page_size}}"
+      country: "{{country}}"
+      enrich_profiles: "{{enrich_profiles}}"
+      resolve_numeric_id: "{{resolve_numeric_id}}"
+    params:
+      - key: company_profile_url
+        label: URL du profil de l'entreprise
+        label_en: Company Profile URL
+        type: text
+        required: true
+        hint: URL de la société de réseau professionnel (par exemple, https://www.linkedin.com/company/microsoft/)
+        hint_en: Professional network company URL (e.g., https://www.linkedin.com/company/microsoft/)
+      - key: keyword_boolean
+        label: Keyword (Boolean)
+        label_en: Keyword (Boolean)
+        type: text
+        required: true
+        hint: Mot-clé du titre du job dans la syntaxe de recherche booléenne (par exemple, "ceo OU cto"). Maximum 255 caractères. Prend la priorité sur les expressions régulières.
+        hint_en: Job title keyword in boolean search syntax (e.g., "ceo OR cto"). Max 255 characters. Takes precedence over regex.
+      - key: keyword_regex
+        label: Mot-clé (Regex, Obsolète)
+        label_en: Keyword (Regex, Deprecated)
+        type: text
+        hint: Mot-clé du titre du job au format regex (par exemple, ceo|cto). Préférez le mot clé Boolean à la place.
+        hint_en: Job title keyword in regex format (e.g., ceo|cto). Prefer Boolean keyword instead.
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Résultats maximum par appel (1-9999, par défaut: 10)"
+        hint_en: "Maximum results per call (1-9999, default: 10)"
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Filtrer par pays (ISO 3166-1 alpha-2, par exemple). +3 crédits par résultat.
+        hint_en: Filter by country (ISO 3166-1 alpha-2, e.g., us). +3 credits per result.
+      - key: enrich_profiles
+        label: Enrich Profiles
+        label_en: Enrich Profiles
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit chacun)
+            label_en: Enrich (+1 credit each)
+        hint: Renvoie les profils complets au lieu de simples URLs (+1 crédit chacun)
+        hint_en: Return full profiles instead of just URLs (+1 credit each)
+      - key: resolve_numeric_id
+        label: Résoudre l'ID numérique
+        label_en: Resolve Numeric ID
+        type: select
+        options:
+          - value: "false"
+            label: Faux (par défaut)
+            label_en: False (default)
+          - value: "true"
+            label: Vrai (+2 crédits)
+            label_en: True (+2 credits)
+        hint: Activer le support des URL de l'entreprise avec des identifiants numériques (+2 crédits)
+        hint_en: Enable support for company URLs with numerical IDs (+2 credits)
+  - id: get_student_listing
+    version: 1.0.0
+    label: Liste des élèves de l'école
+    label_en: List School Students
+    description: Obtenir une liste des élèves d'une école (3 crédits par élève retourné)
+    description_en: Get a list of students at a school (3 credits per student returned)
+    method: GET
+    path: /api/v2/school/students/
+    query:
+      school_url: "{{school_url}}"
+      page_size: "{{page_size}}"
+      student_status: "{{student_status}}"
+      enrich_profiles: "{{enrich_profiles}}"
+      boolean_search_keyword: "{{boolean_search_keyword}}"
+      country: "{{country}}"
+      sort_by: "{{sort_by}}"
+      resolve_numeric_id: "{{resolve_numeric_id}}"
+    params:
+      - key: school_url
+        label: URL de l'école
+        label_en: School URL
+        type: text
+        required: true
+        hint: URL du réseau professionnel de l'école (par exemple, https://www.linkedin.com/school/stanford-university)
+        hint_en: Professional network school URL (e.g., https://www.linkedin.com/school/stanford-university)
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Résultats maximum par appel (1-9999, par défaut: 10)"
+        hint_en: "Maximum results per call (1-9999, default: 10)"
+      - key: student_status
+        label: Statut de l'étudiant
+        label_en: Student Status
+        type: select
+        options:
+          - value: current
+            label: Actuel (par défaut)
+            label_en: Current (default)
+          - value: past
+            label: Passé
+            label_en: Past
+          - value: all
+            label: Tous
+            label_en: All
+        hint: Filtrer par élèves actuels, passés ou tous les élèves
+        hint_en: Filter by current, past, or all students
+      - key: enrich_profiles
+        label: Enrich Profiles
+        label_en: Enrich Profiles
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit chacun)
+            label_en: Enrich (+1 credit each)
+        hint: Renvoie les profils complets au lieu de simples URLs (+1 crédit chacun)
+        hint_en: Return full profiles instead of just URLs (+1 credit each)
+      - key: boolean_search_keyword
+        label: Mot-clé de recherche booléen
+        label_en: Boolean Search Keyword
+        type: text
+        hint: 'Filtrer les élèves par expression booléenne majeure (par exemple, "ordinateur OU cs"). Base: 10 crédits + 6 par élève.'
+        hint_en: 'Filter students by major using boolean expression (e.g., "computer OR cs"). Base: 10 credits + 6 per student.'
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Filtrer par pays (ISO 3166-1 alpha-2, par exemple). +3 crédits par résultat.
+        hint_en: Filter by country (ISO 3166-1 alpha-2, e.g., us). +3 credits per result.
+      - key: sort_by
+        label: Trier par
+        label_en: Sort By
+        type: select
+        options:
+          - value: none
+            label: Aucun (par défaut)
+            label_en: None (default)
+          - value: recently-matriculated
+            label: Récemment Matriculé
+            label_en: Recently Matriculated
+          - value: recently-graduated
+            label: Récemment gradué
+            label_en: Recently Graduated
+        hint: Trier les étudiants (+50 crédits de base + 10 par étudiant retourné)
+        hint_en: Sort students (+50 credits base + 10 per student returned)
+      - key: resolve_numeric_id
+        label: Résoudre l'ID numérique
+        label_en: Resolve Numeric ID
+        type: select
+        options:
+          - value: "false"
+            label: Faux (par défaut)
+            label_en: False (default)
+          - value: "true"
+            label: Vrai (+2 crédits)
+            label_en: True (+2 credits)
+        hint: Activer le support des URLs scolaires avec des IDs numériques (+2 crédits)
+        hint_en: Enable support for school URLs with numerical IDs (+2 credits)
+  - id: get_work_email_lookup
+    version: 1.0.0
+    label: Rechercher un e-mail professionnel
+    label_en: Look Up Work Email
+    description: Obtenez l'adresse e-mail professionnelle pour un profil de réseau professionnel. Plus de 95 % de garantie de délivrabilité (3 crédits)
+    description_en: Get the work email address for a professional network profile. 95%+ deliverability guarantee (3 credits)
+    method: GET
+    path: /api/v2/profile/email
+    query:
+      profile_url: "{{profile_url}}"
+      callback_url: "{{callback_url}}"
+    params:
+      - key: profile_url
+        label: URL du profil
+        label_en: Profile URL
+        type: text
+        required: true
+        hint: URL du profil professionnel (par exemple, https://sg.linkedin.com/in/williamhgates)
+        hint_en: Professional network profile URL (e.g., https://sg.linkedin.com/in/williamhgates)
+      - key: callback_url
+        label: Callback URL
+        label_en: Callback URL
+        type: text
+        hint: URL du Webhook pour avertir lorsque la demande est terminée (optionnel)
+        hint_en: Webhook URL to notify when the request finishes processing (optional)
+  - id: get_reverse_email_lookup
+    version: 1.0.0
+    label: Inverser la recherche d'email
+    label_en: Reverse Email Lookup
+    description: Trouver des profils de réseaux sociaux à partir d'une adresse e-mail. Fonctionne avec les e-mails personnels et professionnels (3 crédits)
+    description_en: Find social media profiles from an email address. Works with both personal and work emails (3 credits)
+    method: GET
+    path: /api/v2/profile/resolve/email
+    query:
+      email: "{{email}}"
+      lookup_depth: "{{lookup_depth}}"
+      enrich_profile: "{{enrich_profile}}"
+    params:
+      - key: email
+        label: Adresse e-mail
+        label_en: Email Address
+        type: text
+        required: true
+        hint: Adresse e-mail à rechercher (par exemple, johndoe@enrichlayer.com)
+        hint_en: Email address to look up (e.g., johndoe@enrichlayer.com)
+      - key: lookup_depth
+        label: Profondeur de recherche
+        label_en: Lookup Depth
+        type: select
+        options:
+          - value: deep
+            label: Profondeur (par défaut)
+            label_en: Deep (default)
+          - value: superficial
+            label: Superficiel (pas de crédits si aucun résultat)
+            label_en: Superficial (no credits if no results)
+        hint: "Superficiel : pas de crédits si aucun résultat n'a été obtenu. Profondement: crédits utilisés sans importance."
+        hint_en: "Superficial: no credits if no results. Deep: credits used regardless."
+      - key: enrich_profile
+        label: Enrichir le profil
+        label_en: Enrich Profile
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit)
+            label_en: Enrich (+1 credit)
+        hint: Enrichir le résultat avec les données de profil mises en cache (+1 crédit)
+        hint_en: Enrich the result with cached profile data (+1 credit)
+  - id: get_reverse_phone_lookup
+    version: 1.0.0
+    label: Inverser la recherche du téléphone
+    label_en: Reverse Phone Lookup
+    description: Trouver des profils de réseaux sociaux à partir d'un numéro de téléphone (3 crédits)
+    description_en: Find social media profiles from a phone number (3 credits)
+    method: GET
+    path: /api/v2/resolve/phone
+    query:
+      phone_number: "{{phone_number}}"
+    params:
+      - key: phone_number
+        label: Numéro de téléphone
+        label_en: Phone Number
+        type: text
+        required: true
+        hint: Numéro de téléphone au format E.164 (par exemple, +14155552671)
+        hint_en: E.164 formatted phone number (e.g., +14155552671)
+  - id: get_personal_contact
+    version: 1.0.0
+    label: Rechercher les numéros de contacts personnels
+    label_en: Look Up Personal Contact Numbers
+    description: Trouver des numéros de téléphone personnels à partir d'un profil de médias sociaux (1 crédit par numéro retourné)
+    description_en: Find personal phone numbers from a social media profile (1 credit per number returned)
+    method: GET
+    path: /api/v2/contact-api/personal-contact
+    query:
+      profile_url: "{{profile_url}}"
+      twitter_profile_url: "{{twitter_profile_url}}"
+      facebook_profile_url: "{{facebook_profile_url}}"
+      page_size: "{{page_size}}"
+    params:
+      - key: profile_url
+        label: URL du profil
+        label_en: Profile URL
+        type: text
+        hint: URL de profil de réseau professionnel. Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Professional network profile URL. Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: twitter_profile_url
+        label: URL du profil Twitter/X
+        label_en: Twitter/X Profile URL
+        type: text
+        hint: URL du profil Twitter/X (par exemple, https://x.com/enrichlayer). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Twitter/X profile URL (e.g., https://x.com/enrichlayer). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: facebook_profile_url
+        label: URL du profil Facebook
+        label_en: Facebook Profile URL
+        type: text
+        hint: URL du profil Facebook (par exemple, https://www.facebook.com/zuck). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Facebook profile URL (e.g., https://www.facebook.com/zuck). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Nombre maximum retourné (0 = sans limite, par défaut: 0)"
+        hint_en: "Maximum numbers returned (0 = no limit, default: 0)"
+  - id: get_personal_email
+    version: 1.0.0
+    label: Rechercher un e-mail personnel
+    label_en: Look Up Personal Email
+    description: Trouver des adresses e-mail personnelles à partir d'un profil de réseaux sociaux (1 crédit par e-mail retourné)
+    description_en: Find personal email addresses from a social media profile (1 credit per email returned)
+    method: GET
+    path: /api/v2/contact-api/personal-email
+    query:
+      profile_url: "{{profile_url}}"
+      twitter_profile_url: "{{twitter_profile_url}}"
+      facebook_profile_url: "{{facebook_profile_url}}"
+      email_validation: "{{email_validation}}"
+      page_size: "{{page_size}}"
+    params:
+      - key: profile_url
+        label: URL du profil
+        label_en: Profile URL
+        type: text
+        hint: URL de profil de réseau professionnel. Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Professional network profile URL. Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: twitter_profile_url
+        label: URL du profil Twitter/X
+        label_en: Twitter/X Profile URL
+        type: text
+        hint: URL du profil Twitter/X (par exemple, https://x.com/enrichlayer). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Twitter/X profile URL (e.g., https://x.com/enrichlayer). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: facebook_profile_url
+        label: URL du profil Facebook
+        label_en: Facebook Profile URL
+        type: text
+        hint: URL du profil Facebook (par exemple, https://www.facebook.com/zuck). Fournissez seulement une URL de profil, URL Twitter, ou URL Facebook.
+        hint_en: Facebook profile URL (e.g., https://www.facebook.com/zuck). Provide only one of Profile URL, Twitter URL, or Facebook URL.
+      - key: email_validation
+        label: Validation de l'email
+        label_en: Email Validation
+        type: select
+        options:
+          - value: none
+            label: Aucun (par défaut)
+            label_en: None (default)
+          - value: fast
+            label: Rapide (sans crédit supplémentaire)
+            label_en: Fast (no extra credit)
+          - value: precise
+            label: Précisé (+1 crédit par e-mail)
+            label_en: Precise (+1 credit per email)
+        hint: Comment valider chaque e-mail trouvé
+        hint_en: How to validate each email found
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Nombre maximum d'emails retournés (0 = sans limite, par défaut: 0)"
+        hint_en: "Maximum emails returned (0 = no limit, default: 0)"
+  - id: get_disposable_email_check
+    version: 1.0.0
+    label: Vérifier les e-mails jetables
+    label_en: Check Disposable Email
+    description: Vérifier si une adresse e-mail appartient à un service de messagerie disponible (0 crédits)
+    description_en: Check if an email address belongs to a disposable email service (0 credits)
+    method: GET
+    path: /api/v2/disposable-email
+    query:
+      email: "{{email}}"
+    params:
+      - key: email
+        label: Adresse e-mail
+        label_en: Email Address
+        type: text
+        required: true
+        hint: Adresse e-mail à vérifier (par exemple, johndoe@enrichlayer.com)
+        hint_en: Email address to check (e.g., johndoe@enrichlayer.com)
+  - id: get_company_picture
+    version: 1.0.0
+    label: Obtenir la photo de profil de la société
+    label_en: Get Company Profile Picture
+    description: Obtenir l'URL de la photo de profil d'une entreprise à partir de profils mis en cache (0 crédits)
+    description_en: Get the profile picture URL of a company from cached profiles (0 credits)
+    method: GET
+    path: /api/v2/company/profile-picture
+    query:
+      company_profile_url: "{{company_profile_url}}"
+    params:
+      - key: company_profile_url
+        label: URL du profil de l'entreprise
+        label_en: Company Profile URL
+        type: text
+        required: true
+        hint: URL de la société de réseau professionnel (par exemple, https://www.linkedin.com/company/apple/)
+        hint_en: Professional network company URL (e.g., https://www.linkedin.com/company/apple/)
+  - id: get_person_picture
+    version: 1.0.0
+    label: Obtenir une photo de profil de personne
+    label_en: Get Person Profile Picture
+    description: Obtenir l'URL de la photo de profil d'une personne à partir de profils mis en cache (0 crédits)
+    description_en: Get the profile picture URL of a person from cached profiles (0 credits)
+    method: GET
+    path: /api/v2/person/profile-picture
+    query:
+      person_profile_url: "{{person_profile_url}}"
+    params:
+      - key: person_profile_url
+        label: URL du profil de la personne
+        label_en: Person Profile URL
+        type: text
+        required: true
+        hint: URL de la personne de réseau professionnelle (par exemple, https://www.linkedin.com/in/williamhgates/)
+        hint_en: Professional network person URL (e.g., https://www.linkedin.com/in/williamhgates/)
+  - id: get_job_profile
+    version: 1.0.0
+    label: Obtenir le profil du poste
+    label_en: Get Job Profile
+    description: Obtenir des données structurées d'un poste (2 crédits)
+    description_en: Get structured data of a job posting (2 credits)
+    method: GET
+    path: /api/v2/job
+    query:
+      url: "{{url}}"
+    params:
+      - key: url
+        label: URL de la tâche
+        label_en: Job URL
+        type: text
+        required: true
+        hint: URL de job de réseau professionnel (par exemple, https://www.linkedin.com/jobs/view/4222036951/)
+        hint_en: Professional network job URL (e.g., https://www.linkedin.com/jobs/view/4222036951/)
+  - id: get_job_search
+    version: 1.0.0
+    label: Rechercher des Jobs d'Entreprise
+    label_en: Search Company Jobs
+    description: Lister les emplois publiés par une entreprise avec des filtres facultatifs (2 crédits)
+    description_en: List jobs posted by a company with optional filters (2 credits)
+    method: GET
+    path: /api/v2/company/job
+    query:
+      search_id: "{{search_id}}"
+      keyword: "{{keyword}}"
+      job_type: "{{job_type}}"
+      experience_level: "{{experience_level}}"
+      when: "{{when}}"
+      flexibility: "{{flexibility}}"
+      geo_id: "{{geo_id}}"
+    params:
+      - key: search_id
+        label: ID de recherche de la société
+        label_en: Company Search ID
+        type: text
+        hint: La search_id de la société (à partir de l’API du profil de l’entreprise)
+        hint_en: The search_id of the company (from Company Profile API)
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+        hint: Mot-clé à rechercher (par exemple, ingénieur)
+        hint_en: Keyword to search for (e.g., engineer)
+      - key: job_type
+        label: Type de tâche
+        label_en: Job Type
+        type: select
+        options:
+          - value: anything
+            label: Tout (Par défaut)
+            label_en: Anything (default)
+          - value: full-time
+            label: Plein temps
+            label_en: Full-time
+          - value: part-time
+            label: À temps partiel
+            label_en: Part-time
+          - value: contract
+            label: Contrat
+            label_en: Contract
+          - value: internship
+            label: Stage
+            label_en: Internship
+          - value: temporary
+            label: Temporaire
+            label_en: Temporary
+          - value: volunteer
+            label: Bénévole
+            label_en: Volunteer
+        hint: Filtrer par type de tâche
+        hint_en: Filter by job type
+      - key: experience_level
+        label: Niveau d'expérience
+        label_en: Experience Level
+        type: select
+        options:
+          - value: anything
+            label: Tout (Par défaut)
+            label_en: Anything (default)
+          - value: internship
+            label: Stage
+            label_en: Internship
+          - value: entry_level
+            label: Niveau d'entrée
+            label_en: Entry Level
+          - value: associate
+            label: Associer
+            label_en: Associate
+          - value: mid_senior_level
+            label: Niveau moyen supérieur
+            label_en: Mid-Senior Level
+          - value: director
+            label: Directeur
+            label_en: Director
+        hint: Filtrer par niveau d'expérience
+        hint_en: Filter by experience level
+      - key: when
+        label: Quand Posté
+        label_en: When Posted
+        type: select
+        options:
+          - value: anytime
+            label: À tout moment (par défaut)
+            label_en: Anytime (default)
+          - value: yesterday
+            label: Hier
+            label_en: Yesterday
+          - value: past-week
+            label: Dernière semaine
+            label_en: Past Week
+          - value: past-month
+            label: Mois dernier
+            label_en: Past Month
+        hint: Filtrer par date de publication du job
+        hint_en: Filter by when the job was posted
+      - key: flexibility
+        label: Flexibilité
+        label_en: Flexibility
+        type: select
+        options:
+          - value: anything
+            label: Tout (Par défaut)
+            label_en: Anything (default)
+          - value: remote
+            label: Distante
+            label_en: Remote
+          - value: on-site
+            label: Sur le site
+            label_en: On-site
+          - value: hybrid
+            label: Hybride
+            label_en: Hybrid
+        hint: Filtrer par flexibilité de travail
+        hint_en: Filter by work flexibility
+      - key: geo_id
+        label: Geo ID
+        label_en: Geo ID
+        type: text
+        hint: "ID de localisation géographique (ex: 92000000 pour le monde entier)"
+        hint_en: Geographic location ID (e.g., 92000000 for worldwide)
+  - id: get_job_count
+    version: 1.0.0
+    label: Obtenir le nombre de postes
+    label_en: Get Job Count
+    description: Compter le nombre d'emplois publiés par une entreprise (2 crédits)
+    description_en: Count the number of jobs posted by a company (2 credits)
+    method: GET
+    path: /api/v2/company/job/count
+    query:
+      search_id: "{{search_id}}"
+      keyword: "{{keyword}}"
+      job_type: "{{job_type}}"
+      experience_level: "{{experience_level}}"
+      when: "{{when}}"
+      flexibility: "{{flexibility}}"
+      geo_id: "{{geo_id}}"
+    params:
+      - key: search_id
+        label: ID de recherche de la société
+        label_en: Company Search ID
+        type: text
+        hint: La search_id de la société (à partir de l’API du profil de l’entreprise)
+        hint_en: The search_id of the company (from Company Profile API)
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+        hint: Mot-clé à rechercher (par exemple, ingénieur)
+        hint_en: Keyword to search for (e.g., engineer)
+      - key: job_type
+        label: Type de tâche
+        label_en: Job Type
+        type: select
+        options:
+          - value: anything
+            label: Tout (Par défaut)
+            label_en: Anything (default)
+          - value: full-time
+            label: Plein temps
+            label_en: Full-time
+          - value: part-time
+            label: À temps partiel
+            label_en: Part-time
+          - value: contract
+            label: Contrat
+            label_en: Contract
+          - value: internship
+            label: Stage
+            label_en: Internship
+          - value: temporary
+            label: Temporaire
+            label_en: Temporary
+          - value: volunteer
+            label: Bénévole
+            label_en: Volunteer
+        hint: Filtrer par type de tâche
+        hint_en: Filter by job type
+      - key: experience_level
+        label: Niveau d'expérience
+        label_en: Experience Level
+        type: select
+        options:
+          - value: anything
+            label: Tout (Par défaut)
+            label_en: Anything (default)
+          - value: internship
+            label: Stage
+            label_en: Internship
+          - value: entry_level
+            label: Niveau d'entrée
+            label_en: Entry Level
+          - value: associate
+            label: Associer
+            label_en: Associate
+          - value: mid_senior_level
+            label: Niveau moyen supérieur
+            label_en: Mid-Senior Level
+          - value: director
+            label: Directeur
+            label_en: Director
+        hint: Filtrer par niveau d'expérience
+        hint_en: Filter by experience level
+      - key: when
+        label: Quand Posté
+        label_en: When Posted
+        type: select
+        options:
+          - value: anytime
+            label: À tout moment (par défaut)
+            label_en: Anytime (default)
+          - value: yesterday
+            label: Hier
+            label_en: Yesterday
+          - value: past-week
+            label: Dernière semaine
+            label_en: Past Week
+          - value: past-month
+            label: Mois dernier
+            label_en: Past Month
+        hint: Filtrer par date de publication du job
+        hint_en: Filter by when the job was posted
+      - key: flexibility
+        label: Flexibilité
+        label_en: Flexibility
+        type: select
+        options:
+          - value: anything
+            label: Tout (Par défaut)
+            label_en: Anything (default)
+          - value: remote
+            label: Distante
+            label_en: Remote
+          - value: on-site
+            label: Sur le site
+            label_en: On-site
+          - value: hybrid
+            label: Hybride
+            label_en: Hybrid
+        hint: Filtrer par flexibilité de travail
+        hint_en: Filter by work flexibility
+      - key: geo_id
+        label: Geo ID
+        label_en: Geo ID
+        type: text
+        hint: "ID de localisation géographique (ex: 92000000 pour le monde entier)"
+        hint_en: Geographic location ID (e.g., 92000000 for worldwide)
+  - id: get_company_search
+    version: 1.0.0
+    label: Rechercher des entreprises
+    label_en: Search Companies
+    description: Recherche d'entreprises correspondant à un ensemble de critères à travers un jeu de données exhaustif (3 crédits par URL retournée)
+    description_en: Search for companies matching a set of criteria across an exhaustive dataset (3 credits per company URL returned)
+    method: GET
+    path: /api/v2/search/company
+    query:
+      name: "{{name}}"
+      country: "{{country}}"
+      region: "{{region}}"
+      city: "{{city}}"
+      industry: "{{industry}}"
+      primary_industry: "{{primary_industry}}"
+      type: "{{type}}"
+      employee_count_category: "{{employee_count_category}}"
+      employee_count_min: "{{employee_count_min}}"
+      employee_count_max: "{{employee_count_max}}"
+      follower_count_min: "{{follower_count_min}}"
+      follower_count_max: "{{follower_count_max}}"
+      description: "{{description}}"
+      specialities: "{{specialities}}"
+      founded_after_year: "{{founded_after_year}}"
+      founded_before_year: "{{founded_before_year}}"
+      funding_amount_min: "{{funding_amount_min}}"
+      funding_amount_max: "{{funding_amount_max}}"
+      funding_raised_after: "{{funding_raised_after}}"
+      funding_raised_before: "{{funding_raised_before}}"
+      domain_name: "{{domain_name}}"
+      public_identifier_in_list: "{{public_identifier_in_list}}"
+      public_identifier_not_in_list: "{{public_identifier_not_in_list}}"
+      page_size: "{{page_size}}"
+      enrich_profiles: "{{enrich_profiles}}"
+      use_cache: "{{use_cache}}"
+    params:
+      - key: name
+        label: Nom de l’entreprise
+        label_en: Company Name
+        type: text
+        hint: 'Filtrer par nom de société (syntaxe de recherche booléenne, par exemple: "cercle || amelex")'
+        hint_en: Filter by company name (boolean search syntax, e.g., "circle || amelex")
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Filtrer par pays (ISO 3166-1 alpha-2, ex. US)
+        hint_en: Filter by country (ISO 3166-1 alpha-2, e.g., US)
+      - key: region
+        label: Région
+        label_en: Region
+        type: text
+        hint: Filtrer par état/province (par exemple, Maryland OU "New York")
+        hint_en: Filter by state/province (e.g., Maryland OR "New York")
+      - key: city
+        label: Ville
+        label_en: City
+        type: text
+        hint: Filtrer par ville (par exemple "Los Angeles")
+        hint_en: Filter by city (e.g., "Los Angeles")
+      - key: industry
+        label: Industrie
+        label_en: Industry
+        type: text
+        hint: Filtrer par industrie (recherche booléenne, par exemple, "technologie || fabrication")
+        hint_en: Filter by industry (boolean search, e.g., "technology || manufacturing")
+      - key: primary_industry
+        label: Industrie Primaire
+        label_en: Primary Industry
+        type: text
+        hint: Filtrer par secteur primaire uniquement
+        hint_en: Filter by primary industry only
+      - key: type
+        label: Type de société
+        label_en: Company Type
+        type: select
+        options:
+          - value: EDUCATIONAL
+            label: Éducatif
+            label_en: Educational
+          - value: GOVERNMENT_AGENCY
+            label: Agence Gouvernementale
+            label_en: Government Agency
+          - value: NON_PROFIT
+            label: Sans but lucratif
+            label_en: Non-Profit
+          - value: PARTNERSHIP
+            label: Partenariat
+            label_en: Partnership
+          - value: PRIVATELY_HELD
+            label: Tenue en privé
+            label_en: Privately Held
+          - value: PUBLIC_COMPANY
+            label: Entreprise publique
+            label_en: Public Company
+          - value: SELF_EMPLOYED
+            label: Employés indépendants
+            label_en: Self-Employed
+          - value: SELF_OWNED
+            label: Propriété unique
+            label_en: Sole Proprietorship
+        hint: Filtrer par type de société
+        hint_en: Filter by company type
+      - key: employee_count_category
+        label: Nombre d'employés de catégorie
+        label_en: Employee Count Category
+        type: select
+        options:
+          - value: custom
+            label: Personnalisé (par défaut)
+            label_en: Custom (default)
+          - value: startup
+            label: Startup (1-10)
+          - value: small
+            label: Petit (11-50)
+            label_en: Small (11-50)
+          - value: medium
+            label: Moyen (51-250)
+            label_en: Medium (51-250)
+          - value: large
+            label: Grand (251-1000)
+            label_en: Large (251-1000)
+          - value: enterprise
+            label: Entreprise (1001+)
+            label_en: Enterprise (1001+)
+        hint: Filtrer par catégorie de nombre d'employés (prend la priorité sur min/max)
+        hint_en: Filter by employee count category (takes precedence over min/max)
+      - key: employee_count_min
+        label: Nombre minimum d'employés
+        label_en: Employee Count Min
+        type: text
+        hint: Nombre minimum d'employés
+        hint_en: Minimum number of employees
+      - key: employee_count_max
+        label: Nombre maximum d'employés
+        label_en: Employee Count Max
+        type: text
+        hint: Nombre maximum d'employés
+        hint_en: Maximum number of employees
+      - key: follower_count_min
+        label: Nombre minimum d'abonnés
+        label_en: Follower Count Min
+        type: text
+        hint: Nombre minimum d'abonnés
+        hint_en: Minimum follower count
+      - key: follower_count_max
+        label: Nombre maximum d'abonnés
+        label_en: Follower Count Max
+        type: text
+        hint: Nombre maximum d'abonnés
+        hint_en: Maximum follower count
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: text
+        hint: Filtrer par description de la société (recherche booléenne)
+        hint_en: Filter by company description (boolean search)
+      - key: specialities
+        label: Spécialités
+        label_en: Specialities
+        type: text
+        hint: Filtrer par spécialité (recherche booléenne)
+        hint_en: Filter by speciality (boolean search)
+      - key: founded_after_year
+        label: Fondée après l'année
+        label_en: Founded After Year
+        type: text
+        hint: Filtrer les entreprises créées après cette année
+        hint_en: Filter companies founded after this year
+      - key: founded_before_year
+        label: Fondée avant l'année
+        label_en: Founded Before Year
+        type: text
+        hint: Filtrer les entreprises créées avant cette année
+        hint_en: Filter companies founded before this year
+      - key: funding_amount_min
+        label: Montant minimum de financement (USD)
+        label_en: Funding Amount Min (USD)
+        type: text
+        hint: Financement minimum collecté
+        hint_en: Minimum funding raised
+      - key: funding_amount_max
+        label: Montant maximum de financement (USD)
+        label_en: Funding Amount Max (USD)
+        type: text
+        hint: Financement maximal recueilli
+        hint_en: Maximum funding raised
+      - key: funding_raised_after
+        label: Financement collecté après
+        label_en: Funding Raised After
+        type: text
+        hint: Filtrer les entreprises qui ont collecté des fonds après cette date (AAAA-MM-JJ)
+        hint_en: Filter companies that raised funding after this date (YYYY-MM-DD)
+      - key: funding_raised_before
+        label: Financement prélevé avant
+        label_en: Funding Raised Before
+        type: text
+        hint: Filtrer les entreprises qui ont collecté des fonds avant cette date (AAAA-MM-JJ)
+        hint_en: Filter companies that raised funding before this date (YYYY-MM-DD)
+      - key: domain_name
+        label: Nom de domaine
+        label_en: Domain Name
+        type: text
+        hint: Filtrer par nom de domaine (par exemple, pfizer.com)
+        hint_en: Filter by domain name (e.g., pfizer.com)
+      - key: public_identifier_in_list
+        label: Identifiant public dans la liste
+        label_en: Public Identifier In List
+        type: text
+        hint: Liste des identifiants publics séparés par des virgules dans laquelle l'entreprise doit être
+        hint_en: Comma-separated list of public identifiers the company must be in
+      - key: public_identifier_not_in_list
+        label: Identifiant public non dans la liste
+        label_en: Public Identifier Not In List
+        type: text
+        hint: Liste des identifiants publics séparés par des virgules dans laquelle l'entreprise ne doit pas être
+        hint_en: Comma-separated list of public identifiers the company must not be in
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Résultats maximum par appel (1-100, par défaut: 100)"
+        hint_en: "Maximum results per call (1-100, default: 100)"
+      - key: enrich_profiles
+        label: Enrich Profiles
+        label_en: Enrich Profiles
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit chacun)
+            label_en: Enrich (+1 credit each)
+        hint: Renvoie les profils complets au lieu de simples URLs (+1 crédit chacun)
+        hint_en: Return full profiles instead of just URLs (+1 credit each)
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1-2 crédits par résultat)
+            label_en: If Recent (+1-2 credits per result)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+  - id: get_person_search
+    version: 1.0.0
+    label: Rechercher des personnes
+    label_en: Search People
+    description: Rechercher des personnes correspondant à un ensemble de critères dans un jeu de données exhaustif (3 crédits par URL de profil retournée)
+    description_en: Search for people matching a set of criteria across an exhaustive dataset (3 credits per profile URL returned)
+    method: GET
+    path: /api/v2/search/person
+    query:
+      country: "{{country}}"
+      region: "{{region}}"
+      city: "{{city}}"
+      first_name: "{{first_name}}"
+      last_name: "{{last_name}}"
+      headline: "{{headline}}"
+      summary: "{{summary}}"
+      current_role_title: "{{current_role_title}}"
+      past_role_title: "{{past_role_title}}"
+      current_role_before: "{{current_role_before}}"
+      current_role_after: "{{current_role_after}}"
+      current_company_profile_url: "{{current_company_profile_url}}"
+      past_company_profile_url: "{{past_company_profile_url}}"
+      current_company_name: "{{current_company_name}}"
+      past_company_name: "{{past_company_name}}"
+      current_job_description: "{{current_job_description}}"
+      past_job_description: "{{past_job_description}}"
+      current_company_country: "{{current_company_country}}"
+      current_company_region: "{{current_company_region}}"
+      current_company_city: "{{current_company_city}}"
+      current_company_type: "{{current_company_type}}"
+      current_company_industry: "{{current_company_industry}}"
+      current_company_primary_industry: "{{current_company_primary_industry}}"
+      current_company_specialities: "{{current_company_specialities}}"
+      current_company_employee_count_category: "{{current_company_employee_count_category}}"
+      current_company_employee_count_min: "{{current_company_employee_count_min}}"
+      current_company_employee_count_max: "{{current_company_employee_count_max}}"
+      current_company_follower_count_min: "{{current_company_follower_count_min}}"
+      current_company_follower_count_max: "{{current_company_follower_count_max}}"
+      current_company_description: "{{current_company_description}}"
+      current_company_founded_after_year: "{{current_company_founded_after_year}}"
+      current_company_founded_before_year: "{{current_company_founded_before_year}}"
+      current_company_funding_amount_min: "{{current_company_funding_amount_min}}"
+      current_company_funding_amount_max: "{{current_company_funding_amount_max}}"
+      current_company_funding_raised_after: "{{current_company_funding_raised_after}}"
+      current_company_funding_raised_before: "{{current_company_funding_raised_before}}"
+      current_company_domain_name: "{{current_company_domain_name}}"
+      education_field_of_study: "{{education_field_of_study}}"
+      education_degree_name: "{{education_degree_name}}"
+      education_school_name: "{{education_school_name}}"
+      education_school_profile_url: "{{education_school_profile_url}}"
+      industries: "{{industries}}"
+      interests: "{{interests}}"
+      skills: "{{skills}}"
+      skills_all_in_list: "{{skills_all_in_list}}"
+      languages: "{{languages}}"
+      groups: "{{groups}}"
+      follower_count_min: "{{follower_count_min}}"
+      follower_count_max: "{{follower_count_max}}"
+      public_identifier_in_list: "{{public_identifier_in_list}}"
+      public_identifier_not_in_list: "{{public_identifier_not_in_list}}"
+      page_size: "{{page_size}}"
+      enrich_profiles: "{{enrich_profiles}}"
+      use_cache: "{{use_cache}}"
+    params:
+      - key: country
+        label: Pays
+        label_en: Country
+        type: text
+        hint: Filtrer par pays (ISO 3166-1 alpha-2, ex. US)
+        hint_en: Filter by country (ISO 3166-1 alpha-2, e.g., US)
+      - key: region
+        label: Région
+        label_en: Region
+        type: text
+        hint: Filtrer par état/province (par exemple, la Californie ou Washington)
+        hint_en: Filter by state/province (e.g., California or Washington)
+      - key: city
+        label: Ville
+        label_en: City
+        type: text
+        hint: Filtrer par ville (par exemple, Seattle OU "Palo Alto")
+        hint_en: Filter by city (e.g., Seattle OR "Palo Alto")
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+        hint: Filtrer par prénom (par exemple, facture OU note)
+        hint_en: Filter by first name (e.g., Bill OR Mark)
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+        hint: Filtrer par nom de famille (par exemple, Gates ou Zuckerberg)
+        hint_en: Filter by last name (e.g., Gates or Zuckerberg)
+      - key: headline
+        label: Titre
+        label_en: Headline
+        type: text
+        hint: Filtrer par titre (recherche booléenne)
+        hint_en: Filter by headline (boolean search)
+      - key: summary
+        label: Résumé
+        label_en: Summary
+        type: text
+        hint: Filtrer par résumé (recherche booléenne)
+        hint_en: Filter by summary (boolean search)
+      - key: current_role_title
+        label: Titre du rôle actuel
+        label_en: Current Role Title
+        type: text
+        hint: "Filtrer par titre de poste actuel (ex: PDG || Fondateur)"
+        hint_en: Filter by current job title (e.g., CEO || Founder)
+      - key: past_role_title
+        label: Titre du rôle passé
+        label_en: Past Role Title
+        type: text
+        hint: Filtrer par titre de job passé (recherche booléenne)
+        hint_en: Filter by past job title (boolean search)
+      - key: current_role_before
+        label: Rôle actuel avant
+        label_en: Current Role Before
+        type: text
+        hint: Personnes qui ont commencé le rôle actuel avant cette date (AAAA-MM-JJ)
+        hint_en: People who started current role before this date (YYYY-MM-DD)
+      - key: current_role_after
+        label: Rôle actuel après
+        label_en: Current Role After
+        type: text
+        hint: Personnes qui ont commencé le rôle actuel après cette date (AAAA-MM-JJ)
+        hint_en: People who started current role after this date (YYYY-MM-DD)
+      - key: current_company_profile_url
+        label: URL du profil d'entreprise actuel
+        label_en: Current Company Profile URL
+        type: text
+        hint: Filtrer par URL du profil d'entreprise actuel
+        hint_en: Filter by current company profile URL
+      - key: past_company_profile_url
+        label: URL du profil de la société passée
+        label_en: Past Company Profile URL
+        type: text
+        hint: Filtrer par URL de profil de la société précédente
+        hint_en: Filter by past company profile URL
+      - key: current_company_name
+        label: Nom de la société actuel
+        label_en: Current Company Name
+        type: text
+        hint: Filtrer par nom de société actuel (par exemple, Stripe ou Pomme)
+        hint_en: Filter by current company name (e.g., Stripe OR Apple)
+      - key: past_company_name
+        label: Nom de la société précédente
+        label_en: Past Company Name
+        type: text
+        hint: Filtrer par le nom de la société passée (par exemple, Stripe ou Apple)
+        hint_en: Filter by past company name (e.g., Stripe OR Apple)
+      - key: current_job_description
+        label: Description du poste actuel
+        label_en: Current Job Description
+        type: text
+        hint: Filtrer par description de tâche actuelle (recherche booléenne)
+        hint_en: Filter by current job description (boolean search)
+      - key: past_job_description
+        label: Description du poste passé
+        label_en: Past Job Description
+        type: text
+        hint: Filtrer par description de tâche passée (recherche booléenne)
+        hint_en: Filter by past job description (boolean search)
+      - key: current_company_country
+        label: Pays actuel de la société
+        label_en: Current Company Country
+        type: text
+        hint: Filtrer par pays de la société (ISO alpha-2)
+        hint_en: Filter by current company country (ISO alpha-2)
+      - key: current_company_region
+        label: Région actuelle de la société
+        label_en: Current Company Region
+        type: text
+        hint: Filtrer par région de l'entreprise actuelle
+        hint_en: Filter by current company region
+      - key: current_company_city
+        label: Ville actuelle de la Société
+        label_en: Current Company City
+        type: text
+        hint: Filtrer par ville de la société actuelle
+        hint_en: Filter by current company city
+      - key: current_company_type
+        label: Type de société actuel
+        label_en: Current Company Type
+        type: select
+        options:
+          - value: EDUCATIONAL
+            label: Éducatif
+            label_en: Educational
+          - value: GOVERNMENT_AGENCY
+            label: Agence Gouvernementale
+            label_en: Government Agency
+          - value: NON_PROFIT
+            label: Sans but lucratif
+            label_en: Non-Profit
+          - value: PARTNERSHIP
+            label: Partenariat
+            label_en: Partnership
+          - value: PRIVATELY_HELD
+            label: Tenue en privé
+            label_en: Privately Held
+          - value: PUBLIC_COMPANY
+            label: Entreprise publique
+            label_en: Public Company
+          - value: SELF_EMPLOYED
+            label: Employés indépendants
+            label_en: Self-Employed
+          - value: SELF_OWNED
+            label: Propriété unique
+            label_en: Sole Proprietorship
+        hint: Filtrer par type d'entreprise actuel
+        hint_en: Filter by current company type
+      - key: current_company_industry
+        label: Industrie actuelle de la société
+        label_en: Current Company Industry
+        type: text
+        hint: Filtrer par secteur d'activité actuel de l'entreprise (recherche booléenne)
+        hint_en: Filter by current company industry (boolean search)
+      - key: current_company_primary_industry
+        label: Industrie Principale de la Société actuelle
+        label_en: Current Company Primary Industry
+        type: text
+        hint: Filtrer par secteur principal de l'entreprise actuelle
+        hint_en: Filter by current company primary industry
+      - key: current_company_specialities
+        label: Spécialités actuelles de la société
+        label_en: Current Company Specialities
+        type: text
+        hint: Filtrer par spécialité actuelle de l'entreprise (recherche booléenne)
+        hint_en: Filter by current company speciality (boolean search)
+      - key: current_company_employee_count_category
+        label: Catégorie du nombre d'employés de l'entreprise actuelle
+        label_en: Current Company Employee Count Category
+        type: select
+        options:
+          - value: custom
+            label: Personnalisé (par défaut)
+            label_en: Custom (default)
+          - value: startup
+            label: Startup (1-10)
+          - value: small
+            label: Petit (11-50)
+            label_en: Small (11-50)
+          - value: medium
+            label: Moyen (51-250)
+            label_en: Medium (51-250)
+          - value: large
+            label: Grand (251-1000)
+            label_en: Large (251-1000)
+          - value: enterprise
+            label: Entreprise (1001+)
+            label_en: Enterprise (1001+)
+        hint: Filtrer par catégorie de taille de l'entreprise actuelle
+        hint_en: Filter by current company size category
+      - key: current_company_employee_count_min
+        label: Employés min actuels de l'entreprise
+        label_en: Current Company Min Employees
+        type: text
+        hint: Minimum d'employés de l'entreprise actuelle
+        hint_en: Minimum employees at current company
+      - key: current_company_employee_count_max
+        label: Employés maximum de l'entreprise actuelle
+        label_en: Current Company Max Employees
+        type: text
+        hint: Nombre maximum d'employés dans l'entreprise actuelle
+        hint_en: Maximum employees at current company
+      - key: current_company_follower_count_min
+        label: Nombre minimum d'abonné·e·s de la compagnie actuelle
+        label_en: Current Company Min Followers
+        type: text
+        hint: Nombre minimum d'abonné·e·s dans l'entreprise actuelle
+        hint_en: Minimum follower count at current company
+      - key: current_company_follower_count_max
+        label: Nombre maximum d'abonnés actuels de la compagnie
+        label_en: Current Company Max Followers
+        type: text
+        hint: Nombre maximum d'abonné·e·s dans l'entreprise actuelle
+        hint_en: Maximum follower count at current company
+      - key: current_company_description
+        label: Description de la société actuelle
+        label_en: Current Company Description
+        type: text
+        hint: Filtrer par description de la société actuelle (recherche booléenne)
+        hint_en: Filter by current company description (boolean search)
+      - key: current_company_founded_after_year
+        label: Société actuelle fondée après l'année
+        label_en: Current Company Founded After Year
+        type: text
+        hint: Filtrer par société en cours fondée après cette année
+        hint_en: Filter by current company founded after this year
+      - key: current_company_founded_before_year
+        label: Société actuelle fondée avant l'année
+        label_en: Current Company Founded Before Year
+        type: text
+        hint: Filtrer par société en cours fondée avant cette année
+        hint_en: Filter by current company founded before this year
+      - key: current_company_funding_amount_min
+        label: Min actuel de financement de la société (USD)
+        label_en: Current Company Funding Min (USD)
+        type: text
+        hint: Financement minimum recueilli par la société actuelle
+        hint_en: Minimum funding raised by current company
+      - key: current_company_funding_amount_max
+        label: Nombre Max de Financement de la Société (États-Unis)
+        label_en: Current Company Funding Max (USD)
+        type: text
+        hint: Financement maximal recueilli par la société actuelle
+        hint_en: Maximum funding raised by current company
+      - key: current_company_funding_raised_after
+        label: Financement actuel de la société collecté après
+        label_en: Current Company Funding Raised After
+        type: text
+        hint: La société actuelle a collecté des fonds après cette date (AAAA-MM-JJ)
+        hint_en: Current company raised funding after this date (YYYY-MM-DD)
+      - key: current_company_funding_raised_before
+        label: Financement actuel de la société augmenté avant
+        label_en: Current Company Funding Raised Before
+        type: text
+        hint: La société actuelle a levé des fonds avant cette date (AAAA-MM-JJ)
+        hint_en: Current company raised funding before this date (YYYY-MM-DD)
+      - key: current_company_domain_name
+        label: Nom de domaine de la société actuel
+        label_en: Current Company Domain Name
+        type: text
+        hint: Filtrer par domaine d'entreprise actuel (par exemple, pfizer.com)
+        hint_en: Filter by current company domain (e.g., pfizer.com)
+      - key: education_field_of_study
+        label: Champ d'études
+        label_en: Education Field of Study
+        type: text
+        hint: Filtrer par domaine d'études (par exemple, l'informatique)
+        hint_en: Filter by field of study (e.g., computer science)
+      - key: education_degree_name
+        label: Nom du diplôme en éducation
+        label_en: Education Degree Name
+        type: text
+        hint: Filtrer par nom de degré (ex. MBA)
+        hint_en: Filter by degree name (e.g., MBA)
+      - key: education_school_name
+        label: Nom de l'école d'éducation
+        label_en: Education School Name
+        type: text
+        hint: Filtrer par nom d'école (par exemple, "Université Harvard")
+        hint_en: Filter by school name (e.g., "Harvard University")
+      - key: education_school_profile_url
+        label: URL du profil de l'école d'éducation
+        label_en: Education School Profile URL
+        type: text
+        hint: Filtrer par URL du profil de l'école
+        hint_en: Filter by school profile URL
+      - key: industries
+        label: Industries
+        label_en: Industries
+        type: text
+        hint: Filtrer par industrie induite par personne (recherche booléenne)
+        hint_en: Filter by person's inferred industry (boolean search)
+      - key: interests
+        label: Intérêts
+        label_en: Interests
+        type: text
+        hint: Filtrer par intérêts (recherche booléenne)
+        hint_en: Filter by interests (boolean search)
+      - key: skills
+        label: Compétences
+        label_en: Skills
+        type: text
+        hint: Filtrer par compétences (recherche booléenne)
+        hint_en: Filter by skills (boolean search)
+      - key: skills_all_in_list
+        label: Compétences (toutes dans la liste)
+        label_en: Skills (All in List)
+        type: text
+        hint: Filtrer par toutes les compétences dans une liste séparée par des virgules (par exemple, rouille,mongodb). Impossible de combiner avec des compétences.
+        hint_en: Filter by all skills in a comma-separated list (e.g., rust,mongodb). Cannot combine with Skills.
+      - key: languages
+        label: Langues
+        label_en: Languages
+        type: text
+        hint: "Filtrer par langue (ex. : mandarin OU chinois)"
+        hint_en: Filter by language (e.g., Mandarin OR Chinese)
+      - key: groups
+        label: Groupes
+        label_en: Groups
+        type: text
+        hint: Filtrer par appartenance au groupe (recherche booléenne)
+        hint_en: Filter by group membership (boolean search)
+      - key: follower_count_min
+        label: Nombre minimum d'abonnés
+        label_en: Follower Count Min
+        type: text
+        hint: Nombre minimum d'abonnés
+        hint_en: Minimum follower count
+      - key: follower_count_max
+        label: Nombre maximum d'abonnés
+        label_en: Follower Count Max
+        type: text
+        hint: Nombre maximum d'abonnés
+        hint_en: Maximum follower count
+      - key: public_identifier_in_list
+        label: Identifiant public dans la liste
+        label_en: Public Identifier In List
+        type: text
+        hint: La liste séparée par des virgules des identifiants publics doit être dans
+        hint_en: Comma-separated list of public identifiers person must be in
+      - key: public_identifier_not_in_list
+        label: Identifiant public non dans la liste
+        label_en: Public Identifier Not In List
+        type: text
+        hint: La liste séparée par des virgules des identifiants publics ne doit pas être dans
+        hint_en: Comma-separated list of public identifiers person must not be in
+      - key: page_size
+        label: Nombre d'élément
+        label_en: Page Size
+        type: text
+        hint: "Résultats maximum par appel (1-100, par défaut: 100)"
+        hint_en: "Maximum results per call (1-100, default: 100)"
+      - key: enrich_profiles
+        label: Enrich Profiles
+        label_en: Enrich Profiles
+        type: select
+        options:
+          - value: skip
+            label: Ignorer (par défaut)
+            label_en: Skip (default)
+          - value: enrich
+            label: Enrichir (+1 crédit chacun)
+            label_en: Enrich (+1 credit each)
+        hint: Renvoie les profils complets au lieu de simples URLs (+1 crédit chacun)
+        hint_en: Return full profiles instead of just URLs (+1 credit each)
+      - key: use_cache
+        label: Stratégie de cache
+        label_en: Cache Strategy
+        type: select
+        options:
+          - value: if-present
+            label: Si présent (par défaut)
+            label_en: If Present (default)
+          - value: if-recent
+            label: Si récent (+1-2 crédits par résultat)
+            label_en: If Recent (+1-2 credits per result)
+        hint: Contrôler comment les données en cache sont utilisées
+        hint_en: Control how cached data is used
+  - id: get_credit_balance
+    version: 1.0.0
+    label: Obtenir un solde de crédit
+    label_en: Get Credit Balance
+    description: Voir votre solde de crédit API Enrich Layer (0 crédits)
+    description_en: View your Enrich Layer API credit balance (0 credits)
+    method: GET
+    path: /api/v2/credit-balance

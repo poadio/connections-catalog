@@ -17,6 +17,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Attio | `connecteurs/attio/icon.svg` | poad | CC0-1.0 |
 | Bitly | `connecteurs/bitly/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/bitly.svg) | CC0-1.0 |
 | Brevo | `connecteurs/sendinblue/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/brevo.svg) | CC0-1.0 |
+| Browse AI | `connecteurs/browse-ai/icon.svg` | poad | CC0-1.0 |
 | Buttondown | `connecteurs/buttondown/icon.svg` | poad | CC0-1.0 |
 | Cal.com | `connecteurs/cal-com/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/caldotcom.svg) | CC0-1.0 |
 | Calendly | `connecteurs/calendly/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/calendly.svg) | CC0-1.0 |
@@ -31,6 +32,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Discord | `connecteurs/discord/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/discord.svg) | CC0-1.0 |
 | Dub | `connecteurs/dub/icon.svg` | poad | CC0-1.0 |
 | EmailOctopus | `connecteurs/emailoctopus/icon.svg` | poad | CC0-1.0 |
+| Enrich Layer | `connecteurs/enrichlayer/icon.svg` | poad | CC0-1.0 |
 | Everhour | `connecteurs/everhour/icon.svg` | poad | CC0-1.0 |
 | FeedHive | `connecteurs/feedhive/icon.svg` | poad | CC0-1.0 |
 | Fillout Forms | `connecteurs/fillout-forms/icon.svg` | poad | CC0-1.0 |
@@ -59,6 +61,8 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Notion (OAuth) | `connecteurs/notion-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/notion.svg) | CC0-1.0 |
 | Omnisend | `connecteurs/omnisend/icon.svg` | poad | CC0-1.0 |
 | PagerDuty | `connecteurs/pagerduty/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pagerduty.svg) | CC0-1.0 |
+| Parseur | `connecteurs/parseur/icon.svg` | poad | CC0-1.0 |
+| Photoroom | `connecteurs/photoroom/icon.svg` | poad | CC0-1.0 |
 | Plausible Analytics | `connecteurs/plausible/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/plausibleanalytics.svg) | CC0-1.0 |
 | Postmark | `connecteurs/postmark/icon.svg` | poad | CC0-1.0 |
 | Pushbullet | `connecteurs/pushbullet/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pushbullet.svg) | CC0-1.0 |
@@ -68,6 +72,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Salesloft | `connecteurs/salesloft/icon.svg` | poad | CC0-1.0 |
 | SavvyCal | `connecteurs/savvycal/icon.svg` | poad | CC0-1.0 |
 | SendFox | `connecteurs/sendfox/icon.svg` | poad | CC0-1.0 |
+| Skyvern | `connecteurs/skyvern/icon.svg` | poad | CC0-1.0 |
 | Slack | `connecteurs/slack/icon.svg` | poad | CC0-1.0 |
 | SmartLead | `connecteurs/smartlead/icon.svg` | poad | CC0-1.0 |
 | Softr | `connecteurs/softr/icon.svg` | poad | CC0-1.0 |
@@ -83,18 +88,32 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Typefully | `connecteurs/typefully/icon.svg` | poad | CC0-1.0 |
 | Umami | `connecteurs/umami/icon.svg` | poad | CC0-1.0 |
 | Vapi | `connecteurs/vapi/icon.svg` | poad | CC0-1.0 |
+| VLM Run | `connecteurs/vlm-run/icon.svg` | poad | CC0-1.0 |
 | Webflow | `connecteurs/webflow/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/webflow.svg) | CC0-1.0 |
 | Wistia | `connecteurs/wistia/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/wistia.svg) | CC0-1.0 |
+| AltText.ai | `connecteurs/alt-text-ai/icon.svg` | poad | CC0-1.0 |
 | Anthropic | `connecteurs/anthropic/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/anthropic.svg) | CC0-1.0 |
+| Camb.AI | `connecteurs/camb-ai/icon.svg` | poad | CC0-1.0 |
+| Chatbase | `connecteurs/chatbase/icon.svg` | poad | CC0-1.0 |
+| Clarifai | `connecteurs/clarifai/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/clarifai.svg) | CC0-1.0 |
+| CometAPI | `connecteurs/cometapi/icon.svg` | poad | CC0-1.0 |
 | Firecrawl | `connecteurs/firecrawl/icon.svg` | poad | CC0-1.0 |
 | Gemini | `connecteurs/gemini/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/googlegemini.svg) | CC0-1.0 |
+| Gladia | `connecteurs/gladia/icon.svg` | poad | CC0-1.0 |
+| Griptape Cloud | `connecteurs/griptape/icon.svg` | poad | CC0-1.0 |
 | Grok by xAI | `connecteurs/grok-xai/icon.svg` | poad | CC0-1.0 |
 | Groq | `connecteurs/groq/icon.svg` | poad | CC0-1.0 |
 | HeyGen | `connecteurs/heygen/icon.svg` | poad | CC0-1.0 |
+| ImageRouter | `connecteurs/image-router/icon.svg` | poad | CC0-1.0 |
 | Mistral AI | `connecteurs/mistral/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mistralai.svg) | CC0-1.0 |
+| Murf AI | `connecteurs/murf-api/icon.svg` | poad | CC0-1.0 |
 | OpenAI | `connecteurs/openai/icon.svg` | poad | CC0-1.0 |
 | OpenRouter | `connecteurs/open-router/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/openrouter.svg) | CC0-1.0 |
+| ScrapeGraphAI | `connecteurs/scrapegrapghai/icon.svg` | poad | CC0-1.0 |
+| Straico | `connecteurs/straico/icon.svg` | poad | CC0-1.0 |
+| Supadata | `connecteurs/supadata/icon.svg` | poad | CC0-1.0 |
 | Tavily | `connecteurs/tavily/icon.svg` | poad | CC0-1.0 |
+| Valyu | `connecteurs/valyu/icon.svg` | poad | CC0-1.0 |
 | OVHcloud | `connecteurs/ovh/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/ovh.svg) | CC0-1.0 |
 | MySQL | `connecteurs/mysql/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mysql.svg) | CC0-1.0 |
 | PostgreSQL | `connecteurs/postgres/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/postgresql.svg) | CC0-1.0 |

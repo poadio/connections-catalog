@@ -1,0 +1,302 @@
+# Converti depuis la pièce Activepieces « image-router » 0.3.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: image-router
+name: ImageRouter
+family: ia
+description: Générer des images avec n'importe quel modèle disponible sur ImageRouter.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/image-router
+source:
+  origin: activepieces
+  piece: image-router
+  version: 0.3.1
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.imagerouter.io
+base_url_editable: false
+hosts:
+  - api.imagerouter.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: Votre clé d'API ImageRouter. Vous pouvez obtenir votre clé API depuis la [page des clés d'API ImageRouter](https://imagerouter.io/api-keys).
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /v1/models?type=image
+provides:
+  - http
+actions:
+  - id: generate_image
+    version: 1.0.0
+    label: Générer une image
+    label_en: Generate Image
+    description: Génère des images à partir d'une invite textuelle et renvoie leurs URL.
+    description_en: Generates images from a text prompt and returns their URLs.
+    method: POST
+    path: /v1/openai/images/generations
+    body:
+      model: "{{model}}"
+      prompt: "{{prompt}}"
+      quality: "{{quality}}"
+      size: "{{size}}"
+      output_format: "{{output_format}}"
+      response_format: url
+    params:
+      - key: model
+        label: Modélisation
+        label_en: Model
+        type: text
+        required: true
+        hint: ID du modèle, par exemple "openai/gpt-image-2". Utilisez Lister les modèles pour trouver les identifiants et ce que chaque modèle prend en charge.
+        hint_en: Model id, e.g. "openai/gpt-image-2". Use List Models to find ids and what each model supports.
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        required: true
+        hint: Ce que l'image doit montrer.
+        hint_en: What the image should show.
+      - key: quality
+        label: Qualité
+        label_en: Quality
+        type: select
+        options:
+          - value: auto
+            label: automatique
+            label_en: auto
+          - value: low
+            label: bas
+            label_en: low
+          - value: medium
+            label: moyenne
+            label_en: medium
+          - value: high
+            label: élevé
+            label_en: high
+        hint: Qualité de sortie pour les modèles qui la prennent en charge. La valeur par défaut est auto.
+        hint_en: Output quality for models that support it. Defaults to auto.
+      - key: size
+        label: Taille
+        label_en: Size
+        type: text
+        hint: '"auto" ou WIDTHxHEIGHT comme "1024x1024". Les tailles autorisées par modèle se trouvent dans Obtenir le modèle. La valeur par défaut est auto.'
+        hint_en: '"auto" or WIDTHxHEIGHT such as "1024x1024". Allowed sizes per model are in Get Model. Defaults to auto.'
+      - key: output_format
+        label: Format de sortie
+        label_en: Output Format
+        type: select
+        options:
+          - value: webp
+            label: webp
+          - value: jpeg
+            label: jpeg
+          - value: png
+            label: png
+        hint: Format de fichier image. La valeur par défaut est webp.
+        hint_en: Image file format. Defaults to webp.
+  - id: edit_image
+    version: 1.0.0
+    label: Modifier l'image
+    label_en: Edit Image
+    description: Transforme ou inpaint des images existantes et renvoie les nouvelles URL des images.
+    description_en: Transforms or inpaints existing images and returns the new image URLs.
+    method: POST
+    path: /v1/openai/images/generations
+    body:
+      model: "{{model}}"
+      prompt: "{{prompt}}"
+      image: "{{images}}"
+      mask: "{{masks}}"
+      quality: "{{quality}}"
+      size: "{{size}}"
+      output_format: "{{output_format}}"
+      response_format: url
+    params:
+      - key: model
+        label: Modélisation
+        label_en: Model
+        type: text
+        required: true
+        hint: ID du modèle, par exemple "openai/gpt-image-2". Utilisez Lister les modèles pour trouver les identifiants et ce que chaque modèle prend en charge.
+        hint_en: Model id, e.g. "openai/gpt-image-2". Use List Models to find ids and what each model supports.
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        hint: Comment modifier les images. La plupart des modèles en nécessitent une ; quelques-uns (par exemple les upscalers) n'en nécessitent pas.
+        hint_en: How to change the images. Most models need one; a few (e.g. upscalers) do not.
+      - key: images
+        label: Images
+        label_en: Images
+        type: list
+        items: text
+        required: true
+        hint: Images sources, de 1 à 16, chacune étant une URL http(s) ou une URI de données comme "data:image/png;base64,...".
+        hint_en: Source images, 1 to 16, each an http(s) URL or a data URI such as "data:image/png;base64,...".
+      - key: masks
+        label: Masques
+        label_en: Masks
+        type: list
+        items: text
+        hint: Images de masque facultatives (URL ou URI de données) indiquant la zone à modifier, pour les modèles qui prennent en charge les masques.
+        hint_en: Optional mask images (URL or data URI) marking the area to edit, for models that support masks.
+      - key: quality
+        label: Qualité
+        label_en: Quality
+        type: select
+        options:
+          - value: auto
+            label: automatique
+            label_en: auto
+          - value: low
+            label: bas
+            label_en: low
+          - value: medium
+            label: moyenne
+            label_en: medium
+          - value: high
+            label: élevé
+            label_en: high
+        hint: Qualité de sortie pour les modèles qui la prennent en charge. La valeur par défaut est auto.
+        hint_en: Output quality for models that support it. Defaults to auto.
+      - key: size
+        label: Taille
+        label_en: Size
+        type: text
+        hint: '"auto" ou WIDTHxHEIGHT comme "1024x1024". Les tailles autorisées par modèle se trouvent dans Obtenir le modèle. La valeur par défaut est auto.'
+        hint_en: '"auto" or WIDTHxHEIGHT such as "1024x1024". Allowed sizes per model are in Get Model. Defaults to auto.'
+      - key: output_format
+        label: Format de sortie
+        label_en: Output Format
+        type: select
+        options:
+          - value: webp
+            label: webp
+          - value: jpeg
+            label: jpeg
+          - value: png
+            label: png
+        hint: Format de fichier image. La valeur par défaut est webp.
+        hint_en: Image file format. Defaults to webp.
+  - id: generate_video
+    version: 1.0.0
+    label: Générer une vidéo
+    label_en: Generate Video
+    description: Génère une vidéo à partir d'une invite et d'une image de départ facultative, et renvoie son URL.
+    description_en: Generates a video from a prompt and an optional start image, and returns its URL.
+    method: POST
+    path: /v1/openai/videos/generations
+    body:
+      model: "{{model}}"
+      prompt: "{{prompt}}"
+      image: "{{image}}"
+      size: "{{size}}"
+      seconds: "{{seconds}}"
+      response_format: url
+    params:
+      - key: model
+        label: Modélisation
+        label_en: Model
+        type: text
+        required: true
+        hint: ID du modèle vidéo, par exemple "ir/test-video". Utilisez Lister les modèles avec la modalité de sortie "video" pour trouver les identifiants.
+        hint_en: Video model id, e.g. "ir/test-video". Use List Models with output modality "video" to find ids.
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        hint: Ce que la vidéo doit montrer. La plupart des modèles en nécessitent une.
+        hint_en: What the video should show. Most models need one.
+      - key: image
+        label: Image de départ
+        label_en: Start Image
+        type: text
+        hint: "Image de départ facultative pour les modèles image vers vidéo : une URL http(s) ou une URI de données."
+        hint_en: "Optional start image for image-to-video models: an http(s) URL or a data URI."
+      - key: size
+        label: Taille
+        label_en: Size
+        type: text
+        hint: '"auto" ou WIDTHxHEIGHT comme "1280x720". Les tailles autorisées par modèle se trouvent dans Obtenir le modèle (sizes). La valeur par défaut est auto.'
+        hint_en: '"auto" or WIDTHxHEIGHT such as "1280x720". Allowed sizes per model are in Get Model (sizes). Defaults to auto.'
+      - key: seconds
+        label: Durée (secondes)
+        label_en: Duration (seconds)
+        type: number
+        hint: Durée de la vidéo en secondes ; les valeurs autorisées par modèle se trouvent dans Obtenir le modèle (seconds). La valeur par défaut est la valeur par défaut du modèle.
+        hint_en: Video length in seconds; allowed values per model are in Get Model (seconds). Defaults to the model default.
+  - id: create_chat_completion
+    version: 1.0.0
+    label: Créer une complétion de chat
+    label_en: Create Chat Completion
+    description: Envoie une conversation à un modèle de texte et renvoie sa réponse.
+    description_en: Sends a conversation to a text model and returns its reply.
+    method: POST
+    path: /v1/openai/chat/completions
+    body:
+      ...: "{{additional_parameters}}"
+      model: "{{model}}"
+      messages: "{{messages}}"
+      temperature: "{{temperature}}"
+      max_tokens: "{{max_tokens}}"
+      stream: false
+    params:
+      - key: additional_parameters
+        label: Paramètres supplémentaires
+        label_en: Additional Parameters
+        type: object
+        hint: Objet JSON facultatif d'autres paramètres de chat OpenAI transmis au modèle tels quels, par exemple {"top_p":0.9,"response_format":{"type":"json_object"}}. Le modèle, les messages, la température et le nombre maximal de jetons ci-dessus sont prioritaires.
+        hint_en: Optional JSON object of other OpenAI chat parameters passed to the model as-is, e.g. {"top_p":0.9,"response_format":{"type":"json_object"}}. Model, messages, temperature and max tokens above take precedence.
+      - key: model
+        label: Modélisation
+        label_en: Model
+        type: text
+        required: true
+        hint: ID du modèle de texte, par exemple "openai/gpt-4o-mini". Utilisez Lister les modèles avec la modalité de sortie "text" pour trouver les identifiants.
+        hint_en: Text model id, e.g. "openai/gpt-4o-mini". Use List Models with output modality "text" to find ids.
+      - key: messages
+        label: Messages
+        label_en: Messages
+        type: object
+        required: true
+        hint: "La conversation sous forme de tableau JSON d'objets {\"role\", \"content\"}, par exemple [{\"role\":\"system\",\"content\":\"Soyez bref.\"},{\"role\":\"user\",\"content\":\"Salut\"}]. Rôles : system, developer, user, assistant, tool."
+        hint_en: 'The conversation as a JSON array of {"role", "content"} objects, e.g. [{"role":"system","content":"Be brief."},{"role":"user","content":"Hi"}]. Roles: system, developer, user, assistant, tool.'
+      - key: temperature
+        label: Température
+        label_en: Temperature
+        type: number
+        hint: Température d'échantillonnage de 0 à 2. Laissez vide pour la valeur par défaut du modèle.
+        hint_en: Sampling temperature from 0 to 2. Leave empty for the model default.
+      - key: max_tokens
+        label: Tokens max
+        label_en: Max Tokens
+        type: number
+        hint: Nombre maximal de jetons dans la réponse. Laissez vide pour la valeur par défaut du modèle.
+        hint_en: Maximum tokens in the reply. Leave empty for the model default.
+  - id: get_model
+    version: 1.0.0
+    label: Obtenir le modèle
+    label_en: Get Model
+    description: Obtient un modèle ImageRouter avec ses paramètres et sa tarification.
+    description_en: Gets one ImageRouter model with its parameters and pricing.
+    method: GET
+    path: /v3/models/{{model_id}}
+    params:
+      - key: model_id
+        label: ID du modèle
+        label_en: Model ID
+        type: text
+        required: true
+        hint: ID exact du modèle, par exemple "openai/gpt-image-2", depuis Lister les modèles.
+        hint_en: Exact model id, e.g. "openai/gpt-image-2", from List Models.

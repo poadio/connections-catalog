@@ -1,0 +1,415 @@
+# Converti depuis la pièce Activepieces « scrapegrapghai » 0.3.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: scrapegrapghai
+name: ScrapeGraphAI
+family: ia
+description: Exploitation de sites web et d'extraction de contenu.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/scrapegrapghai
+source:
+  origin: activepieces
+  piece: scrapegrapghai
+  version: 0.3.2
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://v2-api.scrapegraphai.com/api
+base_url_editable: false
+hosts:
+  - v2-api.scrapegraphai.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Follow these steps to obtain your ScrapeGraphAI API Key: 1. Visit [ScrapeGraphAI](https://scrapegraphai.com) and create an account. 2. Log in and navigate to your dashboard. 3. Locate and copy your API key from the dashboard."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: SGAI-APIKEY
+test:
+  method: GET
+  path: /monitor
+provides:
+  - http
+actions:
+  - id: smart_scraper
+    version: 1.0.0
+    label: Écraseur intelligent
+    label_en: Smart Scraper
+    description: Extraire le contenu d'une page Web à l'aide de l'IA en fournissant une invite en langage naturel.
+    description_en: Extract content from a webpage using AI by providing a natural language prompt.
+    method: POST
+    path: /extract
+    body:
+      url: "{{website_url}}"
+      prompt: "{{user_prompt}}"
+      schema: "{{output_schema}}"
+    params:
+      - key: website_url
+        label: URL du site web
+        label_en: Website URL
+        type: text
+        required: true
+        hint: L'URL de la page Web à explorer.
+        hint_en: The webpage URL to scrape.
+      - key: user_prompt
+        label: Proposition d'extraction
+        label_en: Extraction Prompt
+        type: textarea
+        required: true
+        hint: Décrivez quelles informations vous voulez extraire en langage naturel.
+        hint_en: Describe what information you want to extract in natural language.
+      - key: output_schema
+        label: Schéma de sortie
+        label_en: Output Schema
+        type: object
+        hint: Schéma facultatif pour structurer les données de sortie.
+        hint_en: Optional schema to structure the output data.
+  - id: local_scraper
+    version: 1.0.0
+    label: Broyeur local
+    label_en: Local Scraper
+    description: Extraire le contenu du contenu HTML à l'aide de l'IA en fournissant une invite en langage naturel.
+    description_en: Extract content from HTML content using AI by providing a natural language prompt.
+    method: POST
+    path: /extract
+    body:
+      html: "{{website_html}}"
+      prompt: "{{user_prompt}}"
+      schema: "{{output_schema}}"
+    params:
+      - key: website_html
+        label: Contenu HTML
+        label_en: HTML Content
+        type: textarea
+        required: true
+        hint: Le contenu HTML à traiter (max 2MB).
+        hint_en: The HTML content to process (max 2MB).
+      - key: user_prompt
+        label: Proposition d'extraction
+        label_en: Extraction Prompt
+        type: textarea
+        required: true
+        hint: Décrivez quelles informations vous voulez extraire en langage naturel.
+        hint_en: Describe what information you want to extract in natural language.
+      - key: output_schema
+        label: Schéma de sortie
+        label_en: Output Schema
+        type: object
+        hint: Schéma facultatif pour structurer les données de sortie.
+        hint_en: Optional schema to structure the output data.
+  - id: markdownify
+    version: 1.0.0
+    label: Convertir en Markdown
+    label_en: Convert to Markdown
+    description: Convertissez n'importe quelle page Web au format propre et lisible Markdown.
+    description_en: Convert any webpage into clean, readable Markdown format.
+    method: POST
+    path: /scrape
+    body:
+      url: "{{website_url}}"
+      formats:
+        - type: markdown
+    params:
+      - key: website_url
+        label: URL du site web
+        label_en: Website URL
+        type: text
+        required: true
+        hint: L'URL de la page Web à convertir en Markdown
+        hint_en: The webpage URL to convert to Markdown
+  - id: extract_data
+    version: 1.0.0
+    label: Extract Data
+    label_en: Extract Data
+    description: Extracts structured data from a URL, HTML or markdown using a natural-language prompt.
+    description_en: Extracts structured data from a URL, HTML or markdown using a natural-language prompt.
+    method: POST
+    path: /extract
+    body:
+      url: "{{url}}"
+      html: "{{html}}"
+      markdown: "{{markdown}}"
+      prompt: "{{prompt}}"
+      schema: "{{schema}}"
+      mode: "{{mode}}"
+      fetchConfig: "{{fetch_config}}"
+    params:
+      - key: url
+        label: URL
+        label_en: URL
+        type: text
+        hint: Public page URL to fetch and extract from. Provide exactly one of URL, HTML or Markdown.
+      - key: html
+        label: HTML
+        label_en: HTML
+        type: textarea
+        hint: Raw HTML to extract from (max 2 MB). Provide exactly one of URL, HTML or Markdown.
+      - key: markdown
+        label: Markdown
+        label_en: Markdown
+        type: textarea
+        hint: Markdown text to extract from (max 2 MB). Provide exactly one of URL, HTML or Markdown.
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        required: true
+        hint: Natural-language description of what to extract, e.g. "the product name and price".
+      - key: schema
+        label: Schema
+        label_en: Schema
+        type: object
+        hint: Optional JSON Schema object the output must match.
+      - key: mode
+        label: HTML Mode
+        label_en: HTML Mode
+        type: select
+        options:
+          - value: normal
+            label: Normale
+            label_en: Normal
+          - value: reader
+            label: Lecteur
+            label_en: Reader
+          - value: prune
+            label: Prune
+        hint: "Pre-processing of the source: normal, reader (main article only) or prune (strip boilerplate). Defaults to normal."
+      - key: fetch_config
+        label: Fetch Config
+        label_en: Fetch Config
+        type: object
+        hint: 'Optional fetch options object: mode ("auto" default, "fast" or "js"), stealth (true for residential proxy, +5 credits), headers (object), cookies (object), scrolls (0-100), wait (ms after load, 0-30000), timeout (ms, 1000-60000), country (ISO 3166-1 alpha-2 code), e.g. {"mode":"js","wait":2000}.'
+  - id: search_web
+    version: 1.0.0
+    label: Search the Web
+    label_en: Search the Web
+    description: Runs a web search and returns the top results with their page content.
+    description_en: Runs a web search and returns the top results with their page content.
+    method: POST
+    path: /search
+    body:
+      query: "{{query}}"
+      numResults: "{{num_results}}"
+      prompt: "{{prompt}}"
+      schema: "{{schema}}"
+      format: "{{format}}"
+      timeRange: "{{time_range}}"
+      locationGeoCode: "{{location_geo_code}}"
+      fetchConfig: "{{fetch_config}}"
+    params:
+      - key: query
+        label: Requête
+        label_en: Query
+        type: text
+        required: true
+        hint: The search query, e.g. "scrapegraphai pricing".
+      - key: num_results
+        label: Nombre de résultats
+        label_en: Number of Results
+        type: number
+        hint: How many results to fetch, 1-20. Defaults to 3.
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: textarea
+        hint: Optional extraction prompt run across all fetched results; the answer is returned under `json`.
+      - key: schema
+        label: Schema
+        label_en: Schema
+        type: object
+        hint: Optional JSON Schema object for the extraction output. Requires Prompt.
+      - key: format
+        label: Content Format
+        label_en: Content Format
+        type: select
+        options:
+          - value: markdown
+            label: Markdown
+          - value: html
+            label: HTML
+        hint: Format of each result's inline content. Defaults to markdown.
+      - key: time_range
+        label: Time Range
+        label_en: Time Range
+        type: select
+        options:
+          - value: past_hour
+            label: Past hour
+          - value: past_24_hours
+            label: Past 24 hours
+          - value: past_week
+            label: Past week
+          - value: past_month
+            label: Past month
+          - value: past_year
+            label: Past year
+        hint: Only return results published within this window. Defaults to any time.
+      - key: location_geo_code
+        label: Pays
+        label_en: Country
+        type: text
+        hint: ISO 3166-1 alpha-2 country code for localized results, e.g. "us" or "it".
+      - key: fetch_config
+        label: Fetch Config
+        label_en: Fetch Config
+        type: object
+        hint: 'Optional fetch options object: mode ("auto" default, "fast" or "js"), stealth (true for residential proxy, +5 credits), headers (object), cookies (object), scrolls (0-100), wait (ms after load, 0-30000), timeout (ms, 1000-60000), country (ISO 3166-1 alpha-2 code), e.g. {"mode":"js","wait":2000}.'
+  - id: get_crawl
+    version: 1.0.0
+    label: Get Crawl
+    label_en: Get Crawl
+    description: Gets the status and progress of a crawl job.
+    description_en: Gets the status and progress of a crawl job.
+    method: GET
+    path: /crawl/{{crawl_id}}
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: Crawl job UUID, returned as `id` by Start Crawl.
+  - id: stop_crawl
+    version: 1.0.0
+    label: Stop Crawl
+    label_en: Stop Crawl
+    description: Stops a running crawl job.
+    description_en: Stops a running crawl job.
+    method: POST
+    path: /crawl/{{crawl_id}}/stop
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: Crawl job UUID, returned as `id` by Start Crawl.
+  - id: resume_crawl
+    version: 1.0.0
+    label: Resume Crawl
+    label_en: Resume Crawl
+    description: Resumes a stopped crawl job.
+    description_en: Resumes a stopped crawl job.
+    method: POST
+    path: /crawl/{{crawl_id}}/resume
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: Crawl job UUID, returned as `id` by Start Crawl.
+  - id: delete_crawl
+    version: 1.0.0
+    label: Delete Crawl
+    label_en: Delete Crawl
+    description: Permanently deletes a crawl job and its stored pages.
+    description_en: Permanently deletes a crawl job and its stored pages.
+    method: DELETE
+    path: /crawl/{{crawl_id}}
+    params:
+      - key: crawl_id
+        label: ID du rampe
+        label_en: Crawl ID
+        type: text
+        required: true
+        hint: Crawl job UUID, returned as `id` by Start Crawl.
+  - id: list_monitors
+    version: 1.0.0
+    label: List Monitors
+    label_en: List Monitors
+    description: Lists all monitors on the account.
+    description_en: Lists all monitors on the account.
+    method: GET
+    path: /monitor
+  - id: get_monitor
+    version: 1.0.0
+    label: Get Monitor
+    label_en: Get Monitor
+    description: Gets one monitor by ID.
+    description_en: Gets one monitor by ID.
+    method: GET
+    path: /monitor/{{monitor_id}}
+    params:
+      - key: monitor_id
+        label: Monitor ID
+        label_en: Monitor ID
+        type: text
+        required: true
+        hint: Monitor UUID, returned as `cronId` by Create Monitor or List Monitors.
+  - id: pause_monitor
+    version: 1.0.0
+    label: Pause Monitor
+    label_en: Pause Monitor
+    description: Pauses a monitor so it stops running.
+    description_en: Pauses a monitor so it stops running.
+    method: POST
+    path: /monitor/{{monitor_id}}/pause
+    params:
+      - key: monitor_id
+        label: Monitor ID
+        label_en: Monitor ID
+        type: text
+        required: true
+        hint: Monitor UUID, returned as `cronId` by Create Monitor or List Monitors.
+  - id: resume_monitor
+    version: 1.0.0
+    label: Resume Monitor
+    label_en: Resume Monitor
+    description: Resumes a paused monitor.
+    description_en: Resumes a paused monitor.
+    method: POST
+    path: /monitor/{{monitor_id}}/resume
+    params:
+      - key: monitor_id
+        label: Monitor ID
+        label_en: Monitor ID
+        type: text
+        required: true
+        hint: Monitor UUID, returned as `cronId` by Create Monitor or List Monitors.
+  - id: delete_monitor
+    version: 1.0.0
+    label: Delete Monitor
+    label_en: Delete Monitor
+    description: Permanently deletes a monitor and its run history.
+    description_en: Permanently deletes a monitor and its run history.
+    method: DELETE
+    path: /monitor/{{monitor_id}}
+    params:
+      - key: monitor_id
+        label: Monitor ID
+        label_en: Monitor ID
+        type: text
+        required: true
+        hint: Monitor UUID, returned as `cronId` by Create Monitor or List Monitors.
+  - id: get_history_entry
+    version: 1.0.0
+    label: Get History Entry
+    label_en: Get History Entry
+    description: Gets one past request and its full result by ID.
+    description_en: Gets one past request and its full result by ID.
+    method: GET
+    path: /history/{{request_id}}
+    params:
+      - key: request_id
+        label: Request ID
+        label_en: Request ID
+        type: text
+        required: true
+        hint: "UUID of the request: `id` from Scrape Page, Extract Data or Search the Web, `scrapeRefId` from Get Crawl, or a run `id` from List Monitor Activity."
+  - id: get_credits
+    version: 1.0.0
+    label: Get Credits
+    label_en: Get Credits
+    description: Gets the remaining credit balance, plan and job quotas.
+    description_en: Gets the remaining credit balance, plan and job quotas.
+    method: GET
+    path: /credits

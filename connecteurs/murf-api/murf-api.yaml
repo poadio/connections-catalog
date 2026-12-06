@@ -1,0 +1,213 @@
+# Converti depuis la pièce Activepieces « murf-api » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: murf-api
+name: Murf AI
+family: ia
+description: Murf AI
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/murf-api
+source:
+  origin: activepieces
+  piece: murf-api
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.murf.ai/v1
+base_url_editable: false
+hosts:
+  - api.murf.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Entrez votre clé API depuis https://murf.ai
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: api-key
+test:
+  method: GET
+  path: /auth/token
+provides:
+  - http
+actions:
+  - id: translate_text
+    version: 1.0.0
+    label: Traduire le texte
+    label_en: Translate Text
+    description: Traduire un ou plusieurs textes dans la langue cible.
+    description_en: Translate one or more texts to the target language.
+    method: POST
+    path: /text/translate
+    body:
+      target_language: "{{target_language}}"
+      texts: "{{texts}}"
+    params:
+      - key: target_language
+        label: Langue
+        label_en: Language
+        type: text
+        required: true
+        hint: Sélectionnez votre langue préférée pour la sortie traduite. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select your preferred language for the translated output. Identifier, as the API expects it.
+      - key: texts
+        label: Textes
+        label_en: Texts
+        type: list
+        items: text
+        required: true
+        hint: Liste des textes à traduire
+        hint_en: List of texts to translate
+  - id: text_to_speech
+    version: 1.0.0
+    label: Discours vocaux
+    label_en: Text to Speech
+    description: Convertit le texte d'entrée en parole en utilisant Murf AI.
+    description_en: Converts input text into speech using Murf AI.
+    method: POST
+    path: /speech/generate
+    body:
+      text: "{{text}}"
+      voiceId: "{{voice_id}}"
+      audioDuration: "{{audio_duration}}"
+      channelType: "{{channel_type}}"
+      encodeAsBase64: "{{encode_as_base64}}"
+      format: "{{format}}"
+      modelVersion: "{{model_version}}"
+      multiNativeLocale: "{{multi_native_locale}}"
+      pitch: "{{pitch}}"
+      rate: "{{rate}}"
+      sampleRate: "{{sample_rate}}"
+      style: "{{style}}"
+      variation: "{{variation}}"
+      wordDurationsAsOriginalText: "{{word_durations_as_original_text}}"
+      pronunciationDictionary: "{{pronunciation_dictionary}}"
+    params:
+      - key: text
+        label: Texte du texte
+        label_en: Text
+        type: textarea
+        required: true
+        hint: Le texte à synthétiser.
+        hint_en: The text to be synthesized.
+      - key: voice_id
+        label: Voix
+        label_en: Voice
+        type: text
+        required: true
+        hint: Choisissez une voix pour convertir le texte en voix Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Choose a voice for converting text into speech Identifier, as the API expects it.
+      - key: audio_duration
+        label: Durée audio (secondes)
+        label_en: Audio Duration (seconds)
+        type: number
+        hint: Spécifiez la longueur audio. Si 0, Murf ignore cela. Seulement pour le modèle Gen2.
+        hint_en: Specify audio length. If 0, Murf ignores this. Only for Gen2 model.
+      - key: channel_type
+        label: Type de canal
+        label_en: Channel Type
+        type: select
+        options:
+          - value: MONO
+            label: Mono
+          - value: STEREO
+            label: Stereo
+        hint: Sortie Mono ou Stéréo.
+        hint_en: Mono or Stereo output.
+      - key: encode_as_base64
+        label: Encoder en Base64
+        label_en: Encode as Base64
+        type: boolean
+        hint: Renvoyer l'audio encodé en Base64 au lieu de l'URL (valeur zéro).
+        hint_en: Return Base64 encoded audio instead of URL (zero retention).
+      - key: format
+        label: Format audio
+        label_en: Audio Format
+        type: select
+        options:
+          - value: MP3
+            label: Mp3
+            label_en: MP3
+          - value: WAV
+            label: WAV
+          - value: FLAC
+            label: FLAC
+          - value: ALAW
+            label: ALAW
+          - value: ULAW
+            label: ULAI
+            label_en: ULAW
+          - value: PCM
+            label: PCM
+          - value: OGG
+            label: OG
+            label_en: OGG
+        hint: Sélectionnez le format audio.
+        hint_en: Select audio format.
+      - key: model_version
+        label: Version du modèle
+        label_en: Model Version
+        type: select
+        options:
+          - value: GEN1
+            label: GEN1
+          - value: GEN2
+            label: GEN2
+        hint: Choisissez Gen1 ou Gen2.
+        hint_en: Choose Gen1 or Gen2.
+      - key: multi_native_locale
+        label: Locale multi-native
+        label_en: Multi Native Locale
+        type: text
+        hint: Définir la voix multilingue (par exemple, en-US, es-ES). Uniquement pour Gen2.
+        hint_en: Set multi-language voice (e.g., en-US, es-ES). Only for Gen2.
+      - key: pitch
+        label: Tailler
+        label_en: Pitch
+        type: number
+        hint: Réglage de la hauteur (-50 à 50).
+        hint_en: Pitch adjustment (-50 to 50).
+      - key: rate
+        label: Évaluer
+        label_en: Rate
+        type: number
+        hint: Réglage de la vitesse (-50 à 50).
+        hint_en: Speed adjustment (-50 to 50).
+      - key: sample_rate
+        label: Taux d'échantillonnage
+        label_en: Sample Rate
+        type: number
+        hint: "Par défaut 44100. Autorisé : 8000, 24000, 44100, 48000."
+        hint_en: "Defaults to 44100. Allowed: 8000, 24000, 44100, 48000."
+      - key: style
+        label: Style
+        label_en: Style
+        type: text
+        hint: Style vocal (par exemple, 'default', 'calm', 'energetic'). Vérifiez les détails de la voix.
+        hint_en: Voice style (e.g., 'default', 'calm', 'energetic'). Check voice details.
+      - key: variation
+        label: Variation
+        label_en: Variation
+        type: number
+        hint: Niveau de variation (0-5). Valeur par défaut à 1. Plus élevé = plus de pauses naturelles/pitch/vitesse.
+        hint_en: Variation level (0–5). Defaults to 1. Higher = more natural pauses/pitch/speed.
+      - key: word_durations_as_original_text
+        label: Durée du mot comme texte original
+        label_en: Word Durations as Original Text
+        type: boolean
+        hint: Si vrai, les timings des mots de réponse correspondent au texte original. (anglais seulement).
+        hint_en: If true, response word timings map to original text. (English only).
+      - key: pronunciation_dictionary
+        label: Dictionnaire de prononciation
+        label_en: Pronunciation Dictionary
+        type: object
+        hint: pronunciations de mots personnalisés.
+        hint_en: Custom word pronunciations.

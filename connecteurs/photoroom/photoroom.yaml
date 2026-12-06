@@ -1,0 +1,48 @@
+# Converti depuis la pièce Activepieces « photoroom » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: photoroom
+name: Photoroom
+family: applications
+description: "Édition de photos par IA : supprimer les arrière-plans, générer des arrière-plans IA, créer des images à partir de prompts et retoucher des photos de produits"
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/photoroom
+source:
+  origin: activepieces
+  piece: photoroom
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - content-files
+base_url: https://image-api.photoroom.com
+base_url_editable: false
+hosts:
+  - image-api.photoroom.com
+fields:
+  - key: api_key
+    label: Clé API
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /v2/account
+provides:
+  - http
+actions:
+  - id: get_account_details
+    version: 1.0.0
+    label: Get Account Details
+    label_en: Get Account Details
+    description: Récupérez le plan API Photoroom et les crédits d'image restants
+    description_en: Retrieve the Photoroom API plan and the remaining image credits
+    method: GET
+    path: /v2/account

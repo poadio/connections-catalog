@@ -1,0 +1,132 @@
+{
+  "id": "chatbase",
+  "piece": "chatbase",
+  "version": "0.3.0",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "create_chatbot",
+      "cases": [
+        {
+          "params": {
+            "chatbot_name": "valeur-chatbot-name",
+            "source_text": "valeur-source-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/create-chatbot",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "chatbotName": "valeur-chatbot-name",
+              "sourceText": "valeur-source-text"
+            }
+          }
+        },
+        {
+          "params": {
+            "chatbot_name": "valeur-chatbot-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/create-chatbot",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "chatbotName": "valeur-chatbot-name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "message_chatbot",
+      "cases": [
+        {
+          "params": {
+            "chatbot_id": "valeur-chatbot-id",
+            "message": "valeur-message",
+            "temperature": 42,
+            "conversation_id": "valeur-conversation-id",
+            "model": "auto"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/chat",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "chatbotId": "valeur-chatbot-id",
+              "messages": [
+                {
+                  "content": "valeur-message",
+                  "role": "user"
+                }
+              ],
+              "temperature": 42,
+              "conversationId": "valeur-conversation-id",
+              "model": "auto"
+            }
+          }
+        },
+        {
+          "params": {
+            "chatbot_id": "valeur-chatbot-id",
+            "message": "valeur-message",
+            "temperature": 0
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/chat",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "chatbotId": "valeur-chatbot-id",
+              "messages": [
+                {
+                  "content": "valeur-message",
+                  "role": "user"
+                }
+              ],
+              "temperature": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_chatbots",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/get-chatbots",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/chatbase/chatbase.yaml"
+}

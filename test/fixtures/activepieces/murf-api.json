@@ -1,0 +1,124 @@
+{
+  "id": "murf-api",
+  "piece": "murf-api",
+  "version": "0.2.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/auth/token",
+    "query": [],
+    "auth": {
+      "header": "api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "translate_text",
+      "cases": [
+        {
+          "params": {
+            "target_language": "valeur-target-language",
+            "texts": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/text/translate",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "target_language": "valeur-target-language",
+              "texts": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "text_to_speech",
+      "cases": [
+        {
+          "params": {
+            "text": "valeur-text",
+            "voice_id": "valeur-voice-id",
+            "audio_duration": 42,
+            "channel_type": "MONO",
+            "encode_as_base64": true,
+            "format": "MP3",
+            "model_version": "GEN1",
+            "multi_native_locale": "valeur-multi-native-locale",
+            "pitch": 42,
+            "rate": 42,
+            "sample_rate": 42,
+            "style": "valeur-style",
+            "variation": 42,
+            "word_durations_as_original_text": true,
+            "pronunciation_dictionary": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/speech/generate",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "text": "valeur-text",
+              "voiceId": "valeur-voice-id",
+              "audioDuration": 42,
+              "channelType": "MONO",
+              "encodeAsBase64": true,
+              "format": "MP3",
+              "modelVersion": "GEN1",
+              "multiNativeLocale": "valeur-multi-native-locale",
+              "pitch": 42,
+              "rate": 42,
+              "sampleRate": 42,
+              "style": "valeur-style",
+              "variation": 42,
+              "wordDurationsAsOriginalText": true,
+              "pronunciationDictionary": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "text": "valeur-text",
+            "voice_id": "valeur-voice-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/speech/generate",
+            "query": [],
+            "auth": {
+              "header": "api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "text": "valeur-text",
+              "voiceId": "valeur-voice-id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/murf-api/murf-api.yaml"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "browse-ai",
+  "piece": "browse-ai",
+  "version": "0.3.0",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/status",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_task_details",
+      "cases": [
+        {
+          "params": {
+            "robot_id": "valeur-robot-id",
+            "task_id": "valeur-task-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/robots/valeur-robot-id/tasks/valeur-task-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_robots",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/v2/robots",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/browse-ai/browse-ai.yaml"
+}

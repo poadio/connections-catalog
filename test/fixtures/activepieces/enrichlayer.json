@@ -1,0 +1,1720 @@
+{
+  "id": "enrichlayer",
+  "piece": "enrichlayer",
+  "version": "0.1.4",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v2/credit-balance",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_company_profile",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "categories": "exclude",
+            "funding_data": "exclude",
+            "exit_data": "exclude",
+            "acquisitions": "exclude",
+            "extra": "exclude",
+            "use_cache": "if-present",
+            "fallback_to_cache": "on-error"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company",
+            "query": [
+              [
+                "acquisitions",
+                "exclude"
+              ],
+              [
+                "categories",
+                "exclude"
+              ],
+              [
+                "exit_data",
+                "exclude"
+              ],
+              [
+                "extra",
+                "exclude"
+              ],
+              [
+                "fallback_to_cache",
+                "on-error"
+              ],
+              [
+                "funding_data",
+                "exclude"
+              ],
+              [
+                "url",
+                "valeur-url"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_person_profile",
+      "cases": [
+        {
+          "params": {
+            "profile_url": "valeur-profile-url",
+            "twitter_profile_url": "valeur-twitter-profile-url",
+            "facebook_profile_url": "valeur-facebook-profile-url",
+            "extra": "exclude",
+            "github_profile_id": "exclude",
+            "facebook_profile_id": "exclude",
+            "twitter_profile_id": "exclude",
+            "personal_contact_number": "exclude",
+            "personal_email": "exclude",
+            "skills": "exclude",
+            "inferred_salary": "exclude",
+            "use_cache": "if-present",
+            "fallback_to_cache": "on-error",
+            "live_fetch": "default"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile",
+            "query": [
+              [
+                "extra",
+                "exclude"
+              ],
+              [
+                "facebook_profile_id",
+                "exclude"
+              ],
+              [
+                "facebook_profile_url",
+                "valeur-facebook-profile-url"
+              ],
+              [
+                "fallback_to_cache",
+                "on-error"
+              ],
+              [
+                "github_profile_id",
+                "exclude"
+              ],
+              [
+                "inferred_salary",
+                "exclude"
+              ],
+              [
+                "live_fetch",
+                "default"
+              ],
+              [
+                "personal_contact_number",
+                "exclude"
+              ],
+              [
+                "personal_email",
+                "exclude"
+              ],
+              [
+                "profile_url",
+                "valeur-profile-url"
+              ],
+              [
+                "skills",
+                "exclude"
+              ],
+              [
+                "twitter_profile_id",
+                "exclude"
+              ],
+              [
+                "twitter_profile_url",
+                "valeur-twitter-profile-url"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_school_profile",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "use_cache": "if-present",
+            "live_fetch": "default"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/school",
+            "query": [
+              [
+                "live_fetch",
+                "default"
+              ],
+              [
+                "url",
+                "valeur-url"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/school",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company_lookup",
+      "cases": [
+        {
+          "params": {
+            "company_name": "valeur-company-name",
+            "company_domain": "valeur-company-domain",
+            "company_location": "valeur-company-location",
+            "enrich_profile": "skip"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/resolve",
+            "query": [
+              [
+                "company_domain",
+                "valeur-company-domain"
+              ],
+              [
+                "company_location",
+                "valeur-company-location"
+              ],
+              [
+                "company_name",
+                "valeur-company-name"
+              ],
+              [
+                "enrich_profile",
+                "skip"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/resolve",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company_id_lookup",
+      "cases": [
+        {
+          "params": {
+            "id": "valeur-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/resolve-id",
+            "query": [
+              [
+                "id",
+                "valeur-id"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_person_lookup",
+      "cases": [
+        {
+          "params": {
+            "first_name": "valeur-first-name",
+            "company_domain": "valeur-company-domain",
+            "last_name": "valeur-last-name",
+            "title": "valeur-title",
+            "location": "valeur-location",
+            "enrich_profile": "skip",
+            "similarity_checks": "include"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile/resolve",
+            "query": [
+              [
+                "company_domain",
+                "valeur-company-domain"
+              ],
+              [
+                "enrich_profile",
+                "skip"
+              ],
+              [
+                "first_name",
+                "valeur-first-name"
+              ],
+              [
+                "last_name",
+                "valeur-last-name"
+              ],
+              [
+                "location",
+                "valeur-location"
+              ],
+              [
+                "similarity_checks",
+                "include"
+              ],
+              [
+                "title",
+                "valeur-title"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "first_name": "valeur-first-name",
+            "company_domain": "valeur-company-domain"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile/resolve",
+            "query": [
+              [
+                "company_domain",
+                "valeur-company-domain"
+              ],
+              [
+                "first_name",
+                "valeur-first-name"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_role_lookup",
+      "cases": [
+        {
+          "params": {
+            "company_name": "valeur-company-name",
+            "role": "valeur-role",
+            "enrich_profile": "skip"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/find/company/role/",
+            "query": [
+              [
+                "company_name",
+                "valeur-company-name"
+              ],
+              [
+                "enrich_profile",
+                "skip"
+              ],
+              [
+                "role",
+                "valeur-role"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "company_name": "valeur-company-name",
+            "role": "valeur-role"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/find/company/role/",
+            "query": [
+              [
+                "company_name",
+                "valeur-company-name"
+              ],
+              [
+                "role",
+                "valeur-role"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_employee_listing",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "page_size": "valeur-page-size",
+            "employment_status": "current",
+            "enrich_profiles": "skip",
+            "boolean_role_search": "valeur-boolean-role-search",
+            "role_search": "valeur-role-search",
+            "country": "valeur-country",
+            "sort_by": "none",
+            "coy_name_match": "include",
+            "resolve_numeric_id": "false",
+            "use_cache": "if-present"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/employees/",
+            "query": [
+              [
+                "boolean_role_search",
+                "valeur-boolean-role-search"
+              ],
+              [
+                "country",
+                "valeur-country"
+              ],
+              [
+                "coy_name_match",
+                "include"
+              ],
+              [
+                "employment_status",
+                "current"
+              ],
+              [
+                "enrich_profiles",
+                "skip"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "resolve_numeric_id",
+                "false"
+              ],
+              [
+                "role_search",
+                "valeur-role-search"
+              ],
+              [
+                "sort_by",
+                "none"
+              ],
+              [
+                "url",
+                "valeur-url"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/employees/",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_employee_count",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "employment_status": "current",
+            "coy_name_match": "include",
+            "estimated_employee_count": "exclude",
+            "at_date": "valeur-at-date",
+            "use_cache": "if-present"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/employees/count",
+            "query": [
+              [
+                "at_date",
+                "valeur-at-date"
+              ],
+              [
+                "coy_name_match",
+                "include"
+              ],
+              [
+                "employment_status",
+                "current"
+              ],
+              [
+                "estimated_employee_count",
+                "exclude"
+              ],
+              [
+                "url",
+                "valeur-url"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/employees/count",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_employee_search",
+      "cases": [
+        {
+          "params": {
+            "company_profile_url": "valeur-company-profile-url",
+            "keyword_boolean": "valeur-keyword-boolean",
+            "keyword_regex": "valeur-keyword-regex",
+            "page_size": "valeur-page-size",
+            "country": "valeur-country",
+            "enrich_profiles": "skip",
+            "resolve_numeric_id": "false"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/employee/search/",
+            "query": [
+              [
+                "company_profile_url",
+                "valeur-company-profile-url"
+              ],
+              [
+                "country",
+                "valeur-country"
+              ],
+              [
+                "enrich_profiles",
+                "skip"
+              ],
+              [
+                "keyword_boolean",
+                "valeur-keyword-boolean"
+              ],
+              [
+                "keyword_regex",
+                "valeur-keyword-regex"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "resolve_numeric_id",
+                "false"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "company_profile_url": "valeur-company-profile-url",
+            "keyword_boolean": "valeur-keyword-boolean"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/employee/search/",
+            "query": [
+              [
+                "company_profile_url",
+                "valeur-company-profile-url"
+              ],
+              [
+                "keyword_boolean",
+                "valeur-keyword-boolean"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_student_listing",
+      "cases": [
+        {
+          "params": {
+            "school_url": "valeur-school-url",
+            "page_size": "valeur-page-size",
+            "student_status": "current",
+            "enrich_profiles": "skip",
+            "boolean_search_keyword": "valeur-boolean-search-keyword",
+            "country": "valeur-country",
+            "sort_by": "none",
+            "resolve_numeric_id": "false"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/school/students/",
+            "query": [
+              [
+                "boolean_search_keyword",
+                "valeur-boolean-search-keyword"
+              ],
+              [
+                "country",
+                "valeur-country"
+              ],
+              [
+                "enrich_profiles",
+                "skip"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "resolve_numeric_id",
+                "false"
+              ],
+              [
+                "school_url",
+                "valeur-school-url"
+              ],
+              [
+                "sort_by",
+                "none"
+              ],
+              [
+                "student_status",
+                "current"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "school_url": "valeur-school-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/school/students/",
+            "query": [
+              [
+                "school_url",
+                "valeur-school-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_work_email_lookup",
+      "cases": [
+        {
+          "params": {
+            "profile_url": "valeur-profile-url",
+            "callback_url": "valeur-callback-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile/email",
+            "query": [
+              [
+                "callback_url",
+                "valeur-callback-url"
+              ],
+              [
+                "profile_url",
+                "valeur-profile-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "profile_url": "valeur-profile-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile/email",
+            "query": [
+              [
+                "profile_url",
+                "valeur-profile-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_reverse_email_lookup",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email",
+            "lookup_depth": "deep",
+            "enrich_profile": "skip"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile/resolve/email",
+            "query": [
+              [
+                "email",
+                "valeur-email"
+              ],
+              [
+                "enrich_profile",
+                "skip"
+              ],
+              [
+                "lookup_depth",
+                "deep"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/profile/resolve/email",
+            "query": [
+              [
+                "email",
+                "valeur-email"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_reverse_phone_lookup",
+      "cases": [
+        {
+          "params": {
+            "phone_number": "valeur-phone-number"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/resolve/phone",
+            "query": [
+              [
+                "phone_number",
+                "valeur-phone-number"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_personal_contact",
+      "cases": [
+        {
+          "params": {
+            "profile_url": "valeur-profile-url",
+            "twitter_profile_url": "valeur-twitter-profile-url",
+            "facebook_profile_url": "valeur-facebook-profile-url",
+            "page_size": "valeur-page-size"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/contact-api/personal-contact",
+            "query": [
+              [
+                "facebook_profile_url",
+                "valeur-facebook-profile-url"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "profile_url",
+                "valeur-profile-url"
+              ],
+              [
+                "twitter_profile_url",
+                "valeur-twitter-profile-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/contact-api/personal-contact",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_personal_email",
+      "cases": [
+        {
+          "params": {
+            "profile_url": "valeur-profile-url",
+            "twitter_profile_url": "valeur-twitter-profile-url",
+            "facebook_profile_url": "valeur-facebook-profile-url",
+            "email_validation": "none",
+            "page_size": "valeur-page-size"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/contact-api/personal-email",
+            "query": [
+              [
+                "email_validation",
+                "none"
+              ],
+              [
+                "facebook_profile_url",
+                "valeur-facebook-profile-url"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "profile_url",
+                "valeur-profile-url"
+              ],
+              [
+                "twitter_profile_url",
+                "valeur-twitter-profile-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/contact-api/personal-email",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_disposable_email_check",
+      "cases": [
+        {
+          "params": {
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/disposable-email",
+            "query": [
+              [
+                "email",
+                "valeur-email"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company_picture",
+      "cases": [
+        {
+          "params": {
+            "company_profile_url": "valeur-company-profile-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/profile-picture",
+            "query": [
+              [
+                "company_profile_url",
+                "valeur-company-profile-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_person_picture",
+      "cases": [
+        {
+          "params": {
+            "person_profile_url": "valeur-person-profile-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/person/profile-picture",
+            "query": [
+              [
+                "person_profile_url",
+                "valeur-person-profile-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_job_profile",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/job",
+            "query": [
+              [
+                "url",
+                "valeur-url"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_job_search",
+      "cases": [
+        {
+          "params": {
+            "search_id": "valeur-search-id",
+            "keyword": "valeur-keyword",
+            "job_type": "anything",
+            "experience_level": "anything",
+            "when": "anytime",
+            "flexibility": "anything",
+            "geo_id": "valeur-geo-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/job",
+            "query": [
+              [
+                "experience_level",
+                "anything"
+              ],
+              [
+                "flexibility",
+                "anything"
+              ],
+              [
+                "geo_id",
+                "valeur-geo-id"
+              ],
+              [
+                "job_type",
+                "anything"
+              ],
+              [
+                "keyword",
+                "valeur-keyword"
+              ],
+              [
+                "search_id",
+                "valeur-search-id"
+              ],
+              [
+                "when",
+                "anytime"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/job",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_job_count",
+      "cases": [
+        {
+          "params": {
+            "search_id": "valeur-search-id",
+            "keyword": "valeur-keyword",
+            "job_type": "anything",
+            "experience_level": "anything",
+            "when": "anytime",
+            "flexibility": "anything",
+            "geo_id": "valeur-geo-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/job/count",
+            "query": [
+              [
+                "experience_level",
+                "anything"
+              ],
+              [
+                "flexibility",
+                "anything"
+              ],
+              [
+                "geo_id",
+                "valeur-geo-id"
+              ],
+              [
+                "job_type",
+                "anything"
+              ],
+              [
+                "keyword",
+                "valeur-keyword"
+              ],
+              [
+                "search_id",
+                "valeur-search-id"
+              ],
+              [
+                "when",
+                "anytime"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/company/job/count",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company_search",
+      "cases": [
+        {
+          "params": {
+            "name": "valeur-name",
+            "country": "valeur-country",
+            "region": "valeur-region",
+            "city": "valeur-city",
+            "industry": "valeur-industry",
+            "primary_industry": "valeur-primary-industry",
+            "type": "EDUCATIONAL",
+            "employee_count_category": "custom",
+            "employee_count_min": "valeur-employee-count-min",
+            "employee_count_max": "valeur-employee-count-max",
+            "follower_count_min": "valeur-follower-count-min",
+            "follower_count_max": "valeur-follower-count-max",
+            "description": "valeur-description",
+            "specialities": "valeur-specialities",
+            "founded_after_year": "valeur-founded-after-year",
+            "founded_before_year": "valeur-founded-before-year",
+            "funding_amount_min": "valeur-funding-amount-min",
+            "funding_amount_max": "valeur-funding-amount-max",
+            "funding_raised_after": "valeur-funding-raised-after",
+            "funding_raised_before": "valeur-funding-raised-before",
+            "domain_name": "valeur-domain-name",
+            "public_identifier_in_list": "valeur-public-identifier-in-list",
+            "public_identifier_not_in_list": "valeur-public-identifier-not-in-list",
+            "page_size": "valeur-page-size",
+            "enrich_profiles": "skip",
+            "use_cache": "if-present"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/search/company",
+            "query": [
+              [
+                "city",
+                "valeur-city"
+              ],
+              [
+                "country",
+                "valeur-country"
+              ],
+              [
+                "description",
+                "valeur-description"
+              ],
+              [
+                "domain_name",
+                "valeur-domain-name"
+              ],
+              [
+                "employee_count_category",
+                "custom"
+              ],
+              [
+                "employee_count_max",
+                "valeur-employee-count-max"
+              ],
+              [
+                "employee_count_min",
+                "valeur-employee-count-min"
+              ],
+              [
+                "enrich_profiles",
+                "skip"
+              ],
+              [
+                "follower_count_max",
+                "valeur-follower-count-max"
+              ],
+              [
+                "follower_count_min",
+                "valeur-follower-count-min"
+              ],
+              [
+                "founded_after_year",
+                "valeur-founded-after-year"
+              ],
+              [
+                "founded_before_year",
+                "valeur-founded-before-year"
+              ],
+              [
+                "funding_amount_max",
+                "valeur-funding-amount-max"
+              ],
+              [
+                "funding_amount_min",
+                "valeur-funding-amount-min"
+              ],
+              [
+                "funding_raised_after",
+                "valeur-funding-raised-after"
+              ],
+              [
+                "funding_raised_before",
+                "valeur-funding-raised-before"
+              ],
+              [
+                "industry",
+                "valeur-industry"
+              ],
+              [
+                "name",
+                "valeur-name"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "primary_industry",
+                "valeur-primary-industry"
+              ],
+              [
+                "public_identifier_in_list",
+                "valeur-public-identifier-in-list"
+              ],
+              [
+                "public_identifier_not_in_list",
+                "valeur-public-identifier-not-in-list"
+              ],
+              [
+                "region",
+                "valeur-region"
+              ],
+              [
+                "specialities",
+                "valeur-specialities"
+              ],
+              [
+                "type",
+                "EDUCATIONAL"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/search/company",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_person_search",
+      "cases": [
+        {
+          "params": {
+            "country": "valeur-country",
+            "region": "valeur-region",
+            "city": "valeur-city",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "headline": "valeur-headline",
+            "summary": "valeur-summary",
+            "current_role_title": "valeur-current-role-title",
+            "past_role_title": "valeur-past-role-title",
+            "current_role_before": "valeur-current-role-before",
+            "current_role_after": "valeur-current-role-after",
+            "current_company_profile_url": "valeur-current-company-profile-url",
+            "past_company_profile_url": "valeur-past-company-profile-url",
+            "current_company_name": "valeur-current-company-name",
+            "past_company_name": "valeur-past-company-name",
+            "current_job_description": "valeur-current-job-description",
+            "past_job_description": "valeur-past-job-description",
+            "current_company_country": "valeur-current-company-country",
+            "current_company_region": "valeur-current-company-region",
+            "current_company_city": "valeur-current-company-city",
+            "current_company_type": "EDUCATIONAL",
+            "current_company_industry": "valeur-current-company-industry",
+            "current_company_primary_industry": "valeur-current-company-primary-industry",
+            "current_company_specialities": "valeur-current-company-specialities",
+            "current_company_employee_count_category": "custom",
+            "current_company_employee_count_min": "valeur-current-company-employee-count-min",
+            "current_company_employee_count_max": "valeur-current-company-employee-count-max",
+            "current_company_follower_count_min": "valeur-current-company-follower-count-min",
+            "current_company_follower_count_max": "valeur-current-company-follower-count-max",
+            "current_company_description": "valeur-current-company-description",
+            "current_company_founded_after_year": "valeur-current-company-founded-after-year",
+            "current_company_founded_before_year": "valeur-current-company-founded-before-year",
+            "current_company_funding_amount_min": "valeur-current-company-funding-amount-min",
+            "current_company_funding_amount_max": "valeur-current-company-funding-amount-max",
+            "current_company_funding_raised_after": "valeur-current-company-funding-raised-after",
+            "current_company_funding_raised_before": "valeur-current-company-funding-raised-before",
+            "current_company_domain_name": "valeur-current-company-domain-name",
+            "education_field_of_study": "valeur-education-field-of-study",
+            "education_degree_name": "valeur-education-degree-name",
+            "education_school_name": "valeur-education-school-name",
+            "education_school_profile_url": "valeur-education-school-profile-url",
+            "industries": "valeur-industries",
+            "interests": "valeur-interests",
+            "skills": "valeur-skills",
+            "skills_all_in_list": "valeur-skills-all-in-list",
+            "languages": "valeur-languages",
+            "groups": "valeur-groups",
+            "follower_count_min": "valeur-follower-count-min",
+            "follower_count_max": "valeur-follower-count-max",
+            "public_identifier_in_list": "valeur-public-identifier-in-list",
+            "public_identifier_not_in_list": "valeur-public-identifier-not-in-list",
+            "page_size": "valeur-page-size",
+            "enrich_profiles": "skip",
+            "use_cache": "if-present"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/search/person",
+            "query": [
+              [
+                "city",
+                "valeur-city"
+              ],
+              [
+                "country",
+                "valeur-country"
+              ],
+              [
+                "current_company_city",
+                "valeur-current-company-city"
+              ],
+              [
+                "current_company_country",
+                "valeur-current-company-country"
+              ],
+              [
+                "current_company_description",
+                "valeur-current-company-description"
+              ],
+              [
+                "current_company_domain_name",
+                "valeur-current-company-domain-name"
+              ],
+              [
+                "current_company_employee_count_category",
+                "custom"
+              ],
+              [
+                "current_company_employee_count_max",
+                "valeur-current-company-employee-count-max"
+              ],
+              [
+                "current_company_employee_count_min",
+                "valeur-current-company-employee-count-min"
+              ],
+              [
+                "current_company_follower_count_max",
+                "valeur-current-company-follower-count-max"
+              ],
+              [
+                "current_company_follower_count_min",
+                "valeur-current-company-follower-count-min"
+              ],
+              [
+                "current_company_founded_after_year",
+                "valeur-current-company-founded-after-year"
+              ],
+              [
+                "current_company_founded_before_year",
+                "valeur-current-company-founded-before-year"
+              ],
+              [
+                "current_company_funding_amount_max",
+                "valeur-current-company-funding-amount-max"
+              ],
+              [
+                "current_company_funding_amount_min",
+                "valeur-current-company-funding-amount-min"
+              ],
+              [
+                "current_company_funding_raised_after",
+                "valeur-current-company-funding-raised-after"
+              ],
+              [
+                "current_company_funding_raised_before",
+                "valeur-current-company-funding-raised-before"
+              ],
+              [
+                "current_company_industry",
+                "valeur-current-company-industry"
+              ],
+              [
+                "current_company_name",
+                "valeur-current-company-name"
+              ],
+              [
+                "current_company_primary_industry",
+                "valeur-current-company-primary-industry"
+              ],
+              [
+                "current_company_profile_url",
+                "valeur-current-company-profile-url"
+              ],
+              [
+                "current_company_region",
+                "valeur-current-company-region"
+              ],
+              [
+                "current_company_specialities",
+                "valeur-current-company-specialities"
+              ],
+              [
+                "current_company_type",
+                "EDUCATIONAL"
+              ],
+              [
+                "current_job_description",
+                "valeur-current-job-description"
+              ],
+              [
+                "current_role_after",
+                "valeur-current-role-after"
+              ],
+              [
+                "current_role_before",
+                "valeur-current-role-before"
+              ],
+              [
+                "current_role_title",
+                "valeur-current-role-title"
+              ],
+              [
+                "education_degree_name",
+                "valeur-education-degree-name"
+              ],
+              [
+                "education_field_of_study",
+                "valeur-education-field-of-study"
+              ],
+              [
+                "education_school_name",
+                "valeur-education-school-name"
+              ],
+              [
+                "education_school_profile_url",
+                "valeur-education-school-profile-url"
+              ],
+              [
+                "enrich_profiles",
+                "skip"
+              ],
+              [
+                "first_name",
+                "valeur-first-name"
+              ],
+              [
+                "follower_count_max",
+                "valeur-follower-count-max"
+              ],
+              [
+                "follower_count_min",
+                "valeur-follower-count-min"
+              ],
+              [
+                "groups",
+                "valeur-groups"
+              ],
+              [
+                "headline",
+                "valeur-headline"
+              ],
+              [
+                "industries",
+                "valeur-industries"
+              ],
+              [
+                "interests",
+                "valeur-interests"
+              ],
+              [
+                "languages",
+                "valeur-languages"
+              ],
+              [
+                "last_name",
+                "valeur-last-name"
+              ],
+              [
+                "page_size",
+                "valeur-page-size"
+              ],
+              [
+                "past_company_name",
+                "valeur-past-company-name"
+              ],
+              [
+                "past_company_profile_url",
+                "valeur-past-company-profile-url"
+              ],
+              [
+                "past_job_description",
+                "valeur-past-job-description"
+              ],
+              [
+                "past_role_title",
+                "valeur-past-role-title"
+              ],
+              [
+                "public_identifier_in_list",
+                "valeur-public-identifier-in-list"
+              ],
+              [
+                "public_identifier_not_in_list",
+                "valeur-public-identifier-not-in-list"
+              ],
+              [
+                "region",
+                "valeur-region"
+              ],
+              [
+                "skills_all_in_list",
+                "valeur-skills-all-in-list"
+              ],
+              [
+                "skills",
+                "valeur-skills"
+              ],
+              [
+                "summary",
+                "valeur-summary"
+              ],
+              [
+                "use_cache",
+                "if-present"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/search/person",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_credit_balance",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v2/credit-balance",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/enrichlayer/enrichlayer.yaml"
+}
