@@ -1,0 +1,533 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "dockerhub_repository",
+      "description": "Get details of all the repositories in your DockerHub.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Docker Hub account ID."
+        },
+        {
+          "name": "namespace",
+          "type": "STRING",
+          "description": "Namespace of the repository."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the repository."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the repository."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating the last update time of the repository."
+        },
+        {
+          "name": "pull_count",
+          "type": "INT",
+          "description": "Number of pulls or downloads of the repository."
+        },
+        {
+          "name": "star_count",
+          "type": "INT",
+          "description": "Number of stars or likes received by the repository."
+        },
+        {
+          "name": "is_private",
+          "type": "BOOL",
+          "description": "Boolean value indicating if the repository is private or not."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "namespace",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "dockerhub_tag",
+      "description": "Get details of all the tags in your DockerHub.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Docker Hub account ID."
+        },
+        {
+          "name": "namespace",
+          "type": "STRING",
+          "description": "Namespace of the repository."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the tag."
+        },
+        {
+          "name": "full_size",
+          "type": "INT",
+          "description": "Full size of the tag."
+        },
+        {
+          "name": "last_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating the last update time of the tag."
+        },
+        {
+          "name": "last_updater_user_name",
+          "type": "STRING",
+          "description": "Username by whom the tag was last updated."
+        },
+        {
+          "name": "images",
+          "type": "JSON",
+          "description": "List of images associated with the tag."
+        },
+        {
+          "name": "last_pulled",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating when the tag was last pulled."
+        },
+        {
+          "name": "last_pushed",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating when the tag was last pushed."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the tag."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "namespace",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "dockerhub_token",
+      "description": "Get details of all the personal access tokens in your DockerHub.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Docker Hub account ID."
+        },
+        {
+          "name": "uuid",
+          "type": "STRING",
+          "description": "Universally Unique Identifier (UUID) of the token."
+        },
+        {
+          "name": "client_id",
+          "type": "STRING",
+          "description": "Client ID associated with the token."
+        },
+        {
+          "name": "creator_ip",
+          "type": "STRING",
+          "description": "IP address of the creator or originator of the token."
+        },
+        {
+          "name": "creator_ua",
+          "type": "STRING",
+          "description": "User-Agent (UA) string of the creator or originator of the token."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating when the token was created."
+        },
+        {
+          "name": "last_used",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating the last time the token was used."
+        },
+        {
+          "name": "generated_by",
+          "type": "STRING",
+          "description": "Entity that generated the token."
+        },
+        {
+          "name": "is_active",
+          "type": "BOOL",
+          "description": "Boolean value indicating whether the token is active or not."
+        },
+        {
+          "name": "token",
+          "type": "STRING",
+          "description": "Actual token value used for authentication or authorization purposes."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description or additional information about the token."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "uuid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "dockerhub_user",
+      "description": "Get details of the logged in user.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "Docker Hub account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the user."
+        },
+        {
+          "name": "full_name",
+          "type": "STRING",
+          "description": "Full name of the user."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "Location of the user."
+        },
+        {
+          "name": "company",
+          "type": "STRING",
+          "description": "Company associated with the user."
+        },
+        {
+          "name": "joined",
+          "type": "TIMESTAMP",
+          "description": "Timestamp indicating when the user joined."
+        },
+        {
+          "name": "seats",
+          "type": "INT",
+          "description": "Number of seats consumed."
+        },
+        {
+          "name": "private_repositories",
+          "type": "INT",
+          "description": "Number of private repositories consumed."
+        },
+        {
+          "name": "teams",
+          "type": "INT",
+          "description": "Number of teams consumed."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

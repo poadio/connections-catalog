@@ -1,0 +1,48 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-launchdarkly v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: launchdarkly
+name: "LaunchDarkly"
+family: infra
+description: "Tables de LaunchDarkly lues par le plugin Steampipe turbot/steampipe-plugin-launchdarkly (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-launchdarkly/blob/v1.3.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://app.launchdarkly.com/api/v2"
+auth:
+  type: "header"
+  header: "Authorization"
+  secret: "access_token"
+test:
+  method: GET
+  path: "/caller-identity"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "app.launchdarkly.com"
+fields:
+  - key: access_token
+    label: "Jeton d'accès"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: launchdarkly
+  repo: turbot/steampipe-plugin-launchdarkly
+  version: v1.3.0
+  commit: 265c169aec0ed9a75ee4108caa7356c123d78d8f
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "f771358f3501e66b2ba1b1ba3cb8553ca01ab390c3b889b458d08cbd10295781"
+    linux_arm64: "b7cb59deb0daad9c7dbf761042dbe08ba4bbb6ff86b4a7710629e22c5c450a94"
+  config:
+    access_token: "{{access_token}}"

@@ -1,0 +1,47 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-mailchimp v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: mailchimp
+name: "Mailchimp"
+family: applications
+description: "Tables de Mailchimp lues par le plugin Steampipe turbot/steampipe-plugin-mailchimp (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mailchimp.svg"
+docs: "https://github.com/turbot/steampipe-plugin-mailchimp/blob/v1.3.0/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "mailchimp_list"
+provides:
+  - tabular
+categories:
+  - marketing
+hosts:
+  - "*.api.mailchimp.com"
+fields:
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: mailchimp
+  repo: turbot/steampipe-plugin-mailchimp
+  version: v1.3.0
+  commit: b6d3ef9fa9408be059fc7f7a2e75e5ab9cf67f81
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "bb19d7e0f45d2d954a2f30b7258c4e625555251863082cf7e6fcecb06127f9d3"
+    linux_arm64: "c4c585411954b9569660eda950e4338d951062618fbfebc9e9f6b3c22137f12a"
+  config:
+    api_key: "{{api_key}}"

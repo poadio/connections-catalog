@@ -1,0 +1,59 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe ellisvalentiner/steampipe-plugin-confluence v0.0.12 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: confluence
+name: "Confluence"
+family: infra
+description: "Tables de Confluence lues par le plugin Steampipe ellisvalentiner/steampipe-plugin-confluence (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/confluence.svg"
+docs: "https://github.com/ellisvalentiner/steampipe-plugin-confluence/blob/v0.0.12/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "confluence_space"
+provides:
+  - tabular
+categories:
+  - productivity
+hosts:
+  - "*.atlassian.net"
+fields:
+  - key: base_url
+    label: "Adresse du site"
+    kind: text
+    required: true
+    placeholder: "https://monentreprise.atlassian.net/wiki"
+  - key: username
+    label: "Adresse e-mail"
+    kind: text
+    required: true
+    placeholder: "name@company.domain"
+  - key: token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: confluence
+  repo: ellisvalentiner/steampipe-plugin-confluence
+  version: v0.0.12
+  commit: a39c6f7998a25cf6a78d416aa8328b739fed632f
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "57350de3bbeedc0cf04d226aef6c4ee5a9de67dbc084cbc3af1be30cd4a428b4"
+    linux_arm64: "2d19318703419e9318e04c09640b2c18b0e1f90d3a1c800d9eca2c4aa34e8611"
+  config:
+    base_url: "{{base_url}}"
+    username: "{{username}}"
+    token: "{{token}}"

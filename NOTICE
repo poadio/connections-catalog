@@ -52,17 +52,77 @@ publié par son auteur (engine 0.77.0). Le binaire est compilé par la CI de ce 
 n'est repris : ni sa CLI, ni son FDW. L'outil scripts/steampipe/schema utilise le protocole gRPC du SDK des plugins
 (turbot/steampipe-plugin-sdk, Apache 2.0).
 
+steampipe-plugin-abuseipdb
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-abuseipdb (v1.3.0, commit a2ba18fb0b1706095af384bf2118c43515e10d4d)
+  Type : connecteurs/abuseipdb/
+
+steampipe-plugin-algolia
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-algolia (v1.3.0, commit 417d674b306a1e95dd38989c78ca293689ee4e79)
+  Type : connecteurs/algolia/
+
+steampipe-plugin-auth0
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-auth0 (v1.2.0, commit 8bd119c10597dbf0ec18a9d6cf1d96b7cd35ed27)
+  Type : connecteurs/auth0/
+
+steampipe-plugin-aws
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-aws (v1.38.0, commit c9d9d1134eeee8b72e58603a22c0d367c4754084)
+  Type : connecteurs/aws/
+
+steampipe-plugin-azure
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-azure (v1.19.0, commit 307112883e015a71f5c46ec083f6f445f590b892)
+  Type : connecteurs/azure/
+
+steampipe-plugin-azuread
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-azuread (v1.11.1, commit d30a01bcb3fd2c2666a33ded337f4bc1cac40c12)
+  Type : connecteurs/azuread/
+
+steampipe-plugin-azuredevops
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-azuredevops (v1.3.0, commit a69549872c01b80333c5f85ca3d8183502ee2843)
+  Type : connecteurs/azuredevops/
+
 steampipe-plugin-bitbucket
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-bitbucket (v1.4.0, commit a79af7c60f96118d26a2ea6928b63e0de5af3687)
   Type : connecteurs/bitbucket/
 
+steampipe-plugin-circleci
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-circleci (v1.3.0, commit e5602574dd5315944a513eb29e32b45ff8a4abd6)
+  Type : connecteurs/circleci/
+
+steampipe-plugin-clickup
+  Auteur : The APS Group
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/theapsgroup/steampipe-plugin-clickup (v0.1.0, commit 3495801f71776f441c587769df31b9f7dfa2a909)
+  Type : connecteurs/clickup/
+
 steampipe-plugin-cloudflare
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-cloudflare (v1.6.2, commit a5dbbb5dcc95bf409a67eeadccb876d77b478faf)
   Type : connecteurs/cloudflare/
+
+steampipe-plugin-confluence
+  Auteur : Ellis Valentiner
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/ellisvalentiner/steampipe-plugin-confluence (v0.0.12, commit a39c6f7998a25cf6a78d416aa8328b739fed632f)
+  Type : connecteurs/confluence/
 
 steampipe-plugin-datadog
   Auteur : Turbot
@@ -76,11 +136,53 @@ steampipe-plugin-digitalocean
   https://github.com/turbot/steampipe-plugin-digitalocean (v1.3.0, commit 3db631c4f281a5975b67c2d031c7b1c85f27f16d)
   Type : connecteurs/digitalocean/
 
+steampipe-plugin-dockerhub
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-dockerhub (v1.3.0, commit b49dbd5beb1a9ec69a3287c1ff311032b97050b4)
+  Type : connecteurs/dockerhub/
+
+steampipe-plugin-duo
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-duo (v1.3.0, commit 87197c07bf97b2a62b871af0ab81fca623d9a094)
+  Type : connecteurs/duo/
+
+steampipe-plugin-fly
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-fly (v1.3.0, commit 6d5eda09b82d142640c4c4c27f9f6e3ec1959c4f)
+  Type : connecteurs/fly/
+
+steampipe-plugin-gandi
+  Auteur : François de Metz
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/francois2metz/steampipe-plugin-gandi (v1.1.0, commit 143423da7b94683491964bedd2faa857687099a7)
+  Type : connecteurs/gandi/
+
+steampipe-plugin-gcp
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-gcp (v1.15.0, commit 6e82a0317aa2f421ae44516adccb7d458359625d)
+  Type : connecteurs/gcp/
+
 steampipe-plugin-github
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-github (v1.11.2, commit 2cdcb718c86a672f5f8a056e82c8ab4c6c168c10)
   Type : connecteurs/github/
+
+steampipe-plugin-godaddy
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-godaddy (v1.3.0, commit 1072544445c04235e4bb96613f5ed502cd8a46a2)
+  Type : connecteurs/godaddy/
+
+steampipe-plugin-googleworkspace
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-googleworkspace (v1.4.0, commit 449ed730bb96d41732181dda607d8c13e337a7e0)
+  Type : connecteurs/googleworkspace/
 
 steampipe-plugin-hackernews
   Auteur : Turbot
@@ -112,11 +214,47 @@ steampipe-plugin-jira
   https://github.com/turbot/steampipe-plugin-jira (v2.0.5, commit 20063acd4a86671c5126a838e2f0f27f5f98cc27)
   Type : connecteurs/jira/
 
+steampipe-plugin-jumpcloud
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-jumpcloud (v1.3.0, commit 981386206bc205c46d13c6f0363fefa3f1fecedc)
+  Type : connecteurs/jumpcloud/
+
+steampipe-plugin-launchdarkly
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-launchdarkly (v1.3.0, commit 265c169aec0ed9a75ee4108caa7356c123d78d8f)
+  Type : connecteurs/launchdarkly/
+
 steampipe-plugin-linear
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-linear (v1.3.0, commit 38801e79c1d2166939cac48b9944dfd6ac8803eb)
   Type : connecteurs/linear/
+
+steampipe-plugin-mailchimp
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-mailchimp (v1.3.0, commit b6d3ef9fa9408be059fc7f7a2e75e5ab9cf67f81)
+  Type : connecteurs/mailchimp/
+
+steampipe-plugin-microsoft365
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-microsoft365 (v1.3.0, commit 8262f01096f9207f0be099ee2a2326d30e570e62)
+  Type : connecteurs/microsoft365/
+
+steampipe-plugin-mongodbatlas
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-mongodbatlas (v1.3.0, commit 18914f76247262543615fc0a583e2abcecb441e1)
+  Type : connecteurs/mongodbatlas/
+
+steampipe-plugin-newrelic
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-newrelic (v1.3.0, commit 5872b650ff1db1670b32b10db8c9e3ba2352b563)
+  Type : connecteurs/newrelic/
 
 steampipe-plugin-okta
   Auteur : Turbot
@@ -142,11 +280,23 @@ steampipe-plugin-pagerduty
   https://github.com/turbot/steampipe-plugin-pagerduty (v1.4.0, commit 5e1fa71ad34714721d6b119828e6cb4491224f64)
   Type : connecteurs/pagerduty/
 
+steampipe-plugin-salesforce
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-salesforce (v1.3.1, commit 9d6bb7d8d9eb99eaa8bfb641e3fbc3eabda74510)
+  Type : connecteurs/salesforce/
+
 steampipe-plugin-sentry
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-sentry (v1.3.0, commit 4d035f56c3a5f4010501008195d411bbb023f946)
   Type : connecteurs/sentry/
+
+steampipe-plugin-servicenow
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-servicenow (v1.3.1, commit c9b97cce8c65c300887695cdadcf3d54414f3913)
+  Type : connecteurs/servicenow/
 
 steampipe-plugin-shopify
   Auteur : Turbot
@@ -172,6 +322,12 @@ steampipe-plugin-tailscale
   https://github.com/turbot/steampipe-plugin-tailscale (v1.3.0, commit 4e6ec1796f7bd6fa78cf043b0936a28c3430f704)
   Type : connecteurs/tailscale/
 
+steampipe-plugin-trello
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-trello (v1.3.0, commit 17c256125885de45826a6700d85c37b95a522651)
+  Type : connecteurs/trello/
+
 steampipe-plugin-twilio
   Auteur : Turbot
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
@@ -183,6 +339,18 @@ steampipe-plugin-vercel
   Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/turbot/steampipe-plugin-vercel (v1.3.0, commit df3e3a3b4b6cb15e48b700a31868099714f332a4)
   Type : connecteurs/vercel/
+
+steampipe-plugin-wiz
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-wiz (v1.5.0, commit ff926a0a0b535514c3f8d12cdab61dedd4bf6ca3)
+  Type : connecteurs/wiz/
+
+steampipe-plugin-zendesk
+  Auteur : Turbot
+  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/turbot/steampipe-plugin-zendesk (v1.3.0, commit 505dbc2bfe1f3c9659ac9fa9373c15b212a1dbd2)
+  Type : connecteurs/zendesk/
 
 steampipe-plugin-sdk (protocole gRPC des plugins)
   Auteur : Turbot

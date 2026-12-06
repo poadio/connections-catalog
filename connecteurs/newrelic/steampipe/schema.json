@@ -1,0 +1,2189 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "newrelic_account",
+      "description": "Obtain accounts visible to your user from New Relic.",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the account."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the account."
+        },
+        {
+          "name": "reporting_event_types",
+          "type": "JSON",
+          "description": "An array of event types that are currently reporting in the account."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_alert_channel",
+      "description": "Obtain alert channels for a given New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the alert channel."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the alert channel."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of alert channel (slack, email, webhook, etc)."
+        },
+        {
+          "name": "recipients",
+          "type": "STRING",
+          "description": "The configured recipients of this alert channel."
+        },
+        {
+          "name": "teams",
+          "type": "STRING",
+          "description": "The configured teams associated with this alert channel."
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "description": "The tags associated with the alert channel."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The URL associated with the alert channel."
+        },
+        {
+          "name": "channel",
+          "type": "STRING",
+          "description": "The channel associated with the alert channel."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key associated with the alert channel."
+        },
+        {
+          "name": "route_key",
+          "type": "STRING",
+          "description": "The route key associated with the alert channel."
+        },
+        {
+          "name": "service_key",
+          "type": "STRING",
+          "description": "The service key associated with the alert channel."
+        },
+        {
+          "name": "base_url",
+          "type": "STRING",
+          "description": "The base URL associated with the alert channel."
+        },
+        {
+          "name": "payload_type",
+          "type": "STRING",
+          "description": "The type of the payload sent to the alert channel."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The region in which the alert channel is configured."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "The identifier of the user whom created the alert channel."
+        },
+        {
+          "name": "policies",
+          "type": "JSON",
+          "description": "An array of policy identifiers that link the alert channel to a policy."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_alert_condition",
+      "description": "Obtain alert conditions for a given New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the alert condition."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the alert condition."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the alert condition."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Indicates if the alert condition is enabled."
+        },
+        {
+          "name": "entities",
+          "type": "JSON",
+          "description": "An array of entities associated with the alert condition."
+        },
+        {
+          "name": "metric",
+          "type": "STRING",
+          "description": "The metric type associated with the alert condition."
+        },
+        {
+          "name": "runbook_url",
+          "type": "STRING",
+          "description": "The url of the runbook associated with the alert condition."
+        },
+        {
+          "name": "terms",
+          "type": "JSON",
+          "description": "An array of term objects associated with the alert condition."
+        },
+        {
+          "name": "user_metric",
+          "type": "STRING",
+          "description": "User defined metric associated with the alert condition."
+        },
+        {
+          "name": "user_value_function",
+          "type": "STRING",
+          "description": "User defined value function associated with the alert condition."
+        },
+        {
+          "name": "scope",
+          "type": "STRING",
+          "description": "The scope of the alert condition."
+        },
+        {
+          "name": "gc_metric",
+          "type": "STRING",
+          "description": "The GC metric associated with the alert condition."
+        },
+        {
+          "name": "violation_close_timer",
+          "type": "INT"
+        },
+        {
+          "name": "policy_id",
+          "type": "INT",
+          "description": "Identifier for the policy alert condition belongs to."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "policy_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "policy_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_alert_event",
+      "description": "Obtain alert events from the given New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the alert event."
+        },
+        {
+          "name": "event_type",
+          "type": "STRING",
+          "description": "The type of the alert event."
+        },
+        {
+          "name": "product",
+          "type": "STRING",
+          "description": "The name of the product the alert event relates to."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the alert event."
+        },
+        {
+          "name": "entity_id",
+          "type": "INT",
+          "description": "Identifier of the entity the alert event relates to."
+        },
+        {
+          "name": "entity_type",
+          "type": "STRING",
+          "description": "The type of the entity the alert event relates to."
+        },
+        {
+          "name": "entity_group_id",
+          "type": "INT",
+          "description": "Identifier of the group the entity associated with this alert event."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "Priority of the alert event."
+        },
+        {
+          "name": "incident_id",
+          "type": "INT",
+          "description": "Identifier of the incident for which the alert event was raised."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when alert event was raised."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "product",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "entity_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "entity_group_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "entity_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "event_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "incident_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_alert_incident",
+      "description": "Obtain alert incidents from the given New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the alert incident."
+        },
+        {
+          "name": "opened_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the incident was created."
+        },
+        {
+          "name": "closed_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the incident was closed."
+        },
+        {
+          "name": "incident_preference",
+          "type": "STRING",
+          "description": "The preference of the incident."
+        },
+        {
+          "name": "policy_id",
+          "type": "INT",
+          "description": "Identifier of the policy the incident is associated with."
+        },
+        {
+          "name": "violations",
+          "type": "JSON",
+          "description": "An array of violation identifiers associated with the incident."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_alert_policy",
+      "description": "Obtain alert policies from the given New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the alert policy."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the policy."
+        },
+        {
+          "name": "incident_preference",
+          "type": "STRING",
+          "description": "The preference type of the incident (PER_POLICY, PER_CONDITION, PER_CONDITION_AND_TARGET)."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp at which the policy was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp at which the policy was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_apm_application",
+      "description": "Obtain applications for which APM are collected",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier of the application."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Friendly/display name of the application."
+        },
+        {
+          "name": "language",
+          "type": "STRING",
+          "description": "Language of the application."
+        },
+        {
+          "name": "health_status",
+          "type": "STRING",
+          "description": "Current reported health status of the application."
+        },
+        {
+          "name": "reporting",
+          "type": "BOOL",
+          "description": "Indicates if reporting is enabled for the application."
+        },
+        {
+          "name": "last_reported_at",
+          "type": "TIMESTAMP",
+          "description": "Last report received."
+        },
+        {
+          "name": "response_time",
+          "type": "DOUBLE",
+          "description": "Current response time of the application (at last metric)."
+        },
+        {
+          "name": "throughput",
+          "type": "DOUBLE",
+          "description": "Current throughput of the application (at last metric)."
+        },
+        {
+          "name": "error_rate",
+          "type": "DOUBLE",
+          "description": "Current error rate of the application (at last metric)."
+        },
+        {
+          "name": "apdex_target",
+          "type": "DOUBLE",
+          "description": "The apdex target of the application."
+        },
+        {
+          "name": "apdex_score",
+          "type": "DOUBLE",
+          "description": "Current apdex score of the application (at last metric)."
+        },
+        {
+          "name": "host_count",
+          "type": "INT",
+          "description": "Count of hosts the application is installed on."
+        },
+        {
+          "name": "instance_count",
+          "type": "INT",
+          "description": "Count of instances of the application installed."
+        },
+        {
+          "name": "concurrent_instance_count",
+          "type": "INT",
+          "description": "Count of active concurrent instances (at last metric)."
+        },
+        {
+          "name": "end_user_response_time",
+          "type": "DOUBLE",
+          "description": "Current response time from end-user perspective of the application (at last metric)."
+        },
+        {
+          "name": "end_user_throughput",
+          "type": "DOUBLE",
+          "description": "Current throughput from end-user perspective of the application (at last metric)."
+        },
+        {
+          "name": "end_user_apdex_target",
+          "type": "DOUBLE",
+          "description": "The apdex target from end-user perspective of the application (at last metric)."
+        },
+        {
+          "name": "end_user_apdex_score",
+          "type": "DOUBLE",
+          "description": "Current apdex score from end-user perspective of the application (at last metric)."
+        },
+        {
+          "name": "apdex_threshold",
+          "type": "DOUBLE",
+          "description": "The setting for apdex threshold against the application."
+        },
+        {
+          "name": "end_user_apdex_threshold",
+          "type": "DOUBLE",
+          "description": "The setting for apdex threshold from the end user perspective."
+        },
+        {
+          "name": "real_user_monitoring",
+          "type": "BOOL",
+          "description": "Indicates if real user monitoring is enabled for the application."
+        },
+        {
+          "name": "server_side_config",
+          "type": "BOOL",
+          "description": "Indicates if server side config is used for the application."
+        },
+        {
+          "name": "servers",
+          "type": "JSON",
+          "description": "An array of identifiers for the servers associated with the application."
+        },
+        {
+          "name": "hosts",
+          "type": "JSON",
+          "description": "An array of identifiers for the hosts associated with the applications."
+        },
+        {
+          "name": "instances",
+          "type": "JSON",
+          "description": "An array of identifiers for the instances of the application."
+        },
+        {
+          "name": "alert_policy_id",
+          "type": "INT",
+          "description": "The identifier for the alert policy associated with the application."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "language",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_apm_application_deployment",
+      "description": "Obtain information about application deployments",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier of the deployment."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the deployment."
+        },
+        {
+          "name": "revision",
+          "type": "STRING",
+          "description": "The revision of the deployment."
+        },
+        {
+          "name": "changelog",
+          "type": "STRING",
+          "description": "The changelog entry associated with the deployment."
+        },
+        {
+          "name": "user",
+          "type": "STRING",
+          "description": "The user associated with the deployment."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "The timestamp of when the deployment was deployed."
+        },
+        {
+          "name": "app_id",
+          "type": "INT",
+          "description": "The identifier of the application the deployment is linked to."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_apm_application_instance",
+      "description": "Obtain information about instances of applications for which APM are collected",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier of the application instance."
+        },
+        {
+          "name": "application_name",
+          "type": "STRING",
+          "description": "The name of the application for which this is an instance of."
+        },
+        {
+          "name": "host",
+          "type": "STRING",
+          "description": "Name/Identifier for the host on which the application instance is running."
+        },
+        {
+          "name": "port",
+          "type": "INT",
+          "description": "The port on which the application instance is configured."
+        },
+        {
+          "name": "language",
+          "type": "STRING",
+          "description": "Language of the application instance."
+        },
+        {
+          "name": "health_status",
+          "type": "STRING",
+          "description": "Current reported health status of the application instance."
+        },
+        {
+          "name": "response_time",
+          "type": "DOUBLE",
+          "description": "Current response time of the application instance (at last metric)."
+        },
+        {
+          "name": "throughput",
+          "type": "DOUBLE",
+          "description": "Current throughput of the application instance (at last metric)."
+        },
+        {
+          "name": "error_rate",
+          "type": "DOUBLE",
+          "description": "Current error rate of the application instance (at last metric)."
+        },
+        {
+          "name": "apdex_target",
+          "type": "DOUBLE",
+          "description": "The apdex target of the application instance."
+        },
+        {
+          "name": "apdex_score",
+          "type": "DOUBLE",
+          "description": "Current apdex score of the application instance (at last metric)."
+        },
+        {
+          "name": "host_count",
+          "type": "INT",
+          "description": "Count of hosts the application instance is installed on."
+        },
+        {
+          "name": "instance_count",
+          "type": "INT",
+          "description": "Count of instances of the application instance installed."
+        },
+        {
+          "name": "concurrent_instance_count",
+          "type": "INT",
+          "description": "Count of active concurrent instances (at last metric)."
+        },
+        {
+          "name": "end_user_response_time",
+          "type": "DOUBLE",
+          "description": "Current response time from end-user perspective of the application instance (at last metric)."
+        },
+        {
+          "name": "end_user_throughput",
+          "type": "DOUBLE",
+          "description": "Current throughput from end-user perspective of the application instance (at last metric)"
+        },
+        {
+          "name": "end_user_apdex_target",
+          "type": "DOUBLE",
+          "description": "The apdex target from end-user perspective of the application instance (at last metric)"
+        },
+        {
+          "name": "end_user_apdex_score",
+          "type": "DOUBLE",
+          "description": "Current apdex score from end-user perspective of the application instance (at last metric)"
+        },
+        {
+          "name": "app_id",
+          "type": "INT",
+          "description": "Unique identifier for the application"
+        },
+        {
+          "name": "app_host",
+          "type": "INT",
+          "description": "Unique identifier for the host on which this application instance is running"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_apm_application_metric",
+      "description": "Obtain a list of available metrics for a specific application",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the application metric."
+        },
+        {
+          "name": "values",
+          "type": "JSON",
+          "description": "An array of the values you can obtain for this metric."
+        },
+        {
+          "name": "app_id",
+          "type": "INT",
+          "description": "Identifier for the application."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_apm_application_metric_data",
+      "description": "Obtain metric data for application metrics",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "app_id",
+          "type": "INT",
+          "description": "Unique identifier of the application the metrics belong to."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the metric."
+        },
+        {
+          "name": "from",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of beginning of the metrics."
+        },
+        {
+          "name": "to",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of ending of the metrics."
+        },
+        {
+          "name": "values",
+          "type": "JSON",
+          "description": "The actual metric data."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "from",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "to",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_component",
+      "description": "Obtain information about components in your New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the component."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the component."
+        },
+        {
+          "name": "health_status",
+          "type": "STRING",
+          "description": "The health status of the component."
+        },
+        {
+          "name": "summary_metrics",
+          "type": "JSON",
+          "description": "An array of metric summaries associated with the component."
+        },
+        {
+          "name": "plugin_id",
+          "type": "INT",
+          "description": "Only populated if passed in as a query parameter."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "plugin_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_notification_channel",
+      "description": "Obtain information about notification channels for a specific New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "account_id",
+          "type": "INT",
+          "description": "ID of the account the channel belongs to."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Indicates if the channel is enabled."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the channel was created."
+        },
+        {
+          "name": "destination_id",
+          "type": "STRING",
+          "description": "The ID of the notification destination."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the channel."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the channel."
+        },
+        {
+          "name": "product",
+          "type": "STRING",
+          "description": "Name of the product the channel is created for."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "Array of properties associated with the channel."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the channel."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the channel"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when  channel was last updated."
+        },
+        {
+          "name": "updated_by",
+          "type": "INT",
+          "description": "The ID of the user which last updated the channel."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_notification_destination",
+      "description": "Obtain information about notification destinations for a specific New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "account_id",
+          "type": "INT",
+          "description": "ID of the account the channel belongs to."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Indicates if the destination is enabled."
+        },
+        {
+          "name": "auth",
+          "type": "STRING",
+          "description": "Authentication type used for the destination."
+        },
+        {
+          "name": "is_user_authenticated",
+          "type": "BOOL",
+          "description": "Indicates if current user is authenticated with the destination."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the destination was created."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the channel."
+        },
+        {
+          "name": "last_sent",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when last notification was sent to destination."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the destination."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "Array of properties associated with the destination."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the destination."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the destination."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when destination was last updated."
+        },
+        {
+          "name": "updated_by",
+          "type": "INT",
+          "description": "The ID of the user which last updated the channel."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "newrelic_plugin",
+      "description": "Obtain information about plugins installed in your New Relic account",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "STRING",
+          "description": "Unique identifier of the current user."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique identifier for the plugin."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the plugin."
+        },
+        {
+          "name": "guid",
+          "type": "STRING",
+          "description": "The GUID associated with the plugin."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the plugin."
+        },
+        {
+          "name": "publisher",
+          "type": "STRING",
+          "description": "The publisher of the plugin."
+        },
+        {
+          "name": "component_agent_count",
+          "type": "INT",
+          "description": "Count of component agents associated with the plugin."
+        },
+        {
+          "name": "created_at",
+          "type": "STRING",
+          "description": "Timestamp at which the plugin record was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "STRING",
+          "description": "Timestamp at which the plugin was last updated."
+        },
+        {
+          "name": "short_name",
+          "type": "STRING",
+          "description": "The short version of the plugin name."
+        },
+        {
+          "name": "publisher_support_url",
+          "type": "STRING",
+          "description": "The support URL from the plugin's publisher."
+        },
+        {
+          "name": "publisher_about_url",
+          "type": "STRING",
+          "description": "The about URL from the plugin's publisher."
+        },
+        {
+          "name": "download_url",
+          "type": "STRING",
+          "description": "The download URL for the plugin."
+        },
+        {
+          "name": "published_version",
+          "type": "STRING",
+          "description": "The published version of the plugin."
+        },
+        {
+          "name": "has_unpublished_changes",
+          "type": "BOOL",
+          "description": "Indicates if the plugin has unpublished changes."
+        },
+        {
+          "name": "is_public",
+          "type": "BOOL",
+          "description": "Indicates if the plugin is publicly available."
+        },
+        {
+          "name": "summary_metrics",
+          "type": "JSON",
+          "description": "An array of metric summaries associated with the plugin."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "profile_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

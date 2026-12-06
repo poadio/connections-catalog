@@ -1,0 +1,691 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "confluence_content",
+      "description": "Confluence Content.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Automatically assigned when the content is created"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The content title"
+        },
+        {
+          "name": "space_key",
+          "type": "STRING",
+          "description": "The space containing the content"
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The content status"
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The content type (page, blogpost, attachment or content)"
+        },
+        {
+          "name": "version_number",
+          "type": "INT",
+          "description": "The content version"
+        },
+        {
+          "name": "last_modified",
+          "type": "STRING",
+          "description": "When the content was last modified."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The content tags."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "space_key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "title",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "confluence_content_body_storage",
+      "description": "Confluence Content Body in the Storage Format.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the content."
+        },
+        {
+          "name": "representation",
+          "type": "STRING",
+          "description": "The representation type of the content."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "The content body."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "confluence_content_body_view",
+      "description": "Confluence Content Body in the View Format.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the content."
+        },
+        {
+          "name": "representation",
+          "type": "STRING",
+          "description": "The representation type of the content."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "The content body."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "confluence_content_label",
+      "description": "Confluence Content Label.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Automatically assigned when the label is created"
+        },
+        {
+          "name": "content_id",
+          "type": "STRING",
+          "description": "Automatically assigned when the content is created"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The content title"
+        },
+        {
+          "name": "space_key",
+          "type": "STRING",
+          "description": "The space containing the content"
+        },
+        {
+          "name": "prefix",
+          "type": "STRING",
+          "description": "The label prefix"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The label name"
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "description": "The label"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "content_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "space_key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "title",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "confluence_content_version",
+      "description": "Confluence Content Version.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the content."
+        },
+        {
+          "name": "number",
+          "type": "INT",
+          "description": "The content version number."
+        },
+        {
+          "name": "when",
+          "type": "STRING",
+          "description": "When the content version was published."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "The content version message."
+        },
+        {
+          "name": "minor_edit",
+          "type": "BOOL",
+          "description": "Whether the version corresponds to a minor edit."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The username for the content version's author."
+        },
+        {
+          "name": "userKey",
+          "type": "STRING",
+          "description": "The user key for the content version's author."
+        },
+        {
+          "name": "accountId",
+          "type": "STRING",
+          "description": "The account ID for the content version's author."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email for the content version's author."
+        },
+        {
+          "name": "displayName",
+          "type": "STRING",
+          "description": "The display name for the content version's author."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "confluence_search_content",
+      "description": "Confluence Search Content.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Automatically assigned when the content is created."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The content title"
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The content status"
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The content type (page, blogpost, attachment or content)"
+        },
+        {
+          "name": "last_modified",
+          "type": "STRING",
+          "description": "When the content was last modified"
+        },
+        {
+          "name": "cql",
+          "type": "STRING",
+          "description": "The Confluence query language."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "cql",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "confluence_space",
+      "description": "Confluence Space.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Automatically assigned when the space is created"
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of the space."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the space."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of space."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the space."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

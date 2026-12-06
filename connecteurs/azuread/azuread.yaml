@@ -1,0 +1,62 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-azuread v1.11.1 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: azuread
+name: "Azure Active Directory"
+family: infra
+description: "Tables de Azure Active Directory lues par le plugin Steampipe turbot/steampipe-plugin-azuread (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-azuread/blob/v1.11.1/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "azuread_user"
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "login.microsoftonline.com"
+  - "graph.microsoft.com"
+fields:
+  - key: tenant_id
+    label: "Identifiant du locataire (tenant)"
+    kind: text
+    required: true
+    placeholder: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+  - key: client_id
+    label: "Identifiant client"
+    kind: text
+    required: true
+    placeholder: "YYYYYYYY-YYYY-YYYY-YYYY-YYYYYYYYYYYY"
+  - key: client_secret
+    label: "Secret client"
+    kind: secret
+    required: true
+  - key: certificate_password
+    label: "Certificate password"
+    kind: secret
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: azuread
+  repo: turbot/steampipe-plugin-azuread
+  version: v1.11.1
+  commit: d30a01bcb3fd2c2666a33ded337f4bc1cac40c12
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "14f4824041ac2e7aaa307c8bde59543a01122b22cc6fd99baf9b2e73f6b7f92b"
+    linux_arm64: "87bd3ecaf66debbb74e59fd7baf289ad3fdfbd1856ead77e9555965856f65734"
+  config:
+    tenant_id: "{{tenant_id}}"
+    client_id: "{{client_id}}"
+    client_secret: "{{client_secret}}"
+    certificate_password: "{{certificate_password}}"

@@ -1,0 +1,754 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "algolia_api_key",
+      "description": "API keys for the algolia account.",
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique identifier for the algolia application."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "API key value."
+        },
+        {
+          "name": "acl",
+          "type": "JSON",
+          "description": "List of permissions the key contains."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date at which the key has been created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the key."
+        },
+        {
+          "name": "indexes",
+          "type": "JSON",
+          "description": "The list of targeted indices, if any."
+        },
+        {
+          "name": "max_hits_per_query",
+          "type": "INT",
+          "description": "Maximum number of hits this API key can retrieve in one call."
+        },
+        {
+          "name": "max_queries_per_ip_per_hour",
+          "type": "INT",
+          "description": "Maximum number of API calls allowed from an IP address per hour."
+        },
+        {
+          "name": "query_parameters",
+          "type": "STRING",
+          "description": "Parameters added to all searches with this key."
+        },
+        {
+          "name": "referers",
+          "type": "JSON"
+        },
+        {
+          "name": "validity",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the date at which the key expires. (0 means it will not expire automatically)."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "algolia_index",
+      "description": "Indices in the account and their metadata.",
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique identifier for the algolia application."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Index name."
+        },
+        {
+          "name": "entries",
+          "type": "INT",
+          "description": "Number of records contained in the index."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Index creation date. If empty then the index has no records."
+        },
+        {
+          "name": "data_size",
+          "type": "INT",
+          "description": "Number of bytes of the index in minified format."
+        },
+        {
+          "name": "file_size",
+          "type": "INT",
+          "description": "Number of bytes of the index binary file."
+        },
+        {
+          "name": "last_build_time_secs",
+          "type": "INT",
+          "description": "Last build time in seconds."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Date of last update. An empty string means that the index has no records."
+        },
+        {
+          "name": "primary",
+          "type": "STRING",
+          "description": "Only present if the index is a replica. Contains the name of the related primary index."
+        },
+        {
+          "name": "replicas",
+          "type": "JSON",
+          "description": "Only present if the index is a primary index with replicas. Contains the names of all linked replicas."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Index settings."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "algolia_log",
+      "description": "Recent log entries across all indexes and operation types. Results are limited to last 1000 entries and/or a maximum of 7 days age.",
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique identifier for the algolia application."
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "description": "Time when the log entry was created."
+        },
+        {
+          "name": "ip",
+          "type": "IPADDR",
+          "description": "IP address of the request client."
+        },
+        {
+          "name": "method",
+          "type": "STRING",
+          "description": "HTTP method used for the query, e.g. GET, POST."
+        },
+        {
+          "name": "answer_code",
+          "type": "INT",
+          "description": "Code of the answer."
+        },
+        {
+          "name": "index",
+          "type": "STRING",
+          "description": "Index the query was executed against, or null for metadata queries."
+        },
+        {
+          "name": "answer",
+          "type": "STRING",
+          "description": "Answer body, truncated after 1000 characters. JSON format, but returned as a string due to the truncation."
+        },
+        {
+          "name": "exhaustive",
+          "type": "BOOL",
+          "description": "Exhaustive flags used during the query."
+        },
+        {
+          "name": "inner_queries",
+          "type": "JSON",
+          "description": "Contains an object for each performed query with the indexName, queryID, offset, and userToken."
+        },
+        {
+          "name": "number_api_calls",
+          "type": "INT",
+          "description": "Number of API calls."
+        },
+        {
+          "name": "processing_time_ms",
+          "type": "INT",
+          "description": "Processing time for the request in milliseconds."
+        },
+        {
+          "name": "query_body",
+          "type": "STRING",
+          "description": "Request body, truncated after 1000 characters."
+        },
+        {
+          "name": "query_headers",
+          "type": "JSON",
+          "description": "HTTP headers for the query."
+        },
+        {
+          "name": "query_number_hits",
+          "type": "INT",
+          "description": "Number of hits returned for the query."
+        },
+        {
+          "name": "sha1",
+          "type": "STRING",
+          "description": "SHA1 ID of the log entry."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the query request."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "algolia_search",
+      "description": "Search results (hits) for a given query.",
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique identifier for the algolia application."
+        },
+        {
+          "name": "index",
+          "type": "STRING",
+          "description": "Name of the index for the search result."
+        },
+        {
+          "name": "rank",
+          "type": "INT",
+          "description": "Rank (position) of the search result. The top result is number 1."
+        },
+        {
+          "name": "hit",
+          "type": "JSON",
+          "description": "Hit data of the search result."
+        },
+        {
+          "name": "highlight_result",
+          "type": "JSON",
+          "description": "Highlight information."
+        },
+        {
+          "name": "object_id",
+          "type": "STRING",
+          "description": "Object ID for this search result."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Query used to obtain the search result."
+        },
+        {
+          "name": "ranking_info",
+          "type": "JSON",
+          "description": "Ranking information for the search result."
+        },
+        {
+          "name": "snippet_result",
+          "type": "JSON",
+          "description": "Snippet information."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "index",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "algolia_search_metadata",
+      "description": "Get metadata for an algolia search, including the number of hits available, facets and other information.",
+      "columns": [
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique identifier for the algolia application."
+        },
+        {
+          "name": "index",
+          "type": "STRING",
+          "description": "Name of the index for the search result."
+        },
+        {
+          "name": "num_hits",
+          "type": "INT",
+          "description": "The number of hits matched by the query."
+        },
+        {
+          "name": "page",
+          "type": "INT",
+          "description": "Index of the current page (zero-based). See the page search parameter."
+        },
+        {
+          "name": "ab_test_variant_id",
+          "type": "INT",
+          "description": "If a search encounters an index that is being A/B tested, this reports the variant ID of the index used."
+        },
+        {
+          "name": "around_lat_long",
+          "type": "STRING",
+          "description": "The computed geo location. Format: ${lat},${lng}, where the latitude and longitude are expressed as decimal floating point numbers."
+        },
+        {
+          "name": "automatic_radius",
+          "type": "STRING",
+          "description": "The automatically computed radius."
+        },
+        {
+          "name": "exhaustive_facets_count",
+          "type": "BOOL",
+          "description": "Whether the facet count is exhaustive (true) or approximate (false)."
+        },
+        {
+          "name": "exhaustive_num_hits",
+          "type": "BOOL",
+          "description": "Whether the nbHits is exhaustive (true) or approximate (false)."
+        },
+        {
+          "name": "facets",
+          "type": "JSON",
+          "description": "A mapping of each facet name to the corresponding facet counts."
+        },
+        {
+          "name": "facets_stats",
+          "type": "JSON",
+          "description": "Statistics for numerical facets."
+        },
+        {
+          "name": "hits_per_page",
+          "type": "INT",
+          "description": "The maximum number of hits returned per page."
+        },
+        {
+          "name": "index_used",
+          "type": "STRING",
+          "description": "Index name used for the query. In the case of an A/B test, the targeted index isn’t always the index used by the query."
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "Used to return warnings about the query."
+        },
+        {
+          "name": "num_pages",
+          "type": "INT",
+          "description": "The number of returned pages. Calculation is based on the total number of hits (nbHits) divided by the number of hits per page (hitsPerPage), rounded up to the nearest integer."
+        },
+        {
+          "name": "params",
+          "type": "JSON",
+          "description": "Parameters passed to the search."
+        },
+        {
+          "name": "parsed_query",
+          "type": "STRING",
+          "description": "The query string that will be searched, after normalization. Normalization includes removing stop words (if removeStopWords is enabled), and transforming portions of the query string into phrase queries."
+        },
+        {
+          "name": "processing_time_ms",
+          "type": "INT",
+          "description": "Time the server took to process the request, in milliseconds. This does not include network time."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Query for the saerch."
+        },
+        {
+          "name": "query_after_removal",
+          "type": "STRING",
+          "description": "A markup text indicating which parts of the original query have been removed in order to retrieve a non-empty result set."
+        },
+        {
+          "name": "query_id",
+          "type": "STRING",
+          "description": "Unique identifier of the search query, to be sent in Insights methods. This identifier links events back to the search query it represents."
+        },
+        {
+          "name": "server_used",
+          "type": "STRING",
+          "description": "Actual host name of the server that processed the request."
+        },
+        {
+          "name": "user_data",
+          "type": "JSON",
+          "description": "User data results from the search."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "index",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "app_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

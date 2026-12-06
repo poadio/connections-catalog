@@ -1,0 +1,1069 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "launchdarkly_access_token",
+      "description": "Fetch a list of all access tokens.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the access token."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the access token."
+        },
+        {
+          "name": "owner_id",
+          "type": "STRING",
+          "description": "A unique identifier of the owner of the organization."
+        },
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "A unique identifier of the member of the organization."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description for the access token."
+        },
+        {
+          "name": "creation_date",
+          "type": "TIMESTAMP",
+          "description": "Creation date of the access token."
+        },
+        {
+          "name": "last_modified",
+          "type": "TIMESTAMP",
+          "description": "Last modified date of the access token."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "Built-in role for the token."
+        },
+        {
+          "name": "token",
+          "type": "STRING",
+          "description": "The token value. When creating or resetting, contains the entire token value. Otherwise, contains the last four characters."
+        },
+        {
+          "name": "service_token",
+          "type": "BOOL",
+          "description": "Whether this is a service token or a personal token."
+        },
+        {
+          "name": "default_api_version",
+          "type": "INT",
+          "description": "The default API version for this token."
+        },
+        {
+          "name": "last_used",
+          "type": "TIMESTAMP",
+          "description": "Date and time when the access token was last used."
+        },
+        {
+          "name": "member",
+          "type": "JSON",
+          "description": "Summary of the member like email, first name, last name etc."
+        },
+        {
+          "name": "custom_role_ids",
+          "type": "JSON",
+          "description": "A list of custom role IDs to use as access limits for the access token."
+        },
+        {
+          "name": "inline_role",
+          "type": "JSON",
+          "description": "An array of policy statements, with three attributes: effect, resources, actions. May be used in place of a built-in or custom role."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The location and content type of related resources."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "launchdarkly_account_member",
+      "description": "Fetch a list of all account members.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The member's ID."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "First name."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "Last Name."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The member's built-in role. If the member has no custom roles, this role will be in effect."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The member's email address."
+        },
+        {
+          "name": "verified",
+          "type": "BOOL",
+          "description": "Whether the member's email address has been verified."
+        },
+        {
+          "name": "pending_invite",
+          "type": "BOOL",
+          "description": "Whether the member has a pending invitation."
+        },
+        {
+          "name": "pending_email",
+          "type": "STRING",
+          "description": "The member's email address before it has been verified, for accounts where email verification is required."
+        },
+        {
+          "name": "mfa",
+          "type": "STRING",
+          "description": "Whether multi-factor authentication is enabled for this member."
+        },
+        {
+          "name": "last_seen",
+          "type": "TIMESTAMP",
+          "description": "Last seen timestamp of the member."
+        },
+        {
+          "name": "creation_date",
+          "type": "TIMESTAMP",
+          "description": "Time when the member was created."
+        },
+        {
+          "name": "custom_roles",
+          "type": "JSON",
+          "description": "The set of custom roles (as keys) assigned to the member."
+        },
+        {
+          "name": "exclude_dashboards",
+          "type": "JSON",
+          "description": "Default dashboards that the member has chosen to ignore."
+        },
+        {
+          "name": "teams",
+          "type": "JSON",
+          "description": "Details on the teams this member is assigned to."
+        },
+        {
+          "name": "permission_grants",
+          "type": "JSON",
+          "description": "A list of permission grants. Permission grants allow a member to have access to a specific action, without having to create or update a custom role."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "launchdarkly_audit_log",
+      "description": "Fetch a list of audit logs.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the resource this audit log entry refers to."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the audit log entry."
+        },
+        {
+          "name": "short_description",
+          "type": "STRING",
+          "description": "Shorter version of the change recorded in the audit log entry."
+        },
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "A unique identifier of the member of the organization."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the change recorded in the audit log entry."
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Date of the audit log."
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "Type of resource."
+        },
+        {
+          "name": "comment",
+          "type": "STRING",
+          "description": "Optional comment for the audit log entry."
+        },
+        {
+          "name": "title_verb",
+          "type": "STRING",
+          "description": "The action and resource recorded in this audit log entry."
+        },
+        {
+          "name": "audit_log_title",
+          "type": "STRING",
+          "description": "A description of what occurred, in the 'format member' 'titleVerb' 'target'."
+        },
+        {
+          "name": "spec",
+          "type": "STRING",
+          "description": "A resource specifier that lets you filter audit log listings by resource."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Text to search for. You can search for the full or partial name of the resource, or full or partial email address of the member who made a change."
+        },
+        {
+          "name": "accesses",
+          "type": "JSON",
+          "description": "Details on the actions performed and resources acted on in this audit log entry."
+        },
+        {
+          "name": "subject",
+          "type": "JSON",
+          "description": "A pointer to a SubjectDataRep object containing additional data about the subject related to this audit log entry. It is optional and may be omitted."
+        },
+        {
+          "name": "member",
+          "type": "JSON",
+          "description": "Summary of the member like email, first name, last name etc."
+        },
+        {
+          "name": "token",
+          "type": "JSON",
+          "description": "Access token data representation."
+        },
+        {
+          "name": "app",
+          "type": "JSON",
+          "description": "Authorized app data representation."
+        },
+        {
+          "name": "target",
+          "type": "JSON",
+          "description": "Target resource representation."
+        },
+        {
+          "name": "parent",
+          "type": "JSON",
+          "description": "Parent resource representation."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "spec",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "date",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "launchdarkly_environment",
+      "description": "Fetch a list of all environments.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the environment."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "A project-unique key for the new environment."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A human-friendly name for the new environment."
+        },
+        {
+          "name": "api_key",
+          "type": "STRING",
+          "description": "API key to use with client-side SDKs."
+        },
+        {
+          "name": "mobile_key",
+          "type": "STRING",
+          "description": "API key to use with mobile SDKs."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The color used to indicate this environment in the UI."
+        },
+        {
+          "name": "default_ttl",
+          "type": "INT",
+          "description": "The default time (in minutes) that the PHP SDK can cache feature flag rules locally."
+        },
+        {
+          "name": "secure_mode",
+          "type": "BOOL",
+          "description": "Ensures that one end user of the client-side SDK cannot inspect the variations for another end user."
+        },
+        {
+          "name": "default_track_events",
+          "type": "BOOL",
+          "description": "Enables tracking detailed information for new flags by default."
+        },
+        {
+          "name": "require_comments",
+          "type": "BOOL",
+          "description": "Whether members who modify flags and segments through the LaunchDarkly user interface are required to add a comment."
+        },
+        {
+          "name": "confirm_changes",
+          "type": "BOOL",
+          "description": "Whether members who modify flags and segments through the LaunchDarkly user interface are required to confirm those changes."
+        },
+        {
+          "name": "project_key",
+          "type": "STRING",
+          "description": "The key of this project."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "Links to other resources within the API. Includes the URL and content type of those resources."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags for this environment."
+        },
+        {
+          "name": "approval_settings",
+          "type": "JSON",
+          "description": "Describe the approval settings of an environment"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "launchdarkly_feature_flag",
+      "description": "Fetch a list of all feature flags.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A human-friendly name for the feature flag."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "A unique key used to reference the flag in your code."
+        },
+        {
+          "name": "kind",
+          "type": "STRING",
+          "description": "Kind of feature flag."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the feature flag."
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "description": "Version of the feature flag."
+        },
+        {
+          "name": "creation_date",
+          "type": "TIMESTAMP",
+          "description": "API key to use with mobile SDKs."
+        },
+        {
+          "name": "include_in_snippet",
+          "type": "BOOL",
+          "description": "TDeprecated, use clientSideAvailability. Whether this flag should be made available to the client-side JavaScript SDK"
+        },
+        {
+          "name": "temporary",
+          "type": "BOOL",
+          "description": "Whether the flag is a temporary flag."
+        },
+        {
+          "name": "maintainer_id",
+          "type": "STRING",
+          "description": "Associated maintainerId for the feature flag."
+        },
+        {
+          "name": "maintainer_team_key",
+          "type": "STRING",
+          "description": "The key of the associated team that maintains this feature flag."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Boolean indicating if the feature flag is archived."
+        },
+        {
+          "name": "archived_date",
+          "type": "TIMESTAMP",
+          "description": "Time when the feature flag has been archived."
+        },
+        {
+          "name": "project_key",
+          "type": "STRING",
+          "description": "The key of this project."
+        },
+        {
+          "name": "variation",
+          "type": "JSON",
+          "description": "An array of possible variations for the flag."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Tags for the feature flag."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The location and content type of related resources."
+        },
+        {
+          "name": "maintainer",
+          "type": "JSON",
+          "description": "Details of the maintainer for the feature flags."
+        },
+        {
+          "name": "goal_ids",
+          "type": "JSON",
+          "description": "An array of goal IDs."
+        },
+        {
+          "name": "experiments",
+          "type": "JSON",
+          "description": "Information about the experiments related to the feature flag."
+        },
+        {
+          "name": "custom_properties",
+          "type": "JSON",
+          "description": "Information about the custom properties."
+        },
+        {
+          "name": "defaults",
+          "type": "JSON",
+          "description": "The index, from the array of variations for this flag, of the variation to serve by default when targeting is on or off."
+        },
+        {
+          "name": "environments",
+          "type": "JSON",
+          "description": "A JSON object containing configuration information for different environments."
+        },
+        {
+          "name": "client_side_availability",
+          "type": "JSON",
+          "description": "An array of possible variations for the flag."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "launchdarkly_project",
+      "description": "Fetch a list of all projects.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of this project."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The key of this project."
+        },
+        {
+          "name": "include_in_snippet_by_default",
+          "type": "BOOL",
+          "description": "A boolean value that indicates whether or not flags created in this project are made available to the client-side JavaScript SDK by default."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A friendly name for the project."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "A comma-separated list of filters."
+        },
+        {
+          "name": "expand",
+          "type": "STRING",
+          "description": "A comma-separated list of properties that can reveal additional information in the response."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The location and content type of related resources."
+        },
+        {
+          "name": "default_client_side_availability",
+          "type": "JSON",
+          "description": "A set of boolean values which represent the client side availability."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags for the project."
+        },
+        {
+          "name": "environments",
+          "type": "JSON",
+          "description": "Details of the environment associated to the project."
+        },
+        {
+          "name": "flag_defaults",
+          "type": "JSON",
+          "description": "Details of the flag defaults for a specific project."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "expand",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "launchdarkly_team",
+      "description": "Fetch a list of all teams.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "A human-friendly name for the team."
+        },
+        {
+          "name": "key",
+          "type": "STRING",
+          "description": "The team key."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description for the team."
+        },
+        {
+          "name": "creation_date",
+          "type": "TIMESTAMP",
+          "description": "Creation date of the team."
+        },
+        {
+          "name": "last_modified",
+          "type": "TIMESTAMP",
+          "description": "Last modified date and team."
+        },
+        {
+          "name": "idp_synced",
+          "type": "BOOL",
+          "description": "Whether the team has been synced with an external identity provider (IdP). Team sync is available to customers on an Enterprise plan."
+        },
+        {
+          "name": "members",
+          "type": "STRING",
+          "description": "Team member details."
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "description": "The team version."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "A comma-separated list of filters."
+        },
+        {
+          "name": "expand",
+          "type": "STRING",
+          "description": "A comma-separated list of properties that can reveal additional information in the response."
+        },
+        {
+          "name": "access",
+          "type": "JSON",
+          "description": "Defines the access levels designated to the team members."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The location and content type of related resources."
+        },
+        {
+          "name": "roles",
+          "type": "JSON",
+          "description": "Custom roles assigned to the team."
+        },
+        {
+          "name": "projects",
+          "type": "JSON",
+          "description": "Project details associated with the team."
+        },
+        {
+          "name": "maintainers",
+          "type": "JSON",
+          "description": "Team maintainer details."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "expand",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "key",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

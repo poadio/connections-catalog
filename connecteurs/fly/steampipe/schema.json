@@ -1,0 +1,1041 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "fly_app",
+      "description": "Fly App",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the app."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the app."
+        },
+        {
+          "name": "network",
+          "type": "STRING",
+          "description": "Specifies the app network."
+        },
+        {
+          "name": "app_url",
+          "type": "STRING",
+          "description": "The URL of the app."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "The hostname of the app."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the app."
+        },
+        {
+          "name": "deployed",
+          "type": "BOOL",
+          "description": "If true, the app is successfully deployed."
+        },
+        {
+          "name": "current_release_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the current app release."
+        },
+        {
+          "name": "organization",
+          "type": "JSON",
+          "description": "Specifies the organization details where the app is deployed."
+        },
+        {
+          "name": "autoscaling",
+          "type": "JSON",
+          "description": "Specifies the autoscaling information."
+        },
+        {
+          "name": "config",
+          "type": "JSON",
+          "description": "Specifies the app configuration."
+        },
+        {
+          "name": "health_checks",
+          "type": "JSON",
+          "description": "Specifies the app health check information."
+        },
+        {
+          "name": "ip_addresses",
+          "type": "JSON",
+          "description": "A list of IP addresses associated with the app."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_app_certificate",
+      "description": "Fly App Certificate",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The fully qualified domain name of the certificate."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the certificate."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "The hostname of the certificate."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the certificate was created."
+        },
+        {
+          "name": "source",
+          "type": "STRING",
+          "description": "The source of the certificate."
+        },
+        {
+          "name": "certificate_authority",
+          "type": "STRING",
+          "description": "The certificate authority."
+        },
+        {
+          "name": "verified",
+          "type": "BOOL",
+          "description": "If true, the certificate DNS configuration is verified."
+        },
+        {
+          "name": "client_status",
+          "type": "STRING",
+          "description": "The client status of the certificate."
+        },
+        {
+          "name": "dns_provider",
+          "type": "STRING",
+          "description": "The DNS provider of the certificate."
+        },
+        {
+          "name": "dns_validation_hostname",
+          "type": "STRING",
+          "description": "Specifies the DNS validation hostname."
+        },
+        {
+          "name": "dns_validation_instructions",
+          "type": "STRING",
+          "description": "Specifies the DNS validation instructions."
+        },
+        {
+          "name": "dns_validation_target",
+          "type": "STRING",
+          "description": "Specifies the DNS validation target."
+        },
+        {
+          "name": "is_acme_alpn_configured",
+          "type": "BOOL",
+          "description": "If true, certificate acme-alpn is configured."
+        },
+        {
+          "name": "is_acme_dns_configured",
+          "type": "BOOL",
+          "description": "If true, acme-dns is configured for domain validation."
+        },
+        {
+          "name": "is_apex",
+          "type": "BOOL",
+          "description": "True, if the certificate is a apex certificate."
+        },
+        {
+          "name": "is_configured",
+          "type": "BOOL",
+          "description": "If true, certificate is configured with valid DNS configuration."
+        },
+        {
+          "name": "is_wildcard",
+          "type": "BOOL",
+          "description": "If true, the hostname of the certificate contains wildcard."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the app."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_ip",
+      "description": "Fly IP Address",
+      "columns": [
+        {
+          "name": "address",
+          "type": "IPADDR",
+          "description": "The IP address."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the IP address."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the IP address was created."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The region where the IP address is created."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Specifies the type of the IP address."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_location",
+      "description": "Fly Location",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the location."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Specifies the title."
+        },
+        {
+          "name": "locality",
+          "type": "STRING",
+          "description": "Specifies the locality."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The state of the location."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Specifies the country name."
+        },
+        {
+          "name": "coordinates",
+          "type": "JSON",
+          "description": "Specifies the latitude and longitude of the location."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_machine",
+      "description": "Fly Machine",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the machine."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the machine."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The current status of the machine."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The region where the machine is created."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the machine was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the machine was last modified."
+        },
+        {
+          "name": "instance_id",
+          "type": "STRING",
+          "description": "Specifies the instance ID."
+        },
+        {
+          "name": "host_id",
+          "type": "STRING",
+          "description": "Specifies the machine host ID."
+        },
+        {
+          "name": "config",
+          "type": "JSON",
+          "description": "Specifies the machine configuration."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Specifies the application."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "state",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_organization",
+      "description": "Fly Organization",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the organization."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The organization slug name."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the organization."
+        },
+        {
+          "name": "billing_status",
+          "type": "STRING",
+          "description": "The billing status of the organization."
+        },
+        {
+          "name": "credit_balance",
+          "type": "INT",
+          "description": "The current remaining credit balance of the organization."
+        },
+        {
+          "name": "credit_balance_formatted",
+          "type": "STRING",
+          "description": "The formatted current remaining credit balance of the organization."
+        },
+        {
+          "name": "is_credit_card_saved",
+          "type": "BOOL",
+          "description": "If true, a valid credit card is provided for billing."
+        },
+        {
+          "name": "ssh_certificate",
+          "type": "STRING",
+          "description": "Specifies the SSH certificate."
+        },
+        {
+          "name": "internal_numeric_id",
+          "type": "STRING",
+          "description": "The internal numeric ID of the organization."
+        },
+        {
+          "name": "active_discount_name",
+          "type": "STRING",
+          "description": "Specifies the active discount name."
+        },
+        {
+          "name": "viewer_role",
+          "type": "STRING",
+          "description": "Indicates who can view the details."
+        },
+        {
+          "name": "remote_builder_image",
+          "type": "STRING",
+          "description": "Specifies the remote builder image of the organization."
+        },
+        {
+          "name": "add_on_sso_link",
+          "type": "STRING",
+          "description": "Specifies the addOn SSO link."
+        },
+        {
+          "name": "trust",
+          "type": "STRING",
+          "description": "Specifies the trust level. Possible values are: UNKNOWN, RESTRICTED, BANNED, LOW, HIGH."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_organization_member",
+      "description": "Fly Organization Member",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the member."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the member."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address of the member."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The username of the member."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the member was created."
+        },
+        {
+          "name": "two_factor_protection",
+          "type": "BOOL",
+          "description": "If true, two-factor authentication is enabled for the member."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The role of the member in the organization."
+        },
+        {
+          "name": "avatar_url",
+          "type": "STRING",
+          "description": "The avatar URL of the member."
+        },
+        {
+          "name": "last_region",
+          "type": "STRING",
+          "description": "Specifies the region the member is recently accessed to."
+        },
+        {
+          "name": "has_node_proxy_apps",
+          "type": "BOOL",
+          "description": "True, if the member has node proxy app."
+        },
+        {
+          "name": "trust",
+          "type": "STRING",
+          "description": "Specifies the trust level. Possible values are: UNKNOWN, RESTRICTED, BANNED, LOW, HIGH."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "The ID of the organization."
+        },
+        {
+          "name": "feature_flags",
+          "type": "JSON",
+          "description": "A list of feature flags."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_redis_database",
+      "description": "Fly Redis Database",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the database."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the database."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "The database hostname."
+        },
+        {
+          "name": "public_url",
+          "type": "STRING",
+          "description": "The public URL of the database."
+        },
+        {
+          "name": "primary_region",
+          "type": "STRING",
+          "description": "The primary region where the database is located."
+        },
+        {
+          "name": "private_ip",
+          "type": "IPADDR",
+          "description": "Specifies the private IP address of the database."
+        },
+        {
+          "name": "password",
+          "type": "STRING",
+          "description": "The database password."
+        },
+        {
+          "name": "add_on_plan_name",
+          "type": "STRING",
+          "description": "Specifies the database plan."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "The database options."
+        },
+        {
+          "name": "read_regions",
+          "type": "JSON",
+          "description": "A list of database replica regions."
+        },
+        {
+          "name": "add_on_plan",
+          "type": "JSON",
+          "description": "Specifies the add-on plan."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the organization."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "fly_volume",
+      "description": "Fly Volume",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the volume."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the volume."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The configuration state of the volume."
+        },
+        {
+          "name": "encrypted",
+          "type": "BOOL",
+          "description": "If true, the volume is encrypted."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The region where the volume is created."
+        },
+        {
+          "name": "size_gb",
+          "type": "INT",
+          "description": "Specifies the size of the volume."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The timestamp when the volume was created."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the volume."
+        },
+        {
+          "name": "internal_id",
+          "type": "STRING",
+          "description": "Specifies the internal ID of the volume."
+        },
+        {
+          "name": "used_bytes",
+          "type": "STRING",
+          "description": "Specifies the amount of storage used in bytes."
+        },
+        {
+          "name": "host_id",
+          "type": "STRING",
+          "description": "Specifies the volume host ID."
+        },
+        {
+          "name": "attached_machine_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the machine; the volume is attached."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the application."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

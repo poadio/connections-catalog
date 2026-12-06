@@ -1,0 +1,1920 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "mongodbatlas_cluster",
+      "description": "MongoDB Atlas Cluster is a NoSQL Database-as-a-Service offering in the public cloud (available in Microsoft Azure, Google Cloud Platform, Amazon Web Services).",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique 24-hexadecimal digit string that identifies the cluster."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the cluster as it appears in Atlas."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the project that this cluster belongs to."
+        },
+        {
+          "name": "auto_scaling",
+          "type": "JSON",
+          "description": "Collection of settings that configures auto-scaling information for the cluster."
+        },
+        {
+          "name": "bi_connector",
+          "type": "JSON",
+          "description": "Configuration settings applied to BI Connector for Atlas on this cluster."
+        },
+        {
+          "name": "cluster_type",
+          "type": "STRING",
+          "description": "Type of the cluster."
+        },
+        {
+          "name": "disk_size_gb",
+          "type": "DOUBLE",
+          "description": "Capacity, in gigabytes, of the host's root volume. Increase this number to add capacity, up to a maximum possible value of 4096 (i.e., 4 TB). This value must be a positive number."
+        },
+        {
+          "name": "encryption_at_rest_provider",
+          "type": "STRING",
+          "description": "Cloud service provider that offers Encryption at Rest."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "Collection of key-value pairs that tag and categorize the cluster. Each key and value has a maximum length of 255 characters."
+        },
+        {
+          "name": "mongodb_version",
+          "type": "STRING",
+          "description": "Version of MongoDB that the cluster is running, in X.Y.Z format."
+        },
+        {
+          "name": "mongodb_major_version",
+          "type": "STRING",
+          "description": "MongoDB Version of the cluster."
+        },
+        {
+          "name": "mongo_uri",
+          "type": "STRING",
+          "description": "Base connection string for the cluster."
+        },
+        {
+          "name": "mongo_uri_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the connection string was last updated."
+        },
+        {
+          "name": "mongo_uri_with_options",
+          "type": "STRING",
+          "description": "Connection string for connecting to the Atlas cluster. Includes the replicaSet, ssl, and authSource query parameters in the connection string with values appropriate for the cluster."
+        },
+        {
+          "name": "num_shards",
+          "type": "INT",
+          "description": "Positive integer that specifies the number of shards for a sharded cluster. If this is set to 1, the cluster is a replica set. If this is set to 2 or higher, the cluster is a sharded cluster with the number of shards specified."
+        },
+        {
+          "name": "paused",
+          "type": "BOOL",
+          "description": "Flag that indicates whether the cluster has been paused."
+        },
+        {
+          "name": "pit_enabled",
+          "type": "BOOL",
+          "description": "Flag that indicates whether the cluster uses continuous cloud backups. More information is available at https://www.mongodb.com/docs/atlas/backup/cloud-backup/overview/#continuous-cloud-backups."
+        },
+        {
+          "name": "provider_backup_enabled",
+          "type": "BOOL",
+          "description": "Flag that indicates if the cluster uses Back Up Your Database Deployment for backups."
+        },
+        {
+          "name": "provider_settings",
+          "type": "JSON",
+          "description": "Configuration for the provisioned hosts on which MongoDB runs. The available options are specific to the cloud service provider."
+        },
+        {
+          "name": "replication_factor",
+          "type": "INT",
+          "description": "Number of replica set members. Each member keeps a copy of your databases, providing high availability and data redundancy."
+        },
+        {
+          "name": "replication_spec",
+          "type": "JSON",
+          "description": "Configuration of each region in the cluster. Each element in this object represents a region where Atlas deploys your cluster."
+        },
+        {
+          "name": "replication_specs",
+          "type": "JSON",
+          "description": "Configuration for each zone in a Global Cluster. Each object in this array represents a zone where Atlas deploys nodes for your Global Cluster."
+        },
+        {
+          "name": "srv_address",
+          "type": "STRING",
+          "description": "Connection string for connecting to the Atlas cluster. The +srv modifier forces the connection to use TLS. The mongoURI parameter lists additional options."
+        },
+        {
+          "name": "state_name",
+          "type": "STRING",
+          "description": "Condition in which the API resource finds the cluster when you called the resource. The resource returns one of the following states: IDLE, CREATING, UPDATING, DELETING, DELETED, REPAIRING."
+        },
+        {
+          "name": "connection_strings",
+          "type": "JSON",
+          "description": "Set of connection strings that your applications use to connect to this cluster."
+        },
+        {
+          "name": "version_release_system",
+          "type": "STRING",
+          "description": "Release cadence that Atlas uses for this cluster."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_container",
+      "description": "Containers in a project allows for cloud provider backed virtual private networking - dubbed as container network peering in MongoDB Atlas.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the container."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier for the project."
+        },
+        {
+          "name": "provider_name",
+          "type": "STRING",
+          "description": "Cloud provider for this Network Peering connection."
+        },
+        {
+          "name": "atlas_cidr_block",
+          "type": "CIDR",
+          "description": "CIDR block that Atlas uses for your clusters."
+        },
+        {
+          "name": "azure_subscription_id",
+          "type": "STRING",
+          "description": "Unique identifer of the Azure subscription in which the VNet resides."
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the Google Cloud project in which the network peer resides. Returns null until a peering connection is created."
+        },
+        {
+          "name": "network_name",
+          "type": "STRING",
+          "description": "Unique identifier of the Network Peering connection in the Atlas project. Returns null until a peering connection is created."
+        },
+        {
+          "name": "provisioned",
+          "type": "BOOL",
+          "description": "Flag that indicates if the project has clusters deployed in the Network Peering container or Azure VNet."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "AWS region where the VCP resides or Azure region where the VNet resides."
+        },
+        {
+          "name": "vnet_name",
+          "type": "STRING",
+          "description": "Unique identifier of your Azure VNet. The value is null if there are no network peering connections in the container."
+        },
+        {
+          "name": "vpc_id",
+          "type": "STRING",
+          "description": "Unique identifier of the project's Network Peering container."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "provider_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_custom_db_role",
+      "description": "Custom roles supports a subset of MongoDB privilege actions. These are defined at the project level, for all clusters in the project.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "role_name",
+          "type": "STRING",
+          "description": "The name of the role."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The unique identifier of the project for this role."
+        },
+        {
+          "name": "actions",
+          "type": "JSON",
+          "description": "Each object in the actions array represents an individual privilege action granted by the role."
+        },
+        {
+          "name": "inherited_roles",
+          "type": "JSON",
+          "description": "Each object in the inherited_roles array represents a key-value pair indicating the inherited role and the database on which the role is granted."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "role_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_database_user",
+      "description": "A database user has access to databases in a mongodb cluster.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "database_name",
+          "type": "STRING",
+          "description": "Database against which the database user authenticates. Database users must provide both a username and authentication database to log into MongoDB."
+        },
+        {
+          "name": "delete_after_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp in ISO 8601 date and time format in UTC after which Atlas deletes the temporary access list entry. Atlas returns this field if you specified an expiration date when creating this access list entry."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the project to which this access list entry applies."
+        },
+        {
+          "name": "labels",
+          "type": "JSON",
+          "description": "List that contains key-value pairs that tag and categorize the database user."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username needed to authenticate to the MongoDB database or collection."
+        },
+        {
+          "name": "roles",
+          "type": "JSON",
+          "description": "List that contains key-value pairs that tag and categorize the database user."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "List that contains key-value pairs that tag and categorize the database user."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "username",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "database_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_org",
+      "description": "Returns a single record containing the parent org of the project.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the organization."
+        },
+        {
+          "name": "is_deleted",
+          "type": "BOOL",
+          "description": "Flag indicating if the organization is deleted."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_org_event",
+      "description": "Org Events allows you to list events for the parent organization of the configured project.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the event."
+        },
+        {
+          "name": "alert_id",
+          "type": "STRING",
+          "description": "Unique identifier for the alert associated with the event."
+        },
+        {
+          "name": "alert_config_id",
+          "type": "STRING",
+          "description": "Unique identifier for the alert configuration associated to the alertId."
+        },
+        {
+          "name": "api_key_id",
+          "type": "STRING",
+          "description": "Unique identifier for the API Key that triggered the event. If this field is present in the response, Atlas does not return the userId field."
+        },
+        {
+          "name": "collection",
+          "type": "STRING",
+          "description": "Name of the collection on which the event occurred. This field can be present when the eventTypeName is either DATA_EXPLORER or DATA_EXPLORER_CRUD."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "UTC date when the event occurred."
+        },
+        {
+          "name": "current_value",
+          "type": "JSON",
+          "description": "Describes the value of the metricName at the time of the event."
+        },
+        {
+          "name": "database",
+          "type": "STRING",
+          "description": "Name of the database on which the event occurred. This field can be present when the eventTypeName is either DATA_EXPLORER or DATA_EXPLORER_CRUD."
+        },
+        {
+          "name": "event_type_name",
+          "type": "STRING",
+          "description": "Human-readable label that indicates the type of event."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The unique identifier for the project in which the event occurred."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "The hostname of the Atlas host machine associated to the event."
+        },
+        {
+          "name": "invoice_id",
+          "type": "STRING",
+          "description": "The unique identifier of the invoice associated to the event."
+        },
+        {
+          "name": "is_global_admin",
+          "type": "BOOL",
+          "description": "Indicates whether the user who triggered the event is a MongoDB employee."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "One or more uniform resource locators that link to sub-resources and/or related resources. The Web Linking Specification explains the relation-types between URLs."
+        },
+        {
+          "name": "metric_name",
+          "type": "STRING",
+          "description": "The name of the metric associated to the alertId."
+        },
+        {
+          "name": "op_type",
+          "type": "STRING",
+          "description": "Type of operation that occurred. This field is present when the eventTypeName is either DATA_EXPLORER or DATA_EXPLORER_CRUD."
+        },
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "The unique identifier for the organization in which the event occurred."
+        },
+        {
+          "name": "payment_id",
+          "type": "STRING",
+          "description": "The unique identifier of the invoice payment associated to the event."
+        },
+        {
+          "name": "port",
+          "type": "INT",
+          "description": "The port on which the mongod or mongos listens."
+        },
+        {
+          "name": "public_key",
+          "type": "STRING",
+          "description": "Public key associated with the API Key that triggered the event. If this field is present in the response, Atlas does not return the 'username' field."
+        },
+        {
+          "name": "remote_address",
+          "type": "STRING",
+          "description": "IP address of the userId Atlas user who triggered the event."
+        },
+        {
+          "name": "replica_set_name",
+          "type": "STRING",
+          "description": "The name of the replica set associated to the event."
+        },
+        {
+          "name": "shard_name",
+          "type": "STRING",
+          "description": "The name of the shard associated to the event."
+        },
+        {
+          "name": "target_public_key",
+          "type": "STRING",
+          "description": "The public key of the API Key targeted by the event."
+        },
+        {
+          "name": "target_username",
+          "type": "STRING",
+          "description": "The username for the Atlas user targeted by the event."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "The unique identifier for the Atlas team associated to the event."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "The unique identifier for the Atlas user who triggered the event. If this field is present in the response, Atlas does not return the apiKeyId field."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The username for the Atlas user who triggered the event. If this field is present in the response, Atlas does not return the publicKey field."
+        },
+        {
+          "name": "whitelist_entry",
+          "type": "STRING",
+          "description": "The white list entry of the API Key targeted by the event."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "alert_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "org_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_project",
+      "description": "Returns details of the project configured in the connection config.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the project."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project."
+        },
+        {
+          "name": "cluster_count",
+          "type": "INT",
+          "description": "The number of Atlas clusters deployed in the project."
+        },
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "The unique identifier of the Atlas organization to which the project belongs."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_project_event",
+      "description": "Project Events allows you to list events for the configured project.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the event."
+        },
+        {
+          "name": "alert_id",
+          "type": "STRING",
+          "description": "Unique identifier for the alert associated with the event."
+        },
+        {
+          "name": "alert_config_id",
+          "type": "STRING",
+          "description": "Unique identifier for the alert configuration associated to the alertId."
+        },
+        {
+          "name": "api_key_id",
+          "type": "STRING",
+          "description": "Unique identifier for the API Key that triggered the event. If this field is present in the response, Atlas does not return the userId field."
+        },
+        {
+          "name": "collection",
+          "type": "STRING",
+          "description": "Name of the collection on which the event occurred. This field can be present when the eventTypeName is either DATA_EXPLORER or DATA_EXPLORER_CRUD."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "UTC date when the event occurred."
+        },
+        {
+          "name": "current_value",
+          "type": "JSON",
+          "description": "Describes the value of the metricName at the time of the event."
+        },
+        {
+          "name": "database",
+          "type": "STRING",
+          "description": "Name of the database on which the event occurred. This field can be present when the eventTypeName is either DATA_EXPLORER or DATA_EXPLORER_CRUD."
+        },
+        {
+          "name": "event_type_name",
+          "type": "STRING",
+          "description": "Human-readable label that indicates the type of event."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The unique identifier for the project in which the event occurred."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "The hostname of the Atlas host machine associated to the event."
+        },
+        {
+          "name": "invoice_id",
+          "type": "STRING",
+          "description": "The unique identifier of the invoice associated to the event."
+        },
+        {
+          "name": "is_global_admin",
+          "type": "BOOL",
+          "description": "Indicates whether the user who triggered the event is a MongoDB employee."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "One or more uniform resource locators that link to sub-resources and/or related resources. The Web Linking Specification explains the relation-types between URLs."
+        },
+        {
+          "name": "metric_name",
+          "type": "STRING",
+          "description": "The name of the metric associated to the alertId."
+        },
+        {
+          "name": "op_type",
+          "type": "STRING",
+          "description": "Type of operation that occurred. This field is present when the eventTypeName is either DATA_EXPLORER or DATA_EXPLORER_CRUD."
+        },
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "The unique identifier for the organization in which the event occurred."
+        },
+        {
+          "name": "payment_id",
+          "type": "STRING",
+          "description": "The unique identifier of the invoice payment associated to the event."
+        },
+        {
+          "name": "port",
+          "type": "INT",
+          "description": "The port on which the mongod or mongos listens."
+        },
+        {
+          "name": "public_key",
+          "type": "STRING",
+          "description": "Public key associated with the API Key that triggered the event. If this field is present in the response, Atlas does not return the 'username' field."
+        },
+        {
+          "name": "remote_address",
+          "type": "STRING",
+          "description": "IP address of the userId Atlas user who triggered the event."
+        },
+        {
+          "name": "replica_set_name",
+          "type": "STRING",
+          "description": "The name of the replica set associated to the event."
+        },
+        {
+          "name": "shard_name",
+          "type": "STRING",
+          "description": "The name of the shard associated to the event."
+        },
+        {
+          "name": "target_public_key",
+          "type": "STRING",
+          "description": "The public key of the API Key targeted by the event."
+        },
+        {
+          "name": "target_username",
+          "type": "STRING",
+          "description": "The username for the Atlas user targeted by the event."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "The unique identifier for the Atlas team associated to the event."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "The unique identifier for the Atlas user who triggered the event. If this field is present in the response, Atlas does not return the apiKeyId field."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The username for the Atlas user who triggered the event. If this field is present in the response, Atlas does not return the publicKey field."
+        },
+        {
+          "name": "whitelist_entry",
+          "type": "STRING",
+          "description": "The white list entry of the API Key targeted by the event."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "alert_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_project_ip_access_list",
+      "description": "Atlas only allows client connections to the database deployment from entries in the project's IP access list. Each entry is either a single IP address or a CIDR-notated range of addresses. For AWS clusters with one or more VPC Peering connections to the same AWS region, you can specify a Security Group associated with a peered VPC. The IP access list applies to all database deployments in the project and can have up to 200 IP access list entries, with the following exception: projects with an existing sharded cluster created before August 25, 2017 can have up to 100 IP access list entries.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "aws_security_group",
+          "type": "STRING",
+          "description": "Unique identifier of AWS security group in this access list entry."
+        },
+        {
+          "name": "cidr_block",
+          "type": "INET",
+          "description": "Range of IP addresses in CIDR notation in this access list entry."
+        },
+        {
+          "name": "comment",
+          "type": "STRING",
+          "description": "Comment associated with this access list entry."
+        },
+        {
+          "name": "delete_after_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp in ISO 8601 date and time format in UTC after which Atlas deletes the temporary access list entry. Atlas returns this field if you specified an expiration date when creating this access list entry."
+        },
+        {
+          "name": "ip_address",
+          "type": "IPADDR",
+          "description": "Entry using an IP address in this access list entry."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the project to which this access list entry applies."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "aws_security_group",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "cidr_block",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "ip_address",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_serverless_instance",
+      "description": "Serverless instances in MongoDB Atlas are instances which are billed on usage, rather than time like in normal clusters.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier of the cluster."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the cluster as it appears in Atlas."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the project that this cluster belongs to."
+        },
+        {
+          "name": "mongodb_version",
+          "type": "STRING",
+          "description": "Version of MongoDB that the serverless instance runs, in \u003cmajor version\u003e.\u003cminor version\u003e format."
+        },
+        {
+          "name": "provider_settings",
+          "type": "JSON",
+          "description": "Configuration for the provisioned hosts on which MongoDB runs. The available options are specific to the cloud service provider."
+        },
+        {
+          "name": "state_name",
+          "type": "STRING",
+          "description": "Stage of deployment of this serverless instance when the resource made its request."
+        },
+        {
+          "name": "connection_strings",
+          "type": "JSON",
+          "description": "Set of connection strings that your applications use to connect to this cluster."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_team",
+      "description": "Teams enable you to grant project access roles to multiple users. You add any number of organization users to a team.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the team."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the team."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "Users assigned to the team."
+        },
+        {
+          "name": "org_id",
+          "type": "STRING",
+          "description": "Unique identifier of the organization for this team."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mongodbatlas_x509_authentication_database_user",
+      "description": "Database Users can authenticate against databases using X.509 certificates. Certificates can be managed by Atlas or can be self-managed.",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Unique identifier for the organization."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Serial number of this certificate."
+        },
+        {
+          "name": "subject",
+          "type": "STRING",
+          "description": "Fully distinguished name of the database user to which this certificate belongs."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Time when Atlas created this X.509 certificate."
+        },
+        {
+          "name": "not_after",
+          "type": "TIMESTAMP",
+          "description": "Time when this certificate expires."
+        },
+        {
+          "name": "months_until_expiration",
+          "type": "INT",
+          "description": "The number of months that the created certificate is valid for before expiry."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Unique identifier of the Atlas project to which this certificate belongs."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

@@ -362,6 +362,14 @@ de champ. `node scripts/steampipe/import.mjs --paquet N --simple-icons <simple-i
 - lecture du code sans l'exécuter (`scripts/steampipe/inspect`) : champs de la configuration (structure à étiquettes
   `hcl`/`cty` de `ConnectionConfigSchema`), hôtes des adresses littérales du plugin et de ses bibliothèques clientes ;
   exemples de `config/<plugin>.spc`, nom et catégorie de `docs/index.md` ;
+- auth et « Tester » : `http:` quand meta sait composer l'auth du service (base_url, auth, GET léger de test) ;
+  sinon `auth: { type: plugin }` et `test: { kind: plugin, table }` (engine 0.79.1) : le plugin s'authentifie seul
+  avec les champs de la connexion (SigV4, client_credentials, deux secrets…), « Tester » lit une ligne d'une table
+  choisie par le script (compte, utilisateur…) ou par `test_table`. Un plugin n'est jamais écarté pour son auth :
+  seulement pour la sécurité (hôtes incertains) ou une impossibilité réelle (fichiers locaux, schéma dynamique) ;
+- vérification par meta : `npm run meta-check` (CI) passe `dist/catalog.json` au code même de meta
+  (`scripts/meta/engine-<v>/check.mjs`, `scripts/meta/bundle.sh`) pour chaque engine ≥ `min_engine`, sans aucun type
+  écarté ;
 - contrôle des hôtes : chaque hôte déclaré (ou le suffixe d'un joker) doit figurer parmi les hôtes relevés, sinon
   `hosts_evidence` dit d'où il vient ; un plugin aux hôtes incertains est écarté (`excluded`, avec la raison) ;
 - champs : secret ou non d'après le nom, réglages internes (délais, essais, tailles de page), chemins de fichiers et

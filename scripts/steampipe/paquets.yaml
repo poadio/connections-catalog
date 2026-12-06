@@ -17,10 +17,13 @@
 #   fields                  réglages d'un champ généré : label, kind, required, default, options, placeholder, hint
 #   categories              catégories du catalogue (facultatif)
 #   rename                  clé du plugin → clé du champ (ex. credentials → service_account, lu par la signature Google)
-#   http                    connexion HTTP du type, obligatoire pour un nouveau type : meta refuse un type sans appel
-#                           « Tester ». base_url, auth (forme de meta), headers (non secrets), test (chemin d'un GET
-#                           léger : whoami, ou liste limitée à 1), fields (champs propres à l'appel HTTP). Sans GET
-#                           léger possible avec les auth de meta, le plugin est écarté (excluded, avec la raison).
+#   http                    connexion HTTP du type, quand meta sait composer l'auth du service : base_url, auth (forme de
+#                           meta), headers (non secrets), test (chemin d'un GET léger : whoami, ou liste limitée à 1),
+#                           fields (champs propres à l'appel HTTP). Sans http : auth.type plugin (engine 0.79.1), le
+#                           plugin s'authentifie seul avec les champs (SigV4, client_credentials, deux secrets…) et
+#                           « Tester » lit une ligne de test_table (sinon la table choisie par import.mjs). Jamais
+#                           d'écart pour une auth différente : seulement pour la sécurité ou une impossibilité réelle.
+#   test_table              table du plugin lue par « Tester » (auth plugin), si le choix automatique ne convient pas
 #   excluded                raison de l'écart (l'entrée n'est pas publiée)
 
 paquets:
@@ -103,7 +106,6 @@ paquets:
         email: { required: true }
       categories: [ customer-support ]
       commit: 505dbc2bfe1f3c9659ac9fa9373c15b212a1dbd2
-      excluded: "pas d'appel « Tester » possible : un jeton d'API Zendesk s'envoie en Basic avec l'identifiant « email/token », que l'auth de meta ne compose pas (le plugin, lui, veut l'adresse seule)"
     - repo: turbot/steampipe-plugin-shopify
       version: v1.3.0
       hosts: [ "*.myshopify.com" ]
@@ -195,7 +197,6 @@ paquets:
         api_key: { required: true }
       categories: [ productivity ]
       commit: 17c256125885de45826a6700d85c37b95a522651
-      excluded: "pas d'appel « Tester » possible : chaque appel porte deux secrets (clé et jeton), que l'auth de meta ne compose pas"
     - repo: turbot/steampipe-plugin-twilio
       version: v1.3.0
       hosts: [ "*.twilio.com" ]
@@ -275,7 +276,6 @@ paquets:
         default_region: { label: "Région", required: true, placeholder: eu-west-3 }
       categories: [ developer-tools ]
       commit: c9d9d1134eeee8b72e58603a22c0d367c4754084
-      excluded: "pas d'appel « Tester » possible : l'API AWS exige une signature SigV4, absente des signatures de la sortie (ovh, google-service-account)"
     - repo: turbot/steampipe-plugin-azure
       version: v1.19.0
       hosts: [ login.microsoftonline.com, management.azure.com, graph.microsoft.com, "*.vault.azure.net", "*.core.windows.net" ]
@@ -288,7 +288,6 @@ paquets:
         client_secret: { required: true }
       categories: [ developer-tools ]
       commit: 307112883e015a71f5c46ec083f6f445f590b892
-      excluded: "pas d'appel « Tester » possible : jeton OAuth client_credentials (Entra ID) que meta ne sait pas obtenir"
     - repo: turbot/steampipe-plugin-gcp
       version: v1.15.0
       hosts: [ "*.googleapis.com" ]
@@ -304,7 +303,8 @@ paquets:
           type: signature
           signature: google-service-account
           service_account: service_account
-          scopes: https://www.googleapis.com/auth/cloud-platform.read-only
+          scopes:
+            - https://www.googleapis.com/auth/cloud-platform.read-only
         test: /projects?pageSize=1
       rename:
         credentials: service_account
@@ -319,7 +319,6 @@ paquets:
         client_secret: { required: true }
       categories: [ developer-tools ]
       commit: d30a01bcb3fd2c2666a33ded337f4bc1cac40c12
-      excluded: "pas d'appel « Tester » possible : jeton OAuth client_credentials (Entra ID) que meta ne sait pas obtenir"
     - repo: turbot/steampipe-plugin-microsoft365
       version: v1.3.0
       hosts: [ login.microsoftonline.com, graph.microsoft.com ]
@@ -332,7 +331,6 @@ paquets:
         user_id: { label: "Utilisateur (adresse ou identifiant)" }
       categories: [ productivity ]
       commit: 8262f01096f9207f0be099ee2a2326d30e570e62
-      excluded: "pas d'appel « Tester » possible : jeton OAuth client_credentials (Entra ID) que meta ne sait pas obtenir"
     - repo: turbot/steampipe-plugin-googleworkspace
       version: v1.4.0
       hosts: [ "*.googleapis.com" ]
@@ -341,7 +339,6 @@ paquets:
         impersonated_user_email: { label: "Utilisateur à emprunter (délégation)", required: true }
       categories: [ productivity ]
       commit: 449ed730bb96d41732181dda607d8c13e337a7e0
-      excluded: "pas d'appel « Tester » possible : délégation à l'échelle du domaine (impersonated_user_email), que la signature google-service-account de la sortie ne porte pas"
     - repo: ellisvalentiner/steampipe-plugin-confluence
       version: v0.0.12
       hosts: [ "*.atlassian.net" ]
@@ -353,13 +350,6 @@ paquets:
         token: { required: true }
       categories: [ productivity ]
       commit: a39c6f7998a25cf6a78d416aa8328b739fed632f
-      http:
-        base_url: "{{base_url}}"
-        auth:
-          type: basic
-          username: username
-          password: token
-        test: /rest/api/user/current
     - repo: turbot/steampipe-plugin-salesforce
       version: v1.3.1
       hosts: [ "*.salesforce.com" ]
@@ -369,7 +359,6 @@ paquets:
         url: { label: "Adresse de l'instance", required: true, placeholder: "https://monentreprise.my.salesforce.com" }
       categories: [ sales-crm ]
       commit: 9d6bb7d8d9eb99eaa8bfb641e3fbc3eabda74510
-      excluded: "pas d'appel « Tester » possible : jeton OAuth obtenu par identifiant et mot de passe, que meta ne sait pas obtenir"
     - repo: turbot/steampipe-plugin-servicenow
       version: v1.3.1
       hosts: [ "*.service-now.com" ]
@@ -378,19 +367,11 @@ paquets:
         instance_url: { label: "Adresse de l'instance", required: true, placeholder: "https://monentreprise.service-now.com" }
       categories: [ customer-support ]
       commit: c9b97cce8c65c300887695cdadcf3d54414f3913
-      http:
-        base_url: "{{instance_url}}/api/now"
-        auth:
-          type: basic
-          username: username
-          password: password
-        test: /table/sys_user?sysparm_limit=1
     - repo: turbot/steampipe-plugin-mongodbatlas
       version: v1.3.0
       hosts: [ cloud.mongodb.com ]
       categories: [ developer-tools ]
       commit: 18914f76247262543615fc0a583e2abcecb441e1
-      excluded: "pas d'appel « Tester » possible : l'API Atlas exige l'auth HTTP Digest, absente de meta"
     - repo: turbot/steampipe-plugin-newrelic
       version: v1.3.0
       hosts: [ api.newrelic.com, api.eu.newrelic.com ]
@@ -414,12 +395,6 @@ paquets:
         domain: { required: true, placeholder: monentreprise.eu.auth0.com }
       categories: [ developer-tools ]
       commit: 8bd119c10597dbf0ec18a9d6cf1d96b7cd35ed27
-      http:
-        base_url: https://{{domain}}/api/v2
-        auth:
-          type: bearer
-          secret: api_token
-        test: /users?per_page=1
     - repo: turbot/steampipe-plugin-circleci
       version: v1.3.0
       hosts: [ circleci.com, api.circleci.com ]
@@ -438,7 +413,6 @@ paquets:
       hosts_evidence: "le client Mailchimp vise https://<dc>.api.mailchimp.com, dc tiré de la clé"
       categories: [ marketing ]
       commit: b6d3ef9fa9408be059fc7f7a2e75e5ab9cf67f81
-      excluded: "pas d'appel « Tester » possible : l'hôte (us6.api.mailchimp.com…) se tire du suffixe de la clé secrète, pas d'un champ"
     - repo: turbot/steampipe-plugin-jumpcloud
       version: v1.3.0
       hosts: [ console.jumpcloud.com ]
@@ -456,22 +430,12 @@ paquets:
       hosts: [ api.fly.io ]
       categories: [ developer-tools ]
       commit: 6d5eda09b82d142640c4c4c27f9f6e3ec1959c4f
-      excluded: "pas d'appel « Tester » possible : api.fly.io ne sert que GraphQL en POST (GET : page d'aide en HTML)"
     - repo: turbot/steampipe-plugin-algolia
       version: v1.3.0
       hosts: [ "*.algolia.net", "*.algolianet.com" ]
       hosts_evidence: "le client Algolia vise <app_id>.algolia.net et <app_id>-N.algolianet.com"
       categories: [ developer-tools ]
       commit: 417d674b306a1e95dd38989c78ca293689ee4e79
-      http:
-        base_url: https://{{app_id}}.algolia.net/1
-        auth:
-          type: header
-          header: X-Algolia-API-Key
-          secret: api_key
-        test: /indexes?page=0&hitsPerPage=1
-        headers:
-          X-Algolia-Application-Id: "{{app_id}}"
     - repo: turbot/steampipe-plugin-launchdarkly
       version: v1.3.0
       hosts: [ app.launchdarkly.com ]
@@ -492,19 +456,6 @@ paquets:
         organization_url: { label: "Adresse de l'organisation", required: true, placeholder: "https://dev.azure.com/monorganisation" }
       categories: [ developer-tools ]
       commit: a69549872c01b80333c5f85ca3d8183502ee2843
-      http:
-        base_url: "{{organization_url}}"
-        auth:
-          type: basic
-          username: username
-          password: personal_access_token
-        test: /_apis/projects?$top=1&api-version=7.0
-        fields:
-          - key: username
-            label: Identifiant (appel « Tester » seulement)
-            kind: text
-            hint: "Libre : Azure DevOps ne lit que le jeton."
-            default: poad
     - repo: turbot/steampipe-plugin-duo
       version: v1.3.0
       hosts: [ "*.duosecurity.com" ]
@@ -513,7 +464,6 @@ paquets:
         api_hostname: { label: "Nom d'hôte de l'API", required: true, placeholder: api-xxxxxxxx.duosecurity.com }
       categories: [ developer-tools ]
       commit: 87197c07bf97b2a62b871af0ab81fca623d9a094
-      excluded: "pas d'appel « Tester » possible : l'API Admin Duo exige une signature HMAC par requête, absente de la sortie"
     - repo: turbot/steampipe-plugin-wiz
       version: v1.5.0
       hosts: [ "*.app.wiz.io" ]
@@ -521,7 +471,6 @@ paquets:
         url: { label: "Adresse de l'API", required: true, placeholder: "https://api.eu1.app.wiz.io/graphql" }
       categories: [ developer-tools ]
       commit: ff926a0a0b535514c3f8d12cdab61dedd4bf6ca3
-      excluded: "pas d'appel « Tester » possible : jeton OAuth client_credentials que meta ne sait pas obtenir"
     - repo: turbot/steampipe-plugin-godaddy
       version: v1.3.0
       hosts: [ api.godaddy.com, api.ote-godaddy.com ]
@@ -529,7 +478,6 @@ paquets:
         environment: { kind: select, default: prod, options: [ { value: prod, label: Production }, { value: dev, label: "Essai (OTE)" } ] }
       categories: [ developer-tools ]
       commit: 1072544445c04235e4bb96613f5ed502cd8a46a2
-      excluded: "pas d'appel « Tester » possible : l'en-tête « sso-key clé:secret » porte deux secrets, que l'auth de meta ne compose pas"
     - repo: francois2metz/steampipe-plugin-gandi
       version: v1.1.0
       hosts: [ api.gandi.net ]
@@ -546,7 +494,6 @@ paquets:
       hosts: [ hub.docker.com ]
       categories: [ developer-tools ]
       commit: b49dbd5beb1a9ec69a3287c1ff311032b97050b4
-      excluded: "pas d'appel « Tester » possible : jeton obtenu par POST /users/login, que meta ne sait pas obtenir"
     - repo: turbot/steampipe-plugin-abuseipdb
       version: v1.3.0
       hosts: [ api.abuseipdb.com ]
@@ -585,4 +532,11 @@ paquets:
       excluded: "hôtes incertains : le pilote Snowflake joint aussi des répondeurs OCSP et des stockages de résultats (S3, GCS, Azure) selon le compte"
     - repo: theapsgroup/steampipe-plugin-gitlab
       version: v0.6.0
-      excluded: "le plugin s'authentifie par jeton personnel (PRIVATE-TOKEN) ; le type gitlab existant est en OAuth 2 : à rapprocher avant de l'ajouter"
+      excluded: "impossibilité réelle avec la connexion OAuth existante : le plugin envoie son jeton en PRIVATE-TOKEN (go-gitlab NewClient), en-tête que GitLab réserve aux jetons personnels ; un jeton OAuth n'y est pas accepté (seulement en Authorization: Bearer). À trancher : champ « jeton personnel » facultatif sur le type gitlab, ou plugin modifié"
+    - repo: francois2metz/steampipe-plugin-airtable
+      version: v0.7.0
+      type: airtable
+      hosts: [ api.airtable.com ]
+      config: { token: "{{token}}" }
+      commit: 52a0156e0828fcf9916b40b9a0a73cb240899026
+      excluded: "impossibilité réelle : schéma dynamique (SchemaModeDynamic), les tables sont celles des bases du compte ; aucune table sans configuration, rien à décrire dans le catalogue"

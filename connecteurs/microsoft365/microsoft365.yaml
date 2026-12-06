@@ -1,0 +1,67 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-microsoft365 v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: microsoft365
+name: "Microsoft 365"
+family: applications
+description: "Tables de Microsoft 365 lues par le plugin Steampipe turbot/steampipe-plugin-microsoft365 (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-microsoft365/blob/v1.3.0/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "microsoft365_user"
+provides:
+  - tabular
+categories:
+  - productivity
+hosts:
+  - "login.microsoftonline.com"
+  - "graph.microsoft.com"
+fields:
+  - key: tenant_id
+    label: "Identifiant du locataire (tenant)"
+    kind: text
+    required: true
+    placeholder: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+  - key: client_id
+    label: "Identifiant client"
+    kind: text
+    required: true
+    placeholder: "YYYYYYYY-YYYY-YYYY-YYYY-YYYYYYYYYYYY"
+  - key: client_secret
+    label: "Secret client"
+    kind: secret
+    required: true
+  - key: certificate_password
+    label: "Certificate password"
+    kind: secret
+  - key: user_id
+    label: "Utilisateur (adresse ou identifiant)"
+    kind: text
+    placeholder: "test@org.domain.com"
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: microsoft365
+  repo: turbot/steampipe-plugin-microsoft365
+  version: v1.3.0
+  commit: 8262f01096f9207f0be099ee2a2326d30e570e62
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "a0f4e9184beb1f00a53ec2813d316fc65652c806cc3c4f93ec47404d614aea28"
+    linux_arm64: "e29197412ce99fc4dc6349cca4598984c0c6806b1731a9c4782ca8e578fbc3d3"
+  config:
+    tenant_id: "{{tenant_id}}"
+    client_id: "{{client_id}}"
+    client_secret: "{{client_secret}}"
+    certificate_password: "{{certificate_password}}"
+    user_id: "{{user_id}}"

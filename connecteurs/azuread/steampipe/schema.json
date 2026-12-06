@@ -1,0 +1,5107 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "azuread_access_review_schedule_definition",
+      "description": "Represents an access review schedule definition in Azure AD, which defines the settings and scope for recurring access reviews.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the access review schedule definition."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the access review schedule definition."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the access review schedule definition (NotStarted, InProgress, Completed, etc.)."
+        },
+        {
+          "name": "description_for_admins",
+          "type": "STRING",
+          "description": "The description provided to administrators."
+        },
+        {
+          "name": "description_for_reviewers",
+          "type": "STRING",
+          "description": "The description provided to reviewers."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the access review schedule definition was created."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the access review schedule definition was last modified."
+        },
+        {
+          "name": "scope",
+          "type": "JSON",
+          "description": "The scope of the access review (what is being reviewed)."
+        },
+        {
+          "name": "instance_enumeration_scope",
+          "type": "JSON",
+          "description": "The scope used to enumerate instances of the access review."
+        },
+        {
+          "name": "reviewers",
+          "type": "JSON",
+          "description": "The reviewers assigned to the access review."
+        },
+        {
+          "name": "backup_reviewers",
+          "type": "JSON",
+          "description": "The backup reviewers assigned to the access review."
+        },
+        {
+          "name": "fallback_reviewers",
+          "type": "JSON",
+          "description": "The fallback reviewers assigned to the access review."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "The settings for the access review including notifications, recurrence, and other options."
+        },
+        {
+          "name": "stage_settings",
+          "type": "JSON",
+          "description": "The stage settings for multi-stage access reviews."
+        },
+        {
+          "name": "additional_notification_recipients",
+          "type": "JSON",
+          "description": "Additional recipients who will receive notifications about the access review."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Information about the user who created the access review schedule definition."
+        },
+        {
+          "name": "instances",
+          "type": "JSON",
+          "description": "The instances of the access review schedule definition."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_admin_consent_request_policy",
+      "description": "Represents the policy for enabling or disabling the Azure AD admin consent workflow.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "is_enabled",
+          "type": "BOOL",
+          "description": "Specifies whether the admin consent request feature is enabled or disabled."
+        },
+        {
+          "name": "notify_reviewers",
+          "type": "BOOL",
+          "description": "Specifies whether reviewers will receive notifications."
+        },
+        {
+          "name": "reminders_enabled",
+          "type": "BOOL",
+          "description": "Specifies whether reviewers will receive reminder emails."
+        },
+        {
+          "name": "request_duration_in_days",
+          "type": "INT",
+          "description": "Specifies the duration the request is active before it automatically expires if no decision is applied."
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "description": "Specifies the version of this policy. When the policy is updated, this version is updated."
+        },
+        {
+          "name": "reviewers",
+          "type": "JSON",
+          "description": "The list of reviewers for the admin consent."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_application",
+      "description": "Represents an Azure Active Directory (Azure AD) application.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the application."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the application."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "The unique identifier for the application that is assigned to an application by Azure AD."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the application was registered. The DateTimeOffset type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Free text field to provide a description of the application object to end users."
+        },
+        {
+          "name": "is_authorization_service_enabled",
+          "type": "BOOL",
+          "description": "Is authorization service enabled."
+        },
+        {
+          "name": "oauth2_require_post_response",
+          "type": "BOOL",
+          "description": "Specifies whether, as part of OAuth 2.0 token requests, Azure AD allows POST requests, as opposed to GET requests. The default is false, which specifies that only GET requests are allowed."
+        },
+        {
+          "name": "publisher_domain",
+          "type": "STRING",
+          "description": "The verified publisher domain for the application."
+        },
+        {
+          "name": "sign_in_audience",
+          "type": "STRING",
+          "description": "Specifies the Microsoft accounts that are supported for the current application."
+        },
+        {
+          "name": "api",
+          "type": "JSON",
+          "description": "Specifies settings for an application that implements a web API."
+        },
+        {
+          "name": "identifier_uris",
+          "type": "JSON",
+          "description": "The URIs that identify the application within its Azure AD tenant, or within a verified custom domain if the application is multi-tenant."
+        },
+        {
+          "name": "info",
+          "type": "JSON",
+          "description": "Basic profile information of the application such as app's marketing, support, terms of service and privacy statement URLs. The terms of service and privacy statement are surfaced to users through the user consent experience."
+        },
+        {
+          "name": "key_credentials",
+          "type": "JSON",
+          "description": "The collection of key credentials associated with the application."
+        },
+        {
+          "name": "owner_ids",
+          "type": "JSON",
+          "description": "Id of the owners of the application. The owners are a set of non-admin users who are allowed to modify this object."
+        },
+        {
+          "name": "parental_control_settings",
+          "type": "JSON",
+          "description": "Specifies parental control settings for an application."
+        },
+        {
+          "name": "password_credentials",
+          "type": "JSON",
+          "description": "The collection of password credentials associated with the application."
+        },
+        {
+          "name": "spa",
+          "type": "JSON",
+          "description": "Specifies settings for a single-page application, including sign out URLs and redirect URIs for authorization codes and access tokens."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "Custom strings that can be used to categorize and identify the application."
+        },
+        {
+          "name": "web",
+          "type": "JSON",
+          "description": "Specifies settings for a web application."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "publisher_domain",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_application_app_role_assigned_to",
+      "description": "Represents an application role granted for a specific application. Includes the users and groups assigned app roles for this application.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the appRoleAssignment key."
+        },
+        {
+          "name": "app_role_id",
+          "type": "STRING",
+          "description": "The identifier (id) for the app role which is assigned to the principal. This app role must be exposed in the appRoles property on the resource application's service principal (resourceId). If the resource application has not declared any app roles, a default app role ID of 00000000-0000-0000-0000-000000000000 can be specified to signal that the principal is assigned to the resource app without any specific app roles."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the resource service principal for which the assignment is made."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "STRING",
+          "description": "The display name of the resource app's service principal to which the assignment is made."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the app role assignment was created. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 is 2014-01-01T00:00:00Z."
+        },
+        {
+          "name": "deleted_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the app role assignment was deleted. Always null for an appRoleAssignment object that hasn't been deleted."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the user, security group, or service principal being granted the app role."
+        },
+        {
+          "name": "principal_display_name",
+          "type": "STRING",
+          "description": "The display name of the user, group, or service principal that was granted the app role assignment."
+        },
+        {
+          "name": "principal_type",
+          "type": "STRING",
+          "description": "The type of the assigned principal. This can either be User, Group, or ServicePrincipal."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "The identifier (id) of the user principal."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "resource_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "principal_display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "app_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_authentication_method_policy",
+      "description": "Represents the authentication methods policy for the Microsoft Entra tenant.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The identifier for the authentication methods policy."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the authentication methods policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the authentication methods policy."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time of the last update to the policy."
+        },
+        {
+          "name": "policy_migration_state",
+          "type": "STRING",
+          "description": "The state of migration of the authentication methods policy from the legacy multifactor authentication and self-service password reset (SSPR) policies."
+        },
+        {
+          "name": "policy_version",
+          "type": "STRING",
+          "description": "The version of the policy in use."
+        },
+        {
+          "name": "reconfirmation_in_days",
+          "type": "INT",
+          "description": "The reconfirmation in days property."
+        },
+        {
+          "name": "registration_enforcement",
+          "type": "JSON",
+          "description": "Enforce registration at sign-in time. This property can be used to remind users to set up targeted authentication methods."
+        },
+        {
+          "name": "authentication_method_configurations",
+          "type": "JSON",
+          "description": "Represents the settings for each authentication method."
+        },
+        {
+          "name": "additional_data",
+          "type": "JSON",
+          "description": "Additional data associated with the authentication methods policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_authorization_policy",
+      "description": "Represents a policy that can control Azure Active Directory authorization settings.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Display name for this policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the authorization policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of this policy."
+        },
+        {
+          "name": "allowed_to_sign_up_email_based_subscriptions",
+          "type": "BOOL",
+          "description": "Indicates whether users can sign up for email based subscriptions."
+        },
+        {
+          "name": "allowed_to_use_sspr",
+          "type": "BOOL",
+          "description": "Indicates whether the Self-Serve Password Reset feature can be used by users on the tenant."
+        },
+        {
+          "name": "allowed_email_verified_users_to_join_organization",
+          "type": "BOOL",
+          "description": "Indicates whether a user can join the tenant by email validation."
+        },
+        {
+          "name": "allow_invites_from",
+          "type": "STRING",
+          "description": "Indicates who can invite external users to the organization. Possible values are: none, adminsAndGuestInviters, adminsGuestInvitersAndAllMembers, everyone."
+        },
+        {
+          "name": "block_msol_powershell",
+          "type": "BOOL",
+          "description": "To disable the use of MSOL PowerShell set this property to true. This will also disable user-based access to the legacy service endpoint used by MSOL PowerShell. This does not affect Azure AD Connect or Microsoft Graph."
+        },
+        {
+          "name": "guest_user_role_id",
+          "type": "STRING",
+          "description": "Represents role templateId for the role that should be granted to guest user."
+        },
+        {
+          "name": "allowed_to_read_bitlocker_keys_for_owned_device",
+          "type": "BOOL",
+          "description": "Indicates whether the registered owners of a device can read their own BitLocker recovery keys with default user role. When false, users are restricted from recovering BitLocker keys for their owned devices."
+        },
+        {
+          "name": "default_user_role_permissions",
+          "type": "JSON",
+          "description": "Specifies certain customizable permissions for default user role."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_conditional_access_named_location",
+      "description": "Represents an Azure Active Directory (Azure AD) Conditional Access Named Location.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the identifier of a Named Location object."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Specifies a display name for the Named Location object."
+        },
+        {
+          "name": "location_type",
+          "type": "STRING",
+          "description": "Specifies the type of the Named Location object: IP or Country."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The create date of the Named Location object."
+        },
+        {
+          "name": "modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "The modification date of Named Location object."
+        },
+        {
+          "name": "location_info",
+          "type": "JSON",
+          "description": "Specifies some location information for the Named Location object. Now supported: IP (v4/6 and CIDR/Range), odata_type, IsTrusted (for IP named locations only). Country (and regions, if exist), lookup method, UnkownCountriesAndRegions (for country named locations only)."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "location_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_conditional_access_policy",
+      "description": "Represents an Azure Active Directory (Azure AD) Conditional Access Policy.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the identifier of a conditionalAccessPolicy object."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Specifies a display name for the conditionalAccessPolicy object."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "Specifies the state of the conditionalAccessPolicy object. Possible values are: enabled, disabled, enabledForReportingButNotEnforced."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The create date of the conditional access policy."
+        },
+        {
+          "name": "modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "The modification date of the conditional access policy."
+        },
+        {
+          "name": "operator",
+          "type": "STRING",
+          "description": "Defines the relationship of the grant controls. Possible values: AND, OR."
+        },
+        {
+          "name": "applications",
+          "type": "JSON",
+          "description": "Applications and user actions included in and excluded from the policy."
+        },
+        {
+          "name": "additional_data",
+          "type": "JSON",
+          "description": "The additional information about the policy."
+        },
+        {
+          "name": "application_enforced_restrictions",
+          "type": "JSON",
+          "description": "Session control to enforce application restrictions. Only Exchange Online and Sharepoint Online support this session control."
+        },
+        {
+          "name": "built_in_controls",
+          "type": "JSON",
+          "description": "List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue."
+        },
+        {
+          "name": "authentication_strength",
+          "type": "JSON",
+          "description": "List combinations of authentication methods allowed by the policy. For example: password, Federated Multi-Factor, FIDO2 security key"
+        },
+        {
+          "name": "client_app_types",
+          "type": "JSON",
+          "description": "Client application types included in the policy. Possible values are: all, browser, mobileAppsAndDesktopClients, exchangeActiveSync, easSupported, other."
+        },
+        {
+          "name": "custom_authentication_factors",
+          "type": "JSON",
+          "description": "List of custom controls IDs required by the policy."
+        },
+        {
+          "name": "cloud_app_security",
+          "type": "JSON",
+          "description": "Session control to apply cloud app security."
+        },
+        {
+          "name": "locations",
+          "type": "JSON",
+          "description": "Locations included in and excluded from the policy."
+        },
+        {
+          "name": "persistent_browser",
+          "type": "JSON",
+          "description": "Session control to define whether to persist cookies or not. All apps should be selected for this session control to work correctly."
+        },
+        {
+          "name": "platforms",
+          "type": "JSON",
+          "description": "Platforms included in and excluded from the policy."
+        },
+        {
+          "name": "sign_in_frequency",
+          "type": "JSON",
+          "description": "Session control to enforce signin frequency."
+        },
+        {
+          "name": "sign_in_risk_levels",
+          "type": "JSON",
+          "description": "Sign-in risk levels included in the policy. Possible values are: low, medium, high, hidden, none, unknownFutureValue."
+        },
+        {
+          "name": "service_principal_risk_levels",
+          "type": "JSON",
+          "description": "Service principal risk levels included in the policy. Possible values are: low, medium, high, hidden, none, unknownFutureValue."
+        },
+        {
+          "name": "terms_of_use",
+          "type": "JSON",
+          "description": "List of terms of use IDs required by the policy."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "Users, groups, and roles included in and excluded from the policy."
+        },
+        {
+          "name": "user_risk_levels",
+          "type": "JSON",
+          "description": "User risk levels included in the policy. Possible values are: low, medium, high, hidden, none, unknownFutureValue."
+        },
+        {
+          "name": "disable_resilience_defaults",
+          "type": "BOOL",
+          "description": "Session control that determines whether it is acceptable for Microsoft Entra ID to extend existing sessions based on information collected prior to an outage or not."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "state",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_cross_tenant_access_policy",
+      "description": "Represents an Azure Active Directory (Azure AD) Cross-Tenant Access Policy.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Specifies the identifier of a crossTenantAccessPolicy object."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Specifies a display name for the crossTenantAccessPolicy object."
+        },
+        {
+          "name": "allowed_cloud_endpoints",
+          "type": "JSON",
+          "description": "Used to specify which Microsoft clouds an organization would like to collaborate with. By default, this value is empty. Supported values are: microsoftonline.com, microsoftonline.us, and partner.microsoftonline.cn."
+        },
+        {
+          "name": "default_configuration",
+          "type": "JSON",
+          "description": "Defines the default configuration for how your organization interacts with external Microsoft Entra organizations."
+        },
+        {
+          "name": "partners",
+          "type": "JSON",
+          "description": "Defines partner-specific configurations for external Microsoft Entra organizations."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_device",
+      "description": "Represents an Azure AD device.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the device. Inherited from directoryObject."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The name displayed for the device."
+        },
+        {
+          "name": "account_enabled",
+          "type": "BOOL",
+          "description": "True if the account is enabled; otherwise, false."
+        },
+        {
+          "name": "device_id",
+          "type": "STRING",
+          "description": "Unique identifier set by Azure Device Registration Service at the time of registration."
+        },
+        {
+          "name": "approximate_last_sign_in_date_time",
+          "type": "TIMESTAMP",
+          "description": "The timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "is_compliant",
+          "type": "BOOL",
+          "description": "True if the device is compliant; otherwise, false."
+        },
+        {
+          "name": "is_managed",
+          "type": "BOOL",
+          "description": "True if the device is managed; otherwise, false."
+        },
+        {
+          "name": "mdm_app_id",
+          "type": "STRING",
+          "description": "Application identifier used to register device into MDM."
+        },
+        {
+          "name": "operating_system",
+          "type": "STRING",
+          "description": "The type of operating system on the device."
+        },
+        {
+          "name": "operating_system_version",
+          "type": "STRING",
+          "description": "The version of the operating system on the device."
+        },
+        {
+          "name": "profile_type",
+          "type": "STRING",
+          "description": "A string value that can be used to classify device types."
+        },
+        {
+          "name": "trust_type",
+          "type": "STRING",
+          "description": "Type of trust for the joined device. Possible values: Workplace (indicates bring your own personal devices), AzureAd (Cloud only joined devices), ServerAd (on-premises domain joined devices joined to Azure AD)."
+        },
+        {
+          "name": "extension_attributes",
+          "type": "JSON",
+          "description": "Contains extension attributes 1-15 for the device. The individual extension attributes are not selectable. These properties are mastered in cloud and can be set during creation or update of a device object in Azure AD."
+        },
+        {
+          "name": "member_of",
+          "type": "JSON",
+          "description": "A list the groups and directory roles that the device is a direct member of."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "operating_system",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "operating_system_version",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "profile_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "trust_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_device_registration_policy",
+      "description": "Represents the Azure Active Directory (Azure AD) device registration policy that manages initial provisioning controls using quota restrictions, additional authentication and authorization checks.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The identifier of the device registration policy."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the device registration policy."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the device registration policy."
+        },
+        {
+          "name": "user_device_quota",
+          "type": "INT",
+          "description": "Specifies the maximum number of devices that a user can have within your organization before blocking new device registrations."
+        },
+        {
+          "name": "multi_factor_auth_configuration",
+          "type": "STRING",
+          "description": "Specifies the authentication policy for a user to complete registration using Azure AD Join or Azure AD register within your organization. Possible values are: notRequired, required, unknownFutureValue."
+        },
+        {
+          "name": "azure_ad_registration",
+          "type": "JSON",
+          "description": "Specifies the authorization policy for controlling registration of new devices using Azure AD registered within your organization."
+        },
+        {
+          "name": "azure_ad_join",
+          "type": "JSON",
+          "description": "Specifies the authorization policy for controlling registration of new devices using Azure AD join within your organization."
+        },
+        {
+          "name": "local_admin_password",
+          "type": "JSON",
+          "description": "Specifies the setting for Local Admin Password Solution (LAPS) within your organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_audit_report",
+      "description": "Represents the list of audit logs generated by Azure Active Directory.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Indicates the unique ID for the activity."
+        },
+        {
+          "name": "activity_date_time",
+          "type": "TIMESTAMP",
+          "description": "Indicates the date and time the activity was performed."
+        },
+        {
+          "name": "activity_display_name",
+          "type": "STRING",
+          "description": "Indicates the activity name or the operation name."
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "description": "Indicates which resource category that's targeted by the activity."
+        },
+        {
+          "name": "correlation_id",
+          "type": "STRING",
+          "description": "Indicates a unique ID that helps correlate activities that span across various services. Can be used to trace logs across services."
+        },
+        {
+          "name": "logged_by_service",
+          "type": "STRING",
+          "description": "Indicates information on which service initiated the activity (For example: Self-service Password Management, Core Directory, B2C, Invited Users, Microsoft Identity Manager, Privileged Identity Management."
+        },
+        {
+          "name": "operation_type",
+          "type": "STRING",
+          "description": "Indicates the type of operation that was performed. The possible values include but are not limited to the following: Add, Assign, Update, Unassign, and Delete."
+        },
+        {
+          "name": "result",
+          "type": "STRING",
+          "description": "Indicates the result of the activity. Possible values are: success, failure, timeout, unknownFutureValue."
+        },
+        {
+          "name": "result_reason",
+          "type": "STRING",
+          "description": "Indicates the reason for failure if the result is failure or timeout."
+        },
+        {
+          "name": "additional_details",
+          "type": "JSON",
+          "description": "Indicates additional details on the activity."
+        },
+        {
+          "name": "initiated_by",
+          "type": "JSON",
+          "description": "Indicates information about the user or app initiated the activity."
+        },
+        {
+          "name": "target_resources",
+          "type": "JSON",
+          "description": "Indicates information on which resource was changed due to the activity. Target Resource Type can be User, Device, Directory, App, Role, Group, Policy or Other."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for directory audit reports."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "activity_date_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "activity_display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "category",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "correlation_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "result",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_role",
+      "description": "Represents an Azure Active Directory (Azure AD) directory role.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the directory role."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description for the directory role."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the directory role."
+        },
+        {
+          "name": "role_template_id",
+          "type": "STRING",
+          "description": "The id of the directoryRoleTemplate that this role is based on. The property must be specified when activating a directory role in a tenant with a POST operation. After the directory role has been activated, the property is read only."
+        },
+        {
+          "name": "member_ids",
+          "type": "JSON",
+          "description": "Id of the owners of the application. The owners are a set of non-admin users who are allowed to modify this object."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_role_assignment",
+      "description": "Represents the role assignments for Azure AD resources.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the role assignment."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier of the principal that's in the scope of the role assignment."
+        },
+        {
+          "name": "role_definition_id",
+          "type": "STRING",
+          "description": "The unique identifier of the role definition that's in the scope of the role assignment."
+        },
+        {
+          "name": "directory_scope_id",
+          "type": "STRING",
+          "description": "The unique identifier of the directory scope that's in the scope of the role assignment."
+        },
+        {
+          "name": "app_scope_id",
+          "type": "STRING",
+          "description": "The unique identifier of the app scope that's in the scope of the role assignment."
+        },
+        {
+          "name": "condition",
+          "type": "STRING",
+          "description": "The condition which describes the circumstances under which the role assignment is valid."
+        },
+        {
+          "name": "principal",
+          "type": "JSON",
+          "description": "The principal (user, group, or service principal) that the role is assigned to."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_role_definition",
+      "description": "Represents the role definitions for Azure AD directory resources.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the role definition."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the role definition."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description for the role definition."
+        },
+        {
+          "name": "template_id",
+          "type": "STRING",
+          "description": "The unique identifier for the role template."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The version of the role definition."
+        },
+        {
+          "name": "is_built_in",
+          "type": "BOOL",
+          "description": "Flag indicating if the role definition is built in."
+        },
+        {
+          "name": "is_enabled",
+          "type": "BOOL",
+          "description": "Flag indicating whether the role is enabled for assignment."
+        },
+        {
+          "name": "resource_scopes",
+          "type": "JSON",
+          "description": "List of scopes that the role definition applies to."
+        },
+        {
+          "name": "role_permissions",
+          "type": "JSON",
+          "description": "List of permissions included in this role."
+        },
+        {
+          "name": "inherits_permissions_from",
+          "type": "JSON",
+          "description": "Read-only collection of role definitions that the given role definition inherits from."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_role_eligibility_schedule_instance",
+      "description": "Represents the schedule instances for role eligibility operations on Azure AD resources.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the role eligibility schedule instance."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier of the principal that's in the scope of the role eligibility."
+        },
+        {
+          "name": "role_definition_id",
+          "type": "STRING",
+          "description": "The unique identifier of the role definition that's in the scope of the role eligibility."
+        },
+        {
+          "name": "directory_scope_id",
+          "type": "STRING",
+          "description": "The unique identifier of the directory scope that's in the scope of the role eligibility."
+        },
+        {
+          "name": "app_scope_id",
+          "type": "STRING",
+          "description": "The unique identifier of the app scope that's in the scope of the role eligibility."
+        },
+        {
+          "name": "start_date_time",
+          "type": "TIMESTAMP",
+          "description": "The start date and time of the role eligibility schedule instance."
+        },
+        {
+          "name": "end_date_time",
+          "type": "TIMESTAMP",
+          "description": "The end date and time of the role eligibility schedule instance."
+        },
+        {
+          "name": "member_type",
+          "type": "STRING",
+          "description": "How the role eligibility is inherited. It can be Inherited, Direct, or Group."
+        },
+        {
+          "name": "role_eligibility_schedule_id",
+          "type": "STRING",
+          "description": "The unique identifier of the role eligibility schedule."
+        },
+        {
+          "name": "app_scope",
+          "type": "JSON",
+          "description": "The app scope that's in the scope of the role eligibility."
+        },
+        {
+          "name": "directory_scope",
+          "type": "JSON",
+          "description": "The directory scope that's in the scope of the role eligibility."
+        },
+        {
+          "name": "principal",
+          "type": "JSON",
+          "description": "The principal that's in the scope of the role eligibility."
+        },
+        {
+          "name": "role_definition",
+          "type": "JSON",
+          "description": "The role definition that's in the scope of the role eligibility."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_role_template",
+      "description": "Represents a directory role template in Azure Active Directory (Azure AD). A directory role template specifies the property values of a directory role.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the directory role template."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description to set for the directory role."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name to set for the directory role."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_directory_setting",
+      "description": "Represents the configurations that can be used to customize the tenant-wide and object-specific restrictions and allowed behavior",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Display name of this group of settings, which comes from the associated template."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for these settings."
+        },
+        {
+          "name": "template_id",
+          "type": "STRING",
+          "description": "Unique identifier for the template used to create this group of settings."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the setting."
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "description": "Value of the setting."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_domain",
+      "description": "Represents an Azure Active Directory (Azure AD) domain.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The fully qualified name of the domain."
+        },
+        {
+          "name": "authentication_type",
+          "type": "STRING",
+          "description": "Indicates the configured authentication type for the domain. The value is either Managed or Federated. Managed indicates a cloud managed domain where Azure AD performs user authentication. Federated indicates authentication is federated with an identity provider such as the tenant's on-premises Active Directory via Active Directory Federation Services."
+        },
+        {
+          "name": "is_default",
+          "type": "BOOL",
+          "description": "true if this is the default domain that is used for user creation. There is only one default domain per company."
+        },
+        {
+          "name": "is_admin_managed",
+          "type": "BOOL",
+          "description": "The value of the property is false if the DNS record management of the domain has been delegated to Microsoft 365. Otherwise, the value is true."
+        },
+        {
+          "name": "is_initial",
+          "type": "BOOL",
+          "description": "true if this is the initial domain created by Microsoft Online Services (companyname.onmicrosoft.com). There is only one initial domain per company."
+        },
+        {
+          "name": "is_root",
+          "type": "BOOL",
+          "description": "true if the domain is a verified root domain. Otherwise, false if the domain is a subdomain or unverified."
+        },
+        {
+          "name": "is_verified",
+          "type": "BOOL",
+          "description": "true if the domain has completed domain ownership verification."
+        },
+        {
+          "name": "supported_services",
+          "type": "JSON",
+          "description": "The capabilities assigned to the domain. Can include 0, 1 or more of following values: Email, Sharepoint, EmailInternalRelayOnly, OfficeCommunicationsOnline, SharePointDefaultDomain, FullRedelegation, SharePointPublic, OrgIdAuthentication, Yammer, Intune. The values which you can add/remove using Graph API include: Email, OfficeCommunicationsOnline, Yammer."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_external_identity_policy",
+      "description": "Represents the tenant-wide external identity policy that controls whether external users can leave a Microsoft Entra tenant via self-service controls.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the external identity policy."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the external identity policy."
+        },
+        {
+          "name": "allow_external_identities_to_leave",
+          "type": "BOOL",
+          "description": "Flag indicating whether external users can leave the tenant via self-service controls."
+        },
+        {
+          "name": "allow_deleted_identities_data_removal",
+          "type": "BOOL",
+          "description": "Flag indicating whether deleted identities data can be removed."
+        },
+        {
+          "name": "deleted_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the policy was deleted."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_group",
+      "description": "Represents an Azure AD group.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The name displayed in the address book for the user. This is usually the combination of the user's first name, middle initial and last name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the group."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An optional description for the group."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for groups."
+        },
+        {
+          "name": "classification",
+          "type": "STRING",
+          "description": "Describes a classification for the group (such as low, medium or high business impact)."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time at which the group was created."
+        },
+        {
+          "name": "expiration_date_time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the group is set to expire."
+        },
+        {
+          "name": "is_assignable_to_role",
+          "type": "BOOL",
+          "description": "Indicates whether this group can be assigned to an Azure Active Directory role or not."
+        },
+        {
+          "name": "is_subscribed_by_mail",
+          "type": "BOOL",
+          "description": "Indicates whether the signed-in user is subscribed to receive email conversations. Default value is true."
+        },
+        {
+          "name": "mail",
+          "type": "STRING",
+          "description": "The SMTP address for the group, for example, \"serviceadmins@contoso.onmicrosoft.com\"."
+        },
+        {
+          "name": "mail_enabled",
+          "type": "BOOL",
+          "description": "Specifies whether the group is mail-enabled."
+        },
+        {
+          "name": "mail_nickname",
+          "type": "STRING",
+          "description": "The mail alias for the user."
+        },
+        {
+          "name": "membership_rule",
+          "type": "STRING",
+          "description": "The mail alias for the group, unique in the organization."
+        },
+        {
+          "name": "membership_rule_processing_state",
+          "type": "STRING",
+          "description": "Indicates whether the dynamic membership processing is on or paused. Possible values are On or Paused."
+        },
+        {
+          "name": "on_premises_domain_name",
+          "type": "STRING",
+          "description": "Contains the on-premises Domain name synchronized from the on-premises directory."
+        },
+        {
+          "name": "on_premises_last_sync_date_time",
+          "type": "TIMESTAMP",
+          "description": "Indicates the last time at which the group was synced with the on-premises directory."
+        },
+        {
+          "name": "on_premises_net_bios_name",
+          "type": "STRING",
+          "description": "Contains the on-premises NetBiosName synchronized from the on-premises directory."
+        },
+        {
+          "name": "on_premises_sam_account_name",
+          "type": "STRING",
+          "description": "Contains the on-premises SAM account name synchronized from the on-premises directory."
+        },
+        {
+          "name": "on_premises_security_identifier",
+          "type": "STRING",
+          "description": "Contains the on-premises security identifier (SID) for the group that was synchronized from on-premises to the cloud."
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "type": "BOOL",
+          "description": "True if this group is synced from an on-premises directory; false if this group was originally synced from an on-premises directory but is no longer synced; null if this object has never been synced from an on-premises directory (default)."
+        },
+        {
+          "name": "renewed_date_time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the group was last renewed. This cannot be modified directly and is only updated via the renew service action."
+        },
+        {
+          "name": "security_enabled",
+          "type": "BOOL",
+          "description": "Specifies whether the group is a security group."
+        },
+        {
+          "name": "security_identifier",
+          "type": "STRING",
+          "description": "Security identifier of the group, used in Windows scenarios."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Specifies the group join policy and group content visibility for groups. Possible values are: Private, Public, or Hiddenmembership."
+        },
+        {
+          "name": "assigned_labels",
+          "type": "JSON",
+          "description": "The list of sensitivity label pairs (label ID, label name) associated with a Microsoft 365 group."
+        },
+        {
+          "name": "group_types",
+          "type": "JSON",
+          "description": "Specifies the group type and its membership. If the collection contains Unified, the group is a Microsoft 365 group; otherwise, it's either a security group or distribution group. For details, see [groups overview](https://docs.microsoft.com/en-us/graph/api/resources/groups-overview?view=graph-rest-1.0)."
+        },
+        {
+          "name": "member_ids",
+          "type": "JSON",
+          "description": "Id of Users and groups that are members of this group."
+        },
+        {
+          "name": "owner_ids",
+          "type": "JSON",
+          "description": "Id od the owners of the group. The owners are a set of non-admin users who are allowed to modify this object."
+        },
+        {
+          "name": "proxy_addresses",
+          "type": "JSON",
+          "description": "Email addresses for the group that direct to the same group mailbox. For example: [\"SMTP: bob@contoso.com\", \"smtp: bob@sales.contoso.com\"]. The any operator is required to filter expressions on multi-valued properties."
+        },
+        {
+          "name": "resource_behavior_options",
+          "type": "JSON",
+          "description": "Specifies the group behaviors that can be set for a Microsoft 365 group during creation. Possible values are AllowOnlyMembersToPost, HideGroupInOutlook, SubscribeNewGroupMembers, WelcomeEmailDisabled."
+        },
+        {
+          "name": "resource_provisioning_options",
+          "type": "JSON",
+          "description": "Specifies the group resources that are provisioned as part of Microsoft 365 group creation, that are not normally part of default group creation. Possible value is Team."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "mail",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "mail_enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "security_enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_group_app_role_assignment",
+      "description": "Represents an application role assigned to a group.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the appRoleAssignment key."
+        },
+        {
+          "name": "app_role_id",
+          "type": "STRING",
+          "description": "The identifier (id) for the app role which is assigned to the principal. This app role must be exposed in the appRoles property on the resource application's service principal (resourceId). If the resource application has not declared any app roles, a default app role ID of 00000000-0000-0000-0000-000000000000 can be specified to signal that the principal is assigned to the resource app without any specific app roles."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the resource service principal for which the assignment is made."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "STRING",
+          "description": "The display name of the resource app's service principal to which the assignment is made."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the app role assignment was created. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 is 2014-01-01T00:00:00Z."
+        },
+        {
+          "name": "deleted_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the app role assignment was deleted. Always null for an appRoleAssignment object that hasn't been deleted."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the user, security group, or service principal being granted the app role."
+        },
+        {
+          "name": "principal_display_name",
+          "type": "STRING",
+          "description": "The display name of the user, group, or service principal that was granted the app role assignment."
+        },
+        {
+          "name": "principal_type",
+          "type": "STRING",
+          "description": "The type of the assigned principal. This can either be User, Group, or ServicePrincipal."
+        },
+        {
+          "name": "group_id",
+          "type": "STRING",
+          "description": "The identifier (id) of the group."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "group_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "resource_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "principal_display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "group_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_identity_provider",
+      "description": "Represents an Azure Active Directory (Azure AD) identity provider.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the identity provider."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The display name of the identity provider."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The identity provider type is a required field. For B2B scenario: Google, Facebook. For B2C scenario: Microsoft, Google, Amazon, LinkedIn, Facebook, GitHub, Twitter, Weibo, QQ, WeChat, OpenIDConnect."
+        },
+        {
+          "name": "client_id",
+          "type": "STRING",
+          "description": "The client ID for the application. This is the client ID obtained when registering the application with the identity provider."
+        },
+        {
+          "name": "client_secret",
+          "type": "STRING",
+          "description": "The client secret for the application. This is the client secret obtained when registering the application with the identity provider. This is write-only. A read operation will return ****."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_oauth2_permission_grant",
+      "description": "Represents the delegated permissions that have been granted to an application's service principal, either for all users (admin consent) or for a single user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the delegated permission grant."
+        },
+        {
+          "name": "client_id",
+          "type": "STRING",
+          "description": "The object ID (not the app ID) of the client service principal that is authorized to act on behalf of a signed-in user when accessing an API."
+        },
+        {
+          "name": "consent_type",
+          "type": "STRING",
+          "description": "Whether the grant applies to all users (AllPrincipals, admin consent) or to a single user (Principal)."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The ID of the user on whose behalf the client is authorized to access the resource, when consent_type is Principal. Null when consent_type is AllPrincipals."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "The object ID of the resource service principal (the API, for example Microsoft Graph) to which access is authorized."
+        },
+        {
+          "name": "scope",
+          "type": "STRING",
+          "description": "A space-separated list of the claim values for delegated permissions granted, for example 'openid User.Read Files.Read.All'."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "The delegated permissions granted, as an array."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "client_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "consent_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "principal_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "resource_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_security_defaults_policy",
+      "description": "Represents the Azure Active Directory security defaults policy",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Display name for this policy."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier for this policy."
+        },
+        {
+          "name": "is_enabled",
+          "type": "BOOL",
+          "description": "If set to true, Azure Active Directory security defaults is enabled for the tenant."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description for this policy."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_service_principal",
+      "description": "Represents an Azure Active Directory (Azure AD) service principal.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the service principal."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the service principal."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "The unique identifier for the associated application (its appId property)."
+        },
+        {
+          "name": "account_enabled",
+          "type": "BOOL",
+          "description": "true if the service principal account is enabled; otherwise, false."
+        },
+        {
+          "name": "app_display_name",
+          "type": "STRING",
+          "description": "The display name exposed by the associated application."
+        },
+        {
+          "name": "app_owner_organization_id",
+          "type": "STRING",
+          "description": "Contains the tenant id where the application is registered. This is applicable only to service principals backed by applications."
+        },
+        {
+          "name": "app_role_assignment_required",
+          "type": "BOOL",
+          "description": "Specifies whether users or other service principals need to be granted an app role assignment for this service principal before users can sign in or apps can get tokens. The default value is false."
+        },
+        {
+          "name": "service_principal_type",
+          "type": "STRING",
+          "description": "Identifies whether the service principal represents an application, a managed identity, or a legacy application. This is set by Azure AD internally."
+        },
+        {
+          "name": "sign_in_audience",
+          "type": "STRING",
+          "description": "Specifies the Microsoft accounts that are supported for the current application. Supported values are: AzureADMyOrg, AzureADMultipleOrgs, AzureADandPersonalMicrosoftAccount, PersonalMicrosoftAccount."
+        },
+        {
+          "name": "app_description",
+          "type": "STRING",
+          "description": "The description exposed by the associated application."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Free text field to provide an internal end-user facing description of the service principal."
+        },
+        {
+          "name": "login_url",
+          "type": "STRING",
+          "description": "Specifies the URL where the service provider redirects the user to Azure AD to authenticate. Azure AD uses the URL to launch the application from Microsoft 365 or the Azure AD My Apps. When blank, Azure AD performs IdP-initiated sign-on for applications configured with SAML-based single sign-on."
+        },
+        {
+          "name": "logout_url",
+          "type": "STRING",
+          "description": "Specifies the URL that will be used by Microsoft's authorization service to logout an user using OpenId Connect front-channel, back-channel or SAML logout protocols."
+        },
+        {
+          "name": "add_ins",
+          "type": "JSON",
+          "description": "Defines custom behavior that a consuming service can use to call an app in specific contexts."
+        },
+        {
+          "name": "alternative_names",
+          "type": "JSON",
+          "description": "Used to retrieve service principals by subscription, identify resource group and full resource ids for managed identities."
+        },
+        {
+          "name": "app_roles",
+          "type": "JSON",
+          "description": "The roles exposed by the application which this service principal represents."
+        },
+        {
+          "name": "info",
+          "type": "JSON",
+          "description": "Basic profile information of the acquired application such as app's marketing, support, terms of service and privacy statement URLs."
+        },
+        {
+          "name": "key_credentials",
+          "type": "JSON",
+          "description": "The collection of key credentials associated with the service principal."
+        },
+        {
+          "name": "notification_email_addresses",
+          "type": "JSON",
+          "description": "Specifies the list of email addresses where Azure AD sends a notification when the active certificate is near the expiration date. This is only for the certificates used to sign the SAML token issued for Azure AD Gallery applications."
+        },
+        {
+          "name": "owner_ids",
+          "type": "JSON",
+          "description": "Id of the owners of the application. The owners are a set of non-admin users who are allowed to modify this object."
+        },
+        {
+          "name": "password_credentials",
+          "type": "JSON",
+          "description": "Represents a password credential associated with a service principal."
+        },
+        {
+          "name": "oauth2_permission_scopes",
+          "type": "JSON",
+          "description": "The published permission scopes."
+        },
+        {
+          "name": "reply_urls",
+          "type": "JSON",
+          "description": "The URLs that user tokens are sent to for sign in with the associated application, or the redirect URIs that OAuth 2.0 authorization codes and access tokens are sent to for the associated application."
+        },
+        {
+          "name": "service_principal_names",
+          "type": "JSON",
+          "description": "Contains the list of identifiersUris, copied over from the associated application. Additional values can be added to hybrid applications. These values can be used to identify the permissions exposed by this app within Azure AD."
+        },
+        {
+          "name": "tags_src",
+          "type": "JSON",
+          "description": "Custom strings that can be used to categorize and identify the service principal."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A map of tags for the resource."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "service_principal_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_service_principal_app_role_assigned_to",
+      "description": "Represents an application role granted for a specific application. Includes the users and groups assigned app roles for this enterprise application.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the appRoleAssignment key."
+        },
+        {
+          "name": "app_role_id",
+          "type": "STRING",
+          "description": "The identifier (id) for the app role which is assigned to the principal. This app role must be exposed in the appRoles property on the resource application's service principal (resourceId). If the resource application has not declared any app roles, a default app role ID of 00000000-0000-0000-0000-000000000000 can be specified to signal that the principal is assigned to the resource app without any specific app roles."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the resource service principal for which the assignment is made."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "STRING",
+          "description": "The display name of the resource app's service principal to which the assignment is made."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the app role assignment was created. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 is 2014-01-01T00:00:00Z."
+        },
+        {
+          "name": "deleted_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the app role assignment was deleted. Always null for an appRoleAssignment object that hasn't been deleted."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the user, security group, or service principal being granted the app role."
+        },
+        {
+          "name": "principal_display_name",
+          "type": "STRING",
+          "description": "The display name of the user, group, or service principal that was granted the app role assignment."
+        },
+        {
+          "name": "principal_type",
+          "type": "STRING",
+          "description": "The type of the assigned principal. This can either be User, Group, or ServicePrincipal."
+        },
+        {
+          "name": "service_principal_id",
+          "type": "STRING",
+          "description": "The identifier (id) of the service principal."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "service_principal_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "resource_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "principal_display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "service_principal_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_service_principal_app_role_assignment",
+      "description": "Represents an application role assigned to a service principal.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the appRoleAssignment key."
+        },
+        {
+          "name": "app_role_id",
+          "type": "STRING",
+          "description": "The identifier (id) for the app role which is assigned to the principal. This app role must be exposed in the appRoles property on the resource application's service principal (resourceId). If the resource application has not declared any app roles, a default app role ID of 00000000-0000-0000-0000-000000000000 can be specified to signal that the principal is assigned to the resource app without any specific app roles."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the resource service principal for which the assignment is made."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "STRING",
+          "description": "The display name of the resource app's service principal to which the assignment is made."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the app role assignment was created. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 is 2014-01-01T00:00:00Z."
+        },
+        {
+          "name": "deleted_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the app role assignment was deleted. Always null for an appRoleAssignment object that hasn't been deleted."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the user, security group, or service principal being granted the app role."
+        },
+        {
+          "name": "principal_display_name",
+          "type": "STRING",
+          "description": "The display name of the user, group, or service principal that was granted the app role assignment."
+        },
+        {
+          "name": "principal_type",
+          "type": "STRING",
+          "description": "The type of the assigned principal. This can either be User, Group, or ServicePrincipal."
+        },
+        {
+          "name": "service_principal_id",
+          "type": "STRING",
+          "description": "The identifier (id) of the service principal."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "service_principal_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "resource_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "principal_display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "service_principal_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_sign_in_report",
+      "description": "Represents an Azure Active Directory (Azure AD) sign-in report.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique ID representing the sign-in activity."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time (UTC) the sign-in was initiated."
+        },
+        {
+          "name": "user_display_name",
+          "type": "STRING",
+          "description": "Display name of the user that initiated the sign-in."
+        },
+        {
+          "name": "user_principal_name",
+          "type": "STRING",
+          "description": "User principal name of the user that initiated the sign-in."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the user that initiated the sign-in."
+        },
+        {
+          "name": "app_id",
+          "type": "STRING",
+          "description": "Unique GUID representing the app ID in the Azure Active Directory."
+        },
+        {
+          "name": "app_display_name",
+          "type": "STRING",
+          "description": "App name displayed in the Azure Portal."
+        },
+        {
+          "name": "ip_address",
+          "type": "STRING",
+          "description": "IP address of the client used to sign in."
+        },
+        {
+          "name": "client_app_used",
+          "type": "STRING",
+          "description": "Identifies the legacy client used for sign-in activity."
+        },
+        {
+          "name": "correlation_id",
+          "type": "STRING",
+          "description": "The request ID sent from the client when the sign-in is initiated; used to troubleshoot sign-in activity."
+        },
+        {
+          "name": "conditional_access_status",
+          "type": "STRING",
+          "description": "Reports status of an activated conditional access policy. Possible values are: success, failure, notApplied, and unknownFutureValue."
+        },
+        {
+          "name": "is_interactive",
+          "type": "BOOL",
+          "description": "Indicates if a sign-in is interactive or not."
+        },
+        {
+          "name": "risk_detail",
+          "type": "STRING",
+          "description": "Provides the 'reason' behind a specific state of a risky user, sign-in or a risk event. The possible values are: none, adminGeneratedTemporaryPassword, userPerformedSecuredPasswordChange, userPerformedSecuredPasswordReset, adminConfirmedSigninSafe, aiConfirmedSigninSafe, userPassedMFADrivenByRiskBasedPolicy, adminDismissedAllRiskForUser, adminConfirmedSigninCompromised, unknownFutureValue."
+        },
+        {
+          "name": "risk_level_aggregated",
+          "type": "STRING",
+          "description": "Aggregated risk level. The possible values are: none, low, medium, high, hidden, and unknownFutureValue."
+        },
+        {
+          "name": "risk_level_during_sign_in",
+          "type": "STRING",
+          "description": "Risk level during sign-in. The possible values are: none, low, medium, high, hidden, and unknownFutureValue."
+        },
+        {
+          "name": "risk_state",
+          "type": "STRING",
+          "description": "Reports status of the risky user, sign-in, or a risk event. The possible values are: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised, unknownFutureValue."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "STRING",
+          "description": "Name of the resource the user signed into."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "ID of the resource that the user signed into."
+        },
+        {
+          "name": "risk_event_types",
+          "type": "JSON",
+          "description": "Risk event types associated with the sign-in. The possible values are: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence, generic, and unknownFutureValue."
+        },
+        {
+          "name": "status",
+          "type": "JSON",
+          "description": "Sign-in status. Includes the error code and description of the error (in case of a sign-in failure)."
+        },
+        {
+          "name": "device_detail",
+          "type": "JSON",
+          "description": "Device information from where the sign-in occurred; includes device ID, operating system, and browser."
+        },
+        {
+          "name": "location",
+          "type": "JSON",
+          "description": "Provides the city, state, and country code where the sign-in originated."
+        },
+        {
+          "name": "applied_conditional_access_policies",
+          "type": "JSON",
+          "description": "Provides a list of conditional access policies that are triggered by the corresponding sign-in activity."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_user",
+      "description": "Represents an Azure AD user account.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The name displayed in the address book for the user. This is usually the combination of the user's first name, middle initial and last name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the user. Should be treated as an opaque identifier."
+        },
+        {
+          "name": "user_principal_name",
+          "type": "STRING",
+          "description": "Principal email of the active directory user."
+        },
+        {
+          "name": "account_enabled",
+          "type": "BOOL",
+          "description": "True if the account is enabled; otherwise, false."
+        },
+        {
+          "name": "user_type",
+          "type": "STRING",
+          "description": "A string value that can be used to classify user types in your directory."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The given name (first name) of the user."
+        },
+        {
+          "name": "surname",
+          "type": "STRING",
+          "description": "Family name or last name of the active directory user."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "automatic_replies_setting",
+          "type": "JSON",
+          "description": "Automatic replies settings for the user."
+        },
+        {
+          "name": "date_format",
+          "type": "STRING",
+          "description": "The date format for the user."
+        },
+        {
+          "name": "delegate_meeting_message_delivery_options",
+          "type": "STRING",
+          "description": "The delivery options for delegate meeting messages."
+        },
+        {
+          "name": "language",
+          "type": "JSON",
+          "description": "The language of the user."
+        },
+        {
+          "name": "time_format",
+          "type": "STRING",
+          "description": "The time format for the user."
+        },
+        {
+          "name": "time_zone",
+          "type": "STRING",
+          "description": "The time zone for the user."
+        },
+        {
+          "name": "user_purpose",
+          "type": "STRING",
+          "description": "The purpose of the user's mailbox."
+        },
+        {
+          "name": "working_hours",
+          "type": "JSON",
+          "description": "The working hours for the user."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time at which the user was created."
+        },
+        {
+          "name": "mail",
+          "type": "STRING",
+          "description": "The SMTP address for the user, for example, jeff@contoso.onmicrosoft.com."
+        },
+        {
+          "name": "mail_nickname",
+          "type": "STRING",
+          "description": "The mail alias for the user."
+        },
+        {
+          "name": "password_policies",
+          "type": "STRING",
+          "description": "Specifies password policies for the user. This value is an enumeration with one possible value being DisableStrongPassword, which allows weaker passwords than the default policy to be specified. DisablePasswordExpiration can also be specified. The two may be specified together; for example: DisablePasswordExpiration, DisableStrongPassword."
+        },
+        {
+          "name": "sign_in_sessions_valid_from_date_time",
+          "type": "TIMESTAMP",
+          "description": "Any refresh tokens or sessions tokens (session cookies) issued before this time are invalid, and applications will get an error when using an invalid refresh or sessions token to acquire a delegated access token (to access APIs such as Microsoft Graph)."
+        },
+        {
+          "name": "usage_location",
+          "type": "STRING",
+          "description": "A two letter country code (ISO standard 3166), required for users that will be assigned licenses due to legal requirement to check for availability of services in countries."
+        },
+        {
+          "name": "external_user_state",
+          "type": "STRING",
+          "description": "For an external user invited to the tenant using the invitation API, this property represents the invited user's invitation status"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "description": "The unique identifier assigned to the employee."
+        },
+        {
+          "name": "employee_type",
+          "type": "STRING",
+          "description": "The type of employment (e.g., full-time, part-time, contractor)."
+        },
+        {
+          "name": "company_name",
+          "type": "STRING",
+          "description": "The name of the company the user is associated with."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The job title of the user."
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "description": "The name of the department in which the user works."
+        },
+        {
+          "name": "office_location",
+          "type": "STRING",
+          "description": "The physical location of the user's office."
+        },
+        {
+          "name": "manager",
+          "type": "STRING",
+          "description": "The manager of the user."
+        },
+        {
+          "name": "employee_hire_date",
+          "type": "TIMESTAMP",
+          "description": "The date when the user was hired."
+        },
+        {
+          "name": "on_premises_distinguished_name",
+          "type": "STRING",
+          "description": "The distinguished name of the user in the on-premises Active Directory."
+        },
+        {
+          "name": "on_premises_domain_name",
+          "type": "STRING",
+          "description": "The domain name of the user in the on-premises Active Directory."
+        },
+        {
+          "name": "on_premises_immutable_id",
+          "type": "STRING",
+          "description": "Used to associate an on-premises Active Directory user account with their Azure AD user object."
+        },
+        {
+          "name": "on_premises_sam_account_name",
+          "type": "STRING",
+          "description": "The Security Account Manager (SAM) account name of the user in the on-premises Active Directory."
+        },
+        {
+          "name": "on_premises_security_identifier",
+          "type": "STRING",
+          "description": "The security identifier (SID) of the user in the on-premises Active Directory."
+        },
+        {
+          "name": "on_premises_user_principal_name",
+          "type": "STRING",
+          "description": "The User Principal Name (UPN) of the user in the on-premises Active Directory."
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the user is synchronized with on-premises Active Directory."
+        },
+        {
+          "name": "on_premises_last_sync_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the user's information was last synchronized with the on-premises Active Directory."
+        },
+        {
+          "name": "member_of",
+          "type": "JSON",
+          "description": "A list the groups and directory roles that the user is a direct member of."
+        },
+        {
+          "name": "im_addresses",
+          "type": "JSON",
+          "description": "The instant message voice over IP (VOIP) session initiation protocol (SIP) addresses for the user."
+        },
+        {
+          "name": "other_mails",
+          "type": "JSON",
+          "description": "A list of additional email addresses for the user."
+        },
+        {
+          "name": "password_profile",
+          "type": "JSON",
+          "description": "Specifies the password profile for the user. The profile contains the user’s password. This property is required when a user is created."
+        },
+        {
+          "name": "sign_in_activity",
+          "type": "JSON",
+          "description": "Get the last signed-in date and request ID of the sign-in for a given user"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_principal_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "surname",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_user_app_role_assignment",
+      "description": "Represents an application role assigned to a user. Also includes application role assignments granted to groups that the user is a direct member of.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the appRoleAssignment key."
+        },
+        {
+          "name": "app_role_id",
+          "type": "STRING",
+          "description": "The identifier (id) for the app role which is assigned to the principal. This app role must be exposed in the appRoles property on the resource application's service principal (resourceId). If the resource application has not declared any app roles, a default app role ID of 00000000-0000-0000-0000-000000000000 can be specified to signal that the principal is assigned to the resource app without any specific app roles."
+        },
+        {
+          "name": "resource_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the resource service principal for which the assignment is made."
+        },
+        {
+          "name": "resource_display_name",
+          "type": "STRING",
+          "description": "The display name of the resource app's service principal to which the assignment is made."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the app role assignment was created. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 is 2014-01-01T00:00:00Z."
+        },
+        {
+          "name": "deleted_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the app role assignment was deleted. Always null for an appRoleAssignment object that hasn't been deleted."
+        },
+        {
+          "name": "principal_id",
+          "type": "STRING",
+          "description": "The unique identifier (id) for the user, security group, or service principal being granted the app role."
+        },
+        {
+          "name": "principal_display_name",
+          "type": "STRING",
+          "description": "The display name of the user, group, or service principal that was granted the app role assignment."
+        },
+        {
+          "name": "principal_type",
+          "type": "STRING",
+          "description": "The type of the assigned principal. This can either be User, Group, or ServicePrincipal."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "The identifier (id) of the user principal."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "resource_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "principal_display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuread_user_registration_details_report",
+      "description": "Represents an Azure Active Directory (Azure AD) user-registration-details report.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique ID representing the sign-in activity."
+        },
+        {
+          "name": "user_principal_name",
+          "type": "STRING",
+          "description": "User principal name of the user that initiated the sign-in."
+        },
+        {
+          "name": "user_display_name",
+          "type": "STRING",
+          "description": "Display name of the user that initiated the sign-in."
+        },
+        {
+          "name": "user_type",
+          "type": "STRING",
+          "description": "A string value that can be used to classify user types in your directory."
+        },
+        {
+          "name": "is_admin",
+          "type": "BOOL",
+          "description": "Indicates whether the user has an admin role in the tenant"
+        },
+        {
+          "name": "is_mfa_registered",
+          "type": "BOOL",
+          "description": "Indicates whether the user has registered a strong authentication method for multifactor authentication"
+        },
+        {
+          "name": "is_mfa_capable",
+          "type": "BOOL",
+          "description": "Indicates whether the user has registered a strong authentication method for multifactor authentication"
+        },
+        {
+          "name": "is_sspr_registered",
+          "type": "BOOL",
+          "description": "Indicates whether the user has registered the required number of authentication methods for self-service password reset"
+        },
+        {
+          "name": "is_sspr_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether the user is allowed to perform self-service password reset by policy"
+        },
+        {
+          "name": "is_sspr_capable",
+          "type": "BOOL",
+          "description": "Indicates whether the user has registered the required number of authentication methods for self-service password reset and the user is allowed to perform self-service password reset by policy"
+        },
+        {
+          "name": "is_passwordless_capable",
+          "type": "BOOL",
+          "description": "Indicates whether the user has registered a passwordless strong authentication method"
+        },
+        {
+          "name": "is_system_preferred_authentication_method_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether system preferred authentication method is enabled"
+        },
+        {
+          "name": "user_preferred_method_for_secondary_authentication",
+          "type": "STRING",
+          "description": "The method the user selected as the default second-factor for performing multifactor authentication"
+        },
+        {
+          "name": "last_updated_datetime",
+          "type": "TIMESTAMP",
+          "description": "The date and time (UTC) when the report was last updated"
+        },
+        {
+          "name": "methods_registered",
+          "type": "JSON",
+          "description": "Collection of authentication methods registered"
+        },
+        {
+          "name": "system_preferred_authentication_methods",
+          "type": "JSON",
+          "description": "Collection of authentication methods that the system determined to be the most secure authentication methods among the registered methods for second factor authentication."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

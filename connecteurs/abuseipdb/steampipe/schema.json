@@ -1,0 +1,376 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "abuseipdb_category",
+      "description": "Abuse categories.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Category ID."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the category."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the category."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "abuseipdb_check_cidr",
+      "description": "List check results for all IPs within a CIDR range.",
+      "columns": [
+        {
+          "name": "ip_address",
+          "type": "IPADDR",
+          "description": "IP address."
+        },
+        {
+          "name": "abuse_confidence_score",
+          "type": "INT",
+          "description": "Abuse confidence score for the IP."
+        },
+        {
+          "name": "cidr",
+          "type": "CIDR",
+          "description": "CIDR range to check."
+        },
+        {
+          "name": "country_code",
+          "type": "STRING",
+          "description": "Country code where the IP is located."
+        },
+        {
+          "name": "last_reported_at",
+          "type": "TIMESTAMP",
+          "description": "Time of the last report for this IP."
+        },
+        {
+          "name": "max_age_in_days",
+          "type": "INT",
+          "description": "Max age in days of the report data."
+        },
+        {
+          "name": "num_reports",
+          "type": "INT",
+          "description": "Number of reports for this IP address."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "cidr",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "max_age_in_days",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "abuseipdb_check_ip",
+      "description": "List all checks for a given IP address.",
+      "columns": [
+        {
+          "name": "ip_address",
+          "type": "IPADDR",
+          "description": "IP address to check."
+        },
+        {
+          "name": "abuse_confidence_score",
+          "type": "INT",
+          "description": "Abuse confidence score."
+        },
+        {
+          "name": "country_code",
+          "type": "STRING",
+          "description": "Country code where the IP server is located."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain name found at the IP."
+        },
+        {
+          "name": "ip_version",
+          "type": "INT",
+          "description": "IP address version."
+        },
+        {
+          "name": "is_public",
+          "type": "BOOL",
+          "description": "True if the IP address is public."
+        },
+        {
+          "name": "is_whitelisted",
+          "type": "BOOL",
+          "description": "True if the IP address has been whitelisted."
+        },
+        {
+          "name": "isp",
+          "type": "STRING",
+          "description": "ISP hosting the IP."
+        },
+        {
+          "name": "last_reported_at",
+          "type": "TIMESTAMP",
+          "description": "Last time when the IP was reported."
+        },
+        {
+          "name": "max_age_in_days",
+          "type": "INT",
+          "description": "Max age in days of the report data."
+        },
+        {
+          "name": "num_distinct_users",
+          "type": "INT",
+          "description": "Number of users reporting the IP."
+        },
+        {
+          "name": "reports",
+          "type": "JSON",
+          "description": "Report details."
+        },
+        {
+          "name": "total_reports",
+          "type": "INT",
+          "description": "Total number of reports for this IP."
+        },
+        {
+          "name": "usage_type",
+          "type": "STRING",
+          "description": "Usage type, e.g. Commercial."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "ip_address",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "max_age_in_days",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "abuseipdb_deny",
+      "description": "List all IP addresses over a given abuse confidence score (default 90).",
+      "columns": [
+        {
+          "name": "ip_address",
+          "type": "IPADDR",
+          "description": "IP address to deny."
+        },
+        {
+          "name": "abuse_confidence_score",
+          "type": "INT",
+          "description": "Abuse confidence score."
+        },
+        {
+          "name": "last_reported_at",
+          "type": "TIMESTAMP",
+          "description": "Last time when the IP was reported."
+        },
+        {
+          "name": "confidence_minimum",
+          "type": "INT",
+          "description": "Minimum confidence score."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "confidence_minimum",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

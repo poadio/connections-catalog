@@ -1,0 +1,50 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-abuseipdb v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: abuseipdb
+name: "AbuseIPDB"
+family: infra
+description: "Tables de AbuseIPDB lues par le plugin Steampipe turbot/steampipe-plugin-abuseipdb (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-abuseipdb/blob/v1.3.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://api.abuseipdb.com/api/v2"
+auth:
+  type: "header"
+  header: "Key"
+  secret: "api_key"
+headers:
+  Accept: "application/json"
+test:
+  method: GET
+  path: "/check?ipAddress=127.0.0.1"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "api.abuseipdb.com"
+fields:
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: abuseipdb
+  repo: turbot/steampipe-plugin-abuseipdb
+  version: v1.3.0
+  commit: a2ba18fb0b1706095af384bf2118c43515e10d4d
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "0cd88fd003a9366d2bbb2cc495bbb51111f4f4b32d22467818e6e15e44a4a095"
+    linux_arm64: "c2976eefdb211e124b55724d36df70a1e805117e3d8cbb73352733065f6baaca"
+  config:
+    api_key: "{{api_key}}"

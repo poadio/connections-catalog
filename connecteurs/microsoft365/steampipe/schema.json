@@ -1,0 +1,5220 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "microsoft365_calendar",
+      "description": "Metadata of the specified user's calendar.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The calendar name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The calendar's unique identifier."
+        },
+        {
+          "name": "is_default_calendar",
+          "type": "BOOL",
+          "description": "True if this is the default calendar where new events are created by default, false otherwise."
+        },
+        {
+          "name": "calendar_group_id",
+          "type": "STRING",
+          "description": "The ID of the group."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Specifies the color theme to distinguish the calendar from other calendars in a UI. The property values are: auto, lightBlue, lightGreen, lightOrange, lightGray, lightYellow, lightTeal, lightPink, lightBrown, lightRed, maxColor."
+        },
+        {
+          "name": "can_view_private_items",
+          "type": "BOOL",
+          "description": "True if the user can read calendar items that have been marked private, false otherwise."
+        },
+        {
+          "name": "can_edit",
+          "type": "BOOL",
+          "description": "True if the user can write to the calendar, false otherwise."
+        },
+        {
+          "name": "hex_color",
+          "type": "STRING",
+          "description": "The calendar color, expressed in a hex color code of three hexadecimal values, each ranging from 00 to FF and representing the red, green, or blue components of the color in the RGB color space."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "Identifies the version of the calendar object. Every time the calendar is changed, changeKey changes as well."
+        },
+        {
+          "name": "can_share",
+          "type": "BOOL",
+          "description": "True if the user has the permission to share the calendar, false otherwise. Only the user who created the calendar can share it."
+        },
+        {
+          "name": "default_online_meeting_provider",
+          "type": "STRING",
+          "description": "The default online meeting provider for meetings sent from this calendar. Possible values are: unknown, skypeForBusiness, skypeForConsumer, teamsForBusiness."
+        },
+        {
+          "name": "is_tallying_responses",
+          "type": "BOOL",
+          "description": "Indicates whether this user calendar supports tracking of meeting responses. Only meeting invites sent from users' primary calendars support tracking of meeting responses."
+        },
+        {
+          "name": "is_removable",
+          "type": "BOOL",
+          "description": "Indicates whether this user calendar can be deleted from the user mailbox."
+        },
+        {
+          "name": "allowed_online_meeting_providers",
+          "type": "JSON",
+          "description": "Represent the online meeting service providers that can be used to create online meetings in this calendar. Possible values are: unknown, skypeForBusiness, skypeForConsumer, teamsForBusiness."
+        },
+        {
+          "name": "multi_value_extended_properties",
+          "type": "JSON",
+          "description": "The collection of multi-value extended properties defined for the calendar."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Represents the user who created or added the calendar."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "Represents the user who created or added the calendar."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "calendar_group_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_calendar_event",
+      "description": "Events scheduled on the specified calendar.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "subject",
+          "type": "STRING",
+          "description": "The text of the event's subject line."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the event."
+        },
+        {
+          "name": "online_meeting_url",
+          "type": "STRING",
+          "description": "A URL for an online meeting. The property is set only when an organizer specifies in Outlook that an event is an online meeting such as Skype."
+        },
+        {
+          "name": "is_all_day",
+          "type": "BOOL",
+          "description": "True if the event lasts all day. If true, regardless of whether it's a single-day or multi-day event, start and end time must be set to midnight and be in the same time zone."
+        },
+        {
+          "name": "is_cancelled",
+          "type": "BOOL",
+          "description": "True  if the event has been canceled."
+        },
+        {
+          "name": "is_organizer",
+          "type": "BOOL",
+          "description": "True if the calendar owner (specified by the owner property of the calendar) is the organizer of the event (specified by the organizer property of the event)."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "The start date and time of the event. By default, the start time is in UTC."
+        },
+        {
+          "name": "end_time",
+          "type": "TIMESTAMP",
+          "description": "The end date and time of the event. By default, the end time is in UTC."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "Identifies the version of the event object. Every time the event is changed, ChangeKey changes as well. This allows Exchange to apply changes to the correct version of the object."
+        },
+        {
+          "name": "transaction_id",
+          "type": "STRING",
+          "description": "A custom identifier specified by a client app for the server to avoid redundant POST operations in case of client retries to create the same event."
+        },
+        {
+          "name": "original_start_time_zone",
+          "type": "STRING",
+          "description": "The start time zone that was set when the event was created."
+        },
+        {
+          "name": "original_end_time_zone",
+          "type": "STRING",
+          "description": "The end time zone that was set when the event was created."
+        },
+        {
+          "name": "ical_uid",
+          "type": "STRING",
+          "description": "A unique identifier for an event across calendars. This ID is different for each occurrence in a recurring series."
+        },
+        {
+          "name": "reminder_minutes_before_start",
+          "type": "INT",
+          "description": "The number of minutes before the event start time that the reminder alert occurs."
+        },
+        {
+          "name": "is_reminder_on",
+          "type": "BOOL",
+          "description": "True if an alert is set to remind the user of the event."
+        },
+        {
+          "name": "has_attachments",
+          "type": "BOOL",
+          "description": "True if the event has attachments."
+        },
+        {
+          "name": "body_preview",
+          "type": "STRING",
+          "description": "The preview of the message associated with the event in text format."
+        },
+        {
+          "name": "importance",
+          "type": "INT",
+          "description": "The importance of the event. The possible values are: low, normal, high."
+        },
+        {
+          "name": "sensitivity",
+          "type": "STRING",
+          "description": "The sensitivity of the event. Possible values are: normal, personal, private, confidential."
+        },
+        {
+          "name": "series_master_id",
+          "type": "STRING",
+          "description": "The ID for the recurring series master item, if this event is part of a recurring series."
+        },
+        {
+          "name": "response_requested",
+          "type": "BOOL",
+          "description": "If true, it represents the organizer would like an invitee to send a response to the event."
+        },
+        {
+          "name": "show_as",
+          "type": "STRING",
+          "description": "The status to show. Possible values are: free, tentative, busy, oof, workingElsewhere, unknown."
+        },
+        {
+          "name": "web_link",
+          "type": "STRING",
+          "description": "The URL to open the event in Outlook on the web."
+        },
+        {
+          "name": "is_online_meeting",
+          "type": "BOOL",
+          "description": "True if this event has online meeting information (that is, onlineMeeting points to an onlineMeetingInfo resource), false otherwise. Default is false (onlineMeeting is null)."
+        },
+        {
+          "name": "online_meeting_provider",
+          "type": "STRING",
+          "description": "Represents the online meeting service provider. By default, onlineMeetingProvider is unknown. The possible values are unknown, teamsForBusiness, skypeForBusiness, and skypeForConsumer."
+        },
+        {
+          "name": "allow_new_time_proposals",
+          "type": "BOOL",
+          "description": "True if the meeting organizer allows invitees to propose a new time when responding; otherwise, false. Default is true."
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOL",
+          "description": "True if the user has updated the meeting in Outlook but has not sent the updates to attendees."
+        },
+        {
+          "name": "hide_attendees",
+          "type": "BOOL",
+          "description": "If set to true, each attendee only sees themselves in the meeting request and meeting Tracking list. Default is false."
+        },
+        {
+          "name": "categories",
+          "type": "JSON",
+          "description": "The categories associated with the event."
+        },
+        {
+          "name": "start",
+          "type": "JSON",
+          "description": "The start date, time, and time zone of the event. By default, the start time is in UTC."
+        },
+        {
+          "name": "end",
+          "type": "JSON",
+          "description": "The date, time, and time zone that the event ends. By default, the end time is in UTC."
+        },
+        {
+          "name": "body",
+          "type": "JSON",
+          "description": "The body of the message associated with the event. It can be in HTML or text format."
+        },
+        {
+          "name": "location",
+          "type": "JSON",
+          "description": "The location of the event."
+        },
+        {
+          "name": "organizer",
+          "type": "JSON",
+          "description": "The organizer of the event."
+        },
+        {
+          "name": "response_status",
+          "type": "JSON",
+          "description": "Indicates the type of response sent in response to an event message."
+        },
+        {
+          "name": "locations",
+          "type": "JSON",
+          "description": "The locations where the event is held or attended from."
+        },
+        {
+          "name": "attendees",
+          "type": "JSON",
+          "description": "The collection of attendees for the event."
+        },
+        {
+          "name": "online_meeting",
+          "type": "JSON",
+          "description": "Details for an attendee to join the meeting online. Default is null."
+        },
+        {
+          "name": "recurrence",
+          "type": "JSON",
+          "description": "The recurrence pattern for the event."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "start_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "end_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_calendar_group",
+      "description": "List all the calendar groups of specified user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The group name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The group's unique identifier."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "Identifies the version of the calendar group. Every time the calendar group is changed, ChangeKey changes as well. This allows Exchange to apply changes to the correct version of the object."
+        },
+        {
+          "name": "class_id",
+          "type": "STRING",
+          "description": "The class identifier."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_contact",
+      "description": "Contacts owned by the specified user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The contact's display name."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The contact's given name."
+        },
+        {
+          "name": "middle_name",
+          "type": "STRING",
+          "description": "The contact's middle name."
+        },
+        {
+          "name": "surname",
+          "type": "STRING",
+          "description": "The contact's surname."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The contact's unique identifier."
+        },
+        {
+          "name": "assistant_name",
+          "type": "STRING",
+          "description": "The name of the contact's assistant."
+        },
+        {
+          "name": "birthday",
+          "type": "TIMESTAMP",
+          "description": "The contact's birthday. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "business_home_page",
+          "type": "STRING",
+          "description": "The business home page of the contact."
+        },
+        {
+          "name": "company_name",
+          "type": "STRING",
+          "description": "The name of the contact's company."
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "description": "The contact's department."
+        },
+        {
+          "name": "file_as",
+          "type": "STRING",
+          "description": "The name the contact is filed under."
+        },
+        {
+          "name": "generation",
+          "type": "STRING",
+          "description": "The contact's generation."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The contact's initials."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The contact’s job title."
+        },
+        {
+          "name": "manager",
+          "type": "STRING",
+          "description": "The name of the contact's manager."
+        },
+        {
+          "name": "mobile_phone",
+          "type": "STRING",
+          "description": "The contact's mobile phone number."
+        },
+        {
+          "name": "nick_name",
+          "type": "STRING",
+          "description": "The contact's nickname."
+        },
+        {
+          "name": "parent_folder_id",
+          "type": "STRING",
+          "description": "The ID of the contact's parent folder."
+        },
+        {
+          "name": "office_location",
+          "type": "STRING",
+          "description": "The location of the contact's office."
+        },
+        {
+          "name": "personal_notes",
+          "type": "STRING",
+          "description": "The user's notes about the contact."
+        },
+        {
+          "name": "profession",
+          "type": "STRING",
+          "description": "The contact's profession."
+        },
+        {
+          "name": "spouse_name",
+          "type": "STRING",
+          "description": "The name of the contact's spouse/partner."
+        },
+        {
+          "name": "yomi_company_name",
+          "type": "STRING",
+          "description": "The phonetic Japanese company name of the contact."
+        },
+        {
+          "name": "yomi_given_name",
+          "type": "STRING",
+          "description": "The phonetic Japanese given name (first name) of the contact."
+        },
+        {
+          "name": "yomi_surname",
+          "type": "STRING",
+          "description": "The phonetic Japanese surname (last name) of the contact."
+        },
+        {
+          "name": "business_address",
+          "type": "STRING",
+          "description": "The contact's business address."
+        },
+        {
+          "name": "business_phones",
+          "type": "STRING",
+          "description": "The contact's business phone numbers."
+        },
+        {
+          "name": "children",
+          "type": "STRING",
+          "description": "The names of the contact's children."
+        },
+        {
+          "name": "email_addresses",
+          "type": "JSON",
+          "description": "The contact's email addresses."
+        },
+        {
+          "name": "home_address",
+          "type": "STRING",
+          "description": "The contact's home address."
+        },
+        {
+          "name": "home_phones",
+          "type": "STRING",
+          "description": "The contact's home phone numbers."
+        },
+        {
+          "name": "im_addresses",
+          "type": "JSON",
+          "description": "The contact's instant messaging (IM) addresses."
+        },
+        {
+          "name": "other_address",
+          "type": "STRING",
+          "description": "Other addresses for the contact."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_drive",
+      "description": "Drives defined user's shared drives in the Google Drive.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the item."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the drive."
+        },
+        {
+          "name": "drive_type",
+          "type": "STRING",
+          "description": "Describes the type of drive represented by this resource. OneDrive personal drives will return personal. OneDrive for Business will return business. SharePoint document libraries will return documentLibrary."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Provide a user-visible description of the drive."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time of item creation."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "Specifies the eTag."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time the item was last modified."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, or application which created the item."
+        },
+        {
+          "name": "last_modified_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which last modified the item."
+        },
+        {
+          "name": "parent_reference",
+          "type": "JSON",
+          "description": "Parent information, if the drive has a parent."
+        },
+        {
+          "name": "sharepoint_ids",
+          "type": "JSON",
+          "description": "Returns identifiers useful for SharePoint REST compatibility."
+        },
+        {
+          "name": "list",
+          "type": "JSON",
+          "description": "For drives in SharePoint, the underlying document library list."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Optional. The user account that owns the drive."
+        },
+        {
+          "name": "quota",
+          "type": "JSON",
+          "description": "Optional. Information about the drive's storage space quota."
+        },
+        {
+          "name": "system",
+          "type": "JSON",
+          "description": "If present, indicates that this is a system-managed drive."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "drive_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_drive_file",
+      "description": "Retrieves file's metadata or content owned by an user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the item (filename and extension)."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the item within the Drive."
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "drive_id",
+          "type": "STRING",
+          "description": "The unique id of the drive."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Provides a user-visible description of the item."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time of item creation."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time the item was last modified."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "ETag for the entire item (metadata + content)."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "Size of the item in bytes."
+        },
+        {
+          "name": "web_dav_url",
+          "type": "STRING",
+          "description": "WebDAV compatible URL for the item."
+        },
+        {
+          "name": "ctag",
+          "type": "STRING",
+          "description": "An eTag for the content of the item. This eTag is not changed if only the metadata is changed. This property is not returned if the item is a folder."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which created the item."
+        },
+        {
+          "name": "last_modified_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which last modified the item."
+        },
+        {
+          "name": "parent_Reference",
+          "type": "JSON",
+          "description": "Parent information, if the item has a parent."
+        },
+        {
+          "name": "file",
+          "type": "JSON",
+          "description": "File metadata, if the item is a file."
+        },
+        {
+          "name": "folder",
+          "type": "JSON",
+          "description": "Folder metadata, if the item is a folder."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "drive_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_group",
+      "description": "Groups in Microsoft 365.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the group."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the group."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An optional description for the group."
+        },
+        {
+          "name": "mail",
+          "type": "STRING",
+          "description": "The SMTP address for the group."
+        },
+        {
+          "name": "mail_nickname",
+          "type": "STRING",
+          "description": "The mail alias for the group."
+        },
+        {
+          "name": "mail_enabled",
+          "type": "BOOL",
+          "description": "Specifies whether the group is mail-enabled."
+        },
+        {
+          "name": "security_enabled",
+          "type": "BOOL",
+          "description": "Specifies whether the group is a security group."
+        },
+        {
+          "name": "group_types",
+          "type": "JSON",
+          "description": "Specifies the type of group to create."
+        },
+        {
+          "name": "classification",
+          "type": "STRING",
+          "description": "Describes a classification for the group."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Specifies the visibility of a Microsoft 365 group."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the group was created."
+        },
+        {
+          "name": "renewed_date_time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the group was last renewed."
+        },
+        {
+          "name": "expiration_date_time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the group expires."
+        },
+        {
+          "name": "allow_external_senders",
+          "type": "BOOL",
+          "description": "Indicates if people external to the organization can send messages to the group."
+        },
+        {
+          "name": "auto_subscribe_new_members",
+          "type": "BOOL",
+          "description": "Indicates if new members are automatically subscribed to receive email notifications."
+        },
+        {
+          "name": "hide_from_address_lists",
+          "type": "BOOL",
+          "description": "True if the group is not displayed in certain parts of the Outlook user interface."
+        },
+        {
+          "name": "hide_from_outlook_clients",
+          "type": "BOOL",
+          "description": "True if the group is not displayed in Outlook clients."
+        },
+        {
+          "name": "is_subscribed_by_mail",
+          "type": "BOOL",
+          "description": "Indicates whether the signed-in user is subscribed to receive email conversations."
+        },
+        {
+          "name": "is_assignable_to_role",
+          "type": "BOOL",
+          "description": "Indicates whether this group can be assigned to an Azure Active Directory role."
+        },
+        {
+          "name": "is_management_restricted",
+          "type": "BOOL",
+          "description": "Indicates if the group is restricted to management."
+        },
+        {
+          "name": "is_archived",
+          "type": "BOOL",
+          "description": "When a group is associated with a team this property determines whether the group is archived."
+        },
+        {
+          "name": "membership_rule",
+          "type": "STRING",
+          "description": "The rule that determines members for this group."
+        },
+        {
+          "name": "membership_rule_processing_state",
+          "type": "STRING",
+          "description": "Indicates whether the dynamic membership processing is on or paused."
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "type": "BOOL",
+          "description": "true if this group is synced from an on-premises directory."
+        },
+        {
+          "name": "on_premises_last_sync_date_time",
+          "type": "TIMESTAMP",
+          "description": "Indicates the last time at which the group was synced with the on-premises directory."
+        },
+        {
+          "name": "on_premises_domain_name",
+          "type": "STRING",
+          "description": "Contains the on-premises domain FQDN."
+        },
+        {
+          "name": "on_premises_net_bios_name",
+          "type": "STRING",
+          "description": "Contains the on-premises netBios name."
+        },
+        {
+          "name": "on_premises_sam_account_name",
+          "type": "STRING",
+          "description": "Contains the on-premises sAMAccountName."
+        },
+        {
+          "name": "on_premises_security_identifier",
+          "type": "STRING",
+          "description": "Contains the on-premises security identifier (SID)."
+        },
+        {
+          "name": "security_identifier",
+          "type": "STRING",
+          "description": "Security identifier of the group."
+        },
+        {
+          "name": "unique_name",
+          "type": "STRING",
+          "description": "Unique name of the group."
+        },
+        {
+          "name": "proxy_addresses",
+          "type": "JSON",
+          "description": "Email addresses for the group."
+        },
+        {
+          "name": "has_members_with_license_errors",
+          "type": "BOOL",
+          "description": "Indicates whether there are members in this group that have license errors."
+        },
+        {
+          "name": "preferred_data_location",
+          "type": "STRING",
+          "description": "The preferred data location for the group."
+        },
+        {
+          "name": "preferred_language",
+          "type": "STRING",
+          "description": "The preferred language for the group."
+        },
+        {
+          "name": "assigned_licenses",
+          "type": "JSON",
+          "description": "The licenses that are assigned to the group."
+        },
+        {
+          "name": "assigned_labels",
+          "type": "JSON",
+          "description": "The list of sensitivity label pairs (label ID, label name) associated with a Microsoft 365 group."
+        },
+        {
+          "name": "on_premises_provisioning_errors",
+          "type": "JSON",
+          "description": "Any errors synchronizing the group account to the on-premises directory."
+        },
+        {
+          "name": "service_provisioning_errors",
+          "type": "JSON",
+          "description": "Errors published by a federated service describing a non-transient, service-specific error regarding the properties or link from a group object."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "mail",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "mail_enabled",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "security_enabled",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "group_types",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_list",
+      "description": "SharePoint lists in Microsoft 365.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the list."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the list."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The displayable title of the list."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Provides a user-visible description of the list."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time of item creation."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time the item was last modified."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, or application which created the item."
+        },
+        {
+          "name": "last_modified_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which last modified the item."
+        },
+        {
+          "name": "parent_reference",
+          "type": "JSON",
+          "description": "Parent information, if the list has a parent."
+        },
+        {
+          "name": "sharepoint_ids",
+          "type": "JSON",
+          "description": "Returns identifiers useful for SharePoint REST compatibility."
+        },
+        {
+          "name": "columns",
+          "type": "JSON",
+          "description": "The collection of field definitions for this list."
+        },
+        {
+          "name": "content_types",
+          "type": "JSON",
+          "description": "The collection of content types present in this list."
+        },
+        {
+          "name": "drive",
+          "type": "JSON",
+          "description": "Only present on document libraries. Allows access to the list as a drive resource with driveItems."
+        },
+        {
+          "name": "items",
+          "type": "JSON",
+          "description": "All items contained in the list."
+        },
+        {
+          "name": "list_info",
+          "type": "JSON",
+          "description": "Provides additional details about the list."
+        },
+        {
+          "name": "operations",
+          "type": "JSON",
+          "description": "The collection of long-running operations on the list."
+        },
+        {
+          "name": "subscriptions",
+          "type": "JSON",
+          "description": "The set of subscriptions on the list."
+        },
+        {
+          "name": "system",
+          "type": "JSON",
+          "description": "If present, indicates that this is a system-managed list."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "site_id",
+          "type": "STRING",
+          "description": "The ID of the site this list belongs to."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "site_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "site_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_mail_message",
+      "description": "Retrieves messages in the specified user's mailbox.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "subject",
+          "type": "STRING",
+          "description": "The subject of the message."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the message."
+        },
+        {
+          "name": "body_preview",
+          "type": "STRING",
+          "description": "The first 255 characters of the message body in text format."
+        },
+        {
+          "name": "is_read",
+          "type": "BOOL",
+          "description": "Indicates whether the message has been read."
+        },
+        {
+          "name": "has_attachments",
+          "type": "BOOL",
+          "description": "Indicates whether the message has attachments."
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOL",
+          "description": "Indicates whether the message is a draft. A message is a draft if it hasn't been sent yet."
+        },
+        {
+          "name": "received_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the message was received."
+        },
+        {
+          "name": "sent_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the message was sent."
+        },
+        {
+          "name": "importance",
+          "type": "STRING",
+          "description": "The importance of the message. The possible values are: low, normal, and high."
+        },
+        {
+          "name": "inference_classification",
+          "type": "STRING",
+          "description": "The classification of the message for the user, based on inferred relevance or importance, or on an explicit override. The possible values are: focused or other."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "The version of the message."
+        },
+        {
+          "name": "conversation_id",
+          "type": "STRING",
+          "description": "The ID of the conversation the email belongs to."
+        },
+        {
+          "name": "internet_message_id",
+          "type": "STRING",
+          "description": "The message ID in the format specified by RFC2822."
+        },
+        {
+          "name": "is_read_receipt_requested",
+          "type": "BOOL",
+          "description": "Indicates whether a read receipt is requested for the message."
+        },
+        {
+          "name": "is_delivery_receipt_requested",
+          "type": "BOOL",
+          "description": "Indicates whether a read receipt is requested for the message."
+        },
+        {
+          "name": "parent_folder_id",
+          "type": "STRING",
+          "description": "The unique identifier for the message's parent mailFolder."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "web_link",
+          "type": "STRING"
+        },
+        {
+          "name": "sender",
+          "type": "JSON",
+          "description": "The date and time the message was created."
+        },
+        {
+          "name": "from",
+          "type": "JSON",
+          "description": "The owner of the mailbox from which the message is sent."
+        },
+        {
+          "name": "body",
+          "type": "JSON",
+          "description": "The body of the message. It can be in HTML or text format."
+        },
+        {
+          "name": "categories",
+          "type": "JSON",
+          "description": "The categories associated with the message."
+        },
+        {
+          "name": "reply_to",
+          "type": "JSON",
+          "description": "The email addresses to use when replying."
+        },
+        {
+          "name": "to_recipients",
+          "type": "JSON",
+          "description": "The To: recipients for the message."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "The attachments of the message."
+        },
+        {
+          "name": "bcc_recipients",
+          "type": "JSON",
+          "description": "The Bcc: recipients for the message."
+        },
+        {
+          "name": "cc_recipients",
+          "type": "JSON",
+          "description": "The Cc: recipients for the message."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "subject",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "has_attachments",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "is_read",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "is_draft",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_calendar",
+      "description": "Metadata of the specified user's calendar.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The calendar name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The calendar's unique identifier."
+        },
+        {
+          "name": "is_default_calendar",
+          "type": "BOOL",
+          "description": "True if this is the default calendar where new events are created by default, false otherwise."
+        },
+        {
+          "name": "calendar_group_id",
+          "type": "STRING",
+          "description": "The ID of the group."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Specifies the color theme to distinguish the calendar from other calendars in a UI. The property values are: auto, lightBlue, lightGreen, lightOrange, lightGray, lightYellow, lightTeal, lightPink, lightBrown, lightRed, maxColor."
+        },
+        {
+          "name": "can_view_private_items",
+          "type": "BOOL",
+          "description": "True if the user can read calendar items that have been marked private, false otherwise."
+        },
+        {
+          "name": "can_edit",
+          "type": "BOOL",
+          "description": "True if the user can write to the calendar, false otherwise."
+        },
+        {
+          "name": "hex_color",
+          "type": "STRING",
+          "description": "The calendar color, expressed in a hex color code of three hexadecimal values, each ranging from 00 to FF and representing the red, green, or blue components of the color in the RGB color space."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "Identifies the version of the calendar object. Every time the calendar is changed, changeKey changes as well."
+        },
+        {
+          "name": "can_share",
+          "type": "BOOL",
+          "description": "True if the user has the permission to share the calendar, false otherwise. Only the user who created the calendar can share it."
+        },
+        {
+          "name": "default_online_meeting_provider",
+          "type": "STRING",
+          "description": "The default online meeting provider for meetings sent from this calendar. Possible values are: unknown, skypeForBusiness, skypeForConsumer, teamsForBusiness."
+        },
+        {
+          "name": "is_tallying_responses",
+          "type": "BOOL",
+          "description": "Indicates whether this user calendar supports tracking of meeting responses. Only meeting invites sent from users' primary calendars support tracking of meeting responses."
+        },
+        {
+          "name": "is_removable",
+          "type": "BOOL",
+          "description": "Indicates whether this user calendar can be deleted from the user mailbox."
+        },
+        {
+          "name": "allowed_online_meeting_providers",
+          "type": "JSON",
+          "description": "Represent the online meeting service providers that can be used to create online meetings in this calendar. Possible values are: unknown, skypeForBusiness, skypeForConsumer, teamsForBusiness."
+        },
+        {
+          "name": "multi_value_extended_properties",
+          "type": "JSON",
+          "description": "The collection of multi-value extended properties defined for the calendar."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Represents the user who created or added the calendar."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "Represents the user who created or added the calendar."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "calendar_group_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_calendar_event",
+      "description": "Events scheduled on the specified calendar.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "subject",
+          "type": "STRING",
+          "description": "The text of the event's subject line."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the event."
+        },
+        {
+          "name": "online_meeting_url",
+          "type": "STRING",
+          "description": "A URL for an online meeting. The property is set only when an organizer specifies in Outlook that an event is an online meeting such as Skype."
+        },
+        {
+          "name": "is_all_day",
+          "type": "BOOL",
+          "description": "True if the event lasts all day. If true, regardless of whether it's a single-day or multi-day event, start and end time must be set to midnight and be in the same time zone."
+        },
+        {
+          "name": "is_cancelled",
+          "type": "BOOL",
+          "description": "True  if the event has been canceled."
+        },
+        {
+          "name": "is_organizer",
+          "type": "BOOL",
+          "description": "True if the calendar owner (specified by the owner property of the calendar) is the organizer of the event (specified by the organizer property of the event)."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "The start date and time of the event. By default, the start time is in UTC."
+        },
+        {
+          "name": "end_time",
+          "type": "TIMESTAMP",
+          "description": "The end date and time of the event. By default, the end time is in UTC."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "Identifies the version of the event object. Every time the event is changed, ChangeKey changes as well. This allows Exchange to apply changes to the correct version of the object."
+        },
+        {
+          "name": "transaction_id",
+          "type": "STRING",
+          "description": "A custom identifier specified by a client app for the server to avoid redundant POST operations in case of client retries to create the same event."
+        },
+        {
+          "name": "original_start_time_zone",
+          "type": "STRING",
+          "description": "The start time zone that was set when the event was created."
+        },
+        {
+          "name": "original_end_time_zone",
+          "type": "STRING",
+          "description": "The end time zone that was set when the event was created."
+        },
+        {
+          "name": "ical_uid",
+          "type": "STRING",
+          "description": "A unique identifier for an event across calendars. This ID is different for each occurrence in a recurring series."
+        },
+        {
+          "name": "reminder_minutes_before_start",
+          "type": "INT",
+          "description": "The number of minutes before the event start time that the reminder alert occurs."
+        },
+        {
+          "name": "is_reminder_on",
+          "type": "BOOL",
+          "description": "True if an alert is set to remind the user of the event."
+        },
+        {
+          "name": "has_attachments",
+          "type": "BOOL",
+          "description": "True if the event has attachments."
+        },
+        {
+          "name": "body_preview",
+          "type": "STRING",
+          "description": "The preview of the message associated with the event in text format."
+        },
+        {
+          "name": "importance",
+          "type": "INT",
+          "description": "The importance of the event. The possible values are: low, normal, high."
+        },
+        {
+          "name": "sensitivity",
+          "type": "STRING",
+          "description": "The sensitivity of the event. Possible values are: normal, personal, private, confidential."
+        },
+        {
+          "name": "series_master_id",
+          "type": "STRING",
+          "description": "The ID for the recurring series master item, if this event is part of a recurring series."
+        },
+        {
+          "name": "response_requested",
+          "type": "BOOL",
+          "description": "If true, it represents the organizer would like an invitee to send a response to the event."
+        },
+        {
+          "name": "show_as",
+          "type": "STRING",
+          "description": "The status to show. Possible values are: free, tentative, busy, oof, workingElsewhere, unknown."
+        },
+        {
+          "name": "web_link",
+          "type": "STRING",
+          "description": "The URL to open the event in Outlook on the web."
+        },
+        {
+          "name": "is_online_meeting",
+          "type": "BOOL",
+          "description": "True if this event has online meeting information (that is, onlineMeeting points to an onlineMeetingInfo resource), false otherwise. Default is false (onlineMeeting is null)."
+        },
+        {
+          "name": "online_meeting_provider",
+          "type": "STRING",
+          "description": "Represents the online meeting service provider. By default, onlineMeetingProvider is unknown. The possible values are unknown, teamsForBusiness, skypeForBusiness, and skypeForConsumer."
+        },
+        {
+          "name": "allow_new_time_proposals",
+          "type": "BOOL",
+          "description": "True if the meeting organizer allows invitees to propose a new time when responding; otherwise, false. Default is true."
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOL",
+          "description": "True if the user has updated the meeting in Outlook but has not sent the updates to attendees."
+        },
+        {
+          "name": "hide_attendees",
+          "type": "BOOL",
+          "description": "If set to true, each attendee only sees themselves in the meeting request and meeting Tracking list. Default is false."
+        },
+        {
+          "name": "categories",
+          "type": "JSON",
+          "description": "The categories associated with the event."
+        },
+        {
+          "name": "start",
+          "type": "JSON",
+          "description": "The start date, time, and time zone of the event. By default, the start time is in UTC."
+        },
+        {
+          "name": "end",
+          "type": "JSON",
+          "description": "The date, time, and time zone that the event ends. By default, the end time is in UTC."
+        },
+        {
+          "name": "body",
+          "type": "JSON",
+          "description": "The body of the message associated with the event. It can be in HTML or text format."
+        },
+        {
+          "name": "location",
+          "type": "JSON",
+          "description": "The location of the event."
+        },
+        {
+          "name": "organizer",
+          "type": "JSON",
+          "description": "The organizer of the event."
+        },
+        {
+          "name": "response_status",
+          "type": "JSON",
+          "description": "Indicates the type of response sent in response to an event message."
+        },
+        {
+          "name": "locations",
+          "type": "JSON",
+          "description": "The locations where the event is held or attended from."
+        },
+        {
+          "name": "attendees",
+          "type": "JSON",
+          "description": "The collection of attendees for the event."
+        },
+        {
+          "name": "online_meeting",
+          "type": "JSON",
+          "description": "Details for an attendee to join the meeting online. Default is null."
+        },
+        {
+          "name": "recurrence",
+          "type": "JSON",
+          "description": "The recurrence pattern for the event."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "start_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "end_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_calendar_group",
+      "description": "List all the calendar groups of specified user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The group name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The group's unique identifier."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "Identifies the version of the calendar group. Every time the calendar group is changed, ChangeKey changes as well. This allows Exchange to apply changes to the correct version of the object."
+        },
+        {
+          "name": "class_id",
+          "type": "STRING",
+          "description": "The class identifier."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_contact",
+      "description": "Contacts owned by the specified user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The contact's display name."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The contact's given name."
+        },
+        {
+          "name": "middle_name",
+          "type": "STRING",
+          "description": "The contact's middle name."
+        },
+        {
+          "name": "surname",
+          "type": "STRING",
+          "description": "The contact's surname."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The contact's unique identifier."
+        },
+        {
+          "name": "assistant_name",
+          "type": "STRING",
+          "description": "The name of the contact's assistant."
+        },
+        {
+          "name": "birthday",
+          "type": "TIMESTAMP",
+          "description": "The contact's birthday. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time."
+        },
+        {
+          "name": "business_home_page",
+          "type": "STRING",
+          "description": "The business home page of the contact."
+        },
+        {
+          "name": "company_name",
+          "type": "STRING",
+          "description": "The name of the contact's company."
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "description": "The contact's department."
+        },
+        {
+          "name": "file_as",
+          "type": "STRING",
+          "description": "The name the contact is filed under."
+        },
+        {
+          "name": "generation",
+          "type": "STRING",
+          "description": "The contact's generation."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The contact's initials."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The contact’s job title."
+        },
+        {
+          "name": "manager",
+          "type": "STRING",
+          "description": "The name of the contact's manager."
+        },
+        {
+          "name": "mobile_phone",
+          "type": "STRING",
+          "description": "The contact's mobile phone number."
+        },
+        {
+          "name": "nick_name",
+          "type": "STRING",
+          "description": "The contact's nickname."
+        },
+        {
+          "name": "parent_folder_id",
+          "type": "STRING",
+          "description": "The ID of the contact's parent folder."
+        },
+        {
+          "name": "office_location",
+          "type": "STRING",
+          "description": "The location of the contact's office."
+        },
+        {
+          "name": "personal_notes",
+          "type": "STRING",
+          "description": "The user's notes about the contact."
+        },
+        {
+          "name": "profession",
+          "type": "STRING",
+          "description": "The contact's profession."
+        },
+        {
+          "name": "spouse_name",
+          "type": "STRING",
+          "description": "The name of the contact's spouse/partner."
+        },
+        {
+          "name": "yomi_company_name",
+          "type": "STRING",
+          "description": "The phonetic Japanese company name of the contact."
+        },
+        {
+          "name": "yomi_given_name",
+          "type": "STRING",
+          "description": "The phonetic Japanese given name (first name) of the contact."
+        },
+        {
+          "name": "yomi_surname",
+          "type": "STRING",
+          "description": "The phonetic Japanese surname (last name) of the contact."
+        },
+        {
+          "name": "business_address",
+          "type": "STRING",
+          "description": "The contact's business address."
+        },
+        {
+          "name": "business_phones",
+          "type": "STRING",
+          "description": "The contact's business phone numbers."
+        },
+        {
+          "name": "children",
+          "type": "STRING",
+          "description": "The names of the contact's children."
+        },
+        {
+          "name": "email_addresses",
+          "type": "JSON",
+          "description": "The contact's email addresses."
+        },
+        {
+          "name": "home_address",
+          "type": "STRING",
+          "description": "The contact's home address."
+        },
+        {
+          "name": "home_phones",
+          "type": "STRING",
+          "description": "The contact's home phone numbers."
+        },
+        {
+          "name": "im_addresses",
+          "type": "JSON",
+          "description": "The contact's instant messaging (IM) addresses."
+        },
+        {
+          "name": "other_address",
+          "type": "STRING",
+          "description": "Other addresses for the contact."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_drive",
+      "description": "Drives defined user's shared drives in the Google Drive.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the item."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the drive."
+        },
+        {
+          "name": "drive_type",
+          "type": "STRING",
+          "description": "Describes the type of drive represented by this resource. OneDrive personal drives will return personal. OneDrive for Business will return business. SharePoint document libraries will return documentLibrary."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Provide a user-visible description of the drive."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time of item creation."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "Specifies the eTag."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time the item was last modified."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, or application which created the item."
+        },
+        {
+          "name": "last_modified_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which last modified the item."
+        },
+        {
+          "name": "parent_reference",
+          "type": "JSON",
+          "description": "Parent information, if the drive has a parent."
+        },
+        {
+          "name": "sharepoint_ids",
+          "type": "JSON",
+          "description": "Returns identifiers useful for SharePoint REST compatibility."
+        },
+        {
+          "name": "list",
+          "type": "JSON",
+          "description": "For drives in SharePoint, the underlying document library list."
+        },
+        {
+          "name": "owner",
+          "type": "JSON",
+          "description": "Optional. The user account that owns the drive."
+        },
+        {
+          "name": "quota",
+          "type": "JSON",
+          "description": "Optional. Information about the drive's storage space quota."
+        },
+        {
+          "name": "system",
+          "type": "JSON",
+          "description": "If present, indicates that this is a system-managed drive."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_drive_file",
+      "description": "Retrieves file's metadata or content owned by an user.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the item (filename and extension)."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the item within the Drive."
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "drive_id",
+          "type": "STRING",
+          "description": "The unique id of the drive."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Provides a user-visible description of the item."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time of item creation."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time the item was last modified."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "ETag for the entire item (metadata + content)."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "Size of the item in bytes."
+        },
+        {
+          "name": "web_dav_url",
+          "type": "STRING",
+          "description": "WebDAV compatible URL for the item."
+        },
+        {
+          "name": "ctag",
+          "type": "STRING",
+          "description": "An eTag for the content of the item. This eTag is not changed if only the metadata is changed. This property is not returned if the item is a folder."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which created the item."
+        },
+        {
+          "name": "last_modified_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which last modified the item."
+        },
+        {
+          "name": "parent_Reference",
+          "type": "JSON",
+          "description": "Parent information, if the item has a parent."
+        },
+        {
+          "name": "file",
+          "type": "JSON",
+          "description": "File metadata, if the item is a file."
+        },
+        {
+          "name": "folder",
+          "type": "JSON",
+          "description": "Folder metadata, if the item is a folder."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "drive_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_my_mail_message",
+      "description": "Retrieves messages in the specified user's mailbox.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "subject",
+          "type": "STRING",
+          "description": "The subject of the message."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the message."
+        },
+        {
+          "name": "body_preview",
+          "type": "STRING",
+          "description": "The first 255 characters of the message body in text format."
+        },
+        {
+          "name": "is_read",
+          "type": "BOOL",
+          "description": "Indicates whether the message has been read."
+        },
+        {
+          "name": "has_attachments",
+          "type": "BOOL",
+          "description": "Indicates whether the message has attachments."
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOL",
+          "description": "Indicates whether the message is a draft. A message is a draft if it hasn't been sent yet."
+        },
+        {
+          "name": "received_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the message was received."
+        },
+        {
+          "name": "sent_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the message was sent."
+        },
+        {
+          "name": "importance",
+          "type": "STRING",
+          "description": "The importance of the message. The possible values are: low, normal, and high."
+        },
+        {
+          "name": "inference_classification",
+          "type": "STRING",
+          "description": "The classification of the message for the user, based on inferred relevance or importance, or on an explicit override. The possible values are: focused or other."
+        },
+        {
+          "name": "change_key",
+          "type": "STRING",
+          "description": "The version of the message."
+        },
+        {
+          "name": "conversation_id",
+          "type": "STRING",
+          "description": "The ID of the conversation the email belongs to."
+        },
+        {
+          "name": "internet_message_id",
+          "type": "STRING",
+          "description": "The message ID in the format specified by RFC2822."
+        },
+        {
+          "name": "is_read_receipt_requested",
+          "type": "BOOL",
+          "description": "Indicates whether a read receipt is requested for the message."
+        },
+        {
+          "name": "is_delivery_receipt_requested",
+          "type": "BOOL",
+          "description": "Indicates whether a read receipt is requested for the message."
+        },
+        {
+          "name": "parent_folder_id",
+          "type": "STRING",
+          "description": "The unique identifier for the message's parent mailFolder."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "web_link",
+          "type": "STRING"
+        },
+        {
+          "name": "sender",
+          "type": "JSON",
+          "description": "The date and time the message was created."
+        },
+        {
+          "name": "from",
+          "type": "JSON",
+          "description": "The owner of the mailbox from which the message is sent."
+        },
+        {
+          "name": "body",
+          "type": "JSON",
+          "description": "The body of the message. It can be in HTML or text format."
+        },
+        {
+          "name": "categories",
+          "type": "JSON",
+          "description": "The categories associated with the message."
+        },
+        {
+          "name": "reply_to",
+          "type": "JSON",
+          "description": "The email addresses to use when replying."
+        },
+        {
+          "name": "to_recipients",
+          "type": "JSON",
+          "description": "The To: recipients for the message."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "The attachments of the message."
+        },
+        {
+          "name": "bcc_recipients",
+          "type": "JSON",
+          "description": "The Bcc: recipients for the message."
+        },
+        {
+          "name": "cc_recipients",
+          "type": "JSON",
+          "description": "The Cc: recipients for the message."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID or email of the user."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "subject",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "has_attachments",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "is_read",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "is_draft",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_organization",
+      "description": "Microsoft 365 organization information including SharePoint, authentication, security defaults, and security settings.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the organization."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the organization."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the organization was created."
+        },
+        {
+          "name": "city",
+          "type": "STRING",
+          "description": "City name of the address for the organization."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Country/region name of the address for the organization."
+        },
+        {
+          "name": "country_letter_code",
+          "type": "STRING",
+          "description": "Country or region abbreviation for the organization in ISO 3166-2 format."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "State name of the address for the organization."
+        },
+        {
+          "name": "street",
+          "type": "STRING",
+          "description": "Street name of the address for organization."
+        },
+        {
+          "name": "postal_code",
+          "type": "STRING",
+          "description": "Postal code of the address for the organization."
+        },
+        {
+          "name": "preferred_language",
+          "type": "STRING",
+          "description": "The preferred language for the organization."
+        },
+        {
+          "name": "sharepoint_settings",
+          "type": "JSON",
+          "description": "SharePoint tenant settings."
+        },
+        {
+          "name": "authentication_settings",
+          "type": "JSON",
+          "description": "Authentication methods policy settings."
+        },
+        {
+          "name": "security_default_enforcement_policy",
+          "type": "JSON",
+          "description": "Identity security defaults enforcement policy."
+        },
+        {
+          "name": "security_settings",
+          "type": "JSON",
+          "description": "Microsoft Security organization settings including alerts, secure scores, and data governance."
+        },
+        {
+          "name": "assigned_plans",
+          "type": "JSON",
+          "description": "The collection of service plans associated with the tenant."
+        },
+        {
+          "name": "business_phones",
+          "type": "JSON",
+          "description": "Telephone number for the organization."
+        },
+        {
+          "name": "marketing_notification_emails",
+          "type": "JSON",
+          "description": "Email addresses that are used to send marketing and product notifications."
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "type": "BOOL",
+          "description": "True if this object is synced from an on-premises directory."
+        },
+        {
+          "name": "provisioned_plans",
+          "type": "JSON",
+          "description": "The collection of provisioned plans for the tenant."
+        },
+        {
+          "name": "security_compliance_notification_mails",
+          "type": "JSON",
+          "description": "Email addresses used for security compliance notifications."
+        },
+        {
+          "name": "security_compliance_notification_phones",
+          "type": "JSON",
+          "description": "Phone numbers used for security compliance notifications."
+        },
+        {
+          "name": "technical_notification_mails",
+          "type": "JSON",
+          "description": "Email addresses used for technical notifications."
+        },
+        {
+          "name": "verified_domains",
+          "type": "JSON",
+          "description": "The collection of domains associated with this tenant."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_organization_contact",
+      "description": "Retrieve the list of organizational contacts for this organization.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The contact's display name."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The contact's given name."
+        },
+        {
+          "name": "surname",
+          "type": "STRING",
+          "description": "The contact's surname."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The contact's unique identifier."
+        },
+        {
+          "name": "company_name",
+          "type": "STRING",
+          "description": "The name of the contact's company."
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "description": "The contact's department."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The contact’s job title."
+        },
+        {
+          "name": "mail",
+          "type": "STRING"
+        },
+        {
+          "name": "mail_nickname",
+          "type": "STRING"
+        },
+        {
+          "name": "on_premises_last_sync_date_time",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "type": "BOOL"
+        },
+        {
+          "name": "addresses",
+          "type": "JSON"
+        },
+        {
+          "name": "direct_reports",
+          "type": "JSON"
+        },
+        {
+          "name": "manager",
+          "type": "JSON"
+        },
+        {
+          "name": "member_of",
+          "type": "JSON"
+        },
+        {
+          "name": "on_premises_provisioning_errors",
+          "type": "JSON"
+        },
+        {
+          "name": "phones",
+          "type": "JSON"
+        },
+        {
+          "name": "proxy_addresses",
+          "type": "JSON"
+        },
+        {
+          "name": "transitive_member_of",
+          "type": "JSON"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "given_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "surname",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_site",
+      "description": "SharePoint sites in Microsoft 365.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the item."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the site."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The full title for the site."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "URL that displays the resource in the browser."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Provide a user-visible description of the site."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time of item creation."
+        },
+        {
+          "name": "last_modified_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time the item was last modified."
+        },
+        {
+          "name": "is_personal_site",
+          "type": "BOOL",
+          "description": "Indicates whether this is a personal site."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, or application which created the item."
+        },
+        {
+          "name": "last_modified_by",
+          "type": "JSON",
+          "description": "Identity of the user, device, and application which last modified the item."
+        },
+        {
+          "name": "parent_reference",
+          "type": "JSON",
+          "description": "Parent information, if the site has a parent."
+        },
+        {
+          "name": "sharepoint_ids",
+          "type": "JSON",
+          "description": "Returns identifiers useful for SharePoint REST compatibility."
+        },
+        {
+          "name": "site_collection",
+          "type": "JSON",
+          "description": "Provides details about the site's site collection."
+        },
+        {
+          "name": "root",
+          "type": "JSON",
+          "description": "If present, represents the root of the site."
+        },
+        {
+          "name": "analytics",
+          "type": "JSON",
+          "description": "Analytics about the view activities that took place in this site."
+        },
+        {
+          "name": "columns",
+          "type": "JSON",
+          "description": "The collection of column definitions reusable across lists under this site."
+        },
+        {
+          "name": "content_types",
+          "type": "JSON",
+          "description": "The collection of content types defined for this site."
+        },
+        {
+          "name": "drives",
+          "type": "JSON",
+          "description": "The collection of drives (document libraries) under this site."
+        },
+        {
+          "name": "lists",
+          "type": "JSON",
+          "description": "The collection of lists under this site."
+        },
+        {
+          "name": "operations",
+          "type": "JSON",
+          "description": "The collection of long-running operations on the site."
+        },
+        {
+          "name": "pages",
+          "type": "JSON",
+          "description": "The collection of pages in the SitePages library in this site."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "The permissions associated with the site."
+        },
+        {
+          "name": "sites",
+          "type": "JSON",
+          "description": "The collection of the sub-sites under this site."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "is_personal_site",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_team",
+      "description": "Retrieves all teams in Microsoft Teams for an organization.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The name of the team."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique id of the team."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description for the team."
+        },
+        {
+          "name": "internal_id",
+          "type": "STRING",
+          "description": "A unique ID for the team that has been used in a few places such as the audit log/Office 365 Management Activity API."
+        },
+        {
+          "name": "is_archived",
+          "type": "BOOL",
+          "description": "True if this team is in read-only mode."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "Date and time when the team was created."
+        },
+        {
+          "name": "classification",
+          "type": "STRING",
+          "description": "An optional label. Typically describes the data or business sensitivity of the team. Must match one of a pre-configured set in the tenant's directory."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "A hyperlink that will go to the team in the Microsoft Teams client."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "The visibility of the group and team. Defaults to Public."
+        },
+        {
+          "name": "specialization",
+          "type": "STRING",
+          "description": "Indicates whether the team is intended for a particular use case. Each team specialization has access to unique behaviors and experiences targeted to its use case."
+        },
+        {
+          "name": "summary",
+          "type": "JSON",
+          "description": "Specifies the team's summary."
+        },
+        {
+          "name": "template",
+          "type": "JSON",
+          "description": "The template this team was created from."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_team_member",
+      "description": "List the members associated with teams.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "The unique identifier of the team."
+        },
+        {
+          "name": "member_id",
+          "type": "STRING",
+          "description": "The unique identifier of the member."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "microsoft365_user",
+      "description": "Users in Microsoft 365.",
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "The Azure Tenant ID where the resource is located."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier of the user."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name for the user."
+        },
+        {
+          "name": "user_principal_name",
+          "type": "STRING",
+          "description": "The user principal name (UPN) of the user."
+        },
+        {
+          "name": "mail",
+          "type": "STRING",
+          "description": "The SMTP address for the user."
+        },
+        {
+          "name": "mail_nickname",
+          "type": "STRING",
+          "description": "The mail alias for the user."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The given name (first name) of the user."
+        },
+        {
+          "name": "surname",
+          "type": "STRING",
+          "description": "The surname (last name) of the user."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The user's job title."
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "description": "The name for the department in which the user works."
+        },
+        {
+          "name": "company_name",
+          "type": "STRING",
+          "description": "The name of the company in which the user works."
+        },
+        {
+          "name": "office_location",
+          "type": "STRING",
+          "description": "The office location in the user's place of business."
+        },
+        {
+          "name": "business_phones",
+          "type": "JSON",
+          "description": "The telephone numbers for the user."
+        },
+        {
+          "name": "mobile_phone",
+          "type": "STRING",
+          "description": "The primary cellular telephone number for the user."
+        },
+        {
+          "name": "fax_number",
+          "type": "STRING",
+          "description": "The fax number of the user."
+        },
+        {
+          "name": "account_enabled",
+          "type": "BOOL",
+          "description": "True if the account is enabled; otherwise, false."
+        },
+        {
+          "name": "user_type",
+          "type": "STRING",
+          "description": "A string value that can be used to classify user types in your directory."
+        },
+        {
+          "name": "creation_type",
+          "type": "STRING",
+          "description": "Indicates whether the user account was created through one of the following methods."
+        },
+        {
+          "name": "created_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the user was created."
+        },
+        {
+          "name": "last_password_change_date_time",
+          "type": "TIMESTAMP",
+          "description": "The time when this Azure AD user last changed their password."
+        },
+        {
+          "name": "sign_in_sessions_valid_from_date_time",
+          "type": "TIMESTAMP",
+          "description": "Any refresh tokens or sessions tokens (session cookies) issued before this time are invalid."
+        },
+        {
+          "name": "preferred_language",
+          "type": "STRING",
+          "description": "The preferred language for the user."
+        },
+        {
+          "name": "preferred_data_location",
+          "type": "STRING",
+          "description": "The preferred data location for the user."
+        },
+        {
+          "name": "usage_location",
+          "type": "STRING",
+          "description": "A two letter country code (ISO standard 3166)."
+        },
+        {
+          "name": "age_group",
+          "type": "STRING",
+          "description": "Sets the age group of the user."
+        },
+        {
+          "name": "legal_age_group_classification",
+          "type": "STRING",
+          "description": "Used by enterprise applications to determine the legal age group of the user."
+        },
+        {
+          "name": "consent_provided_for_minor",
+          "type": "STRING",
+          "description": "Sets whether consent has been obtained for minors."
+        },
+        {
+          "name": "external_user_state",
+          "type": "STRING",
+          "description": "For an external user invited to the tenant using the invitation API."
+        },
+        {
+          "name": "external_user_state_change_date_time",
+          "type": "TIMESTAMP",
+          "description": "Shows the timestamp for the latest change to the externalUserState property."
+        },
+        {
+          "name": "is_management_restricted",
+          "type": "BOOL",
+          "description": "Do not use – reserved for future use."
+        },
+        {
+          "name": "is_resource_account",
+          "type": "BOOL",
+          "description": "Do not use – reserved for future use."
+        },
+        {
+          "name": "show_in_address_list",
+          "type": "BOOL",
+          "description": "True if the Outlook global address list should contain this user."
+        },
+        {
+          "name": "on_premises_sync_enabled",
+          "type": "BOOL",
+          "description": "true if this object is synced from an on-premises directory."
+        },
+        {
+          "name": "on_premises_last_sync_date_time",
+          "type": "TIMESTAMP",
+          "description": "Indicates the last time at which the object was synced with the on-premises directory."
+        },
+        {
+          "name": "on_premises_distinguished_name",
+          "type": "STRING",
+          "description": "Contains the on-premises Active Directory distinguished name or DN."
+        },
+        {
+          "name": "on_premises_domain_name",
+          "type": "STRING",
+          "description": "Contains the on-premises domainFQDN, also called dnsDomainName synchronized from the on-premises directory."
+        },
+        {
+          "name": "on_premises_immutable_id",
+          "type": "STRING",
+          "description": "This property is used to associate an on-premises Active Directory user account to their Azure AD user object."
+        },
+        {
+          "name": "on_premises_sam_account_name",
+          "type": "STRING",
+          "description": "Contains the on-premises sAMAccountName synchronized from the on-premises directory."
+        },
+        {
+          "name": "on_premises_security_identifier",
+          "type": "STRING",
+          "description": "Contains the on-premises security identifier (SID) for the user that was synchronized from on-premises to the cloud."
+        },
+        {
+          "name": "on_premises_user_principal_name",
+          "type": "STRING",
+          "description": "Contains the on-premises userPrincipalName synchronized from the on-premises directory."
+        },
+        {
+          "name": "proxy_addresses",
+          "type": "JSON",
+          "description": "For example: ['SMTP: bob@contoso.com', 'smtp: bob@sales.contoso.com']."
+        },
+        {
+          "name": "other_mails",
+          "type": "JSON",
+          "description": "A list of additional email addresses for the user."
+        },
+        {
+          "name": "im_addresses",
+          "type": "JSON",
+          "description": "The instant message voice over IP (VOIP) session initiation protocol (SIP) addresses for the user."
+        },
+        {
+          "name": "about_me",
+          "type": "STRING",
+          "description": "A freeform text entry field for the user to describe themselves."
+        },
+        {
+          "name": "interests",
+          "type": "JSON",
+          "description": "A list for the user to describe their interests."
+        },
+        {
+          "name": "past_projects",
+          "type": "JSON",
+          "description": "A list for the user to enumerate their past projects."
+        },
+        {
+          "name": "responsibilities",
+          "type": "JSON",
+          "description": "A list for the user to enumerate their responsibilities."
+        },
+        {
+          "name": "schools",
+          "type": "JSON",
+          "description": "A list for the user to enumerate the schools they have attended."
+        },
+        {
+          "name": "skills",
+          "type": "JSON",
+          "description": "A list for the user to enumerate their skills."
+        },
+        {
+          "name": "hire_date",
+          "type": "TIMESTAMP",
+          "description": "The hire date of the user."
+        },
+        {
+          "name": "employee_hire_date",
+          "type": "TIMESTAMP",
+          "description": "The hire date of the user."
+        },
+        {
+          "name": "employee_leave_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the user left or will leave the organization."
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "description": "The employee identifier assigned to the user by the organization."
+        },
+        {
+          "name": "employee_type",
+          "type": "STRING",
+          "description": "Captures enterprise worker type."
+        },
+        {
+          "name": "birthday",
+          "type": "TIMESTAMP",
+          "description": "The birthday of the user."
+        },
+        {
+          "name": "city",
+          "type": "STRING",
+          "description": "The city in which the user is located."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "The country/region in which the user is located."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The state or province in the user's address."
+        },
+        {
+          "name": "street_address",
+          "type": "STRING",
+          "description": "The street address of the user's place of business."
+        },
+        {
+          "name": "postal_code",
+          "type": "STRING",
+          "description": "The postal code for the user's postal address."
+        },
+        {
+          "name": "my_site",
+          "type": "STRING",
+          "description": "The URL for the user's personal site."
+        },
+        {
+          "name": "preferred_name",
+          "type": "STRING",
+          "description": "The preferred name for the user."
+        },
+        {
+          "name": "security_identifier",
+          "type": "STRING",
+          "description": "Security identifier (SID) of the user."
+        },
+        {
+          "name": "password_policies",
+          "type": "STRING",
+          "description": "Specifies password policies for the user."
+        },
+        {
+          "name": "assigned_licenses",
+          "type": "JSON",
+          "description": "The licenses that are assigned to the user."
+        },
+        {
+          "name": "assigned_plans",
+          "type": "JSON",
+          "description": "The plans that are assigned to the user."
+        },
+        {
+          "name": "provisioned_plans",
+          "type": "JSON",
+          "description": "The plans that are provisioned for the user."
+        },
+        {
+          "name": "password_profile",
+          "type": "JSON",
+          "description": "Specifies the password profile for the user."
+        },
+        {
+          "name": "on_premises_extension_attributes",
+          "type": "JSON",
+          "description": "Contains extensionAttributes 1-15 for the user."
+        },
+        {
+          "name": "on_premises_provisioning_errors",
+          "type": "JSON",
+          "description": "Any errors synchronizing the user account to the on-premises directory."
+        },
+        {
+          "name": "service_provisioning_errors",
+          "type": "JSON",
+          "description": "Errors published by a federated service describing a non-transient, service-specific error regarding the properties or link from a user object."
+        },
+        {
+          "name": "identities",
+          "type": "JSON",
+          "description": "Represents the identities that can be used to sign in to this user account."
+        },
+        {
+          "name": "license_assignment_states",
+          "type": "JSON",
+          "description": "State of license assignments for this user."
+        },
+        {
+          "name": "license_details",
+          "type": "JSON",
+          "description": "A collection of this user's license details."
+        },
+        {
+          "name": "user_purpose",
+          "type": "STRING",
+          "description": "The purpose of the mailbox."
+        },
+        {
+          "name": "archive_folder",
+          "type": "STRING",
+          "description": "Folder ID of an archive folder for the user."
+        },
+        {
+          "name": "automatic_replies_setting",
+          "type": "JSON",
+          "description": "Configuration settings to automatically notify the sender of an incoming email with a message from the signed-in user."
+        },
+        {
+          "name": "date_format",
+          "type": "STRING",
+          "description": "The date format for the user's mailbox."
+        },
+        {
+          "name": "time_format",
+          "type": "STRING",
+          "description": "The time format for the user's mailbox."
+        },
+        {
+          "name": "time_zone",
+          "type": "STRING",
+          "description": "The default time zone for the user's mailbox."
+        },
+        {
+          "name": "language",
+          "type": "JSON",
+          "description": "The locale information for the user, including the preferred language and country/region."
+        },
+        {
+          "name": "working_hours",
+          "type": "JSON",
+          "description": "The days of the week and hours in a specific time zone that the user works."
+        },
+        {
+          "name": "delegate_meeting_message_delivery_options",
+          "type": "STRING",
+          "description": "If the user has a calendar delegate, this specifies whether the delegate, mailbox owner, or both receive copies of meeting-related messages that are addressed to the user."
+        },
+        {
+          "name": "is_mfa_capable",
+          "type": "BOOL",
+          "description": "Whether the user is capable of using multi-factor authentication."
+        },
+        {
+          "name": "is_mfa_registered",
+          "type": "BOOL",
+          "description": "Whether the user is registered for multi-factor authentication."
+        },
+        {
+          "name": "is_passwordless_capable",
+          "type": "BOOL",
+          "description": "Whether the user is capable of using passwordless authentication."
+        },
+        {
+          "name": "is_sspr_capable",
+          "type": "BOOL",
+          "description": "Whether the user is capable of using self-service password reset."
+        },
+        {
+          "name": "is_sspr_enabled",
+          "type": "BOOL",
+          "description": "Whether self-service password reset is enabled for the user."
+        },
+        {
+          "name": "is_sspr_registered",
+          "type": "BOOL",
+          "description": "Whether the user is registered for self-service password reset."
+        },
+        {
+          "name": "methods_registered",
+          "type": "JSON",
+          "description": "List of authentication methods registered by the user."
+        },
+        {
+          "name": "system_preferred_authentication_methods",
+          "type": "JSON",
+          "description": "List of system-preferred authentication methods."
+        },
+        {
+          "name": "user_preferred_method_for_secondary_authentication",
+          "type": "STRING",
+          "description": "The user's preferred method for secondary authentication."
+        },
+        {
+          "name": "is_system_preferred_authentication_method_enabled",
+          "type": "BOOL",
+          "description": "Whether system-preferred authentication method is enabled."
+        },
+        {
+          "name": "registration_last_updated_date_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the user registration details were last updated."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "filter",
+          "type": "STRING",
+          "description": "Odata query to search for resources."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "filter",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "display_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_principal_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "mail",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_enabled",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "user_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "tenant_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

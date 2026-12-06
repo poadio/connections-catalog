@@ -1,0 +1,52 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-algolia v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: algolia
+name: "Algolia"
+family: applications
+description: "Tables de Algolia lues par le plugin Steampipe turbot/steampipe-plugin-algolia (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/algolia.svg"
+docs: "https://github.com/turbot/steampipe-plugin-algolia/blob/v1.3.0/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "algolia_log"
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "*.algolia.net"
+  - "*.algolianet.com"
+fields:
+  - key: app_id
+    label: "Identifiant d'application"
+    kind: text
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: algolia
+  repo: turbot/steampipe-plugin-algolia
+  version: v1.3.0
+  commit: 417d674b306a1e95dd38989c78ca293689ee4e79
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "b833317aee48db8f5eceadf11cac4b4d47e87b5205eb3f4746673acf05d918a8"
+    linux_arm64: "04bfedd25bdd5ce82cfd3ba86e2166af1f16991aa830560379179eeebfaeda08"
+  config:
+    app_id: "{{app_id}}"
+    api_key: "{{api_key}}"

@@ -1,0 +1,2571 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "azuredevops_build",
+      "description": "Retrieve information about your builds.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the build."
+        },
+        {
+          "name": "build_number",
+          "type": "STRING",
+          "description": "The build number/name of the build."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "ID of the project this build belongs to."
+        },
+        {
+          "name": "quality",
+          "type": "STRING",
+          "description": "The quality of the xaml build (good, bad, etc.)."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the build."
+        },
+        {
+          "name": "build_number_revision",
+          "type": "INT",
+          "description": "The build number revision."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "Indicates whether the build has been deleted."
+        },
+        {
+          "name": "deleted_date",
+          "type": "TIMESTAMP",
+          "description": "The date the build was deleted."
+        },
+        {
+          "name": "deleted_reason",
+          "type": "STRING",
+          "description": "The description of how the build was deleted."
+        },
+        {
+          "name": "finish_time",
+          "type": "TIMESTAMP",
+          "description": "The time that the build was completed."
+        },
+        {
+          "name": "keep_forever",
+          "type": "BOOL",
+          "description": "Indicates whether the build should be skipped by retention policies."
+        },
+        {
+          "name": "last_changed_date",
+          "type": "TIMESTAMP",
+          "description": "The date the build was last changed."
+        },
+        {
+          "name": "parameters",
+          "type": "STRING",
+          "description": "The parameters for the build."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "The build's priority."
+        },
+        {
+          "name": "queue_options",
+          "type": "STRING",
+          "description": "Additional options for queueing the build."
+        },
+        {
+          "name": "queue_position",
+          "type": "INT",
+          "description": "The current position of the build in the queue."
+        },
+        {
+          "name": "queue_time",
+          "type": "TIMESTAMP",
+          "description": "The time that the build was queued."
+        },
+        {
+          "name": "reason",
+          "type": "STRING",
+          "description": "The reason that the build was created."
+        },
+        {
+          "name": "repository_id",
+          "type": "STRING",
+          "description": "ID of the repository."
+        },
+        {
+          "name": "repository_type",
+          "type": "STRING",
+          "description": "Type of the repository."
+        },
+        {
+          "name": "result",
+          "type": "STRING",
+          "description": "The build result."
+        },
+        {
+          "name": "retained_by_release",
+          "type": "BOOL",
+          "description": "Indicates whether the build is retained by a release."
+        },
+        {
+          "name": "source_branch",
+          "type": "STRING",
+          "description": "The source branch."
+        },
+        {
+          "name": "source_version",
+          "type": "STRING",
+          "description": "The source version."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "The time that the build was started."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The URI of the build."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The REST URL of the build."
+        },
+        {
+          "name": "agent_specification",
+          "type": "JSON",
+          "description": "The agent specification for the build."
+        },
+        {
+          "name": "controller",
+          "type": "JSON",
+          "description": "The build controller. This is only set if the definition type is Xaml."
+        },
+        {
+          "name": "definition",
+          "type": "JSON",
+          "description": "The definition associated with the build."
+        },
+        {
+          "name": "deleted_by",
+          "type": "JSON",
+          "description": "The identity of the process or person that deleted the build."
+        },
+        {
+          "name": "demands",
+          "type": "JSON",
+          "description": "A list of demands that represents the agent capabilities required by this build."
+        },
+        {
+          "name": "last_changed_by",
+          "type": "JSON",
+          "description": "The identity representing the process or person that last changed the build."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The class to represent a collection of REST reference links."
+        },
+        {
+          "name": "logs",
+          "type": "JSON",
+          "description": "Information about the build logs."
+        },
+        {
+          "name": "orchestration_plan",
+          "type": "JSON",
+          "description": "The orchestration plan for the build."
+        },
+        {
+          "name": "plans",
+          "type": "JSON",
+          "description": "Orchestration plans associated with the build (build, cleanup)."
+        },
+        {
+          "name": "project",
+          "type": "JSON",
+          "description": "The team project."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "The build properties."
+        },
+        {
+          "name": "queue",
+          "type": "JSON",
+          "description": "The queue. This is only set if the definition type is Build."
+        },
+        {
+          "name": "repository",
+          "type": "JSON",
+          "description": "The repository."
+        },
+        {
+          "name": "requested_by",
+          "type": "JSON",
+          "description": "The identity that queued the build."
+        },
+        {
+          "name": "requested_for",
+          "type": "JSON",
+          "description": "The identity on whose behalf the build was queued."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The build tags."
+        },
+        {
+          "name": "trigger_info",
+          "type": "JSON",
+          "description": "Sourceprovider-specific information about what triggered the build."
+        },
+        {
+          "name": "triggered_by_build",
+          "type": "JSON",
+          "description": "The build that triggered this build via a Build completion trigger."
+        },
+        {
+          "name": "validation_results",
+          "type": "JSON",
+          "description": "Represents the result of validating a build request."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "build_number",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "reason",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "result",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "repository_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "repository_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_build_definition",
+      "description": "Retrieve information about your build definitions.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID of the referenced definition."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the referenced definition."
+        },
+        {
+          "name": "quality",
+          "type": "STRING",
+          "description": "The quality of the definition document (draft, etc.)."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "ID of the project."
+        },
+        {
+          "name": "repository_id",
+          "type": "STRING",
+          "description": "ID of the repository."
+        },
+        {
+          "name": "badge_enabled",
+          "type": "BOOL",
+          "description": "Indicates whether badges are enabled for this definition."
+        },
+        {
+          "name": "build_number_format",
+          "type": "STRING",
+          "description": "The build number format."
+        },
+        {
+          "name": "comment",
+          "type": "STRING",
+          "description": "A save-time comment for the definition."
+        },
+        {
+          "name": "created_date",
+          "type": "TIMESTAMP",
+          "description": "The date this version of the definition was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description."
+        },
+        {
+          "name": "drop_location",
+          "type": "STRING",
+          "description": "The drop location for the definition."
+        },
+        {
+          "name": "job_authorization_scope",
+          "type": "STRING",
+          "description": "The job authorization scope for builds queued against this definition."
+        },
+        {
+          "name": "job_cancel_timeout_in_minutes",
+          "type": "INT",
+          "description": "The job cancel timeout (in minutes) for builds cancelled by user for this definition."
+        },
+        {
+          "name": "job_timeout_in_minutes",
+          "type": "INT",
+          "description": "The job execution timeout (in minutes) for builds queued against this definition."
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "description": "The folder path of the definition."
+        },
+        {
+          "name": "queue_status",
+          "type": "STRING",
+          "description": "A value that indicates whether builds can be queued against this definition."
+        },
+        {
+          "name": "repository_type",
+          "type": "STRING",
+          "description": "Type of the repository."
+        },
+        {
+          "name": "revision",
+          "type": "INT",
+          "description": "The definition revision number."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the definition."
+        },
+        {
+          "name": "uri",
+          "type": "STRING",
+          "description": "The definition's URI."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The REST URL of the definition."
+        },
+        {
+          "name": "authored_by",
+          "type": "JSON",
+          "description": "The author of the definition."
+        },
+        {
+          "name": "demands",
+          "type": "JSON",
+          "description": "A list of demands that represents the agent capabilities required by this build."
+        },
+        {
+          "name": "draft_of",
+          "type": "JSON",
+          "description": "A reference to the definition that this definition is a draft of, if this is a draft definition."
+        },
+        {
+          "name": "drafts",
+          "type": "JSON",
+          "description": "The list of drafts associated with this definition, if this is not a draft definition."
+        },
+        {
+          "name": "latest_build",
+          "type": "JSON",
+          "description": "Data representation of a build."
+        },
+        {
+          "name": "latest_completed_build",
+          "type": "JSON",
+          "description": "Data representation of a latest completed build."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The class to represent a collection of REST reference links."
+        },
+        {
+          "name": "metrics",
+          "type": "JSON",
+          "description": "Represents metadata about builds in the system."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "Represents the application of an optional behavior to a build definition."
+        },
+        {
+          "name": "process",
+          "type": "JSON",
+          "description": "The build process."
+        },
+        {
+          "name": "process_parameters",
+          "type": "JSON",
+          "description": "The process parameters for this definition."
+        },
+        {
+          "name": "project",
+          "type": "JSON",
+          "description": "A reference to the project."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "The class represents a property bag as a collection of key-value pairs. Values of all primitive types (any type with a TypeCode != TypeCode.Object) except for DBNull are accepted. Values of type Byte[], Int32, Double, DateType and String preserve their type, other primitives are returned as a String. Byte[] expected as base64 encoded string."
+        },
+        {
+          "name": "queue",
+          "type": "JSON",
+          "description": "The default queue for builds run against this definition."
+        },
+        {
+          "name": "repository",
+          "type": "JSON",
+          "description": "The repository."
+        },
+        {
+          "name": "retention_rules",
+          "type": "JSON",
+          "description": "Represents a retention policy for a build definition."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The build definition tags."
+        },
+        {
+          "name": "triggers",
+          "type": "JSON",
+          "description": "Represents a trigger for a build definition."
+        },
+        {
+          "name": "variable_groups",
+          "type": "JSON",
+          "description": "Represents a variable group."
+        },
+        {
+          "name": "variables",
+          "type": "JSON",
+          "description": "Represents a variable used by a build definition."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "repository_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "repository_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "path",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_dashboard",
+      "description": "Retrieve information about your dashboards.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the dashboard. Provided by service at creation time."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the Dashboard."
+        },
+        {
+          "name": "dashboard_scope",
+          "type": "STRING",
+          "description": "Entity to which the dashboard is scoped."
+        },
+        {
+          "name": "group_id",
+          "type": "STRING",
+          "description": "ID of the group for a dashboard. For team-scoped dashboards, this is the unique identifier for the team associated with the dashboard. For project-scoped dashboards this property is empty."
+        },
+        {
+          "name": "owner_id",
+          "type": "STRING",
+          "description": "ID of the owner for a dashboard. For team-scoped dashboards, this is the unique identifier for the team associated with the dashboard. For project-scoped dashboards, this is the unique identifier for the user identity associated with the dashboard."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "ID of the project this dashboard belongs to."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the dashboard."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "Server defined version tracking value, used for edit collision detection."
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "description": "Position of the dashboard, within a dashboard group. If unset at creation time, position is decided by the service."
+        },
+        {
+          "name": "refresh_interval",
+          "type": "INT",
+          "description": "Interval for client to automatically refresh the dashboard. Expressed in minutes."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the dashboard."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The class to represent a collection of REST reference links."
+        },
+        {
+          "name": "widgets",
+          "type": "JSON",
+          "description": "The set of Widgets on the dashboard."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "group_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_git_repository",
+      "description": "Retrieve information about your repositories.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The repository id."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The repository name."
+        },
+        {
+          "name": "default_branch",
+          "type": "STRING",
+          "description": "The repository default branch."
+        },
+        {
+          "name": "is_fork",
+          "type": "BOOL",
+          "description": "True if the repository was created as a fork."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The project Id."
+        },
+        {
+          "name": "remote_url",
+          "type": "STRING",
+          "description": "The repository remote url."
+        },
+        {
+          "name": "size",
+          "type": "STRING",
+          "description": "Compressed size (bytes) of the repository."
+        },
+        {
+          "name": "ssh_url",
+          "type": "STRING",
+          "description": "The repository ssh url."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "The repository url."
+        },
+        {
+          "name": "web_url",
+          "type": "STRING",
+          "description": "The repository web url."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The class to represent a collection of REST reference links."
+        },
+        {
+          "name": "parent_repository",
+          "type": "JSON",
+          "description": "The parent repository."
+        },
+        {
+          "name": "project",
+          "type": "JSON",
+          "description": "The project this repository belongs to."
+        },
+        {
+          "name": "valid_remote_urls",
+          "type": "JSON",
+          "description": "The repository valid remote urls."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_git_repository_branch",
+      "description": "Retrieve information about your repository branches.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the ref."
+        },
+        {
+          "name": "repository_id",
+          "type": "STRING",
+          "description": "The repository ID."
+        },
+        {
+          "name": "ahead_count",
+          "type": "INT",
+          "description": "Number of commits ahead."
+        },
+        {
+          "name": "behind_count",
+          "type": "INT",
+          "description": "Number of commits behind."
+        },
+        {
+          "name": "is_base_version",
+          "type": "BOOL",
+          "description": "True if this is the result for the base version."
+        },
+        {
+          "name": "commit",
+          "type": "JSON",
+          "description": "Current commit."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "repository_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "repository_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_group",
+      "description": "Retrieve information about your groups.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "principal_name",
+          "type": "STRING",
+          "description": "This is the PrincipalName of this graph member from the source provider. The source provider may change this field over time and it is not guaranteed to be immutable for the life of the graph member by VSTS."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "This is the non-unique display name of the graph subject. To change this field, you must alter its value in the source provider."
+        },
+        {
+          "name": "membership_state",
+          "type": "BOOL",
+          "description": "When true, the membership is active."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "This represents the name of the container of origin for a graph member. (For MSA this is Windows Live ID, for AD the name of the domain, for AAD the tenantID of the directory, for VSTS groups the ScopeId, etc)."
+        },
+        {
+          "name": "origin",
+          "type": "STRING",
+          "description": "The type of source provider for the origin identifier (ex:AD, AAD, MSA)."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A short phrase to help human readers disambiguate groups with similar names."
+        },
+        {
+          "name": "descriptor",
+          "type": "STRING",
+          "description": "The descriptor is the primary way to reference the graph subject while the system is running. This field will uniquely identify the same graph subject across both Accounts and Organizations."
+        },
+        {
+          "name": "legacy_descriptor",
+          "type": "STRING",
+          "description": "The legacy descriptor is here in case you need to access old version IMS using identity descriptor."
+        },
+        {
+          "name": "mail_address",
+          "type": "STRING",
+          "description": "The email address of record for a given graph member. This may be different than the principal name."
+        },
+        {
+          "name": "origin_id",
+          "type": "STRING",
+          "description": "The unique identifier from the system of origin. Typically a sid, object id or Guid. Linking and unlinking operations can cause this value to change for a user because the user is not backed by a different provider and has a different unique id in the new provider."
+        },
+        {
+          "name": "subject_kind",
+          "type": "STRING",
+          "description": "This field identifies the type of the graph subject (ex: Group, Scope, User)."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "This url is the full route to the source resource of this graph subject."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "This field contains zero or more interesting links about the graph subject. These links may be invoked to obtain additional relationships or more detailed information about this graph subject."
+        },
+        {
+          "name": "memberships",
+          "type": "JSON",
+          "description": "Get all the memberships where this descriptor is a member in the relationship."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "descriptor",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_pipeline",
+      "description": "Retrieve information about your pipelines.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Pipeline ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Pipeline name."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "ID of the project this pipeline belongs to."
+        },
+        {
+          "name": "configuration_type",
+          "type": "STRING",
+          "description": "Type of the pipeline configuration."
+        },
+        {
+          "name": "folder",
+          "type": "STRING",
+          "description": "Pipeline folder."
+        },
+        {
+          "name": "revision",
+          "type": "STRING",
+          "description": "Revision number."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL of the pipeline."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The class to represent a collection of REST reference links."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_project",
+      "description": "Retrieve information about your projects.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Project identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Project name."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "Project state."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Project visibility."
+        },
+        {
+          "name": "abbreviation",
+          "type": "STRING",
+          "description": "Project abbreviation."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The project's description (if any)."
+        },
+        {
+          "name": "last_update_time",
+          "type": "TIMESTAMP",
+          "description": "Project last update time."
+        },
+        {
+          "name": "revision",
+          "type": "INT",
+          "description": "Project revision."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Url to the full version of the object."
+        },
+        {
+          "name": "capabilities",
+          "type": "JSON",
+          "description": "Set of capabilities this project has (such as process template \u0026 version control)."
+        },
+        {
+          "name": "default_team",
+          "type": "JSON",
+          "description": "The shallow ref to the default team."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The links to other objects related to this object."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "Get a collection of team project properties."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "state",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_release",
+      "description": "Retrieve information about your releases.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Gets the unique identifier of this release."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The release name."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The release status."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "ID of the project this release belongs to."
+        },
+        {
+          "name": "comment",
+          "type": "STRING",
+          "description": "Gets comment."
+        },
+        {
+          "name": "created_on",
+          "type": "TIMESTAMP",
+          "description": "Gets date on which it got created."
+        },
+        {
+          "name": "definition_snapshot_revision",
+          "type": "INT",
+          "description": "Gets revision number of definition snapshot."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Gets description of release."
+        },
+        {
+          "name": "keep_forever",
+          "type": "BOOL",
+          "description": "Whether to exclude the release from retention policies."
+        },
+        {
+          "name": "logs_container_url",
+          "type": "STRING",
+          "description": "Gets logs container url."
+        },
+        {
+          "name": "modified_on",
+          "type": "TIMESTAMP",
+          "description": "Gets date on which it got modified."
+        },
+        {
+          "name": "pool_name",
+          "type": "STRING",
+          "description": "Gets pool name."
+        },
+        {
+          "name": "reason",
+          "type": "STRING",
+          "description": "Gets reason of release."
+        },
+        {
+          "name": "release_definition_revision",
+          "type": "INT",
+          "description": "Gets the release definition revision."
+        },
+        {
+          "name": "release_name_format",
+          "type": "STRING",
+          "description": "Gets release name format."
+        },
+        {
+          "name": "triggering_artifact_alias",
+          "type": "STRING",
+          "description": "Gets triggering artifact alias."
+        },
+        {
+          "name": "artifacts",
+          "type": "JSON",
+          "description": "Gets the list of artifacts."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Gets the identity who created."
+        },
+        {
+          "name": "created_for",
+          "type": "JSON",
+          "description": "Gets the identity for whom release was created."
+        },
+        {
+          "name": "environments",
+          "type": "JSON",
+          "description": "Gets list of environments."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "The class to represent a collection of REST reference links."
+        },
+        {
+          "name": "modified_by",
+          "type": "JSON",
+          "description": "Gets the identity who modified."
+        },
+        {
+          "name": "project_reference",
+          "type": "JSON",
+          "description": "Gets project reference."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "The release properties."
+        },
+        {
+          "name": "release_definition",
+          "type": "JSON",
+          "description": "Gets releaseDefinitionReference which specifies the reference of the release definition to which this release is associated."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Gets list of tags."
+        },
+        {
+          "name": "variable_groups",
+          "type": "JSON",
+          "description": "Gets the list of variable groups."
+        },
+        {
+          "name": "variables",
+          "type": "JSON",
+          "description": "Gets or sets the dictionary of variables."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_serviceendpoint",
+      "description": "Retrieve information about your service endpoints.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Gets the identifier of this endpoint."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Gets the friendly name of the endpoint."
+        },
+        {
+          "name": "is_ready",
+          "type": "BOOL",
+          "description": "EndPoint state indicator."
+        },
+        {
+          "name": "is_shared",
+          "type": "BOOL",
+          "description": "Indicates whether service endpoint is shared with other projects or not."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "ID of the project this service endpoint belongs to."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Gets the description of endpoint."
+        },
+        {
+          "name": "owner",
+          "type": "STRING",
+          "description": "Owner of the endpoint. Supported values are library and agentcloud."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Gets the type of the endpoint."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Gets the url of the endpoint."
+        },
+        {
+          "name": "administrators_group",
+          "type": "JSON",
+          "description": "Gets the identity reference for the administrators group of the service endpoint."
+        },
+        {
+          "name": "authorization",
+          "type": "JSON",
+          "description": "Gets the authorization data for talking to the endpoint."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Gets the identity reference for the user who created the Service endpoint."
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "description": "The service endpoint data."
+        },
+        {
+          "name": "operation_status",
+          "type": "JSON",
+          "description": "Error message during creation/deletion of endpoint."
+        },
+        {
+          "name": "readers_group",
+          "type": "JSON",
+          "description": "Gets the identity reference for the readers group of the service endpoint."
+        },
+        {
+          "name": "service_endpoint_project_references",
+          "type": "JSON",
+          "description": "All other project references where the service endpoint is shared."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "owner",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_team",
+      "description": "Retrieve information about your teams.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Team (Identity) Guid. A Team Foundation ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Team name."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The project id."
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "description": "The project name."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Team description."
+        },
+        {
+          "name": "identity_url",
+          "type": "STRING",
+          "description": "Identity REST API Url to this team."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Team REST API Url."
+        },
+        {
+          "name": "identity",
+          "type": "JSON",
+          "description": "Team identity."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_team_member",
+      "description": "Retrieve information about your team members.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The member id."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "This is the non-unique display name of the graph subject. To change this field, you must alter its value in the source provider."
+        },
+        {
+          "name": "is_team_admin",
+          "type": "BOOL",
+          "description": "Check if the member is the team admin."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The project id."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "The project id."
+        },
+        {
+          "name": "descriptor",
+          "type": "STRING",
+          "description": "The descriptor is the primary way to reference the graph subject while the system is running. This field will uniquely identify the same graph subject across both Accounts and Organizations."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "This url is the full route to the source resource of this graph subject."
+        },
+        {
+          "name": "is_deleted_in_origin",
+          "type": "BOOL",
+          "description": "Check if the member is already deleted."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "This field contains zero or more interesting links about the graph subject. These links may be invoked to obtain additional relationships or more detailed information about this graph subject."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "azuredevops_user",
+      "description": "Retrieve information about your users.",
+      "columns": [
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "principal_name",
+          "type": "STRING",
+          "description": "This is the PrincipalName of this graph member from the source provider. The source provider may change this field over time and it is not guaranteed to be immutable for the life of the graph member by VSTS."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "This is the non-unique display name of the graph subject. To change this field, you must alter its value in the source provider."
+        },
+        {
+          "name": "membership_state",
+          "type": "BOOL",
+          "description": "When true, the membership is active."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "This represents the name of the container of origin for a graph member. (For MSA this is Windows Live ID, for AD the name of the domain, for AAD the tenantID of the directory, for VSTS users the ScopeId, etc)."
+        },
+        {
+          "name": "origin",
+          "type": "STRING",
+          "description": "The type of source provider for the origin identifier (ex:AD, AAD, MSA)."
+        },
+        {
+          "name": "directory_alias",
+          "type": "STRING",
+          "description": "The short, generally unique name for the user in the backing directory. For AAD users, this corresponds to the mail nickname, which is often but not necessarily similar to the part of the user's mail address before the @ sign. For GitHub users, this corresponds to the GitHub user handle."
+        },
+        {
+          "name": "descriptor",
+          "type": "STRING",
+          "description": "The descriptor is the primary way to reference the graph subject while the system is running. This field will uniquely identify the same graph subject across both Accounts and Organizations."
+        },
+        {
+          "name": "is_deleted_in_origin",
+          "type": "STRING",
+          "description": "When true, the user has been deleted in the identity provider."
+        },
+        {
+          "name": "legacy_descriptor",
+          "type": "STRING",
+          "description": "The legacy descriptor is here in case you need to access old version IMS using identity descriptor."
+        },
+        {
+          "name": "mail_address",
+          "type": "STRING",
+          "description": "The email address of record for a given graph member. This may be different than the principal name."
+        },
+        {
+          "name": "meta_type",
+          "type": "STRING",
+          "description": "The meta type of the user in the origin, such as member, guest, etc."
+        },
+        {
+          "name": "origin_id",
+          "type": "STRING",
+          "description": "The unique identifier from the system of origin. Typically a sid, object id or Guid. Linking and unlinking operations can cause this value to change for a user because the user is not backed by a different provider and has a different unique id in the new provider."
+        },
+        {
+          "name": "subject_kind",
+          "type": "STRING",
+          "description": "This field identifies the type of the graph subject (ex: Group, Scope, User)."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "This url is the full route to the source resource of this graph subject."
+        },
+        {
+          "name": "links",
+          "type": "JSON",
+          "description": "This field contains zero or more interesting links about the graph subject. These links may be invoked to obtain additional relationships or more detailed information about this graph subject."
+        },
+        {
+          "name": "memberships",
+          "type": "JSON",
+          "description": "Get all the memberships where this descriptor is a member in the relationship."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "descriptor",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

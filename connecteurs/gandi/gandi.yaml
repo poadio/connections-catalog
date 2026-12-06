@@ -1,0 +1,49 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe francois2metz/steampipe-plugin-gandi v1.1.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: gandi
+name: "Gandi"
+family: infra
+description: "Tables de Gandi lues par le plugin Steampipe francois2metz/steampipe-plugin-gandi (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gandi.svg"
+docs: "https://github.com/francois2metz/steampipe-plugin-gandi/blob/v1.1.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://api.gandi.net/v5"
+auth:
+  type: "bearer"
+  secret: "token"
+test:
+  method: GET
+  path: "/organization/user-info"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "api.gandi.net"
+fields:
+  - key: token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: gandi
+  repo: francois2metz/steampipe-plugin-gandi
+  version: v1.1.0
+  commit: 143423da7b94683491964bedd2faa857687099a7
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "c01f00a459e2750f710e1ef4f8b61a97c1350fddb0946512f37a6394021bc5ee"
+    linux_arm64: "2db2287b3e71ac39d27a48ea49caca6514bc3b2df436a41eb4b68b544ca623f6"
+  config:
+    token: "{{token}}"

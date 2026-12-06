@@ -308,7 +308,7 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["none", "bearer", "header", "query", "basic", "signature", "oauth2", "secret_url", "postgres", "mysql"]
+          "enum": ["none", "bearer", "header", "query", "basic", "signature", "oauth2", "secret_url", "postgres", "mysql", "plugin"]
         },
         "secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
         "header": { "$ref": "#/$defs/templateable" },
@@ -347,7 +347,8 @@
         "method": { "type": "string", "enum": ["GET", "POST", "HEAD"] },
         "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
         "body": { "type": "object" },
-        "kind": { "type": "string", "enum": ["http", "postgres", "mysql"] }
+        "kind": { "type": "string", "enum": ["http", "postgres", "mysql", "plugin"] },
+        "table": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,80}$", "description": "kind plugin (engine 0.79.1) : table lue (une ligne) par « Tester »" }
       }
     },
     "pagination": {
