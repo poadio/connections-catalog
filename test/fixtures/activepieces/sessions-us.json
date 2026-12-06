@@ -1,0 +1,40 @@
+{
+  "id": "sessions-us",
+  "piece": "sessions-us",
+  "version": "0.3.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/sessions",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "publish_event",
+      "cases": [
+        {
+          "params": {
+            "event": "valeur-event"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/events/valeur-event/publish",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sessions-us/sessions-us.yaml"
+}

@@ -198,7 +198,30 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 | lobstermail | `connecteurs/lobstermail` | SecretText | 5 | 4 | 5 |
 | fragment | `connecteurs/fragment` | SecretText | 3 | 2 | 2 |
 
-144 pièces publiées en 8 paquets.
+### Paquet 9 : Outils divers : données, messagerie et suivi
+
+| Pièce | Connecteur | Authentification | Actions converties | Actions écartées | Déclencheurs |
+|---|---|---|---|---|---|
+| simpliroute | `connecteurs/simpliroute` | SecretText | 30 | 4 | 0 |
+| whatsscale | `connecteurs/whatsscale` | SecretText | 18 | 37 | 5 |
+| pubrio | `connecteurs/pubrio` | SecretText | 17 | 10 | 1 |
+| linkupapi | `connecteurs/linkupapi` | SecretText | 8 | 3 | 2 |
+| produktly | `connecteurs/produktly` | SecretText | 8 | 6 | 4 |
+| quizell | `connecteurs/quizell` | SecretText | 4 | 3 | 0 |
+| socialkit | `connecteurs/socialkit` | SecretText | 3 | 1 | 0 |
+| sardis | `connecteurs/sardis` | SecretText | 2 | 3 | 0 |
+| tidely | `connecteurs/tidely` | SecretText | 2 | 0 | 0 |
+| sessions-us | `connecteurs/sessions-us` | SecretText | 1 | 2 | 13 |
+| floqer | `connecteurs/floqer` | SecretText | 0 | 3 | 0 |
+| gender-api | `connecteurs/gender-api` | SecretText | 0 | 5 | 0 |
+| peekshot | `connecteurs/peekshot` | SecretText | 0 | 1 | 0 |
+| saastic | `connecteurs/saastic` | SecretText | 0 | 2 | 0 |
+| time-ops | `connecteurs/time-ops` | SecretText | 0 | 5 | 4 |
+| uxsniff | `connecteurs/uxsniff` | SecretText | 0 | 0 | 2 |
+| validatedmails | `connecteurs/validatedmails` | SecretText | 0 | 1 | 0 |
+| xquik | `connecteurs/xquik` | SecretText | 0 | 6 | 0 |
+
+162 pièces publiées en 9 paquets.
 
 ## Connecteurs faits main : versions comparées
 
@@ -308,6 +331,6 @@ Fichier écrit par `node scripts/import-activepieces/index.mjs` ; ne pas modifie
 
 ## À faire
 
-- 18 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : simpliroute, whatsscale, pubrio, linkupapi, produktly, quizell, socialkit, sardis, tidely, sessions-us, floqer, gender-api, peekshot, saastic, time-ops, uxsniff, validatedmails, xquik.
+- 0 pièces converties pas encore rangées dans un paquet (`paquets.yaml`) : —.
 - Déclencheurs (webhooks entrants, sondage) : lot suivant, listés par pièce dans `import-report.json`.
 - Pièces écartées : voir les raisons ci-dessus et le détail de chaque pièce dans `import-report.json`.

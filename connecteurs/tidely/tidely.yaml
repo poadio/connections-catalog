@@ -1,0 +1,309 @@
+# Converti depuis la pièce Activepieces « tidely » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: tidely
+name: Tidely
+family: applications
+description: Tidely
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/tidely
+source:
+  origin: activepieces
+  piece: tidely
+  version: 0.1.2
+  license: MIT
+verified: false
+base_url: https://api.tidely.com/api/v1
+base_url_editable: false
+hosts:
+  - api.tidely.com
+fields:
+  - key: api_key
+    label: Tidely API Key
+    hint: Votre clé Tidely API. Obtenez-la dans les paramètres de votre compte Tidely
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-Authorization
+test:
+  method: GET
+  path: /open-api/authentication/verifyAuth
+provides:
+  - http
+actions:
+  - id: import_invoice
+    version: 1.0.0
+    label: Importer une facture
+    label_en: Import Invoice
+    description: Créer, mettre à jour ou supprimer une facture dans Tidely
+    description_en: Create, update, or delete an invoice in Tidely
+    method: POST
+    path: /open-api/invoices
+    body:
+      invoiceNumber: "{{invoice_number}}"
+      contactName: "{{contact_name}}"
+      invoiceDate: "{{invoice_date}}"
+      invoiceType: "{{invoice_type}}"
+      totalNetAmount: "{{total_net_amount}}"
+      totalGrossAmount: "{{total_gross_amount}}"
+      currency: "{{currency}}"
+      invoiceId: "{{invoice_id}}"
+      dueDate: "{{due_date}}"
+      paidDate: "{{paid_date}}"
+      createdDate: "{{created_date}}"
+      updatedDate: "{{updated_date}}"
+      invoiceStatus: "{{invoice_status}}"
+      totalTaxAmount: "{{total_tax_amount}}"
+      openAmount: "{{open_amount}}"
+      description: "{{description}}"
+      categoryId: "{{category_id}}"
+    params:
+      - key: invoice_number
+        label: Numéro de facture
+        label_en: Invoice Number
+        type: text
+        required: true
+        hint: Numéro de facture ou de référence
+        hint_en: Invoice number or reference
+      - key: contact_name
+        label: Nom du contact
+        label_en: Contact Name
+        type: text
+        required: true
+        hint: Nom du contact/client
+        hint_en: Name of the contact/customer
+      - key: invoice_date
+        label: Date de la facture
+        label_en: Invoice Date
+        type: text
+        required: true
+        hint: "Date d'émission de la facture (format: jj/MM/yy, jjj/aa/aaaa ou aaaa-MM-jj)"
+        hint_en: "Date the invoice was issued (format: dd/MM/yy, M/dd/yy, or yyyy-MM-dd)"
+      - key: invoice_type
+        label: Type de facture
+        label_en: Invoice Type
+        type: select
+        options:
+          - value: SALES_INVOICE
+            label: Facture de vente
+            label_en: Sales Invoice
+          - value: PURCHASE_INVOICE
+            label: Facture d'achat
+            label_en: Purchase Invoice
+          - value: CREDIT_NOTE
+            label: Avoir
+            label_en: Credit Note
+          - value: DEBIT_NOTE
+            label: Note de débit
+            label_en: Debit Note
+        required: true
+        hint: Type de facture
+        hint_en: Type of invoice
+      - key: total_net_amount
+        label: Montant net total
+        label_en: Total Net Amount
+        type: number
+        required: true
+        hint: Montant total avant taxe
+        hint_en: Total amount before tax
+      - key: total_gross_amount
+        label: Montant brut total
+        label_en: Total Gross Amount
+        type: number
+        required: true
+        hint: Montant total TTC
+        hint_en: Total amount including tax
+      - key: currency
+        label: Devise
+        label_en: Currency
+        type: text
+        required: true
+        hint: Code de la devise (par exemple, USD, EUR, GBP)
+        hint_en: Currency code (e.g., USD, EUR, GBP)
+      - key: invoice_id
+        label: ID de la facture
+        label_en: Invoice ID
+        type: text
+        hint: Identifiant unique pour la facture
+        hint_en: Unique identifier for the invoice
+      - key: due_date
+        label: Date de fin
+        label_en: Due Date
+        type: text
+        hint: "Date d'échéance de la facture (format: jj/MM/aaa, jjj/aa/aaaa ou aaaa-MM-jj)"
+        hint_en: "Date the invoice is due (format: dd/MM/yy, M/dd/yy, or yyyy-MM-dd)"
+      - key: paid_date
+        label: Date de paiement
+        label_en: Paid Date
+        type: text
+        hint: "Date de paiement de la facture (format : yyyy-MM-jd HH:mm:ss ou yyyy-MM-dd'T'H:mm:ss)"
+        hint_en: "Date the invoice was paid (format: yyyy-MM-dd HH:mm:ss or yyyy-MM-dd'T'HH:mm:ss)"
+      - key: created_date
+        label: Date de création
+        label_en: Created Date
+        type: text
+        hint: "Date de création de la facture (format: jj/MM/aaa, jjj/aa/aaaa ou aaaa-MM-jj)"
+        hint_en: "Date the invoice was created (format: dd/MM/yy, M/dd/yy, or yyyy-MM-dd)"
+      - key: updated_date
+        label: Date de mise à jour
+        label_en: Updated Date
+        type: text
+        hint: "Date de la dernière mise à jour de la facture (format: jj/MM/yy, jj/aa/aaaa ou aaaa-MM-jj)"
+        hint_en: "Date the invoice was last updated (format: dd/MM/yy, M/dd/yy, or yyyy-MM-dd)"
+      - key: invoice_status
+        label: Statut de la facture
+        label_en: Invoice Status
+        type: select
+        options:
+          - value: DRAFT
+            label: Brouillon
+            label_en: Draft
+          - value: SENT
+            label: Envoyé
+            label_en: Sent
+          - value: VIEWED
+            label: Consulté
+            label_en: Viewed
+          - value: OVERDUE
+            label: En retard
+            label_en: Overdue
+          - value: PAID
+            label: Payé
+            label_en: Paid
+          - value: CANCELLED
+            label: Annulé
+            label_en: Cancelled
+        hint: Statut actuel de la facture
+        hint_en: Current status of the invoice
+      - key: total_tax_amount
+        label: Montant total des taxes
+        label_en: Total Tax Amount
+        type: number
+        hint: Montant total des taxes
+        hint_en: Total tax amount
+      - key: open_amount
+        label: Ouvrir le montant
+        label_en: Open Amount
+        type: number
+        hint: Montant restant en suspens
+        hint_en: Amount still outstanding
+      - key: description
+        label: Libellé
+        label_en: Description
+        type: textarea
+        hint: Description ou notes de la facture
+        hint_en: Invoice description or notes
+      - key: category_id
+        label: ID de la catégorie
+        label_en: Category ID
+        type: number
+        hint: ID de la catégorie de facture
+        hint_en: ID of the invoice category
+  - id: create_aplan
+    version: 1.0.0
+    label: Créer un plan
+    label_en: Create a Plan
+    description: Créer un nouveau plan financier à Tidely
+    description_en: Create a new financial plan in Tidely
+    method: POST
+    path: /open-api/plans
+    body:
+      name: "{{name}}"
+      amount: "{{amount}}"
+      period: "{{period}}"
+      type: "{{type}}"
+      date: "{{date}}"
+      categoryId: "{{category_id}}"
+      categoryName: "{{category_name}}"
+      scenarioId: "{{scenario_id}}"
+      scenarioName: "{{scenario_name}}"
+      replaceCurrentValuesForThePeriod: "{{replace_current_values_for_the_period}}"
+    params:
+      - key: name
+        label: Nom du plan
+        label_en: Plan Name
+        type: text
+        required: true
+        hint: Nom du plan
+        hint_en: Name of the plan
+      - key: amount
+        label: Montant
+        label_en: Amount
+        type: number
+        required: true
+        hint: Montant du forfait
+        hint_en: Plan amount
+      - key: period
+        label: Période
+        label_en: Period
+        type: select
+        options:
+          - value: DAILY
+            label: Tous les jours
+            label_en: Daily
+          - value: WEEKLY
+            label: Hebdomadaire
+            label_en: Weekly
+          - value: MONTHLY
+            label: Mensuel
+            label_en: Monthly
+        required: true
+        hint: Fréquence du plan
+        hint_en: Frequency of the plan
+      - key: type
+        label: Type de plan
+        label_en: Plan Type
+        type: select
+        options:
+          - value: ONE_TIME
+            label: Une fois
+            label_en: One Time
+          - value: RECURRING
+            label: Récurrents
+            label_en: Recurring
+        required: true
+        hint: Type de plan
+        hint_en: Type of plan
+      - key: date
+        label: Date
+        label_en: Date
+        type: text
+        required: true
+        hint: "Date du forfait (format: jj/MM/aaa, jj/M/AA ou aaaa-MM-jj)"
+        hint_en: "Plan date (format: dd/MM/yy, M/dd/yy, or yyyy-MM-dd)"
+      - key: category_id
+        label: ID de la catégorie
+        label_en: Category ID
+        type: number
+        hint: ID de la catégorie de plan
+        hint_en: ID of the plan category
+      - key: category_name
+        label: Nom de catégorie
+        label_en: Category Name
+        type: text
+        hint: Nom de la catégorie de plan
+        hint_en: Name of the plan category
+      - key: scenario_id
+        label: Scenario ID
+        label_en: Scenario ID
+        type: number
+        hint: ID du scénario
+        hint_en: ID of the scenario
+      - key: scenario_name
+        label: Nom du Scénario
+        label_en: Scenario Name
+        type: text
+        hint: Nom du scénario
+        hint_en: Name of the scenario
+      - key: replace_current_values_for_the_period
+        label: Remplacer les valeurs actuelles pour la période
+        label_en: Replace Current Values for the Period
+        type: boolean
+        hint: Remplacer ou non les valeurs actuelles pour la période
+        hint_en: Whether to replace current values for the period

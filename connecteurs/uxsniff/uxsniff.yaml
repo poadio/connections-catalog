@@ -1,0 +1,41 @@
+# Converti depuis la pièce Activepieces « uxsniff » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: uxsniff
+name: UXsniff
+family: applications
+description: "Analyses UX alimentées par AI: enregistrements de session, heatmaps, widgets de feedback et sondages pour votre site Web."
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/uxsniff
+source:
+  origin: activepieces
+  piece: uxsniff
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+  - marketing
+base_url: https://api.uxsniff.com/v1
+base_url_editable: false
+hosts:
+  - api.uxsniff.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API UXsniff: 1. Connectez-vous à votre compte UXsniff. 2. Ouvrez la [page du compte](https://app.uxsniff.com/login?next=account). 3. Copiez votre clé API et collez-la ci-dessous."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+test:
+  method: GET
+  path: /list-survey?limit=1
+provides:
+  - http

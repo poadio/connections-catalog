@@ -1,0 +1,36 @@
+# Converti depuis la pièce Activepieces « gender-api » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: gender-api
+name: Gender API
+family: applications
+description: Predict gender from a first name, full name or email, and find the likely country of origin of a name, using Gender API.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/gender-api
+source:
+  origin: activepieces
+  piece: gender-api
+  version: 0.2.2
+  license: MIT
+verified: false
+base_url: https://gender-api.com/v2
+base_url_editable: false
+hosts:
+  - gender-api.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Your Gender API authentication token. Sign in at gender-api.com, open your account, go to Authentication Tokens and copy a token. New accounts must confirm their email before the token works.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /statistic
+provides:
+  - http

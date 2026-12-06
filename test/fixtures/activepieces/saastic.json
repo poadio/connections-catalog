@@ -1,0 +1,20 @@
+{
+  "id": "saastic",
+  "piece": "saastic",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/beacon/customers",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/saastic/saastic.yaml"
+}

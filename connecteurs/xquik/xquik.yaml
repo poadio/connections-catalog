@@ -1,0 +1,44 @@
+# Converti depuis la pièce Activepieces « xquik » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: xquik
+name: Xquik
+family: applications
+description: Recherchez dans les publications publiques X/Twitter, les utilisateurs, les calendriers et les tendances pour les flux de travail d'automatisation.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.xquik.com/api-reference/overview
+source:
+  origin: activepieces
+  piece: xquik
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+  - marketing
+base_url: https://xquik.com/api/v1
+base_url_editable: false
+hosts:
+  - xquik.com
+fields:
+  - key: api_key
+    label: Xquik API Key
+    hint: "Créez une clé API dans Xquik, puis collez-la ici. Docs API : https://docs.xquik.com/api-reference/overview"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+headers:
+  User-Agent: activepieces-xquik/0.0.1
+  xquik-api-contract: 2026-04-29
+test:
+  method: GET
+  path: /account
+provides:
+  - http

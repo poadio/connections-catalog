@@ -49,8 +49,10 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | FeedHive | `connecteurs/feedhive/icon.svg` | poad | CC0-1.0 |
 | Fillout Forms | `connecteurs/fillout-forms/icon.svg` | poad | CC0-1.0 |
 | Fliqr AI | `connecteurs/fliqr-ai/icon.svg` | poad | CC0-1.0 |
+| Floqer | `connecteurs/floqer/icon.svg` | poad | CC0-1.0 |
 | Fragment | `connecteurs/fragment/icon.svg` | poad | CC0-1.0 |
 | Frill | `connecteurs/frill/icon.svg` | poad | CC0-1.0 |
+| Gender API | `connecteurs/gender-api/icon.svg` | poad | CC0-1.0 |
 | GetResponse | `connecteurs/getresponse/icon.svg` | poad | CC0-1.0 |
 | GitHub | `connecteurs/github/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/github.svg) | CC0-1.0 |
 | GitLab | `connecteurs/gitlab/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/gitlab.svg) | CC0-1.0 |
@@ -68,6 +70,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Kizeo Forms | `connecteurs/kizeo-forms/icon.svg` | poad | CC0-1.0 |
 | Klaviyo | `connecteurs/klaviyo/icon.svg` | poad | CC0-1.0 |
 | Knock | `connecteurs/knock/icon.svg` | poad | CC0-1.0 |
+| LinkupAPI | `connecteurs/linkupapi/icon.svg` | poad | CC0-1.0 |
 | LobsterMail | `connecteurs/lobstermail/icon.svg` | poad | CC0-1.0 |
 | Lokalise | `connecteurs/lokalise/icon.svg` | poad | CC0-1.0 |
 | MailerLite | `connecteurs/mailer-lite/icon.svg` | poad | CC0-1.0 |
@@ -84,32 +87,41 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | OpenMic AI | `connecteurs/openmic-ai/icon.svg` | poad | CC0-1.0 |
 | PagerDuty | `connecteurs/pagerduty/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pagerduty.svg) | CC0-1.0 |
 | Parseur | `connecteurs/parseur/icon.svg` | poad | CC0-1.0 |
+| PeekShot | `connecteurs/peekshot/icon.svg` | poad | CC0-1.0 |
 | Photoroom | `connecteurs/photoroom/icon.svg` | poad | CC0-1.0 |
 | Placid | `connecteurs/placid/icon.svg` | poad | CC0-1.0 |
 | Plausible Analytics | `connecteurs/plausible/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/plausibleanalytics.svg) | CC0-1.0 |
 | Plunk | `connecteurs/plunk/icon.svg` | poad | CC0-1.0 |
 | Postmark | `connecteurs/postmark/icon.svg` | poad | CC0-1.0 |
+| Produktly | `connecteurs/produktly/icon.svg` | poad | CC0-1.0 |
 | PromoteKit | `connecteurs/promotekit/icon.svg` | poad | CC0-1.0 |
 | PromptHub | `connecteurs/prompthub/icon.svg` | poad | CC0-1.0 |
+| Pubrio | `connecteurs/pubrio/icon.svg` | poad | CC0-1.0 |
 | Pushbullet | `connecteurs/pushbullet/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pushbullet.svg) | CC0-1.0 |
+| Quizell | `connecteurs/quizell/icon.svg` | poad | CC0-1.0 |
 | raia | `connecteurs/raia-ai/icon.svg` | poad | CC0-1.0 |
 | ReachInbox | `connecteurs/reachinbox/icon.svg` | poad | CC0-1.0 |
 | Resend | `connecteurs/resend/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/resend.svg) | CC0-1.0 |
 | Respond.io | `connecteurs/respond-io/icon.svg` | poad | CC0-1.0 |
 | Retable | `connecteurs/retable/icon.svg` | poad | CC0-1.0 |
 | Robolly | `connecteurs/robolly/icon.svg` | poad | CC0-1.0 |
+| Saastic | `connecteurs/saastic/icon.svg` | poad | CC0-1.0 |
 | Sage Accounting | `connecteurs/sage-accounting/icon.svg` | poad | CC0-1.0 |
 | Salesloft | `connecteurs/salesloft/icon.svg` | poad | CC0-1.0 |
+| Sardis | `connecteurs/sardis/icon.svg` | poad | CC0-1.0 |
 | SavvyCal | `connecteurs/savvycal/icon.svg` | poad | CC0-1.0 |
 | SendFox | `connecteurs/sendfox/icon.svg` | poad | CC0-1.0 |
 | Sendr | `connecteurs/sendr/icon.svg` | poad | CC0-1.0 |
 | Senja | `connecteurs/senja/icon.svg` | poad | CC0-1.0 |
 | Serpstat | `connecteurs/serpstat/icon.svg` | poad | CC0-1.0 |
+| Sessions.us | `connecteurs/sessions-us/icon.svg` | poad | CC0-1.0 |
+| SimpliRoute | `connecteurs/simpliroute/icon.svg` | poad | CC0-1.0 |
 | Skyvern | `connecteurs/skyvern/icon.svg` | poad | CC0-1.0 |
 | Slack | `connecteurs/slack/icon.svg` | poad | CC0-1.0 |
 | SlideSpeak | `connecteurs/slidespeak/icon.svg` | poad | CC0-1.0 |
 | Slite | `connecteurs/slite/icon.svg` | poad | CC0-1.0 |
 | SmartLead | `connecteurs/smartlead/icon.svg` | poad | CC0-1.0 |
+| Socialkit | `connecteurs/socialkit/icon.svg` | poad | CC0-1.0 |
 | Softr | `connecteurs/softr/icon.svg` | poad | CC0-1.0 |
 | Stripe | `connecteurs/stripe/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/stripe.svg) | CC0-1.0 |
 | SurveyMonkey | `connecteurs/surveymonkey/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/surveymonkey.svg) | CC0-1.0 |
@@ -118,8 +130,10 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Tapfiliate | `connecteurs/tapfiliate/icon.svg` | poad | CC0-1.0 |
 | Telnyx | `connecteurs/telnyx/icon.svg` | poad | CC0-1.0 |
 | TickTick | `connecteurs/ticktick/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/ticktick.svg) | CC0-1.0 |
+| Tidely | `connecteurs/tidely/icon.svg` | poad | CC0-1.0 |
 | TidyCal | `connecteurs/tidycal/icon.svg` | poad | CC0-1.0 |
 | TimelinesAI | `connecteurs/timelines-ai/icon.svg` | poad | CC0-1.0 |
+| TimeOps | `connecteurs/time-ops/icon.svg` | poad | CC0-1.0 |
 | Todoist | `connecteurs/todoist/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (flux iCal) | `connecteurs/todoist-ical/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
 | Todoist (OAuth) | `connecteurs/todoist-oauth/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/todoist.svg) | CC0-1.0 |
@@ -128,13 +142,17 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Typefully | `connecteurs/typefully/icon.svg` | poad | CC0-1.0 |
 | Umami | `connecteurs/umami/icon.svg` | poad | CC0-1.0 |
 | Uscreen | `connecteurs/uscreen/icon.svg` | poad | CC0-1.0 |
+| UXsniff | `connecteurs/uxsniff/icon.svg` | poad | CC0-1.0 |
+| ValidatedMails | `connecteurs/validatedmails/icon.svg` | poad | CC0-1.0 |
 | Vapi | `connecteurs/vapi/icon.svg` | poad | CC0-1.0 |
 | VLM Run | `connecteurs/vlm-run/icon.svg` | poad | CC0-1.0 |
 | Wafeq | `connecteurs/wafeq/icon.svg` | poad | CC0-1.0 |
 | WaitWhile | `connecteurs/waitwhile/icon.svg` | poad | CC0-1.0 |
 | Webflow | `connecteurs/webflow/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/webflow.svg) | CC0-1.0 |
+| WhatsScale | `connecteurs/whatsscale/icon.svg` | poad | CC0-1.0 |
 | Wistia | `connecteurs/wistia/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/wistia.svg) | CC0-1.0 |
 | Woodpecker | `connecteurs/woodpecker/icon.svg` | poad | CC0-1.0 |
+| Xquik | `connecteurs/xquik/icon.svg` | poad | CC0-1.0 |
 | Zeplin | `connecteurs/zeplin/icon.svg` | poad | CC0-1.0 |
 | AirOps | `connecteurs/air-ops/icon.svg` | poad | CC0-1.0 |
 | AltText.ai | `connecteurs/alt-text-ai/icon.svg` | poad | CC0-1.0 |

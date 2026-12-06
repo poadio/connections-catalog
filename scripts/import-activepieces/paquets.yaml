@@ -26,3 +26,6 @@ paquets:
   - numero: 8
     nom: Assistants IA et agents
     pieces: [air-ops, chatling, chatnode, chatsistant, chaindesk, aidbase, guidelite, raia-ai, swarmnode, cody, promptmate, prompthub, openmic-ai, fliqr-ai, sofya, strale, lobstermail, fragment]
+  - numero: 9
+    nom: "Outils divers : données, messagerie et suivi"
+    pieces: [simpliroute, whatsscale, pubrio, linkupapi, produktly, quizell, socialkit, sardis, tidely, sessions-us, floqer, gender-api, peekshot, saastic, time-ops, uxsniff, validatedmails, xquik]

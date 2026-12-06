@@ -1,0 +1,24 @@
+{
+  "id": "xquik",
+  "piece": "xquik",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/account",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    },
+    "headers": {
+      "user-agent": "activepieces-xquik/0.0.1",
+      "xquik-api-contract": "2026-04-29"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/xquik/xquik.yaml"
+}

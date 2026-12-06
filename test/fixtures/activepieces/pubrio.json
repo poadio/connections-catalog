@@ -1,0 +1,882 @@
+{
+  "id": "pubrio",
+  "piece": "pubrio",
+  "version": "0.1.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/user",
+    "query": [],
+    "auth": {
+      "header": "pubrio-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "search_people",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "per_page": 42,
+            "search_term": "valeur-search-term",
+            "people_name": "valeur-people-name",
+            "people_titles": [
+              "un",
+              "deux"
+            ],
+            "peoples": [
+              "un",
+              "deux"
+            ],
+            "management_levels": [
+              "un",
+              "deux"
+            ],
+            "departments": [
+              "un",
+              "deux"
+            ],
+            "department_functions": [
+              "un",
+              "deux"
+            ],
+            "employees": [
+              "un",
+              "deux"
+            ],
+            "people_locations": [
+              "un",
+              "deux"
+            ],
+            "company_locations": [
+              "un",
+              "deux"
+            ],
+            "company_linkedin_urls": [
+              "un",
+              "deux"
+            ],
+            "linkedin_urls": [
+              "un",
+              "deux"
+            ],
+            "companies": [
+              "un",
+              "deux"
+            ],
+            "domains": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/people/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 42,
+              "per_page": 42,
+              "search_term": "valeur-search-term",
+              "people_name": "valeur-people-name",
+              "people_titles": [
+                "un",
+                "deux"
+              ],
+              "peoples": [
+                "un",
+                "deux"
+              ],
+              "management_levels": [
+                "un",
+                "deux"
+              ],
+              "departments": [
+                "un",
+                "deux"
+              ],
+              "department_functions": [
+                "un",
+                "deux"
+              ],
+              "employees": [
+                "un",
+                "deux"
+              ],
+              "people_locations": [
+                "un",
+                "deux"
+              ],
+              "company_locations": [
+                "un",
+                "deux"
+              ],
+              "company_linkedin_urls": [
+                "un",
+                "deux"
+              ],
+              "linkedin_urls": [
+                "un",
+                "deux"
+              ],
+              "companies": [
+                "un",
+                "deux"
+              ],
+              "domains": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "per_page": 25
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/people/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 1,
+              "per_page": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup_person",
+      "cases": [
+        {
+          "params": {
+            "lookup_type": "linkedin_url",
+            "value": "valeur-value"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/people/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "linkedin_url": "valeur-value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "search_jobs",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "per_page": 42,
+            "search_term": "valeur-search-term",
+            "search_terms": [
+              "un",
+              "deux"
+            ],
+            "titles": [
+              "un",
+              "deux"
+            ],
+            "posted_dates": [
+              "un",
+              "deux"
+            ],
+            "locations": [
+              "un",
+              "deux"
+            ],
+            "exclude_locations": [
+              "un",
+              "deux"
+            ],
+            "company_locations": [
+              "un",
+              "deux"
+            ],
+            "companies": [
+              "un",
+              "deux"
+            ],
+            "domains": [
+              "un",
+              "deux"
+            ],
+            "linkedin_urls": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/jobs/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 42,
+              "per_page": 42,
+              "search_term": "valeur-search-term",
+              "search_terms": [
+                "un",
+                "deux"
+              ],
+              "titles": [
+                "un",
+                "deux"
+              ],
+              "posted_dates": [
+                "un",
+                "deux"
+              ],
+              "locations": [
+                "un",
+                "deux"
+              ],
+              "exclude_locations": [
+                "un",
+                "deux"
+              ],
+              "company_locations": [
+                "un",
+                "deux"
+              ],
+              "companies": [
+                "un",
+                "deux"
+              ],
+              "domains": [
+                "un",
+                "deux"
+              ],
+              "linkedin_urls": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "per_page": 25
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/jobs/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 1,
+              "per_page": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "search_news",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "per_page": 42,
+            "search_term": "valeur-search-term",
+            "search_terms": [
+              "un",
+              "deux"
+            ],
+            "domains": [
+              "un",
+              "deux"
+            ],
+            "companies": [
+              "un",
+              "deux"
+            ],
+            "categories": [
+              "un",
+              "deux"
+            ],
+            "published_dates": [
+              "un",
+              "deux"
+            ],
+            "locations": [
+              "un",
+              "deux"
+            ],
+            "company_locations": [
+              "un",
+              "deux"
+            ],
+            "news_gallery_ids": [
+              "un",
+              "deux"
+            ],
+            "news_galleries": [
+              "un",
+              "deux"
+            ],
+            "news_languages": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/news/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 42,
+              "per_page": 42,
+              "search_term": "valeur-search-term",
+              "search_terms": [
+                "un",
+                "deux"
+              ],
+              "domains": [
+                "un",
+                "deux"
+              ],
+              "companies": [
+                "un",
+                "deux"
+              ],
+              "categories": [
+                "un",
+                "deux"
+              ],
+              "published_dates": [
+                "un",
+                "deux"
+              ],
+              "locations": [
+                "un",
+                "deux"
+              ],
+              "company_locations": [
+                "un",
+                "deux"
+              ],
+              "news_gallery_ids": [
+                "un",
+                "deux"
+              ],
+              "news_galleries": [
+                "un",
+                "deux"
+              ],
+              "news_languages": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "per_page": 25
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/news/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 1,
+              "per_page": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_similar_companies",
+      "cases": [
+        {
+          "params": {
+            "lookup_type": "domain",
+            "value": "valeur-value",
+            "page": 42,
+            "per_page": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/lookalikes/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "domain": "valeur-value",
+              "page": 42,
+              "per_page": 42
+            }
+          }
+        },
+        {
+          "params": {
+            "lookup_type": "domain",
+            "value": "valeur-value",
+            "page": 1,
+            "per_page": 25
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/lookalikes/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "domain": "valeur-value",
+              "page": 1,
+              "per_page": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "linkedin_person_lookup",
+      "cases": [
+        {
+          "params": {
+            "people_linkedin_url": "valeur-people-linkedin-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/people/linkedin/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "people_linkedin_url": "valeur-people-linkedin-url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "search_ads",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "per_page": 42,
+            "search_terms": [
+              "un",
+              "deux"
+            ],
+            "target_locations": [
+              "un",
+              "deux"
+            ],
+            "exclude_target_locations": [
+              "un",
+              "deux"
+            ],
+            "headlines": [
+              "un",
+              "deux"
+            ],
+            "start_dates": [
+              "un",
+              "deux"
+            ],
+            "end_dates": [
+              "un",
+              "deux"
+            ],
+            "company_locations": [
+              "un",
+              "deux"
+            ],
+            "domains": [
+              "un",
+              "deux"
+            ],
+            "linkedin_urls": [
+              "un",
+              "deux"
+            ],
+            "companies": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/advertisements/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 42,
+              "per_page": 42,
+              "search_terms": [
+                "un",
+                "deux"
+              ],
+              "target_locations": [
+                "un",
+                "deux"
+              ],
+              "exclude_target_locations": [
+                "un",
+                "deux"
+              ],
+              "headlines": [
+                "un",
+                "deux"
+              ],
+              "start_dates": [
+                "un",
+                "deux"
+              ],
+              "end_dates": [
+                "un",
+                "deux"
+              ],
+              "company_locations": [
+                "un",
+                "deux"
+              ],
+              "domains": [
+                "un",
+                "deux"
+              ],
+              "linkedin_urls": [
+                "un",
+                "deux"
+              ],
+              "companies": [
+                "un",
+                "deux"
+              ]
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "per_page": 25
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/advertisements/search",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "page": 1,
+              "per_page": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "linkedin_company_lookup",
+      "cases": [
+        {
+          "params": {
+            "linkedin_url": "valeur-linkedin-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/linkedin/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "linkedin_url": "valeur-linkedin-url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup_job",
+      "cases": [
+        {
+          "params": {
+            "job_search_id": "valeur-job-search-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/jobs/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "job_search_id": "valeur-job-search-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup_news",
+      "cases": [
+        {
+          "params": {
+            "news_search_id": "valeur-news-search-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/news/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "news_search_id": "valeur-news-search-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup_advertisement",
+      "cases": [
+        {
+          "params": {
+            "advertisement_search_id": "valeur-advertisement-search-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/advertisements/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "advertisement_search_id": "valeur-advertisement-search-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup_lookalike",
+      "cases": [
+        {
+          "params": {
+            "lookup_type": "domain",
+            "value": "valeur-value"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/companies/lookalikes/lookup",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "domain": "valeur-value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "query_batch_redeem",
+      "cases": [
+        {
+          "params": {
+            "redeem_query_id": "valeur-redeem-query-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/redeem/people/batch/query",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "redeem_query_id": "valeur-redeem-query-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/monitors/delete",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "monitor_id": "valeur-monitor-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id",
+            "name": "valeur-name"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/monitors/duplicate",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "monitor_id": "valeur-monitor-id",
+              "name": "valeur-name"
+            }
+          }
+        },
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/monitors/duplicate",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "monitor_id": "valeur-monitor-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_run_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id",
+            "tried_at": "valeur-tried-at"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/monitors/process/try",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "monitor_id": "valeur-monitor-id",
+              "tried_at": "valeur-tried-at"
+            }
+          }
+        },
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/monitors/process/try",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "monitor_id": "valeur-monitor-id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reveal_monitor_signature",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/monitors/signature/reveal",
+            "query": [],
+            "auth": {
+              "header": "pubrio-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "monitor_id": "valeur-monitor-id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/pubrio/pubrio.yaml"
+}

@@ -1,0 +1,377 @@
+{
+  "id": "linkupapi",
+  "piece": "linkupapi",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v2/accounts",
+    "query": [
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "list_accounts",
+      "cases": [
+        {
+          "params": {
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/accounts",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/accounts",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "offset",
+                "0"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_account",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v2/accounts/valeur-account-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_my_profile",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/profiles",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "get_me",
+              "params": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "search_people",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "keyword": "valeur-keyword",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "title": "valeur-title",
+            "company_name": "valeur-company-name",
+            "company_url": "valeur-company-url",
+            "past_company": "valeur-past-company",
+            "location": "valeur-location",
+            "school_url": "valeur-school-url",
+            "industry": "valeur-industry",
+            "network": "F",
+            "connection_of": "valeur-connection-of",
+            "follower_of": "valeur-follower-of",
+            "fetch_invitation_state": true,
+            "total_results": 42,
+            "start_page": 42,
+            "end_page": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/profiles",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "search_people",
+              "params": {
+                "keyword": "valeur-keyword",
+                "first_name": "valeur-first-name",
+                "last_name": "valeur-last-name",
+                "title": "valeur-title",
+                "company_name": "valeur-company-name",
+                "company_url": "valeur-company-url",
+                "past_company": "valeur-past-company",
+                "location": "valeur-location",
+                "school_url": "valeur-school-url",
+                "industry": "valeur-industry",
+                "network": "F",
+                "connection_of": "valeur-connection-of",
+                "follower_of": "valeur-follower-of",
+                "fetch_invitation_state": true,
+                "total_results": 42,
+                "start_page": 42,
+                "end_page": 42
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "fetch_invitation_state": true,
+            "total_results": 10
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/profiles",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "search_people",
+              "params": {
+                "fetch_invitation_state": true,
+                "total_results": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "search_companies",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "keyword": "valeur-keyword",
+            "location": "valeur-location",
+            "sector": "valeur-sector",
+            "company_size": "valeur-company-size",
+            "total_results": 42,
+            "results_per_page": 42,
+            "start_page": 42,
+            "end_page": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/profiles",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "search_companies",
+              "params": {
+                "keyword": "valeur-keyword",
+                "location": "valeur-location",
+                "sector": "valeur-sector",
+                "company_size": "valeur-company-size",
+                "total_results": 42,
+                "results_per_page": 42,
+                "start_page": 42,
+                "end_page": 42
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "total_results": 10
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/profiles",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "search_companies",
+              "params": {
+                "total_results": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_company",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "company_url": "valeur-company-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/profiles",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "get_company",
+              "params": {
+                "company_url": "valeur-company-url"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_message",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "profile_url": "valeur-profile-url",
+            "message_text": "valeur-message-text",
+            "media_link": "valeur-media-link"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/messages",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "send",
+              "params": {
+                "profile_url": "valeur-profile-url",
+                "message_text": "valeur-message-text",
+                "media_link": "valeur-media-link"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "profile_url": "valeur-profile-url",
+            "message_text": "valeur-message-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/messages",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "send",
+              "params": {
+                "profile_url": "valeur-profile-url",
+                "message_text": "valeur-message-text"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check_invitation_status",
+      "cases": [
+        {
+          "params": {
+            "account_id": "valeur-account-id",
+            "profile_url": "valeur-profile-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v2/network",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "account_id": "valeur-account-id",
+              "action": "check_invitation",
+              "params": {
+                "profile_url": "valeur-profile-url"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/linkupapi/linkupapi.yaml"
+}

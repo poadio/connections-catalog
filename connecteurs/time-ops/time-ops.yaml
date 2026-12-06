@@ -1,0 +1,40 @@
+# Converti depuis la pièce Activepieces « time-ops » 0.1.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: time-ops
+name: TimeOps
+family: applications
+description: Suivi du temps et gestion de projet pour les équipes et les indépendants.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/time-ops
+source:
+  origin: activepieces
+  piece: time-ops
+  version: 0.1.4
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.timeops.dk/api/v1
+base_url_editable: false
+hosts:
+  - api.timeops.dk
+fields:
+  - key: api_key
+    label: API Key
+    hint: Entrez votre clé API TimeOps dans les paramètres de votre compte TimeOps
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /customers
+provides:
+  - http

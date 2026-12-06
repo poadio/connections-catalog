@@ -1,0 +1,273 @@
+# Converti depuis la pièce Activepieces « produktly » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: produktly
+name: Produktly
+family: applications
+description: Onboarding, in-app announcements, feedback collection and NPS for SaaS products.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://produktly.com/docs/api-reference/
+source:
+  origin: activepieces
+  piece: produktly
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - productivity
+  - marketing
+base_url: https://api.produktly.com/api/v1
+base_url_editable: false
+hosts:
+  - api.produktly.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: '**How to get your Produktly API key:** 1. Sign in to your [Produktly dashboard](https://produktly.com). 2. Open **Settings → [API keys](https://produktly.com/app/settings/private-keys)**. 3. Click **Generate API Key**, give it a name (e.g. "Activepieces") and copy the key. 4. Paste the key below. **Important:** Treat the key like a password — anyone with it can read and write your Produktly…'
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /changelogs
+provides:
+  - http
+actions:
+  - id: list_changelogs
+    version: 1.0.0
+    label: List Changelogs
+    label_en: List Changelogs
+    description: List all changelogs in your Produktly account.
+    description_en: List all changelogs in your Produktly account.
+    method: GET
+    path: /changelogs
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of changelogs to return (1-100, default 50).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of changelogs to skip for pagination (default 0).
+  - id: list_feedback_widgets
+    version: 1.0.0
+    label: List Feedback Widgets
+    label_en: List Feedback Widgets
+    description: List all feedback widgets configured in your Produktly account.
+    description_en: List all feedback widgets configured in your Produktly account.
+    method: GET
+    path: /feedback-widgets
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of widgets to return (1-100, default 50).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of widgets to skip for pagination (default 0).
+  - id: list_feedback_responses
+    version: 1.0.0
+    label: List Feedback Responses
+    label_en: List Feedback Responses
+    description: List the user responses submitted through a feedback widget.
+    description_en: List the user responses submitted through a feedback widget.
+    method: GET
+    path: /feedback-widgets/{{widget}}/responses
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+    params:
+      - key: widget
+        label: Feedback Widget
+        label_en: Feedback Widget
+        type: text
+        required: true
+        hint: The feedback widget to read responses from. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The feedback widget to read responses from. Identifier, as the API expects it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of responses to return (1-100, default 50).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of responses to skip for pagination (default 0).
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: Optional ISO 8601 date to filter responses from (e.g. 2024-01-01).
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: text
+        hint: Optional ISO 8601 date to filter responses up to (e.g. 2024-12-31).
+  - id: list_nps_widgets
+    version: 1.0.0
+    label: List NPS Widgets
+    label_en: List NPS Widgets
+    description: List all NPS widgets configured in your Produktly account.
+    description_en: List all NPS widgets configured in your Produktly account.
+    method: GET
+    path: /nps-widgets
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of widgets to return (1-100, default 50).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of widgets to skip for pagination (default 0).
+  - id: get_nps_score
+    version: 1.0.0
+    label: Get NPS Score
+    label_en: Get NPS Score
+    description: Get the current Net Promoter Score (NPS) for a widget, broken down into promoters, passives and detractors.
+    description_en: Get the current Net Promoter Score (NPS) for a widget, broken down into promoters, passives and detractors.
+    method: GET
+    path: /nps-widgets/{{widget}}/score
+    query:
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+    params:
+      - key: widget
+        label: NPS Widget
+        label_en: NPS Widget
+        type: text
+        required: true
+        hint: The NPS widget to read responses from. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The NPS widget to read responses from. Identifier, as the API expects it.
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: Optional ISO 8601 date to limit the score to responses from this date onward (e.g. 2024-01-01).
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: text
+        hint: Optional ISO 8601 date to limit the score to responses up to this date (e.g. 2024-12-31).
+  - id: list_nps_responses
+    version: 1.0.0
+    label: List NPS Responses
+    label_en: List NPS Responses
+    description: List individual NPS responses (rating + comment + user info) for a widget.
+    description_en: List individual NPS responses (rating + comment + user info) for a widget.
+    method: GET
+    path: /nps-widgets/{{widget}}/responses
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+    params:
+      - key: widget
+        label: NPS Widget
+        label_en: NPS Widget
+        type: text
+        required: true
+        hint: The NPS widget to read responses from. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The NPS widget to read responses from. Identifier, as the API expects it.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of responses to return (1-100, default 50).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of responses to skip for pagination (default 0).
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: Optional ISO 8601 date to filter responses from (e.g. 2024-01-01).
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: text
+        hint: Optional ISO 8601 date to filter responses up to (e.g. 2024-12-31).
+  - id: list_tags
+    version: 1.0.0
+    label: Lister les tags
+    label_en: List Tags
+    description: List all tags that can be attached to changelog posts.
+    description_en: List all tags that can be attached to changelog posts.
+    method: GET
+    path: /tags
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Maximum number of tags to return (1-100, default 50).
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of tags to skip for pagination (default 0).
+  - id: get_company_stats
+    version: 1.0.0
+    label: Get Company Stats
+    label_en: Get Company Stats
+    description: Get a company-wide statistics summary across all your Produktly features.
+    description_en: Get a company-wide statistics summary across all your Produktly features.
+    method: GET
+    path: /stats/summary
+    query:
+      startDate: "{{start_date}}"
+      endDate: "{{end_date}}"
+    params:
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: Optional ISO 8601 date for the start of the period (e.g. 2024-01-01).
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: text
+        hint: Optional ISO 8601 date for the end of the period (e.g. 2024-12-31).

@@ -1,0 +1,231 @@
+{
+  "id": "quizell",
+  "piece": "quizell",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/customers/list",
+    "query": [
+      [
+        "page",
+        "1"
+      ],
+      [
+        "per_page",
+        "1"
+      ]
+    ],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "create_customer",
+      "cases": [
+        {
+          "params": {
+            "quiz_id": "valeur-quiz-id",
+            "email": "valeur-email",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "phone": "valeur-phone",
+            "country": "valeur-country",
+            "city": "valeur-city",
+            "address": "valeur-address",
+            "note": "valeur-note"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/customers/store",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "customer_data": {
+                "quiz_id": "valeur-quiz-id",
+                "email": "valeur-email",
+                "first_name": "valeur-first-name",
+                "last_name": "valeur-last-name",
+                "phone": "valeur-phone",
+                "country": "valeur-country",
+                "city": "valeur-city",
+                "address": "valeur-address",
+                "note": "valeur-note"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "quiz_id": "valeur-quiz-id",
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/v1/customers/store",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "customer_data": {
+                "quiz_id": "valeur-quiz-id",
+                "email": "valeur-email"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "update_customer",
+      "cases": [
+        {
+          "params": {
+            "customer_id": "valeur-customer-id",
+            "quiz_id": "valeur-quiz-id",
+            "email": "valeur-email",
+            "first_name": "valeur-first-name",
+            "last_name": "valeur-last-name",
+            "phone": "valeur-phone",
+            "country": "valeur-country",
+            "city": "valeur-city",
+            "address": "valeur-address",
+            "note": "valeur-note"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/customers/update/valeur-customer-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "customer_data": {
+                "quiz_id": "valeur-quiz-id",
+                "email": "valeur-email",
+                "first_name": "valeur-first-name",
+                "last_name": "valeur-last-name",
+                "phone": "valeur-phone",
+                "country": "valeur-country",
+                "city": "valeur-city",
+                "address": "valeur-address",
+                "note": "valeur-note"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "customer_id": "valeur-customer-id",
+            "quiz_id": "valeur-quiz-id",
+            "email": "valeur-email"
+          },
+          "expected": {
+            "method": "PUT",
+            "path": "/api/v1/customers/update/valeur-customer-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "customer_data": {
+                "quiz_id": "valeur-quiz-id",
+                "email": "valeur-email"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_customers",
+      "cases": [
+        {
+          "params": {
+            "page": 42,
+            "per_page": 42,
+            "search": "valeur-search"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/customers/list",
+            "query": [
+              [
+                "page",
+                "42"
+              ],
+              [
+                "per_page",
+                "42"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "page": 1,
+            "per_page": 25
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/customers/list",
+            "query": [
+              [
+                "page",
+                "1"
+              ],
+              [
+                "per_page",
+                "25"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_customer",
+      "cases": [
+        {
+          "params": {
+            "customer_id": "valeur-customer-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/customers/detail/valeur-customer-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/quizell/quizell.yaml"
+}

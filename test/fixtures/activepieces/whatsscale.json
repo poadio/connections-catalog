@@ -1,0 +1,541 @@
+{
+  "id": "whatsscale",
+  "piece": "whatsscale",
+  "version": "1.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/auth/test",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "send_text_to_contact",
+      "cases": [
+        {
+          "params": {
+            "session": "valeur-session",
+            "contact": "valeur-contact",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/sendText",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session",
+              "chatId": "valeur-contact",
+              "text": "valeur-text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_text_to_group",
+      "cases": [
+        {
+          "params": {
+            "session": "valeur-session",
+            "group": "valeur-group",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/sendText",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session",
+              "chatId": "valeur-group",
+              "text": "valeur-text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_text_to_channel",
+      "cases": [
+        {
+          "params": {
+            "session": "valeur-session",
+            "channel": "valeur-channel",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/sendText",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session",
+              "chatId": "valeur-channel",
+              "text": "valeur-text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_text_to_crm_contact",
+      "cases": [
+        {
+          "params": {
+            "session": "valeur-session",
+            "crm_contact": "valeur-crm-contact",
+            "text": "valeur-text"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/sendText",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session",
+              "contact_type": "crm_contact",
+              "crm_contact_id": "valeur-crm-contact",
+              "text": "valeur-text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_crm_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/crm/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_crm_contact",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/crm/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_crm_contact_tag",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/crm/contacts/valeur-contact-id/tags/valeur-tag",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "find_crm_contact_by_phone",
+      "cases": [
+        {
+          "params": {
+            "phone": "valeur-phone"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/crm/contacts/phone/valeur-phone",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_crm_contacts",
+      "cases": [
+        {
+          "params": {
+            "tag": "valeur-tag",
+            "search": "valeur-search",
+            "limit": 42,
+            "page": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/crm/contacts",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "page",
+                "42"
+              ],
+              [
+                "search",
+                "valeur-search"
+              ],
+              [
+                "tag",
+                "valeur-tag"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "limit": 50,
+            "page": 1
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/crm/contacts",
+            "query": [
+              [
+                "limit",
+                "50"
+              ],
+              [
+                "page",
+                "1"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_crm_tags",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/crm/tags",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "leave_selected_group",
+      "cases": [
+        {
+          "params": {
+            "group": "valeur-group",
+            "session": "valeur-session"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/groups/valeur-group/leave",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_participants_in_group",
+      "cases": [
+        {
+          "params": {
+            "group": "valeur-group",
+            "session": "valeur-session",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/groups/valeur-group/participants",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "session",
+                "valeur-session"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "group": "valeur-group",
+            "session": "valeur-session",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/groups/valeur-group/participants",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ],
+              [
+                "session",
+                "valeur-session"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "leave_group_by_id",
+      "cases": [
+        {
+          "params": {
+            "group_id": "valeur-group-id",
+            "session": "valeur-session"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/groups/valeur-group-id/leave",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_group_participants_by_id",
+      "cases": [
+        {
+          "params": {
+            "group_id": "valeur-group-id",
+            "session": "valeur-session",
+            "limit": 42,
+            "offset": 42
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/groups/valeur-group-id/participants",
+            "query": [
+              [
+                "limit",
+                "42"
+              ],
+              [
+                "offset",
+                "42"
+              ],
+              [
+                "session",
+                "valeur-session"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        },
+        {
+          "params": {
+            "group_id": "valeur-group-id",
+            "session": "valeur-session",
+            "limit": 100,
+            "offset": 0
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/groups/valeur-group-id/participants",
+            "query": [
+              [
+                "limit",
+                "100"
+              ],
+              [
+                "offset",
+                "0"
+              ],
+              [
+                "session",
+                "valeur-session"
+              ]
+            ],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check_whatsapp",
+      "cases": [
+        {
+          "params": {
+            "session": "valeur-session",
+            "phone": "valeur-phone"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/make/checkWhatsapp",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "session": "valeur-session",
+              "phone": "valeur-phone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_crm_contact_by_id",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/crm/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_crm_contact_by_id",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/crm/contacts/valeur-contact-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove_crm_contact_tag_by_id",
+      "cases": [
+        {
+          "params": {
+            "contact_id": "valeur-contact-id",
+            "tag": "valeur-tag"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/crm/contacts/valeur-contact-id/tags/valeur-tag",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/whatsscale/whatsscale.yaml"
+}

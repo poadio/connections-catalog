@@ -1,0 +1,95 @@
+# Converti depuis la pièce Activepieces « socialkit » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: socialkit
+name: Socialkit
+family: applications
+description: Socialkit
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/socialkit
+source:
+  origin: activepieces
+  piece: socialkit
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - content-files
+base_url: https://api.socialkit.dev
+base_url_editable: false
+hosts:
+  - api.socialkit.dev
+fields:
+  - key: api_key
+    label: Access Key
+    hint: "To get your Access Key: 1. Sign up at SocialKit Dashboard 2. Copy your Access Key from the project Access Keys tab. **Important:** Keep your Access Key confidential."
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-access-key
+test:
+  method: GET
+  path: /youtube/stats?url=https%3A%2F%2Fyoutube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ
+provides:
+  - http
+actions:
+  - id: get_youtube_details
+    version: 1.0.0
+    label: Obtenir les détails de YouTube
+    label_en: Get YouTube Details
+    description: Obtenez le titre, les statistiques, la durée et la chaîne d'une vidéo.
+    description_en: Get a video's title, stats, duration and channel.
+    method: GET
+    path: /youtube/stats
+    query:
+      url: "{{url}}"
+    params:
+      - key: url
+        label: URL de la vidéo YouTube
+        label_en: YouTube Video URL
+        type: text
+        required: true
+        hint: L’URL de visionnage de la vidéo ; copiez-le depuis la barre d’adresse de votre navigateur.
+        hint_en: The video's watch URL; copy it from your browser's address bar.
+  - id: get_youtube_transcript
+    version: 1.0.0
+    label: Obtenir une transcription YouTube
+    label_en: Get YouTube Transcript
+    description: Obtenez la transcription complète d'une vidéo avec horodatages ; des sous-titres sont nécessaires.
+    description_en: Get a video's full transcript with timestamps; needs captions.
+    method: GET
+    path: /youtube/transcript
+    query:
+      url: "{{url}}"
+    params:
+      - key: url
+        label: URL de la vidéo YouTube
+        label_en: YouTube Video URL
+        type: text
+        required: true
+        hint: L’URL de visionnage de la vidéo ; copiez-le depuis la barre d’adresse de votre navigateur.
+        hint_en: The video's watch URL; copy it from your browser's address bar.
+  - id: get_youtube_summary
+    version: 1.0.0
+    label: Obtenir un résumé YouTube
+    label_en: Get YouTube Summary
+    description: Obtenez un résumé d'une vidéo YouTube rédigé par l'IA.
+    description_en: Get an AI-written summary of a YouTube video.
+    method: GET
+    path: /youtube/summarize
+    query:
+      url: "{{url}}"
+    params:
+      - key: url
+        label: URL de la vidéo YouTube
+        label_en: YouTube Video URL
+        type: text
+        required: true
+        hint: L’URL de visionnage de la vidéo ; copiez-le depuis la barre d’adresse de votre navigateur.
+        hint_en: The video's watch URL; copy it from your browser's address bar.

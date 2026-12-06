@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « validatedmails » 0.1.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: validatedmails
+name: ValidatedMails
+family: applications
+description: ValidatedMails valide les adresses e-mail en temps réel et renvoie le statut, le score et les signaux de délivrabilité au niveau du domaine.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/validatedmails
+source:
+  origin: activepieces
+  piece: validatedmails
+  version: 0.1.3
+  license: MIT
+verified: false
+categories:
+  - communication
+base_url: https://api.validatedmails.com
+base_url_editable: false
+hosts:
+  - api.validatedmails.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Votre clé API ValidatedMails. Vous pouvez la trouver dans votre tableau de bord ValidatedMails.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /api-keys/me
+provides:
+  - http

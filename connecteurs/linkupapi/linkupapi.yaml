@@ -1,0 +1,373 @@
+# Converti depuis la pièce Activepieces « linkupapi » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: linkupapi
+name: LinkupAPI
+family: applications
+description: LinkupAPI lets agents send messages, manage conversations, and automate outreach across every channel, for sales and recruitment.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/linkupapi
+source:
+  origin: activepieces
+  piece: linkupapi
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - sales-crm
+  - marketing
+base_url: https://api.linkupapi.com/v2
+base_url_editable: false
+hosts:
+  - api.linkupapi.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Your LinkupAPI key, sent as the `x-api-key` header. Get it from https://app.linkupapi.com
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /accounts?limit=1
+provides:
+  - http
+actions:
+  - id: list_accounts
+    version: 1.0.0
+    label: List Accounts
+    label_en: List Accounts
+    description: List all connected LinkedIn accounts linked to your API key. Free (0 credits). Use the returned account_id in other actions.
+    description_en: List all connected LinkedIn accounts linked to your API key. Free (0 credits). Use the returned account_id in other actions.
+    method: GET
+    path: /accounts
+    query:
+      limit: "{{limit}}"
+      offset: "{{offset}}"
+    params:
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 50
+        hint: Max accounts to return per page (1-500)
+      - key: offset
+        label: Décalage
+        label_en: Offset
+        type: number
+        default: 0
+        hint: Number of accounts to skip (for pagination)
+  - id: get_account
+    version: 1.0.0
+    label: Get Account Details
+    label_en: Get Account Details
+    description: Get detailed information and status for a specific connected account. Free (0 credits).
+    description_en: Get detailed information and status for a specific connected account. Free (0 credits).
+    method: GET
+    path: /accounts/{{account_id}}
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The account to retrieve (from "List Accounts")
+  - id: get_my_profile
+    version: 1.0.0
+    label: Get My Profile
+    label_en: Get My Profile
+    description: Retrieve the profile of the connected LinkedIn account.
+    description_en: Retrieve the profile of the connected LinkedIn account.
+    method: POST
+    path: /profiles
+    body:
+      account_id: "{{account_id}}"
+      action: get_me
+      params: {}
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The connected LinkedIn account to act as. Get it from the "List Accounts" action.
+  - id: search_people
+    version: 1.0.0
+    label: Search People
+    label_en: Search People
+    description: Search LinkedIn profiles by keyword, company, title, location, school, industry and more. Returns the LinkedIn URL of each match.
+    description_en: Search LinkedIn profiles by keyword, company, title, location, school, industry and more. Returns the LinkedIn URL of each match.
+    method: POST
+    path: /profiles
+    body:
+      account_id: "{{account_id}}"
+      action: search_people
+      params:
+        keyword: "{{keyword}}"
+        first_name: "{{first_name}}"
+        last_name: "{{last_name}}"
+        title: "{{title}}"
+        company_name: "{{company_name}}"
+        company_url: "{{company_url}}"
+        past_company: "{{past_company}}"
+        location: "{{location}}"
+        school_url: "{{school_url}}"
+        industry: "{{industry}}"
+        network: "{{network}}"
+        connection_of: "{{connection_of}}"
+        follower_of: "{{follower_of}}"
+        fetch_invitation_state: "{{fetch_invitation_state}}"
+        total_results: "{{total_results}}"
+        start_page: "{{start_page}}"
+        end_page: "{{end_page}}"
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The connected LinkedIn account to act as. Get it from the "List Accounts" action.
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+      - key: title
+        label: Current Job Title
+        label_en: Current Job Title
+        type: text
+      - key: company_name
+        label: Current Company Name
+        label_en: Current Company Name
+        type: text
+      - key: company_url
+        label: Company URL
+        label_en: Company URL
+        type: text
+        hint: LinkedIn company page URL
+      - key: past_company
+        label: Past Company
+        label_en: Past Company
+        type: text
+      - key: location
+        label: Localisation
+        label_en: Location
+        type: text
+        hint: e.g. "San Francisco"
+      - key: school_url
+        label: School URL
+        label_en: School URL
+        type: text
+      - key: industry
+        label: Industrie
+        label_en: Industry
+        type: text
+      - key: network
+        label: Network
+        label_en: Network
+        type: select
+        options:
+          - value: F
+            label: 1st degree (F)
+          - value: S
+            label: 2nd degree (S)
+          - value: O
+            label: 3rd+ degree (O)
+        hint: Connection degree relative to the account
+      - key: connection_of
+        label: Connection Of
+        label_en: Connection Of
+        type: text
+        hint: Show connections of a specific profile (URL or identifier)
+      - key: follower_of
+        label: Follower Of
+        label_en: Follower Of
+        type: text
+        hint: Show followers of a specific company or profile
+      - key: fetch_invitation_state
+        label: Fetch Invitation State
+        label_en: Fetch Invitation State
+        type: boolean
+        default: true
+        hint: Include the connection invitation state for each result
+      - key: total_results
+        label: Total Results
+        label_en: Total Results
+        type: number
+        default: 10
+        hint: Number of results to return (1 credit per 10 results)
+      - key: start_page
+        label: Start Page
+        label_en: Start Page
+        type: number
+      - key: end_page
+        label: End Page
+        label_en: End Page
+        type: number
+  - id: search_companies
+    version: 1.0.0
+    label: Rechercher des entreprises
+    label_en: Search Companies
+    description: Search LinkedIn companies by keyword, location, sector and company size.
+    description_en: Search LinkedIn companies by keyword, location, sector and company size.
+    method: POST
+    path: /profiles
+    body:
+      account_id: "{{account_id}}"
+      action: search_companies
+      params:
+        keyword: "{{keyword}}"
+        location: "{{location}}"
+        sector: "{{sector}}"
+        company_size: "{{company_size}}"
+        total_results: "{{total_results}}"
+        results_per_page: "{{results_per_page}}"
+        start_page: "{{start_page}}"
+        end_page: "{{end_page}}"
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The connected LinkedIn account to act as. Get it from the "List Accounts" action.
+      - key: keyword
+        label: Keyword
+        label_en: Keyword
+        type: text
+      - key: location
+        label: Localisation
+        label_en: Location
+        type: text
+      - key: sector
+        label: Sector
+        label_en: Sector
+        type: text
+      - key: company_size
+        label: Taille de la société
+        label_en: Company Size
+        type: text
+        hint: e.g. "11-50", "201-500"
+      - key: total_results
+        label: Total Results
+        label_en: Total Results
+        type: number
+        default: 10
+      - key: results_per_page
+        label: Résultats par page
+        label_en: Results Per Page
+        type: number
+      - key: start_page
+        label: Start Page
+        label_en: Start Page
+        type: number
+      - key: end_page
+        label: End Page
+        label_en: End Page
+        type: number
+  - id: get_company
+    version: 1.0.0
+    label: Get Company Info
+    label_en: Get Company Info
+    description: Retrieve detailed information about a LinkedIn company page.
+    description_en: Retrieve detailed information about a LinkedIn company page.
+    method: POST
+    path: /profiles
+    body:
+      account_id: "{{account_id}}"
+      action: get_company
+      params:
+        company_url: "{{company_url}}"
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The connected LinkedIn account to act as. Get it from the "List Accounts" action.
+      - key: company_url
+        label: Company URL
+        label_en: Company URL
+        type: text
+        required: true
+        hint: LinkedIn company page URL
+  - id: send_message
+    version: 1.0.0
+    label: Envoyer un message
+    label_en: Send Message
+    description: Send a LinkedIn message to a profile, optionally with a media attachment.
+    description_en: Send a LinkedIn message to a profile, optionally with a media attachment.
+    method: POST
+    path: /messages
+    body:
+      account_id: "{{account_id}}"
+      action: send
+      params:
+        profile_url: "{{profile_url}}"
+        message_text: "{{message_text}}"
+        media_link: "{{media_link}}"
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The connected LinkedIn account to act as. Get it from the "List Accounts" action.
+      - key: profile_url
+        label: Profile URL
+        label_en: Profile URL
+        type: text
+        required: true
+        hint: LinkedIn profile URL of the recipient
+      - key: message_text
+        label: Message
+        label_en: Message
+        type: textarea
+        required: true
+        hint: Le texte du message à envoyer
+        hint_en: The text of the message to send
+      - key: media_link
+        label: Media Link
+        label_en: Media Link
+        type: text
+        hint: Optional URL of a media file to attach
+  - id: check_invitation_status
+    version: 1.0.0
+    label: Check Invitation Status
+    label_en: Check Invitation Status
+    description: Check the status of a connection invitation sent to a profile.
+    description_en: Check the status of a connection invitation sent to a profile.
+    method: POST
+    path: /network
+    body:
+      account_id: "{{account_id}}"
+      action: check_invitation
+      params:
+        profile_url: "{{profile_url}}"
+    params:
+      - key: account_id
+        label: ID du compte client
+        label_en: Account ID
+        type: text
+        required: true
+        hint: The connected LinkedIn account to act as. Get it from the "List Accounts" action.
+      - key: profile_url
+        label: Profile URL
+        label_en: Profile URL
+        type: text
+        required: true
+        hint: LinkedIn profile URL to check
