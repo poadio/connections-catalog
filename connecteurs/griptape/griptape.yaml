@@ -1,0 +1,72 @@
+# Converti depuis la pièce Activepieces « griptape » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: griptape
+name: Griptape Cloud
+family: ia
+description: Griptape Cloud
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/griptape
+source:
+  origin: activepieces
+  piece: griptape
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+  - developer-tools
+base_url: https://cloud.griptape.ai/api
+base_url_editable: false
+hosts:
+  - cloud.griptape.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: ""
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /organizations
+provides:
+  - http
+actions:
+  - id: get_assistant_run
+    version: 1.0.0
+    label: Lancer l'Assistant
+    label_en: Get Assistant Run
+    description: Obtenir les détails d'une exécution d'assistant spécifique
+    description_en: Get details of a specific assistant run
+    method: GET
+    path: /assistant-runs/{{assistant_run_id}}
+    params:
+      - key: assistant_run_id
+        label: Exécuter l'assistant
+        label_en: Assistant Run
+        type: text
+        required: true
+        hint: Sélectionnez le lancement de l'assistant Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the assistant run Identifier, as the API expects it.
+  - id: get_structure_run
+    version: 1.0.0
+    label: Obtenir l'exécution de la structure
+    label_en: Get Structure Run
+    description: Obtenir les détails d'un run de structure spécifique
+    description_en: Get details of a specific structure run
+    method: GET
+    path: /structure-runs/{{structure_run_id}}
+    params:
+      - key: structure_run_id
+        label: Exécution de structure
+        label_en: Structure Run
+        type: text
+        required: true
+        hint: Sélectionnez la structure run Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the structure run Identifier, as the API expects it.

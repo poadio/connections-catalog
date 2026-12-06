@@ -1,0 +1,12 @@
+{
+  "id": "vlm-run",
+  "piece": "vlm-run",
+  "version": "0.2.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [],
+  "file": "connecteurs/vlm-run/vlm-run.yaml"
+}

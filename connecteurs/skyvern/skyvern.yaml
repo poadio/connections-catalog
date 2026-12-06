@@ -1,0 +1,186 @@
+# Converti depuis la pièce Activepieces « skyvern » 0.3.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: skyvern
+name: Skyvern
+family: applications
+description: Skyvern
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/skyvern
+source:
+  origin: activepieces
+  piece: skyvern
+  version: 0.3.0
+  license: MIT
+verified: false
+base_url: https://api.skyvern.com/v1
+base_url_editable: false
+hosts:
+  - api.skyvern.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API en accédant à [Settings](https://app.skyvern.com/settings).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /workflows
+provides:
+  - http
+actions:
+  - id: run_agent_task
+    version: 1.0.0
+    label: Exécuter la tâche de l'agent
+    label_en: Run Agent Task
+    description: Starts a browser agent that does a task you describe.
+    description_en: Starts a browser agent that does a task you describe.
+    method: POST
+    path: /run/tasks
+    body:
+      prompt: "{{prompt}}"
+      url: "{{url}}"
+      engine: "{{engine}}"
+      proxy_location: "{{proxy_location}}"
+      data_extraction_schema: "{{data_extraction_schema}}"
+      max_steps: "{{max_steps}}"
+      webhook_url: "{{webhook_url}}"
+    params:
+      - key: prompt
+        label: Prompt
+        label_en: Prompt
+        type: text
+        required: true
+        hint: What the agent should do, in plain words.
+      - key: url
+        label: Start URL
+        label_en: Start URL
+        type: text
+        hint: Leave empty to let Skyvern find a starting page.
+      - key: engine
+        label: Moteur
+        label_en: Engine
+        type: select
+        options:
+          - value: skyvern-1.0
+            label: Skyvern 1.0
+          - value: skyvern-2.0
+            label: Skyvern 2.0
+          - value: openai-cua
+            label: OpenAI CUA
+          - value: anthropic-cua
+            label: CUA anthropique
+            label_en: Anthropic CUA
+        hint: The AI agent that drives the browser.
+      - key: proxy_location
+        label: Emplacement du proxy
+        label_en: Proxy Location
+        type: select
+        options:
+          - value: RESIDENTIAL
+            label: Résidentiel
+            label_en: Residential
+          - value: RESIDENTIAL_ES
+            label: L'Espagne
+            label_en: Spain
+          - value: RESIDENTIAL_IE
+            label: L'Irlande
+            label_en: Ireland
+          - value: RESIDENTIAL_GB
+            label: Royaume-Uni
+            label_en: United Kingdom
+          - value: RESIDENTIAL_IN
+            label: L'Inde
+            label_en: India
+          - value: RESIDENTIAL_JP
+            label: Japon
+            label_en: Japan
+          - value: RESIDENTIAL_FR
+            label: France
+          - value: RESIDENTIAL_DE
+            label: L'Allemagne
+            label_en: Germany
+          - value: RESIDENTIAL_NZ
+            label: Nouvelle-Zélande
+            label_en: New Zealand
+          - value: RESIDENTIAL_ZA
+            label: Afrique du Sud
+            label_en: South Africa
+          - value: RESIDENTIAL_AR
+            label: Argentine
+            label_en: Argentina
+          - value: RESIDENTIAL_ISP
+            label: Proxy ISP
+            label_en: ISP Proxy
+          - value: US-CA
+            label: Californie (États-Unis)
+            label_en: California (US)
+          - value: US-NY
+            label: New York (États-Unis)
+            label_en: New York (US)
+          - value: US-TX
+            label: Texas (États-Unis)
+            label_en: Texas (US)
+          - value: US-FL
+            label: Floride (États-Unis)
+            label_en: Florida (US)
+          - value: US-WA
+            label: Washington (États-Unis)
+            label_en: Washington (US)
+          - value: NONE
+            label: Pas de proxy
+            label_en: No Proxy
+        hint: Where the browser traffic appears to come from.
+      - key: data_extraction_schema
+        label: Data to Extract
+        label_en: Data to Extract
+        type: object
+        hint: JSON Schema of the data the agent should return.
+      - key: max_steps
+        label: Étapes Max
+        label_en: Max Steps
+        type: number
+        hint: The task fails after this many steps. More steps can cost more.
+      - key: webhook_url
+        label: Webhook Callback URL
+        label_en: Webhook Callback URL
+        type: text
+        hint: Skyvern sends the run result here when it finishes.
+  - id: cancel_run
+    version: 1.0.0
+    label: Annuler l'exécution
+    label_en: Cancel Run
+    description: Cancels a task or workflow run that is still in progress.
+    description_en: Cancels a task or workflow run that is still in progress.
+    method: POST
+    path: /runs/{{run_id}}/cancel
+    params:
+      - key: run_id
+        label: Run ID
+        label_en: Run ID
+        type: text
+        required: true
+        hint: The run ID from a Run Agent Task or Run Workflow step.
+  - id: get_run
+    version: 1.0.0
+    label: Get Run
+    label_en: Get Run
+    description: Gets the status and result of a task or workflow run.
+    description_en: Gets the status and result of a task or workflow run.
+    method: GET
+    path: /runs/{{run_id}}
+    params:
+      - key: run_id
+        label: Run ID
+        label_en: Run ID
+        type: text
+        required: true
+        hint: The run ID from a Run Agent Task or Run Workflow step.

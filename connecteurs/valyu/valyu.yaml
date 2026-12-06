@@ -1,0 +1,184 @@
+# Converti depuis la pièce Activepieces « valyu » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: valyu
+name: Valyu
+family: ia
+description: Recherchez sur le web, les documents de recherche et les jeux de données propriétaires avec un traitement intelligent des requêtes.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/valyu
+source:
+  origin: activepieces
+  piece: valyu
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - ai
+  - productivity
+base_url: https://api.valyu.ai
+base_url_editable: false
+hosts:
+  - api.valyu.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Obtenez votre clé API depuis [Valyu Platform](https://platform.valyu.ai/user/account/apikeys).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /v1/datasources
+provides:
+  - http
+actions:
+  - id: search
+    version: 1.0.0
+    label: Rechercher
+    label_en: Search
+    description: Recherchez sur le web, les articles de recherche et les jeux de données propriétaires pour récupérer le contexte pertinent.
+    description_en: Search the web, research papers, and proprietary datasets to retrieve relevant context.
+    method: POST
+    path: /v1/search
+    body:
+      query: "{{query}}"
+      max_num_results: "{{max_num_results}}"
+      search_type: "{{search_type}}"
+      fast_mode: "{{fast_mode}}"
+      max_price: "{{max_price}}"
+      relevance_threshold: "{{relevance_threshold}}"
+      included_sources: "{{included_sources}}"
+      excluded_sources: "{{excluded_sources}}"
+      category: "{{category}}"
+      response_length: "{{response_length}}"
+      country_code: "{{country_code}}"
+      start_date: "{{start_date}}"
+      end_date: "{{end_date}}"
+      url_only: "{{url_only}}"
+    params:
+      - key: query
+        label: Requête
+        label_en: Query
+        type: text
+        required: true
+        hint: La requête de recherche pour trouver le contenu pertinent.
+        hint_en: The search query to find relevant content.
+      - key: max_num_results
+        label: Nombre maximum de résultats
+        label_en: Max Results
+        type: number
+        default: 10
+        hint: Nombre maximum de résultats à retourner (1-20 pour les clés d'API standard, jusqu'à 100 avec une clé API spéciale).
+        hint_en: Maximum number of results to return (1-20 for standard API keys, up to 100 with special API key).
+      - key: search_type
+        label: Type de recherche
+        label_en: Search Type
+        type: select
+        options:
+          - value: all
+            label: Tous
+            label_en: All
+          - value: web
+            label: Web
+          - value: proprietary
+            label: Propriétaire
+            label_en: Proprietary
+          - value: news
+            label: Actualités
+            label_en: News
+        default: all
+        hint: Type de recherche à effectuer. 'web' recherche le contenu web. 'propriétaire' utilise les indices multimodaux de Valyu. 'news' renvoie uniquement les articles d'actualité.
+        hint_en: Type of search to perform. 'web' searches web content. 'proprietary' uses Valyu's full-text multimodal indices. 'news' returns only news articles.
+      - key: fast_mode
+        label: Fast Mode
+        label_en: Fast Mode
+        type: boolean
+        default: false
+        hint: Activer le mode rapide pour réduire la latence mais pour réduire les résultats. Idéal pour les requêtes générales.
+        hint_en: Enable fast mode for reduced latency but shorter results. Best for general purpose queries.
+      - key: max_price
+        label: Prix Max (CPM)
+        label_en: Max Price (CPM)
+        type: number
+        hint: Prix maximum en dollars pour un millier de récupérations (CPM).
+        hint_en: Maximum price in dollars for a thousand retrievals (CPM). Only applies when provided.
+      - key: relevance_threshold
+        label: Seuil de pertinence
+        label_en: Relevance Threshold
+        type: number
+        default: 0.5
+        hint: Score de pertinence minimum pour les résultats (0.0-1.0).
+        hint_en: Minimum relevance score for results (0.0-1.0).
+      - key: included_sources
+        label: Sources incluses
+        label_en: Included Sources
+        type: list
+        items: text
+        hint: Sources spécifiques à rechercher (URL, domaines ou noms de jeux de données).
+        hint_en: Specific sources to search (URLs, domains or dataset names).
+      - key: excluded_sources
+        label: Sources exclues
+        label_en: Excluded Sources
+        type: list
+        items: text
+        hint: Sources spécifiques à exclure de la recherche (URL, domaines ou noms de jeu de données).
+        hint_en: Specific sources to exclude from search (URLs, domains, or dataset names).
+      - key: category
+        label: Catégorie
+        label_en: Category
+        type: text
+        hint: Catégorie de langage naturel / expression de guide pour aider à guider la recherche (par exemple, "cas d'utilisation agentique").
+        hint_en: Natural language category/guide phrase to help guide the search (e.g., "agentic use-cases").
+      - key: response_length
+        label: Durée de la réponse
+        label_en: Response Length
+        type: select
+        options:
+          - value: short
+            label: Court (25k caractères)
+            label_en: Short (25k chars)
+          - value: medium
+            label: Moyenne (50k caractères)
+            label_en: Medium (50k chars)
+          - value: large
+            label: Grand (100 000 caractères)
+            label_en: Large (100k chars)
+          - value: max
+            label: Max (contenu complet)
+            label_en: Max (full content)
+        default: short
+        hint: Contrôle la longueur du contenu retourné par résultat.
+        hint_en: Controls the length of content returned per result.
+      - key: country_code
+        label: Code du pays
+        label_en: Country Code
+        type: text
+        hint: Code ISO à 2 lettres pour les résultats de recherche biaisée (par exemple, US, GB, DE).
+        hint_en: 2-letter ISO country code to bias search results (e.g., US, GB, DE).
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: Date de début des recherches filtrées par temps (AAAA-MM-JJ).
+        hint_en: Start date for time-filtered searches (YYYY-MM-DD).
+      - key: end_date
+        label: Date de fin
+        label_en: End Date
+        type: text
+        hint: Date de fin pour les recherches par temps (AAAA-MM-JJ).
+        hint_en: End date for time-filtered searches (YYYY-MM-DD).
+      - key: url_only
+        label: URL seulement
+        label_en: URL Only
+        type: boolean
+        default: false
+        hint: Quand activé, ne retourne que des URL pour les résultats (aucun contenu). Ne s'applique que lorsque search_type est web ou news.
+        hint_en: When set to true, only returns URLs for results (no content). Only applies when search_type is web or news.

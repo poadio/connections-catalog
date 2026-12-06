@@ -1,0 +1,39 @@
+# Converti depuis la pièce Activepieces « vlm-run » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: vlm-run
+name: VLM Run
+family: applications
+description: VLM Run est une plate-forme d'IA visuelle qui extrait des données des images, des vidéos, de l'audio et des documents. Il permet d'automatiser les processus d'analyse, tels que la détection d'objets, la transcription, l'analyse image/audio et l'analyse de documents.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/vlm-run
+source:
+  origin: activepieces
+  piece: vlm-run
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+  - content-files
+base_url: https://api.vlm.run/v1
+base_url_editable: false
+hosts:
+  - api.vlm.run
+fields:
+  - key: api_key
+    label: API Key
+    hint: Votre clé API VLM Run
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /files
+provides:
+  - http

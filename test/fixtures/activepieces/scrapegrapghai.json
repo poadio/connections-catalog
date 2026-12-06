@@ -1,0 +1,463 @@
+{
+  "id": "scrapegrapghai",
+  "piece": "scrapegrapghai",
+  "version": "0.3.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "smart_scraper",
+      "cases": [
+        {
+          "params": {
+            "website_url": "valeur-website-url",
+            "user_prompt": "valeur-user-prompt",
+            "output_schema": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/extract",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-website-url",
+              "prompt": "valeur-user-prompt",
+              "schema": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "website_url": "valeur-website-url",
+            "user_prompt": "valeur-user-prompt"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/extract",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-website-url",
+              "prompt": "valeur-user-prompt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "local_scraper",
+      "cases": [
+        {
+          "params": {
+            "website_html": "valeur-website-html",
+            "user_prompt": "valeur-user-prompt",
+            "output_schema": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/extract",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "html": "valeur-website-html",
+              "prompt": "valeur-user-prompt",
+              "schema": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "website_html": "valeur-website-html",
+            "user_prompt": "valeur-user-prompt"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/extract",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "html": "valeur-website-html",
+              "prompt": "valeur-user-prompt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "markdownify",
+      "cases": [
+        {
+          "params": {
+            "website_url": "valeur-website-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/scrape",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-website-url",
+              "formats": [
+                {
+                  "type": "markdown"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "extract_data",
+      "cases": [
+        {
+          "params": {
+            "url": "valeur-url",
+            "html": "valeur-html",
+            "markdown": "valeur-markdown",
+            "prompt": "valeur-prompt",
+            "schema": {
+              "cle": "valeur"
+            },
+            "mode": "normal",
+            "fetch_config": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/extract",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "url": "valeur-url",
+              "html": "valeur-html",
+              "markdown": "valeur-markdown",
+              "prompt": "valeur-prompt",
+              "schema": {
+                "cle": "valeur"
+              },
+              "mode": "normal",
+              "fetchConfig": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "prompt": "valeur-prompt"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/extract",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "prompt": "valeur-prompt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "search_web",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "num_results": 42,
+            "prompt": "valeur-prompt",
+            "schema": {
+              "cle": "valeur"
+            },
+            "format": "markdown",
+            "time_range": "past_hour",
+            "location_geo_code": "valeur-location-geo-code",
+            "fetch_config": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/search",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "numResults": 42,
+              "prompt": "valeur-prompt",
+              "schema": {
+                "cle": "valeur"
+              },
+              "format": "markdown",
+              "timeRange": "past_hour",
+              "locationGeoCode": "valeur-location-geo-code",
+              "fetchConfig": {
+                "cle": "valeur"
+              }
+            }
+          }
+        },
+        {
+          "params": {
+            "query": "valeur-query"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/search",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_crawl",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/crawl/valeur-crawl-id",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_crawl",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/crawl/valeur-crawl-id/stop",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "resume_crawl",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/crawl/valeur-crawl-id/resume",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_crawl",
+      "cases": [
+        {
+          "params": {
+            "crawl_id": "valeur-crawl-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/crawl/valeur-crawl-id",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_monitors",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/monitor",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/monitor/valeur-monitor-id",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/monitor/valeur-monitor-id/pause",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "resume_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/api/monitor/valeur-monitor-id/resume",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete_monitor",
+      "cases": [
+        {
+          "params": {
+            "monitor_id": "valeur-monitor-id"
+          },
+          "expected": {
+            "method": "DELETE",
+            "path": "/api/monitor/valeur-monitor-id",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_history_entry",
+      "cases": [
+        {
+          "params": {
+            "request_id": "valeur-request-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/history/valeur-request-id",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_credits",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/credits",
+            "query": [],
+            "auth": {
+              "header": "sgai-apikey",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/scrapegrapghai/scrapegrapghai.yaml"
+}

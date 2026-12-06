@@ -1,0 +1,59 @@
+{
+  "id": "griptape",
+  "piece": "griptape",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/organizations",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "get_assistant_run",
+      "cases": [
+        {
+          "params": {
+            "assistant_run_id": "valeur-assistant-run-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/assistant-runs/valeur-assistant-run-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_structure_run",
+      "cases": [
+        {
+          "params": {
+            "structure_run_id": "valeur-structure-run-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/structure-runs/valeur-structure-run-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/griptape/griptape.yaml"
+}

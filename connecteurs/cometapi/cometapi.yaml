@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « cometapi » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: cometapi
+name: CometAPI
+family: ia
+description: Accédez à plusieurs modèles AI via CometAPI - interface unifiée pour GPT, Claude, Gemini, et plus.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/cometapi
+source:
+  origin: activepieces
+  piece: cometapi
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - ai
+base_url: https://api.cometapi.com/v1
+base_url_editable: false
+hosts:
+  - api.cometapi.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Follow these instructions to get your CometAPI Key: 1. Visit the CometAPI Dashboard: https://api.cometapi.com/console/token 2. Go to the API settings page to get your key. 3. Copy the key and paste it below."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /models
+provides:
+  - http

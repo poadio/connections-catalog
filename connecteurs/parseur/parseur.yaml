@@ -1,0 +1,292 @@
+# Converti depuis la pièce Activepieces « parseur » 0.3.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: parseur
+name: Parseur
+family: applications
+description: Parseur est un outil d'analyse de documents et d'e-mails qui extrait des données structurées des e-mails, pièces jointes, PDFs, factures, formulaires, etc. Il prend en charge les modèles dynamiques et les champs de tableaux, et livre de la sortie analysée aux intégrations (e. Cette intégration…
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/parseur
+source:
+  origin: activepieces
+  piece: parseur
+  version: 0.3.3
+  license: MIT
+verified: false
+base_url: https://api.parseur.com
+base_url_editable: false
+hosts:
+  - api.parseur.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Créez une nouvelle clé API dans Compte → Clés API dans l'application Parseur : https://app.parseur.com/account/api-keys"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+test:
+  method: GET
+  path: /bootstrap
+provides:
+  - http
+actions:
+  - id: get_parsed_document_by_id
+    version: 1.0.0
+    label: Obtenir le document analysé par ID
+    label_en: Get Parsed Document by ID
+    description: Récupère le JSON analysé / la sortie structurée pour un ID de document donné
+    description_en: Fetch parsed JSON / structured output for a given document ID
+    method: GET
+    path: /document/{{document_id}}
+    params:
+      - key: document_id
+        label: Document
+        label_en: Document
+        type: text
+        required: true
+        hint: Sélectionnez le document Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the document Identifier, as the API expects it.
+  - id: reprocess_document
+    version: 1.0.0
+    label: Retraiter le document
+    label_en: Reprocess Document
+    description: Envoyer un document existant à nouveau en analysant (par exemple après la mise à jour du modèle).
+    description_en: Send an existing document back through parsing (e.g. after updating template).
+    method: POST
+    path: /document/{{document_id}}/process
+    params:
+      - key: document_id
+        label: Document
+        label_en: Document
+        type: text
+        required: true
+        hint: Sélectionnez le document Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the document Identifier, as the API expects it.
+  - id: get_document
+    version: 1.0.0
+    label: Obtenir un document
+    label_en: Get Document
+    description: Obtient un document avec ses données analysées.
+    description_en: Gets one document with its parsed data.
+    method: GET
+    path: /document/{{document_id}}
+    params:
+      - key: document_id
+        label: ID du document
+        label_en: Document ID
+        type: text
+        required: true
+        hint: 'ID du document : le "id" numérique de Lister les documents, ou le DocumentID renvoyé par les actions de téléversement.'
+        hint_en: 'ID of the document: the numeric "id" from List Documents, or the DocumentID the upload actions return.'
+  - id: skip_document
+    version: 1.0.0
+    label: Ignorer le document
+    label_en: Skip Document
+    description: Marque un document comme ignoré, afin qu'il ne soit pas analysé.
+    description_en: Marks a document as skipped, so it is not parsed.
+    method: POST
+    path: /document/{{document_id}}/skip
+    params:
+      - key: document_id
+        label: ID du document
+        label_en: Document ID
+        type: text
+        required: true
+        hint: 'ID du document : le "id" numérique de Lister les documents, ou le DocumentID renvoyé par les actions de téléversement.'
+        hint_en: 'ID of the document: the numeric "id" from List Documents, or the DocumentID the upload actions return.'
+  - id: copy_document
+    version: 1.0.0
+    label: Copier le document
+    label_en: Copy Document
+    description: Copie un document dans une autre boîte aux lettres.
+    description_en: Copies a document into another mailbox.
+    method: POST
+    path: /document/{{document_id}}/copy/{{target_mailbox_id}}
+    params:
+      - key: document_id
+        label: ID du document
+        label_en: Document ID
+        type: text
+        required: true
+        hint: 'ID du document : le "id" numérique de Lister les documents, ou le DocumentID renvoyé par les actions de téléversement.'
+        hint_en: 'ID of the document: the numeric "id" from List Documents, or the DocumentID the upload actions return.'
+      - key: target_mailbox_id
+        label: ID de la boîte aux lettres cible
+        label_en: Target Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres à copier dans. Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the mailbox to copy into. Use List Mailboxes to find it.
+  - id: delete_document
+    version: 1.0.0
+    label: Supprimer le document
+    label_en: Delete Document
+    description: Supprime définitivement un document.
+    description_en: Permanently deletes a document.
+    method: DELETE
+    path: /document/{{document_id}}
+    params:
+      - key: document_id
+        label: ID du document
+        label_en: Document ID
+        type: text
+        required: true
+        hint: 'ID du document : le "id" numérique de Lister les documents, ou le DocumentID renvoyé par les actions de téléversement.'
+        hint_en: 'ID of the document: the numeric "id" from List Documents, or the DocumentID the upload actions return.'
+  - id: get_mailbox
+    version: 1.0.0
+    label: Obtenir la boîte aux lettres
+    label_en: Get Mailbox
+    description: Obtient une boîte aux lettres avec ses paramètres, ses champs et ses webhooks.
+    description_en: Gets one mailbox with its settings, fields and webhooks.
+    method: GET
+    path: /parser/{{mailbox_id}}
+    params:
+      - key: mailbox_id
+        label: ID de la boîte aux lettres
+        label_en: Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres Parseur (analyseur), par ex. "123456". Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the Parseur mailbox (parser), e.g. "123456". Use List Mailboxes to find it.
+  - id: copy_mailbox
+    version: 1.0.0
+    label: Copier la boîte aux lettres
+    label_en: Copy Mailbox
+    description: Fait une copie d'une boîte aux lettres avec ses champs et ses modèles.
+    description_en: Makes a copy of a mailbox with its fields and templates.
+    method: POST
+    path: /parser/{{mailbox_id}}/copy
+    params:
+      - key: mailbox_id
+        label: ID de la boîte aux lettres
+        label_en: Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres Parseur (analyseur), par ex. "123456". Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the Parseur mailbox (parser), e.g. "123456". Use List Mailboxes to find it.
+  - id: delete_mailbox
+    version: 1.0.0
+    label: Supprimer la boîte aux lettres
+    label_en: Delete Mailbox
+    description: Supprime définitivement une boîte aux lettres et tous ses documents.
+    description_en: Permanently deletes a mailbox and all its documents.
+    method: DELETE
+    path: /parser/{{mailbox_id}}
+    params:
+      - key: mailbox_id
+        label: ID de la boîte aux lettres
+        label_en: Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres Parseur (analyseur), par ex. "123456". Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the Parseur mailbox (parser), e.g. "123456". Use List Mailboxes to find it.
+  - id: get_mailbox_schema
+    version: 1.0.0
+    label: Obtenir le schéma de la boîte aux lettres
+    label_en: Get Mailbox Schema
+    description: Obtient le schéma JSON des données qu'une boîte aux lettres extrait.
+    description_en: Gets the JSON schema of the data a mailbox extracts.
+    method: GET
+    path: /parser/{{mailbox_id}}/schema
+    params:
+      - key: mailbox_id
+        label: ID de la boîte aux lettres
+        label_en: Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres Parseur (analyseur), par ex. "123456". Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the Parseur mailbox (parser), e.g. "123456". Use List Mailboxes to find it.
+  - id: delete_custom_download
+    version: 1.0.0
+    label: Supprimer le téléchargement personnalisé
+    label_en: Delete Custom Download
+    description: Supprime définitivement un téléchargement personnalisé.
+    description_en: Permanently deletes a custom download.
+    method: DELETE
+    path: /parser/{{mailbox_id}}/export_config/{{custom_download_id}}
+    params:
+      - key: mailbox_id
+        label: ID de la boîte aux lettres
+        label_en: Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres Parseur (analyseur), par ex. "123456". Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the Parseur mailbox (parser), e.g. "123456". Use List Mailboxes to find it.
+      - key: custom_download_id
+        label: ID du téléchargement personnalisé
+        label_en: Custom Download ID
+        type: text
+        required: true
+        hint: ID numérique du téléchargement personnalisé. Utilisez Lister les téléchargements personnalisés pour le trouver.
+        hint_en: Numeric ID of the custom download. Use List Custom Downloads to find it.
+  - id: get_template
+    version: 1.0.0
+    label: Obtenir le modèle
+    label_en: Get Template
+    description: Obtient un modèle avec ses champs.
+    description_en: Gets one template with its fields.
+    method: GET
+    path: /template/{{template_id}}
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: ID numérique du modèle. Utilisez Lister les modèles pour le trouver.
+        hint_en: Numeric ID of the template. Use List Templates to find it.
+  - id: copy_template
+    version: 1.0.0
+    label: Copier le modèle
+    label_en: Copy Template
+    description: Copie un modèle dans une autre boîte aux lettres.
+    description_en: Copies a template into another mailbox.
+    method: POST
+    path: /template/{{template_id}}/copy/{{target_mailbox_id}}
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: ID numérique du modèle. Utilisez Lister les modèles pour le trouver.
+        hint_en: Numeric ID of the template. Use List Templates to find it.
+      - key: target_mailbox_id
+        label: ID de la boîte aux lettres cible
+        label_en: Target Mailbox ID
+        type: text
+        required: true
+        hint: ID numérique de la boîte aux lettres à copier dans. Utilisez Lister les boîtes aux lettres pour le trouver.
+        hint_en: Numeric ID of the mailbox to copy into. Use List Mailboxes to find it.
+  - id: delete_template
+    version: 1.0.0
+    label: Supprimer le modèle
+    label_en: Delete Template
+    description: Supprime définitivement un modèle.
+    description_en: Permanently deletes a template.
+    method: DELETE
+    path: /template/{{template_id}}
+    params:
+      - key: template_id
+        label: ID du modèle
+        label_en: Template ID
+        type: text
+        required: true
+        hint: ID numérique du modèle. Utilisez Lister les modèles pour le trouver.
+        hint_en: Numeric ID of the template. Use List Templates to find it.
+  - id: get_option_values
+    version: 1.0.0
+    label: Obtenir les valeurs des options
+    label_en: Get Option Values
+    description: Liste les valeurs valides pour les statuts, les moteurs d'IA et d'autres choix.
+    description_en: Lists the valid values for statuses, AI engines and other choices.
+    method: GET
+    path: /bootstrap

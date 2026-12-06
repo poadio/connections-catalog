@@ -1,0 +1,20 @@
+{
+  "id": "supadata",
+  "piece": "supadata",
+  "version": "0.3.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/health",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/supadata/supadata.yaml"
+}

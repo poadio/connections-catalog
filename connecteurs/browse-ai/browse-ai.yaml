@@ -1,0 +1,75 @@
+# Converti depuis la pièce Activepieces « browse-ai » 0.3.0 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: browse-ai
+name: Browse AI
+family: applications
+description: Browse AI
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/browse-ai
+source:
+  origin: activepieces
+  piece: browse-ai
+  version: 0.3.0
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.browse.ai/v2
+base_url_editable: false
+hosts:
+  - api.browse.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez trouver votre clé API Parcourir l'IA dans le tableau de bord sous Paramètres → Clé API.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /status
+provides:
+  - http
+actions:
+  - id: get_task_details
+    version: 1.0.0
+    label: Obtenir les détails de la tâche
+    label_en: Get Task Details
+    description: Récupère les détails d'une tâche spécifique exécutée par un robot Parcourir les IA.
+    description_en: Retrieves the details of a specific task executed by a Browse AI robot.
+    method: GET
+    path: /robots/{{robot_id}}/tasks/{{task_id}}
+    params:
+      - key: robot_id
+        label: Robot
+        label_en: Robot
+        type: text
+        required: true
+        hint: Sélectionnez un robot dans votre compte Parcourir les AI
+        hint_en: Select a robot from your Browse AI account
+        options_from:
+          path: /robots
+          items: robots.items
+          value: id
+          label: name
+      - key: task_id
+        label: Tâche
+        label_en: Task
+        type: text
+        required: true
+        hint: The task to look up. Newest first, times in UTC. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: The task to look up. Newest first, times in UTC. Identifier, as the API expects it.
+  - id: list_robots
+    version: 1.0.0
+    label: List Robots
+    label_en: List Robots
+    description: Récupère tous les robots disponibles dans votre compte.
+    description_en: Retrieves all robots available in your account.
+    method: GET
+    path: /robots

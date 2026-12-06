@@ -1,0 +1,42 @@
+# Converti depuis la pièce Activepieces « supadata » 0.3.1 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: supadata
+name: Supadata
+family: ia
+description: Transcriptions YouTube
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/supadata
+source:
+  origin: activepieces
+  piece: supadata
+  version: 0.3.1
+  license: MIT
+verified: false
+categories:
+  - ai
+  - developer-tools
+  - content-files
+base_url: https://api.supadata.ai/v1
+base_url_editable: false
+hosts:
+  - api.supadata.ai
+fields:
+  - key: api_key
+    label: API Key
+    hint: To obtain your free Supadata API Key, sign up at [Supadata](https://supadata.ai) and then copy the key available in the [dashboard](https://dash.supadata.ai).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /health
+provides:
+  - http

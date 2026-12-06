@@ -1,0 +1,114 @@
+{
+  "id": "skyvern",
+  "piece": "skyvern",
+  "version": "0.3.0",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/workflows",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "run_agent_task",
+      "cases": [
+        {
+          "params": {
+            "prompt": "valeur-prompt",
+            "url": "valeur-url",
+            "engine": "skyvern-1.0",
+            "proxy_location": "RESIDENTIAL",
+            "data_extraction_schema": {
+              "cle": "valeur"
+            },
+            "max_steps": 42,
+            "webhook_url": "valeur-webhook-url"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/run/tasks",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "prompt": "valeur-prompt",
+              "url": "valeur-url",
+              "engine": "skyvern-1.0",
+              "proxy_location": "RESIDENTIAL",
+              "data_extraction_schema": {
+                "cle": "valeur"
+              },
+              "max_steps": 42,
+              "webhook_url": "valeur-webhook-url"
+            }
+          }
+        },
+        {
+          "params": {
+            "prompt": "valeur-prompt"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/run/tasks",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "prompt": "valeur-prompt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel_run",
+      "cases": [
+        {
+          "params": {
+            "run_id": "valeur-run-id"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/runs/valeur-run-id/cancel",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_run",
+      "cases": [
+        {
+          "params": {
+            "run_id": "valeur-run-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/runs/valeur-run-id",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/skyvern/skyvern.yaml"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "valyu",
+  "piece": "valyu",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/datasources",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "search",
+      "cases": [
+        {
+          "params": {
+            "query": "valeur-query",
+            "max_num_results": 42,
+            "search_type": "all",
+            "fast_mode": true,
+            "max_price": 42,
+            "relevance_threshold": 42,
+            "included_sources": [
+              "un",
+              "deux"
+            ],
+            "excluded_sources": [
+              "un",
+              "deux"
+            ],
+            "category": "valeur-category",
+            "response_length": "short",
+            "country_code": "valeur-country-code",
+            "start_date": "valeur-start-date",
+            "end_date": "valeur-end-date",
+            "url_only": true
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/search",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "max_num_results": 42,
+              "search_type": "all",
+              "fast_mode": true,
+              "max_price": 42,
+              "relevance_threshold": 42,
+              "included_sources": [
+                "un",
+                "deux"
+              ],
+              "excluded_sources": [
+                "un",
+                "deux"
+              ],
+              "category": "valeur-category",
+              "response_length": "short",
+              "country_code": "valeur-country-code",
+              "start_date": "valeur-start-date",
+              "end_date": "valeur-end-date",
+              "url_only": true
+            }
+          }
+        },
+        {
+          "params": {
+            "query": "valeur-query",
+            "max_num_results": 10,
+            "search_type": "all",
+            "fast_mode": false,
+            "relevance_threshold": 0.5,
+            "response_length": "short",
+            "url_only": false
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/search",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            },
+            "body": {
+              "query": "valeur-query",
+              "max_num_results": 10,
+              "search_type": "all",
+              "fast_mode": false,
+              "relevance_threshold": 0.5,
+              "response_length": "short",
+              "url_only": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/valyu/valyu.yaml"
+}

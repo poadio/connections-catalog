@@ -1,0 +1,266 @@
+{
+  "id": "image-router",
+  "piece": "image-router",
+  "version": "0.3.1",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "generate_image",
+      "cases": [
+        {
+          "params": {
+            "model": "valeur-model",
+            "prompt": "valeur-prompt",
+            "quality": "auto",
+            "size": "valeur-size",
+            "output_format": "webp"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/images/generations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "prompt": "valeur-prompt",
+              "quality": "auto",
+              "size": "valeur-size",
+              "output_format": "webp",
+              "response_format": "url"
+            }
+          }
+        },
+        {
+          "params": {
+            "model": "valeur-model",
+            "prompt": "valeur-prompt"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/images/generations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "prompt": "valeur-prompt",
+              "response_format": "url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "edit_image",
+      "cases": [
+        {
+          "params": {
+            "model": "valeur-model",
+            "prompt": "valeur-prompt",
+            "images": [
+              "un",
+              "deux"
+            ],
+            "masks": [
+              "un",
+              "deux"
+            ],
+            "quality": "auto",
+            "size": "valeur-size",
+            "output_format": "webp"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/images/generations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "prompt": "valeur-prompt",
+              "image": [
+                "un",
+                "deux"
+              ],
+              "mask": [
+                "un",
+                "deux"
+              ],
+              "quality": "auto",
+              "size": "valeur-size",
+              "output_format": "webp",
+              "response_format": "url"
+            }
+          }
+        },
+        {
+          "params": {
+            "model": "valeur-model",
+            "images": [
+              "un",
+              "deux"
+            ]
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/images/generations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "image": [
+                "un",
+                "deux"
+              ],
+              "response_format": "url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "generate_video",
+      "cases": [
+        {
+          "params": {
+            "model": "valeur-model",
+            "prompt": "valeur-prompt",
+            "image": "valeur-image",
+            "size": "valeur-size",
+            "seconds": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/videos/generations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "prompt": "valeur-prompt",
+              "image": "valeur-image",
+              "size": "valeur-size",
+              "seconds": 42,
+              "response_format": "url"
+            }
+          }
+        },
+        {
+          "params": {
+            "model": "valeur-model"
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/videos/generations",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "response_format": "url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "create_chat_completion",
+      "cases": [
+        {
+          "params": {
+            "additional_parameters": {
+              "cle": "valeur"
+            },
+            "model": "valeur-model",
+            "messages": {
+              "cle": "valeur"
+            },
+            "temperature": 42,
+            "max_tokens": 42
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/chat/completions",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "cle": "valeur",
+              "model": "valeur-model",
+              "messages": {
+                "cle": "valeur"
+              },
+              "temperature": 42,
+              "max_tokens": 42,
+              "stream": false
+            }
+          }
+        },
+        {
+          "params": {
+            "model": "valeur-model",
+            "messages": {
+              "cle": "valeur"
+            }
+          },
+          "expected": {
+            "method": "POST",
+            "path": "/v1/openai/chat/completions",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            },
+            "body": {
+              "model": "valeur-model",
+              "messages": {
+                "cle": "valeur"
+              },
+              "stream": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_model",
+      "cases": [
+        {
+          "params": {
+            "model_id": "valeur-model-id"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v3/models/valeur-model-id",
+            "query": [],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/image-router/image-router.yaml"
+}

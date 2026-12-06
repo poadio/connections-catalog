@@ -1,0 +1,20 @@
+{
+  "id": "camb-ai",
+  "piece": "camb-ai",
+  "version": "0.2.3",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/apis/source-languages",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/camb-ai/camb-ai.yaml"
+}

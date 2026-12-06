@@ -14,3 +14,6 @@ paquets:
   - numero: 4
     nom: "Services connus : agenda, données, ventes et communication"
     pieces: [cal-com, google-bigquery, surveymonkey, hootsuite, constant-contact, salesloft, aircall, webex, grok-xai, clay, smartlead, acuity-scheduling, sage-accounting, lokalise, missive, knock, vapi, buttondown, circle]
+  - numero: 5
+    nom: IA, voix et extraction de données
+    pieces: [clarifai, chatbase, gladia, murf-api, photoroom, browse-ai, skyvern, supadata, cometapi, straico, image-router, griptape, valyu, vlm-run, camb-ai, scrapegrapghai, alt-text-ai, parseur, enrichlayer]
