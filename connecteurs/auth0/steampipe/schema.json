@@ -1,0 +1,2187 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "auth0_action",
+      "description": "Actions are secure, tenant-specific, versioned functions written in Node.js that execute at certain points within the Auth0 platform.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique ID for the action."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the action."
+        },
+        {
+          "name": "supported_triggers",
+          "type": "JSON",
+          "description": "List of triggers that this action supports. At this time, an action can only target a single trigger at a time."
+        },
+        {
+          "name": "code",
+          "type": "STRING",
+          "description": "The source code of the action."
+        },
+        {
+          "name": "dependencies",
+          "type": "JSON",
+          "description": "List of third party npm modules, and their versions, that this action depends on."
+        },
+        {
+          "name": "runtime",
+          "type": "STRING",
+          "description": "The Node runtime. For example `node16`, defaults to `node12`."
+        },
+        {
+          "name": "secrets",
+          "type": "JSON",
+          "description": "List of secrets that are included in an action or a version of an action."
+        },
+        {
+          "name": "deployed_version",
+          "type": "JSON",
+          "description": "Version of the action that is currently deployed."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The build status of this action."
+        },
+        {
+          "name": "all_changes_deployed",
+          "type": "BOOL",
+          "description": "True if all of an Action's contents have been deployed."
+        },
+        {
+          "name": "built_at",
+          "type": "TIMESTAMP",
+          "description": "The time when this action was built successfully."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when this action was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time when this action was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_client",
+      "description": "Client is an application or an SSO integration.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "client_id",
+          "type": "STRING",
+          "description": "The ID of the client."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the client."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Free text description of the purpose of the Client."
+        },
+        {
+          "name": "client_secret",
+          "type": "STRING",
+          "description": "The client secret, it must not be public."
+        },
+        {
+          "name": "app_type",
+          "type": "STRING",
+          "description": "The type of application this client represents."
+        },
+        {
+          "name": "logo_uri",
+          "type": "STRING",
+          "description": "The URL of the client logo (recommended size: 150x150)."
+        },
+        {
+          "name": "is_first_party",
+          "type": "BOOL",
+          "description": "Whether this client a first party client or not."
+        },
+        {
+          "name": "is_token_endpoint_ip_header_trusted",
+          "type": "BOOL",
+          "description": "Set header `auth0-forwarded-for` as trusted to be used as source of end user ip for brute-force-protection on token endpoint."
+        },
+        {
+          "name": "oidc_conformant",
+          "type": "BOOL",
+          "description": "Whether this client will conform to strict OIDC specifications."
+        },
+        {
+          "name": "callbacks",
+          "type": "JSON",
+          "description": "The URLs that Auth0 can use to as a callback for the client."
+        },
+        {
+          "name": "allowed_origins",
+          "type": "JSON",
+          "description": "The allowed origin URLs."
+        },
+        {
+          "name": "web_origins",
+          "type": "JSON",
+          "description": "A set of URLs that represents valid web origins for use with web message response mode."
+        },
+        {
+          "name": "client_aliases",
+          "type": "JSON",
+          "description": "Client aliases."
+        },
+        {
+          "name": "allowed_clients",
+          "type": "JSON",
+          "description": "Allowed clients."
+        },
+        {
+          "name": "allowed_logout_urls",
+          "type": "JSON",
+          "description": "A set of URLs that are valid to redirect to after logout from Auth0."
+        },
+        {
+          "name": "jwt_configuration",
+          "type": "JSON",
+          "description": "JSON web token configuration."
+        },
+        {
+          "name": "signing_keys",
+          "type": "JSON",
+          "description": "Client signing keys."
+        },
+        {
+          "name": "encryption_key",
+          "type": "JSON",
+          "description": "Client encryption key."
+        },
+        {
+          "name": "sso",
+          "type": "BOOL",
+          "description": "Client single sign-on."
+        },
+        {
+          "name": "sso_disabled",
+          "type": "BOOL",
+          "description": "True to disable Single Sign On, false otherwise (default: false)."
+        },
+        {
+          "name": "cross_origin_auth",
+          "type": "BOOL",
+          "description": "True if this client can be used to make cross-origin authentication requests, false otherwise (default: false)."
+        },
+        {
+          "name": "grant_types",
+          "type": "JSON",
+          "description": "List of acceptable Grant Types for this Client."
+        },
+        {
+          "name": "cross_origin_location",
+          "type": "STRING",
+          "description": "URL for the location in your site where the cross origin verification takes place for the cross-origin auth flow when performing Auth in your own domain instead of Auth0 hosted login page."
+        },
+        {
+          "name": "custom_login_page_on",
+          "type": "BOOL",
+          "description": "True if the custom login page is to be used, false otherwise. Defaults to true."
+        },
+        {
+          "name": "custom_login_page",
+          "type": "STRING",
+          "description": "The custom login page to be used."
+        },
+        {
+          "name": "custom_login_page_preview",
+          "type": "STRING",
+          "description": "The custom login page preview to be used."
+        },
+        {
+          "name": "form_template",
+          "type": "STRING",
+          "description": "The form template to be used."
+        },
+        {
+          "name": "addons",
+          "type": "JSON",
+          "description": "Addons for our client."
+        },
+        {
+          "name": "token_endpoint_auth_method",
+          "type": "STRING",
+          "description": "Defines the requested authentication method for the token endpoint."
+        },
+        {
+          "name": "client_metadata",
+          "type": "JSON",
+          "description": "Metadata associated with the client."
+        },
+        {
+          "name": "mobile",
+          "type": "JSON",
+          "description": "Mobile app settings."
+        },
+        {
+          "name": "initiate_login_uri",
+          "type": "STRING",
+          "description": "Initiate login uri, must be https and cannot contain a fragment."
+        },
+        {
+          "name": "native_social_login",
+          "type": "JSON",
+          "description": "Native Social Login settings."
+        },
+        {
+          "name": "refresh_token",
+          "type": "JSON",
+          "description": "Refresh Token settings for our Client."
+        },
+        {
+          "name": "organization_usage",
+          "type": "STRING",
+          "description": "Organization Usage."
+        },
+        {
+          "name": "organization_require_behavior",
+          "type": "STRING",
+          "description": "Organization Require Behavior."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "client_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_connection",
+      "description": "Connection is the relationship between Auth0 and a source of users.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A generated string identifying the connection."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the connection."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the connection."
+        },
+        {
+          "name": "strategy",
+          "type": "STRING",
+          "description": "The identity provider identifier for the connection."
+        },
+        {
+          "name": "is_domain_connection",
+          "type": "BOOL",
+          "description": "True if the connection is domain level."
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "description": "Options for validation."
+        },
+        {
+          "name": "enabled_clients",
+          "type": "JSON",
+          "description": "The identifiers of the clients for which the connection is to be enabled."
+        },
+        {
+          "name": "realms",
+          "type": "JSON",
+          "description": "Defines the realms for which the connection will be used (ie: email domains)."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Metadata of the connection."
+        },
+        {
+          "name": "provisioning_ticket_url",
+          "type": "STRING",
+          "description": "Provisioning Ticket URL is Ticket URL for Active Directory/LDAP, etc."
+        },
+        {
+          "name": "show_as_button",
+          "type": "BOOL",
+          "description": "Display connection as a button."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_hook",
+      "description": "Hooks allow you to customize the behavior of Auth0 with Node.js code that is executed in selected extension points.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique ID for the hook."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the hook."
+        },
+        {
+          "name": "script",
+          "type": "STRING",
+          "description": "A script that contains the hook's code."
+        },
+        {
+          "name": "trigger_id",
+          "type": "STRING",
+          "description": "The extensibility point name. Can currently be any of the following: credentials-exchange, pre-user-registration, post-user-registration, post-change-password."
+        },
+        {
+          "name": "dependencies",
+          "type": "JSON",
+          "description": "Used to store additional metadata."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Enabled should be set to true if the hook is enabled, false otherwise."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_log",
+      "description": "Logs are all the events that occur in your tenants including user authentication and administrative actions such as adding and updating applications, connections, and rules.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "log_id",
+          "type": "STRING",
+          "description": "Log identifier"
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "The date when the log event was created."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The log event type."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The log event description."
+        },
+        {
+          "name": "connection",
+          "type": "STRING",
+          "description": "Name of the connection the log event relates to."
+        },
+        {
+          "name": "connection_id",
+          "type": "STRING",
+          "description": "ID of the connection the log event relates to."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "ID of the organization the log event relates to."
+        },
+        {
+          "name": "organization_name",
+          "type": "STRING",
+          "description": "Name of the organization the log event relates to."
+        },
+        {
+          "name": "client_id",
+          "type": "STRING",
+          "description": "The ID of the client (application)."
+        },
+        {
+          "name": "client_name",
+          "type": "STRING",
+          "description": "The name of the client (application)."
+        },
+        {
+          "name": "ip",
+          "type": "STRING",
+          "description": "The IP address of the log event source."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "Hostname the log event applies to."
+        },
+        {
+          "name": "details",
+          "type": "JSON",
+          "description": "Additional useful details about this event (structure is dependent upon event type)."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "ID of the user involved in the log event."
+        },
+        {
+          "name": "user_name",
+          "type": "STRING",
+          "description": "Name of the user involved in the log event."
+        },
+        {
+          "name": "user_agent",
+          "type": "STRING",
+          "description": "User agent string from the client device that caused the event."
+        },
+        {
+          "name": "audience",
+          "type": "STRING",
+          "description": "API audience the event applies to."
+        },
+        {
+          "name": "scope",
+          "type": "STRING",
+          "description": "Scope permissions applied to the event."
+        },
+        {
+          "name": "strategy",
+          "type": "STRING",
+          "description": "Name of the strategy involved in the event."
+        },
+        {
+          "name": "strategy_type",
+          "type": "STRING",
+          "description": "Type of strategy involved in the event."
+        },
+        {
+          "name": "is_mobile",
+          "type": "BOOL",
+          "description": "Whether the client was a mobile device (true) or desktop/laptop/server (false)."
+        },
+        {
+          "name": "location_info",
+          "type": "JSON",
+          "description": "Information about the location that triggered this event based on the `IP`."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "log_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_organization",
+      "description": "Organization is used to allow B2B customers to better manage their partners and customers, and to customize the ways that end-users access their applications.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Organization identifier."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of this organization."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "DisplayName of this organization."
+        },
+        {
+          "name": "branding",
+          "type": "JSON",
+          "description": "Branding defines how to style the login pages"
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Metadata associated with the organization."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_role",
+      "description": "Role is a collection of permissions that you can apply to user.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique ID for the role."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the role."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description of the role."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_role_assigned_user",
+      "description": "List of users assigned to role.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "role_id",
+          "type": "STRING",
+          "description": "A unique ID for the role."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "A unique ID for the user."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The users' email."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "role_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_role_permission",
+      "description": "Permissions assigned to role.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "role_id",
+          "type": "STRING",
+          "description": "A unique ID for the role."
+        },
+        {
+          "name": "permission_name",
+          "type": "STRING",
+          "description": "The name of the permission."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the permission."
+        },
+        {
+          "name": "resource_server_identifier",
+          "type": "STRING",
+          "description": "The resource server that the permission is attached to."
+        },
+        {
+          "name": "resource_server_name",
+          "type": "STRING",
+          "description": "The name of the resource server."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "role_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_signing_key",
+      "description": "Signing keys are used to sign ID tokens, access tokens, SAML assertions, and WS-Fed assertions sent to your application or API.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "kid",
+          "type": "STRING",
+          "description": "The key id of the signing key."
+        },
+        {
+          "name": "cert",
+          "type": "STRING",
+          "description": "The public certificate of the signing key."
+        },
+        {
+          "name": "pkcs7",
+          "type": "STRING",
+          "description": "The public certificate of the signing key in pkcs7 format."
+        },
+        {
+          "name": "current",
+          "type": "BOOL",
+          "description": "True if the key is the the current key."
+        },
+        {
+          "name": "next",
+          "type": "BOOL",
+          "description": "True if the key is the the next key."
+        },
+        {
+          "name": "previous",
+          "type": "BOOL",
+          "description": "True if the key is the the previous key."
+        },
+        {
+          "name": "current_since",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the key became the current key."
+        },
+        {
+          "name": "current_until",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the current key was rotated."
+        },
+        {
+          "name": "fingerprint",
+          "type": "STRING",
+          "description": "The cert fingerprint."
+        },
+        {
+          "name": "thumbprint",
+          "type": "STRING",
+          "description": "The cert thumbprint."
+        },
+        {
+          "name": "revoked",
+          "type": "BOOL",
+          "description": "True if the key is revoked."
+        },
+        {
+          "name": "revoked_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the key was revoked."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "kid",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_stats_daily",
+      "description": "Daily stats for an Auth0 Tenant.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Date of the stats."
+        },
+        {
+          "name": "logins",
+          "type": "INT",
+          "description": "Number of logins."
+        },
+        {
+          "name": "sign_ups",
+          "type": "INT",
+          "description": "Number of sign ups."
+        },
+        {
+          "name": "leaked_passwords",
+          "type": "INT",
+          "description": "Number of leaked passwords."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the stat started to count."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the last update to stat of the day."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "date",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_tenant_settings",
+      "description": "Tenant settings definitions.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "change_password",
+          "type": "JSON",
+          "description": "Change password page settings."
+        },
+        {
+          "name": "guardian_mfa_page",
+          "type": "JSON",
+          "description": "Guardian MFA page settings."
+        },
+        {
+          "name": "default_audience",
+          "type": "STRING",
+          "description": "Default audience for API Authorization."
+        },
+        {
+          "name": "default_directory",
+          "type": "STRING",
+          "description": "Name of the connection that will be used for password grants at the token endpoint."
+        },
+        {
+          "name": "error_page",
+          "type": "JSON",
+          "description": "Settings for the error page."
+        },
+        {
+          "name": "device_flow",
+          "type": "JSON",
+          "description": "Settings for device flow."
+        },
+        {
+          "name": "flags",
+          "type": "JSON",
+          "description": "Tenant flags."
+        },
+        {
+          "name": "friendly_name",
+          "type": "STRING",
+          "description": "The friendly name of the tenant."
+        },
+        {
+          "name": "picture_url",
+          "type": "STRING",
+          "description": "The URL of the tenant logo."
+        },
+        {
+          "name": "support_email",
+          "type": "STRING",
+          "description": "User support email."
+        },
+        {
+          "name": "support_url",
+          "type": "STRING",
+          "description": "User support URL."
+        },
+        {
+          "name": "universal_login",
+          "type": "JSON",
+          "description": "Used to store additional metadata."
+        },
+        {
+          "name": "allowed_logout_urls",
+          "type": "JSON",
+          "description": "A set of URLs that are valid to redirect to after logout from Auth0."
+        },
+        {
+          "name": "session_lifetime",
+          "type": "DOUBLE",
+          "description": "Login session lifetime, how long the session will stay valid (hours)."
+        },
+        {
+          "name": "idle_session_lifetime",
+          "type": "DOUBLE",
+          "description": "Force a user to login after they have been inactive for the specified number (hours)."
+        },
+        {
+          "name": "sandbox_version",
+          "type": "STRING",
+          "description": "The selected sandbox version to be used for the extensibility environment."
+        },
+        {
+          "name": "sandbox_versions_available",
+          "type": "JSON",
+          "description": "A set of available sandbox versions for the extensibility environment."
+        },
+        {
+          "name": "default_redirection_uri",
+          "type": "STRING",
+          "description": "The default absolute redirection uri, must be https and cannot contain a fragment."
+        },
+        {
+          "name": "enabled_locales",
+          "type": "JSON",
+          "description": "Supported locales for the UI."
+        },
+        {
+          "name": "session_cookie",
+          "type": "JSON",
+          "description": "Session cookie settings."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_user",
+      "description": "User represents an Auth0 user resource.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The users' identifier."
+        },
+        {
+          "name": "connection",
+          "type": "STRING",
+          "description": "The connection the user belongs to."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The users' email."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The users' name."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The users' given name."
+        },
+        {
+          "name": "family_name",
+          "type": "STRING",
+          "description": "The users' family name."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The users' username. Only valid if the connection requires a username."
+        },
+        {
+          "name": "nickname",
+          "type": "STRING",
+          "description": "The users' nickname."
+        },
+        {
+          "name": "screen_name",
+          "type": "STRING",
+          "description": "The screen name, handle, or alias that this user identifies themselves with."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The user-defined UTF-8 string describing their account."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "The user-defined location for this account’s profile."
+        },
+        {
+          "name": "password",
+          "type": "STRING",
+          "description": "The users' password (mandatory for non SMS connections)"
+        },
+        {
+          "name": "phone_number",
+          "type": "STRING",
+          "description": "The users' phone number (following the E.164 recommendation)."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time the user was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last time the user was updated."
+        },
+        {
+          "name": "last_login",
+          "type": "TIMESTAMP",
+          "description": "The last time the user has logged in."
+        },
+        {
+          "name": "last_password_reset",
+          "type": "TIMESTAMP",
+          "description": "The last time the user had their password reset."
+        },
+        {
+          "name": "user_metadata",
+          "type": "JSON",
+          "description": "UserMetadata holds data that the user has read/write access to."
+        },
+        {
+          "name": "identities",
+          "type": "JSON",
+          "description": "Identities is a list of user identities for when accounts are linked."
+        },
+        {
+          "name": "email_verified",
+          "type": "BOOL",
+          "description": "True if the user's email is verified, false otherwise."
+        },
+        {
+          "name": "verify_email",
+          "type": "BOOL",
+          "description": "If true, the user will receive a verification email after creation, even if created with email_verified set to true."
+        },
+        {
+          "name": "phone_verified",
+          "type": "BOOL",
+          "description": "True if the user's phone number is verified, false otherwise."
+        },
+        {
+          "name": "app_metadata",
+          "type": "JSON",
+          "description": "Holds data that the user has read-only access to."
+        },
+        {
+          "name": "picture",
+          "type": "STRING",
+          "description": "The user's picture url."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "A URL provided by the user in association with their profile."
+        },
+        {
+          "name": "blocked",
+          "type": "BOOL",
+          "description": "True if the user is blocked from the application, false if the user is enabled."
+        },
+        {
+          "name": "blocked_for",
+          "type": "JSON",
+          "description": "Array of identifier + blocked IP addresses. IP address may be omitted in certain circumstances (such as Account Lockout mode)."
+        },
+        {
+          "name": "last_ip",
+          "type": "STRING",
+          "description": "Last IP address from which this user logged in. Read only, cannot be modified."
+        },
+        {
+          "name": "logins_count",
+          "type": "INT",
+          "description": "Total number of logins this user has performed. Read only, cannot be modified."
+        },
+        {
+          "name": "multifactor",
+          "type": "JSON",
+          "description": "List of multi-factor authentication providers with which this user has enrolled."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_user_assigned_role",
+      "description": "List of roles assigned to user.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "A unique ID for the user."
+        },
+        {
+          "name": "role_id",
+          "type": "STRING",
+          "description": "A unique ID for the role."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the role."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A description of the role."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "auth0_user_permission",
+      "description": "Permissions assigned to user, including permissions assigned through users roles.",
+      "columns": [
+        {
+          "name": "domain_name",
+          "type": "STRING",
+          "description": "The name of the domain."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "A unique ID for the user."
+        },
+        {
+          "name": "permission_name",
+          "type": "STRING",
+          "description": "The name of the permission."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the permission."
+        },
+        {
+          "name": "resource_server_identifier",
+          "type": "STRING",
+          "description": "The resource server that the permission is attached to."
+        },
+        {
+          "name": "resource_server_name",
+          "type": "STRING",
+          "description": "The name of the resource server."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

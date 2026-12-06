@@ -1,0 +1,51 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-circleci v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: circleci
+name: "CircleCI"
+family: applications
+description: "Tables de CircleCI lues par le plugin Steampipe turbot/steampipe-plugin-circleci (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/circleci.svg"
+docs: "https://github.com/turbot/steampipe-plugin-circleci/blob/v1.3.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://circleci.com/api/v2"
+auth:
+  type: "header"
+  header: "Circle-Token"
+  secret: "api_token"
+test:
+  method: GET
+  path: "/me"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "circleci.com"
+  - "api.circleci.com"
+fields:
+  - key: api_token
+    label: "Jeton d'API"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: circleci
+  repo: turbot/steampipe-plugin-circleci
+  version: v1.3.0
+  commit: e5602574dd5315944a513eb29e32b45ff8a4abd6
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "894af7cc628dbd98d5bf0dad4852eed600514e59c61d8fc1da3347393cf235e5"
+    linux_arm64: "dae5d8c707ab3a99e5d7f19ffd57307bb3ac91928f0866f9dd5dd33c62064edb"
+  config:
+    api_token: "{{api_token}}"

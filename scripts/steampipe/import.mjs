@@ -208,9 +208,41 @@ function writeIcon(dir, name, plugin, cats) {
 
 // Connexion HTTP du type : l'appel de « Tester » (obligatoire pour meta) et les appels REST de la connexion. Le secret
 // part par la sortie vers les seuls hôtes du type ; le plugin, lui, signe ses propres appels.
-const HTTP_BLOCK = /^# (Lu seulement par le plugin|Appel de « Tester »)[\s\S]*?\nprovides:\n(  - [\w-]+\n)+/m;
+const HTTP_BLOCK = /^# (Lu seulement par le plugin|Appel de « Tester »|Auth et « Tester » par le plugin)[\s\S]*?\nprovides:\n(  - [\w-]+\n)+/m;
+
+/** Table de « Tester » d'un type à plugin : la plus légère à lister sans colonne obligatoire (compte, utilisateur…). */
+const TEST_TABLE_HINT = [/(^|_)(caller_identity|whoami|me|current_user|my_member|account|accounts|organization|organizations|tenant|subscription|project|projects|user|users)$/, /(account|organization|user|project|tenant|subscription|team|workspace)/];
+function pickTestTable(schema) {
+  const free = schema.tables.filter((t) => t.list && !t.list.some((k) => k.require === 'required'));
+  for (const re of TEST_TABLE_HINT) {
+    const hit = free.filter((t) => re.test(t.name)).sort((a, b) => a.name.length - b.name.length)[0];
+    if (hit) return hit.name;
+  }
+  return free.sort((a, b) => a.name.length - b.name.length)[0]?.name ?? null;
+}
+
+/** Auth et « Tester » faits par le plugin (engine 0.79.1) : pas de GET de meta, une ligne lue par le plugin */
+function pluginLines(table) {
+  return [
+    '# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;',
+    '# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.',
+    'auth:',
+    '  type: "plugin"',
+    'test:',
+    '  kind: plugin',
+    `  table: ${q(table)}`,
+    'provides:',
+    '  - tabular',
+    '',
+  ].join('\n');
+}
+const authLines = (entry, table) => (entry.http ? httpLines(entry.http) : pluginLines(entry.test_table ?? table ?? 'a_choisir'));
+const withAuth = (text, entry, table) => {
+  if (!HTTP_BLOCK.test(text)) throw new Error('bloc auth/provides du type généré introuvable');
+  return text.replace(HTTP_BLOCK, authLines(entry, table));
+};
 function httpLines(h) {
-  if (!h?.test) throw new Error("pas d'appel « Tester » (http.test) dans paquets.yaml : un GET léger du service, sinon écarter le plugin");
+  if (!h?.test) throw new Error("http sans test : un GET léger du service");
   const auth = h.auth ?? { type: 'none' };
   return [
     '# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers',
@@ -218,7 +250,7 @@ function httpLines(h) {
     ...(h.base_url ? [`base_url: ${q(h.base_url)}`] : []),
     ...(h.base_url_editable ? ['base_url_editable: true'] : []),
     'auth:',
-    ...Object.entries(auth).map(([k, v]) => `  ${k}: ${q(v)}`),
+    ...Object.entries(auth).map(([k, v]) => `  ${k}: ${Array.isArray(v) ? JSON.stringify(v) : q(v)}`),
     ...(h.headers ? ['headers:', ...Object.entries(h.headers).map(([k, v]) => `  ${k}: ${q(v)}`)] : []),
     'test:',
     `  method: ${h.method ?? 'GET'}`,
@@ -230,10 +262,6 @@ function httpLines(h) {
     '',
   ].join('\n');
 }
-const withHttp = (text, h) => {
-  if (!HTTP_BLOCK.test(text)) throw new Error('bloc auth/provides du type généré introuvable');
-  return text.replace(HTTP_BLOCK, httpLines(h));
-};
 const generated = (file) => existsSync(file) && readFileSync(file, 'utf8').startsWith('# Type écrit par scripts/steampipe/import.mjs');
 
 const doc = parseDocument(readFileSync(manifestPath, 'utf8'));
@@ -257,8 +285,9 @@ if (retest)
       if (!e.type && generated(file)) rmSync(join(root, 'connecteurs', id), { recursive: true, force: true });
       continue;
     }
-    if (existsSync(join(root, 'connecteurs', id, 'steampipe/schema.json'))) row.tables = JSON.parse(readFileSync(join(root, 'connecteurs', id, 'steampipe/schema.json'), 'utf8')).tables.length;
-    if (!e.type) writeFileSync(file, withHttp(readFileSync(file, 'utf8'), e.http));
+    const sch = existsSync(join(root, 'connecteurs', id, 'steampipe/schema.json')) ? JSON.parse(readFileSync(join(root, 'connecteurs', id, 'steampipe/schema.json'), 'utf8')) : null;
+    if (sch) row.tables = sch.tables.length;
+    if (!e.type && generated(file)) writeFileSync(file, withAuth(readFileSync(file, 'utf8'), e, sch ? pickTestTable(sch) : null));
   }
 else sh('go', ['build', '-o', inspectBin, '.'], { cwd: join(root, 'scripts/steampipe/inspect') });
 
@@ -313,7 +342,6 @@ for (const [idx, node] of (retest ? [] : entries.items.entries())) {
       if (extra.length) throw new Error(`type ${id} existant : hôtes ${extra.join(', ')} absents de ses hosts`);
     } else {
       const fields = fieldsOf(entry, insp, spc);
-      httpLines(entry.http); // pas de type neuf sans appel « Tester »
       config = Object.fromEntries(fields.filter((f) => f.from).map((f) => [f.from, `{{${f.key}}}`]));
       Object.assign(config, entry.config ?? {});
       const name = docs.display_name ?? docs.title ?? plugin;
@@ -333,7 +361,7 @@ for (const [idx, node] of (retest ? [] : entries.items.entries())) {
         ...Object.entries(icon).map(([k, v]) => `  ${k}: ${q(v)}`),
         `docs: ${q(`https://github.com/${entry.repo}/blob/${entry.version}/docs/index.md`)}`,
         'verified: false',
-        httpLines(entry.http).replace(/\n$/, ''),
+        authLines(entry, null).replace(/\n$/, ''),
         ...(entry.categories?.length ? ['categories:', ...entry.categories.map((c) => `  - ${c}`)] : []),
         'hosts:',
         ...hosts.map((h) => `  - ${q(h)}`),
@@ -346,15 +374,24 @@ for (const [idx, node] of (retest ? [] : entries.items.entries())) {
     const sp = { plugin, repo: entry.repo, version: entry.version, commit, license, sha256: keep ?? { linux_amd64: '0'.repeat(64), linux_arm64: '0'.repeat(64) }, config };
     writeFileSync(file, withSteampipe(readFileSync(file, 'utf8'), steampipeBlock(sp)));
     // 5. Compilation : sha256 et tables
-    if (!build && existsSync(join(dir, 'steampipe/schema.json'))) row.tables = JSON.parse(readFileSync(join(dir, 'steampipe/schema.json'), 'utf8')).tables.length;
+    if (!build && existsSync(join(dir, 'steampipe/schema.json'))) {
+      const schema = JSON.parse(readFileSync(join(dir, 'steampipe/schema.json'), 'utf8'));
+      row.tables = (schema.tables ?? []).length;
+      if (!existing && !entry.http) writeFileSync(file, withAuth(readFileSync(file, 'utf8'), entry, pickTestTable(schema)));
+    }
     if (build) {
       const out = sh(join(root, 'scripts/steampipe/build.sh'), [id], { stdio: ['ignore', 'pipe', 'inherit'] });
       sp.sha256.linux_amd64 = out.match(/linux_amd64: ([0-9a-f]{64})/)[1];
       sp.sha256.linux_arm64 = out.match(/linux_arm64: ([0-9a-f]{64})/)[1];
       writeFileSync(file, withSteampipe(readFileSync(file, 'utf8'), steampipeBlock(sp)));
       const schema = JSON.parse(readFileSync(join(dir, 'steampipe/schema.json'), 'utf8'));
-      row.tables = schema.tables.length;
+      row.tables = (schema.tables ?? []).length;
       if (!row.tables) throw new Error('aucune table sans configuration (schéma dynamique)');
+      if (!existing && !entry.http) {
+        const table = entry.test_table ?? pickTestTable(schema);
+        if (!table) throw new Error('aucune table listable sans colonne obligatoire pour « Tester »');
+        writeFileSync(file, withAuth(readFileSync(file, 'utf8'), entry, table));
+      }
       const gz = join(root, `build/plugins/${plugin}/${entry.version}/steampipe-plugin-${plugin}_linux_amd64.gz`);
       const size = Number(sh('wc', ['-c', gz]).trim().split(/\s+/)[0]);
       // Binaires décompressés jetés : seuls les .gz servent (essai local, dépôt par la CI)

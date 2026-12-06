@@ -1,0 +1,646 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "gandi_certificate",
+      "description": "List gandi certificates.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "UUID."
+        },
+        {
+          "name": "cn",
+          "type": "STRING",
+          "description": "Common Name."
+        },
+        {
+          "name": "package_name",
+          "type": "STRING"
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "One of: 'pending', 'valid', 'revoked', 'replaced', 'replaced_rev', 'expired'."
+        },
+        {
+          "name": "expiration",
+          "type": "TIMESTAMP",
+          "description": "Expiration date."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "gandi_domain",
+      "description": "List gandi domains.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique id of the domain."
+        },
+        {
+          "name": "fqdn",
+          "type": "STRING",
+          "description": "Fully qualified domain name, written in its native alphabet (IDN)."
+        },
+        {
+          "name": "fqdn_unicode",
+          "type": "STRING",
+          "description": "Fully qualified domain name, written in unicode."
+        },
+        {
+          "name": "tld",
+          "type": "STRING",
+          "description": "The top-level domain."
+        },
+        {
+          "name": "domain_owner",
+          "type": "STRING",
+          "description": "The full name of the owner."
+        },
+        {
+          "name": "orga_owner",
+          "type": "STRING",
+          "description": "The username of the organization owner."
+        },
+        {
+          "name": "owner",
+          "type": "STRING",
+          "description": "The username of the owner."
+        },
+        {
+          "name": "auto_renew",
+          "type": "BOOL",
+          "description": "Automatic renewal status."
+        },
+        {
+          "name": "sharing_id",
+          "type": "STRING",
+          "description": "The id of the organization."
+        },
+        {
+          "name": "status",
+          "type": "JSON",
+          "description": "The status of the domain."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Tags associated to this domain."
+        },
+        {
+          "name": "dates_registry_created_at",
+          "type": "TIMESTAMP",
+          "description": "The date the domain was created on the registry."
+        },
+        {
+          "name": "dates_created_at",
+          "type": "TIMESTAMP",
+          "description": "The date the domain started to be handled by Gandi."
+        },
+        {
+          "name": "dates_updated_at",
+          "type": "TIMESTAMP",
+          "description": "The last update date."
+        },
+        {
+          "name": "dates_deletes_at",
+          "type": "TIMESTAMP",
+          "description": "The date on which the domain will be deleted at the registry."
+        },
+        {
+          "name": "dates_hold_begins_at",
+          "type": "TIMESTAMP",
+          "description": "The date from which the domain is held."
+        },
+        {
+          "name": "dates_hold_ends_at",
+          "type": "TIMESTAMP",
+          "description": "The date from which the domain can’t be renewed anymore (the domain can be restored if the registry supports redemption period otherwise the domain might be destroyed at Gandi at that date)."
+        },
+        {
+          "name": "dates_pending_delete_ends_at",
+          "type": "TIMESTAMP",
+          "description": "The date from which the domain will be available after a deletion."
+        },
+        {
+          "name": "dates_registry_ends_at",
+          "type": "TIMESTAMP",
+          "description": "The date the domain will end at the registry."
+        },
+        {
+          "name": "livedns_current",
+          "type": "STRING",
+          "description": "Type of nameservers currently set. classic corresponds to Gandi's classic nameservers, livedns is for the new, default, Gandi nameservers, premium_dns indicates the presence of Gandi's Premium DNS nameserver and the corresponding service subscription, and other is for custom nameservers."
+        },
+        {
+          "name": "nameservers",
+          "type": "JSON",
+          "description": "List of current nameservers."
+        },
+        {
+          "name": "dnssec_available",
+          "type": "BOOL",
+          "description": "Indicates if DNSSEC may be applied to the domain."
+        },
+        {
+          "name": "livednssec_available",
+          "type": "BOOL",
+          "description": "Indicates if DNSSEC with liveDNS may be applied to this domain."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "gandi_forward",
+      "description": "List gandi email forwards.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain name."
+        },
+        {
+          "name": "source",
+          "type": "STRING",
+          "description": "The source email address."
+        },
+        {
+          "name": "destinations",
+          "type": "JSON",
+          "description": "A list of email addresses."
+        },
+        {
+          "name": "href",
+          "type": "STRING",
+          "description": "URL to forwarding address."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "gandi_livedns_record",
+      "description": "List gandi livedns records.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain name."
+        },
+        {
+          "name": "rrset_href",
+          "type": "STRING",
+          "description": "URL for the record."
+        },
+        {
+          "name": "rrset_name",
+          "type": "STRING",
+          "description": "Name of the record."
+        },
+        {
+          "name": "rrset_type",
+          "type": "STRING",
+          "description": "One of: A, AAAA, ALIAS, CAA, CDS, CNAME, DNAME, DS, KEY, LOC, MX, NAPTR, NS, OPENPGPKEY, PTR, RP, SPF, SRV, SSHFP, TLSA, TXT, WKS."
+        },
+        {
+          "name": "rrset_values",
+          "type": "JSON",
+          "description": "A list of values for this record."
+        },
+        {
+          "name": "rrset_ttl",
+          "type": "STRING",
+          "description": "The time in seconds that DNS resolvers should cache this record."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "gandi_mailbox",
+      "description": "List gandi mailboxes.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique id of the mailbox."
+        },
+        {
+          "name": "address",
+          "type": "STRING",
+          "description": "Full email address."
+        },
+        {
+          "name": "antispam",
+          "type": "BOOL",
+          "description": "Antispam is enabled."
+        },
+        {
+          "name": "autorenew_duration",
+          "type": "INT",
+          "description": "Duration for autorenew."
+        },
+        {
+          "name": "autorenew_duration_type",
+          "type": "STRING",
+          "description": "Type of duration ('m' for month)."
+        },
+        {
+          "name": "autorenew_enabled",
+          "type": "BOOL",
+          "description": "Specify if autorenew is enabled on this mailbox."
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "description": "Expiry date of the mailbox."
+        },
+        {
+          "name": "href",
+          "type": "STRING",
+          "description": "Link to mailbox details."
+        },
+        {
+          "name": "login",
+          "type": "STRING",
+          "description": "Mailbox login."
+        },
+        {
+          "name": "mailbox_type",
+          "type": "STRING",
+          "description": "The type of mailbox, one of: 'standard', 'premium', 'free'."
+        },
+        {
+          "name": "quota_used",
+          "type": "INT",
+          "description": "Quota used."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "gandi_web_redirection",
+      "description": "List gandi web redirections.",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain name."
+        },
+        {
+          "name": "host",
+          "type": "STRING",
+          "description": "Source hostname (including the domain name)."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of redirection. One of: 'cloak', 'http301', 'http302'"
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Target URL."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation date."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Last update date."
+        },
+        {
+          "name": "protocol",
+          "type": "STRING",
+          "description": "One of: 'http', 'https', 'httpsonly'."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "domain",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "domain",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "host",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

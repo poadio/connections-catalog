@@ -1,0 +1,54 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-duo v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: duo
+name: "Duo Security"
+family: infra
+description: "Tables de Duo Security lues par le plugin Steampipe turbot/steampipe-plugin-duo (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-duo/blob/v1.3.0/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "duo_user"
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "*.duosecurity.com"
+fields:
+  - key: api_hostname
+    label: "Nom d'hôte de l'API"
+    kind: text
+    required: true
+    placeholder: "api-xxxxxxxx.duosecurity.com"
+  - key: integration_key
+    label: "Integration key"
+    kind: secret
+  - key: secret_key
+    label: "Clé secrète"
+    kind: secret
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: duo
+  repo: turbot/steampipe-plugin-duo
+  version: v1.3.0
+  commit: 87197c07bf97b2a62b871af0ab81fca623d9a094
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "aa0952fc95a955a756c592b56654726023ec8556c374c32d414332929a3880eb"
+    linux_arm64: "02550450b4b7e50499c62cc16387e82775a650be927aed2824c92f522ab5c608"
+  config:
+    api_hostname: "{{api_hostname}}"
+    integration_key: "{{integration_key}}"
+    secret_key: "{{secret_key}}"

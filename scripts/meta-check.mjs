@@ -36,7 +36,10 @@ for (const v of readers) {
   const { checkCatalog } = await import(pathToFileURL(join(dir, `engine-${v}`, 'check.mjs')).href);
   const source = readFileSync(join(dir, `engine-${v}`, 'SOURCE'), 'utf8').split('\n')[1];
   try {
-    checkCatalog(entry, body, v);
+    // Engine 0.79.1+ : meta écarte un type invalide au lieu de tout refuser ; la CI, elle, n'en tolère aucun
+    const rejected = [];
+    checkCatalog(entry, body, v, rejected);
+    if (rejected.length) throw new Error(`types que meta écarterait : ${rejected.map((r) => `${r.id} : ${r.problems.join(' ; ')}`).join(' | ')}`);
     console.log(`engine ${v} (${source}) : catalogue accepté, ${doc.types.length} types`);
   } catch (e) {
     failed = true;

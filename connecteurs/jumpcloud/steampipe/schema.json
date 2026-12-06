@@ -1,0 +1,1573 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "jumpcloud_application",
+      "description": "JumpCloud Application",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the application."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the application."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the application."
+        },
+        {
+          "name": "display_label",
+          "type": "STRING",
+          "description": "The name of the application to display."
+        },
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the JumpCloud organization where the application is created."
+        },
+        {
+          "name": "beta",
+          "type": "BOOL",
+          "description": "If true, the application is in beta."
+        },
+        {
+          "name": "learn_more",
+          "type": "STRING",
+          "description": "Specifies the link where you can find more information related to the application."
+        },
+        {
+          "name": "sso_url",
+          "type": "STRING",
+          "description": "The SSO URL suffix to use."
+        },
+        {
+          "name": "config",
+          "type": "JSON",
+          "description": "Specifies the application configuration."
+        },
+        {
+          "name": "user_groups",
+          "type": "JSON",
+          "description": "User groups associated with the application."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_device",
+      "description": "JumpCloud Device",
+      "columns": [
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Display name of the device."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier JumpCloud generated for the device."
+        },
+        {
+          "name": "os",
+          "type": "STRING",
+          "description": "The operating system installed in the device."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "If true, the device is active."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "The time when the device was created."
+        },
+        {
+          "name": "allow_multi_factor_authentication",
+          "type": "BOOL",
+          "description": "If true, MFA is enabled for the device."
+        },
+        {
+          "name": "last_contact",
+          "type": "TIMESTAMP",
+          "description": "The time when the device was last scanned."
+        },
+        {
+          "name": "agent_version",
+          "type": "STRING",
+          "description": "The JumCloud agent version installed on the device."
+        },
+        {
+          "name": "allow_public_key_authentication",
+          "type": "BOOL",
+          "description": "If true, the device allows public key authentication."
+        },
+        {
+          "name": "allow_ssh_password_authentication",
+          "type": "BOOL",
+          "description": "If true, the device allows SSH password authentication."
+        },
+        {
+          "name": "allow_ssh_root_login",
+          "type": "BOOL",
+          "description": "If true, the device allows root login using SSH."
+        },
+        {
+          "name": "amazon_instance_id",
+          "type": "STRING",
+          "description": "The amazon instance ID."
+        },
+        {
+          "name": "arch",
+          "type": "STRING",
+          "description": "The CPU that a Linux distribution runs on."
+        },
+        {
+          "name": "file_system",
+          "type": "STRING",
+          "description": "The device's file system."
+        },
+        {
+          "name": "has_service_account",
+          "type": "BOOL",
+          "description": "If true, device has service accounts."
+        },
+        {
+          "name": "hostname",
+          "type": "STRING",
+          "description": "The hostname of the device."
+        },
+        {
+          "name": "modify_sshd_config",
+          "type": "BOOL",
+          "description": "If true, device allows to modify the SSHD config file."
+        },
+        {
+          "name": "os_family",
+          "type": "STRING",
+          "description": "Specifies the OS family."
+        },
+        {
+          "name": "remote_ip",
+          "type": "IPADDR",
+          "description": "The remote IP address of the device."
+        },
+        {
+          "name": "serial_number",
+          "type": "STRING",
+          "description": "The serial number of the device."
+        },
+        {
+          "name": "ssh_root_enabled",
+          "type": "BOOL",
+          "description": "If true, device is allowed to perform SSH on root."
+        },
+        {
+          "name": "system_timezone",
+          "type": "INT",
+          "description": "Specifies the area timezone of the device."
+        },
+        {
+          "name": "system_token",
+          "type": "STRING",
+          "description": "Specifies the system token used to enroll the device."
+        },
+        {
+          "name": "template_name",
+          "type": "STRING",
+          "description": "Specifies the device template."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The current OS version installed on the device."
+        },
+        {
+          "name": "connection_history",
+          "type": "JSON",
+          "description": "The device connection history."
+        },
+        {
+          "name": "device_info",
+          "type": "JSON",
+          "description": "Specifies the device information."
+        },
+        {
+          "name": "fde",
+          "type": "JSON",
+          "description": "Indicates if the full disk encryption is active in the system."
+        },
+        {
+          "name": "mdm",
+          "type": "JSON",
+          "description": "Specifies the mobile device management (MDM) configuration where the device is enrolled."
+        },
+        {
+          "name": "network_interfaces",
+          "type": "JSON",
+          "description": "Specifies the list of network interface."
+        },
+        {
+          "name": "service_account_state",
+          "type": "JSON",
+          "description": "Specifies the service account state information."
+        },
+        {
+          "name": "sshd_params",
+          "type": "JSON",
+          "description": "Specifies the list of SSHD config params of the device."
+        },
+        {
+          "name": "system_insights",
+          "type": "JSON",
+          "description": "Specifies the system_insights."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags assigned to the device."
+        },
+        {
+          "name": "username_hashes",
+          "type": "JSON",
+          "description": "Specifies the username hashes of the device."
+        },
+        {
+          "name": "user_metrics",
+          "type": "JSON",
+          "description": "Specifies a list of user metrics."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_device_linux_package",
+      "description": "JumpCloud Linux Device Package",
+      "columns": [
+        {
+          "name": "device_id",
+          "type": "STRING",
+          "description": "A JumpCloud generated unique identifier for the device."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the package."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The installed version of the package."
+        },
+        {
+          "name": "size",
+          "type": "STRING",
+          "description": "Specifies the size of the package."
+        },
+        {
+          "name": "arch",
+          "type": "STRING",
+          "description": "Specifies the package architecture."
+        },
+        {
+          "name": "collection_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the data was collected by the JumpCloud agent."
+        },
+        {
+          "name": "install_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the package was installed."
+        },
+        {
+          "name": "maintainer_or_vendor",
+          "type": "STRING",
+          "description": "The name of the maintainer or vendor of the package."
+        },
+        {
+          "name": "mount_namespace_id",
+          "type": "STRING",
+          "description": "The mount name space ID of the package."
+        },
+        {
+          "name": "package_format",
+          "type": "STRING",
+          "description": "The format of the package."
+        },
+        {
+          "name": "package_group_or_section",
+          "type": "STRING",
+          "description": "Specifies the package group or section."
+        },
+        {
+          "name": "pid_with_namespace",
+          "type": "INT",
+          "description": "Specifies the PID with namespace."
+        },
+        {
+          "name": "release_or_revision",
+          "type": "STRING",
+          "description": "Specifies the release or revision of the package."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "device_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_device_macos_app",
+      "description": "JumpCloud MacOS Device App",
+      "columns": [
+        {
+          "name": "device_id",
+          "type": "STRING",
+          "description": "A JumpCloud generated unique identifier for the device."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the app."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The installed version of the app."
+        },
+        {
+          "name": "last_opened_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the app was last opened."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name of the app."
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "description": "Specifies the device path where the app was installed."
+        },
+        {
+          "name": "applescript_enabled",
+          "type": "BOOL",
+          "description": "True if the applescript is enabled for the app."
+        },
+        {
+          "name": "bundle_executable",
+          "type": "STRING",
+          "description": "Specifies the bundle executable."
+        },
+        {
+          "name": "bundle_identifier",
+          "type": "STRING",
+          "description": "The bundle identifier of the app."
+        },
+        {
+          "name": "bundle_name",
+          "type": "STRING",
+          "description": "The bundle version of the app."
+        },
+        {
+          "name": "bundle_package_type",
+          "type": "STRING",
+          "description": "The bundle package type of the app."
+        },
+        {
+          "name": "bundle_version",
+          "type": "STRING",
+          "description": "The bundle version."
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "description": "The app category."
+        },
+        {
+          "name": "collection_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the data was collected by the JumpCloud agent."
+        },
+        {
+          "name": "compiler",
+          "type": "STRING",
+          "description": "The app complier."
+        },
+        {
+          "name": "copyright",
+          "type": "STRING",
+          "description": "The copyright information of the app."
+        },
+        {
+          "name": "development_region",
+          "type": "STRING",
+          "description": "The development region of the app."
+        },
+        {
+          "name": "element",
+          "type": "STRING",
+          "description": "Specifies the app element."
+        },
+        {
+          "name": "environment",
+          "type": "STRING",
+          "description": "The app environment."
+        },
+        {
+          "name": "info_string",
+          "type": "STRING",
+          "description": "The app information."
+        },
+        {
+          "name": "minimum_system_version",
+          "type": "STRING",
+          "description": "The minimum OS version required to install the app."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "device_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_device_windows_program",
+      "description": "JumpCloud Windows Device Program",
+      "columns": [
+        {
+          "name": "device_id",
+          "type": "STRING",
+          "description": "A JumpCloud generated unique identifier for the device."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the program."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The installed version of the program."
+        },
+        {
+          "name": "collection_time",
+          "type": "TIMESTAMP",
+          "description": "The time when the data was collected by the JumpCloud agent."
+        },
+        {
+          "name": "identifying_number",
+          "type": "STRING",
+          "description": "A system generated unique identifying number for the program."
+        },
+        {
+          "name": "install_date",
+          "type": "TIMESTAMP",
+          "description": "The time when the program was installed."
+        },
+        {
+          "name": "install_location",
+          "type": "STRING",
+          "description": "Specifies the path where the program was installed."
+        },
+        {
+          "name": "install_source",
+          "type": "STRING",
+          "description": "The source of the program."
+        },
+        {
+          "name": "publisher",
+          "type": "STRING",
+          "description": "The publisher of the program."
+        },
+        {
+          "name": "uninstall_string",
+          "type": "STRING",
+          "description": "The uninstall string of the program."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "device_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_organization",
+      "description": "JumpCloud Organization",
+      "columns": [
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the organization."
+        },
+        {
+          "name": "logo_url",
+          "type": "STRING",
+          "description": "The organization logo image URL."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the organization was created."
+        },
+        {
+          "name": "has_credit_card",
+          "type": "BOOL",
+          "description": "True, if credit card details have been provided for billing."
+        },
+        {
+          "name": "has_stripe_customer_id",
+          "type": "BOOL",
+          "description": "True, if a Stripe customer ID has been provided."
+        },
+        {
+          "name": "total_billing_estimate",
+          "type": "INT",
+          "description": "Indicates the estimated billing for the organization."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "entitlement",
+          "type": "JSON",
+          "description": "Specifies the billing entitlement."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Specifies the organization settings."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_radius_server",
+      "description": "JumpCloud RADIUS Server",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the RADIUS server."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the server."
+        },
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization."
+        },
+        {
+          "name": "network_source_ip",
+          "type": "IPADDR",
+          "description": "The IP address from which your organization's traffic will originate."
+        },
+        {
+          "name": "mfa",
+          "type": "STRING",
+          "description": "The MFA status of the server."
+        },
+        {
+          "name": "shared_secret",
+          "type": "STRING",
+          "description": "The character string that is configured on both the client hardware and on the RADIUS server."
+        },
+        {
+          "name": "user_lockout_action",
+          "type": "STRING",
+          "description": "Specifies the action to be performed when the user gets locked out."
+        },
+        {
+          "name": "user_password_expiration_action",
+          "type": "STRING",
+          "description": "Specifies the action to be performed when the user's password gets expired."
+        },
+        {
+          "name": "user_groups",
+          "type": "JSON",
+          "description": "A list of user groups associated with the server."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "A list of users associated with the server."
+        },
+        {
+          "name": "tag_names",
+          "type": "JSON",
+          "description": "Specifies a list of tag names attached with the server."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags attached with the server."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_user",
+      "description": "JumpCloud User",
+      "columns": [
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Specifies the user's preferred full name."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the user."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "The technical user name."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Specifies the description provided by the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The users e-mail address, which is also used for log ins. E-mail addresses have to be unique across all JumpCloud accounts, there cannot be two users with the same e-mail address."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Specifies the timestamp when the user is created."
+        },
+        {
+          "name": "account_locked",
+          "type": "BOOL",
+          "description": "True, if the user account is locked."
+        },
+        {
+          "name": "activated",
+          "type": "BOOL",
+          "description": "True, if the user account is active."
+        },
+        {
+          "name": "suspended",
+          "type": "BOOL",
+          "description": "True, if the user account is suspended."
+        },
+        {
+          "name": "allow_public_key",
+          "type": "BOOL",
+          "description": "If true, public keys are allowed for the user."
+        },
+        {
+          "name": "company",
+          "type": "STRING",
+          "description": "The name of the company."
+        },
+        {
+          "name": "cost_center",
+          "type": "STRING",
+          "description": "Specifies the cost center."
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "description": "Specifies the department the employee is part of."
+        },
+        {
+          "name": "employee_identifier",
+          "type": "STRING",
+          "description": "A unique identifier of the user inside an organization."
+        },
+        {
+          "name": "employee_type",
+          "type": "STRING",
+          "description": "The employment type of the employee."
+        },
+        {
+          "name": "enable_manage_uid",
+          "type": "BOOL",
+          "description": "If true, a managed UID is generated for the user."
+        },
+        {
+          "name": "enable_user_portal_multifactor",
+          "type": "BOOL",
+          "description": "If true, MFA is enabled while logging in to the user portal."
+        },
+        {
+          "name": "external_dn",
+          "type": "STRING",
+          "description": "The external DN provided for the user."
+        },
+        {
+          "name": "external_source_type",
+          "type": "STRING",
+          "description": "Specifies the external source type of the user."
+        },
+        {
+          "name": "externally_managed",
+          "type": "BOOL",
+          "description": "Specifies whether the user is externally managed."
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "description": "The user's first name."
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "description": "The user's job title."
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "description": "The user's last name."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "The user's location."
+        },
+        {
+          "name": "middle_name",
+          "type": "STRING",
+          "description": "The user's middle name."
+        },
+        {
+          "name": "organization",
+          "type": "STRING",
+          "description": "The name of the organization the user is working with."
+        },
+        {
+          "name": "password_expiration_date",
+          "type": "TIMESTAMP",
+          "description": "Specifies the timestamp when the password will expire."
+        },
+        {
+          "name": "password_expired",
+          "type": "BOOL",
+          "description": "True, if the password has expired."
+        },
+        {
+          "name": "password_never_expires",
+          "type": "BOOL",
+          "description": "If true, the password never gets expired."
+        },
+        {
+          "name": "passwordless_sudo",
+          "type": "BOOL",
+          "description": "If true, password is not required while using sudo."
+        },
+        {
+          "name": "public_key",
+          "type": "STRING",
+          "description": "The public key for the user."
+        },
+        {
+          "name": "totp_enabled",
+          "type": "BOOL",
+          "description": "If true, TOTP is enabled for the user."
+        },
+        {
+          "name": "mfa",
+          "type": "JSON",
+          "description": "Specifies the MFA configuration for the user."
+        },
+        {
+          "name": "attributes",
+          "type": "JSON",
+          "description": "A list of attributes for the user."
+        },
+        {
+          "name": "ssh_keys",
+          "type": "JSON",
+          "description": "A list of SSH public keys for the user."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "A list of tags attached with the user."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "jumpcloud_user_group",
+      "description": "JumpCloud User Group",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Display name of a user group."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier for the user group."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the group."
+        },
+        {
+          "name": "samba_enabled",
+          "type": "BOOL",
+          "description": "If true, samba authentication is configured for the group."
+        },
+        {
+          "name": "members",
+          "type": "JSON",
+          "description": "A list of the users associated with the group."
+        },
+        {
+          "name": "posix_groups",
+          "type": "JSON",
+          "description": "A list of POSIX groups."
+        },
+        {
+          "name": "organization_id",
+          "type": "STRING",
+          "description": "Specifies the ID of the organization."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "Title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "organization_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

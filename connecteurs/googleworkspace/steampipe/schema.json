@@ -1,0 +1,2493 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "googleworkspace_activity_report",
+      "description": "Google Workspace Activity Report",
+      "columns": [
+        {
+          "name": "time",
+          "type": "TIMESTAMP",
+          "description": "Time of occurrence of the activity."
+        },
+        {
+          "name": "actor_email",
+          "type": "STRING",
+          "description": "Email address of the actor."
+        },
+        {
+          "name": "event_name",
+          "type": "STRING",
+          "description": "The name of the event (if queried)."
+        },
+        {
+          "name": "event_names",
+          "type": "JSON",
+          "description": "List of event names for this activity."
+        },
+        {
+          "name": "unique_qualifier",
+          "type": "STRING",
+          "description": "Unique qualifier ID for this activity."
+        },
+        {
+          "name": "application_name",
+          "type": "STRING",
+          "description": "Application name to which the event belongs."
+        },
+        {
+          "name": "ip_address",
+          "type": "IPADDR",
+          "description": "IP address associated with the activity."
+        },
+        {
+          "name": "actor_profile_id",
+          "type": "STRING",
+          "description": "The unique Google Workspace profile ID of the actor."
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "description": "The unique ID of the customer to retrieve data for."
+        },
+        {
+          "name": "events",
+          "type": "JSON",
+          "description": "Activity events in the report."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "application_name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "actor_email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "ip_address",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "event_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_calendar",
+      "description": "Metadata of the specified calendar.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Identifier of the calendar."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Title of the calendar."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The time zone of the calendar."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the calendar."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "ETag of the resource."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "Geographic location of the calendar as free-form text."
+        },
+        {
+          "name": "conference_properties",
+          "type": "JSON",
+          "description": "Describes the conferencing properties for this calendar."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_calendar_event",
+      "description": "Events scheduled on the specified calendar.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Opaque identifier of the event."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Specifies the title of the event."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the event."
+        },
+        {
+          "name": "calendar_id",
+          "type": "STRING",
+          "description": "Identifier of the calendar."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "Specifies the event start time."
+        },
+        {
+          "name": "end_time",
+          "type": "TIMESTAMP",
+          "description": "Specifies the event end time."
+        },
+        {
+          "name": "day",
+          "type": "STRING",
+          "description": "Specifies the day of a week."
+        },
+        {
+          "name": "hangout_link",
+          "type": "STRING",
+          "description": "An absolute link to the Google Hangout associated with this event."
+        },
+        {
+          "name": "event_type",
+          "type": "STRING",
+          "description": "Specifies the type of the event."
+        },
+        {
+          "name": "html_link",
+          "type": "STRING",
+          "description": "An absolute link to this event in the Google Calendar Web UI."
+        },
+        {
+          "name": "attendees_omitted",
+          "type": "BOOL",
+          "description": "Indicates whether attendees may have been omitted from the event's representation, or not."
+        },
+        {
+          "name": "color_id",
+          "type": "STRING",
+          "description": "The color of the event."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation time of the event."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A short user-defined description of the event."
+        },
+        {
+          "name": "end_time_unspecified",
+          "type": "BOOL",
+          "description": "Indicates whether the end time is actually unspecified, or not."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "ETag of the resource."
+        },
+        {
+          "name": "guests_can_invite_others",
+          "type": "BOOL",
+          "description": "Indicates whether attendees other than the organizer can invite others to the event, or not."
+        },
+        {
+          "name": "guests_can_modify",
+          "type": "BOOL",
+          "description": "Indicates whether attendees other than the organizer can modify the event, or not."
+        },
+        {
+          "name": "guests_can_see_other_guests",
+          "type": "BOOL",
+          "description": "Indicates whether attendees other than the organizer can modify the event, or not."
+        },
+        {
+          "name": "ical_uid",
+          "type": "STRING",
+          "description": "Specifies the event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "Geographic location of the event as free-form text."
+        },
+        {
+          "name": "locked",
+          "type": "BOOL",
+          "description": "Indicates whether this is a locked event copy where no changes can be made to the main event fields \"summary\", \"description\", \"location\", \"start\", \"end\" or \"recurrence\"."
+        },
+        {
+          "name": "private_copy",
+          "type": "BOOL",
+          "description": "Indicates whether event propagation is disabled, or not."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Filter string to filter events."
+        },
+        {
+          "name": "recurring_event_id",
+          "type": "STRING",
+          "description": "For an instance of a recurring event, this is the id of the recurring event to which this instance belongs."
+        },
+        {
+          "name": "sequence",
+          "type": "INT",
+          "description": "Sequence number as per iCalendar."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The time zone of the calendar."
+        },
+        {
+          "name": "transparency",
+          "type": "STRING",
+          "description": "Indicates whether the event blocks time on the calendar."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Last modification time of the event."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Visibility of the event."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "A list of file attachments for the event."
+        },
+        {
+          "name": "attendees",
+          "type": "JSON",
+          "description": "A list of attendees of the event."
+        },
+        {
+          "name": "conference_data",
+          "type": "JSON",
+          "description": "The conference-related information, such as details of a Google Meet conference."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "Specifies the creator details of the event."
+        },
+        {
+          "name": "extended_properties",
+          "type": "JSON",
+          "description": "A list of extended properties of the event."
+        },
+        {
+          "name": "organizer",
+          "type": "JSON",
+          "description": "Specifies the organizer details of the event."
+        },
+        {
+          "name": "original_start_time",
+          "type": "JSON",
+          "description": "For an instance of a recurring event, this is the time at which this event would start according to the recurrence data in the recurring event identified by recurringEventId."
+        },
+        {
+          "name": "recurrence",
+          "type": "JSON",
+          "description": "A list of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545."
+        },
+        {
+          "name": "reminders",
+          "type": "JSON",
+          "description": "Information about the event's reminders for the authenticated user."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "Source from which the event was created."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "calendar_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "start_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "calendar_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_calendar_my_event",
+      "description": "Events scheduled on the specified calendar.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Opaque identifier of the event."
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "description": "Specifies the title of the event."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the event."
+        },
+        {
+          "name": "calendar_id",
+          "type": "STRING",
+          "description": "Identifier of the calendar."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "Specifies the event start time."
+        },
+        {
+          "name": "end_time",
+          "type": "TIMESTAMP",
+          "description": "Specifies the event end time."
+        },
+        {
+          "name": "day",
+          "type": "STRING",
+          "description": "Specifies the day of a week."
+        },
+        {
+          "name": "hangout_link",
+          "type": "STRING",
+          "description": "An absolute link to the Google Hangout associated with this event."
+        },
+        {
+          "name": "event_type",
+          "type": "STRING",
+          "description": "Specifies the type of the event."
+        },
+        {
+          "name": "html_link",
+          "type": "STRING",
+          "description": "An absolute link to this event in the Google Calendar Web UI."
+        },
+        {
+          "name": "attendees_omitted",
+          "type": "BOOL",
+          "description": "Indicates whether attendees may have been omitted from the event's representation, or not."
+        },
+        {
+          "name": "color_id",
+          "type": "STRING",
+          "description": "The color of the event."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation time of the event."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A short user-defined description of the event."
+        },
+        {
+          "name": "end_time_unspecified",
+          "type": "BOOL",
+          "description": "Indicates whether the end time is actually unspecified, or not."
+        },
+        {
+          "name": "etag",
+          "type": "STRING",
+          "description": "ETag of the resource."
+        },
+        {
+          "name": "guests_can_invite_others",
+          "type": "BOOL",
+          "description": "Indicates whether attendees other than the organizer can invite others to the event, or not."
+        },
+        {
+          "name": "guests_can_modify",
+          "type": "BOOL",
+          "description": "Indicates whether attendees other than the organizer can modify the event, or not."
+        },
+        {
+          "name": "guests_can_see_other_guests",
+          "type": "BOOL",
+          "description": "Indicates whether attendees other than the organizer can modify the event, or not."
+        },
+        {
+          "name": "ical_uid",
+          "type": "STRING",
+          "description": "Specifies the event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method."
+        },
+        {
+          "name": "location",
+          "type": "STRING",
+          "description": "Geographic location of the event as free-form text."
+        },
+        {
+          "name": "locked",
+          "type": "BOOL",
+          "description": "Indicates whether this is a locked event copy where no changes can be made to the main event fields \"summary\", \"description\", \"location\", \"start\", \"end\" or \"recurrence\"."
+        },
+        {
+          "name": "private_copy",
+          "type": "BOOL",
+          "description": "Indicates whether event propagation is disabled, or not."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Filter string to filter events."
+        },
+        {
+          "name": "recurring_event_id",
+          "type": "STRING",
+          "description": "For an instance of a recurring event, this is the id of the recurring event to which this instance belongs."
+        },
+        {
+          "name": "sequence",
+          "type": "INT",
+          "description": "Sequence number as per iCalendar."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The time zone of the calendar."
+        },
+        {
+          "name": "transparency",
+          "type": "STRING",
+          "description": "Indicates whether the event blocks time on the calendar."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Last modification time of the event."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Visibility of the event."
+        },
+        {
+          "name": "attachments",
+          "type": "JSON",
+          "description": "A list of file attachments for the event."
+        },
+        {
+          "name": "attendees",
+          "type": "JSON",
+          "description": "A list of attendees of the event."
+        },
+        {
+          "name": "conference_data",
+          "type": "JSON",
+          "description": "The conference-related information, such as details of a Google Meet conference."
+        },
+        {
+          "name": "creator",
+          "type": "JSON",
+          "description": "Specifies the creator details of the event."
+        },
+        {
+          "name": "extended_properties",
+          "type": "JSON",
+          "description": "A list of extended properties of the event."
+        },
+        {
+          "name": "organizer",
+          "type": "JSON",
+          "description": "Specifies the organizer details of the event."
+        },
+        {
+          "name": "original_start_time",
+          "type": "JSON",
+          "description": "For an instance of a recurring event, this is the time at which this event would start according to the recurrence data in the recurring event identified by recurringEventId."
+        },
+        {
+          "name": "recurrence",
+          "type": "JSON",
+          "description": "A list of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545."
+        },
+        {
+          "name": "reminders",
+          "type": "JSON",
+          "description": "Information about the event's reminders for the authenticated user."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "Source from which the event was created."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "start_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_drive",
+      "description": "Drives defined user's shared drives in the Google Drive.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of this shared drive which is also the ID of the top level folder of this shared drive."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of this shared drive."
+        },
+        {
+          "name": "created_time",
+          "type": "TIMESTAMP",
+          "description": "The time at which the shared drive was created."
+        },
+        {
+          "name": "hidden",
+          "type": "BOOL",
+          "description": "Indicates whether the shared drive is hidden from default view, or not."
+        },
+        {
+          "name": "admin_managed_restrictions",
+          "type": "BOOL",
+          "description": "Indicates whether administrative privileges on this shared drive are required to modify restrictions, or not."
+        },
+        {
+          "name": "background_image_link",
+          "type": "STRING",
+          "description": "A short-lived link to this shared drive's background image."
+        },
+        {
+          "name": "color_rgb",
+          "type": "STRING",
+          "description": "The color of this shared drive as an RGB hex string."
+        },
+        {
+          "name": "copy_requires_writer_permission",
+          "type": "BOOL",
+          "description": "Indicates whether the options to copy, print, or download files inside this shared drive, should be disabled for readers and commenters, or not."
+        },
+        {
+          "name": "domain_users_only",
+          "type": "BOOL",
+          "description": "Indicates whether access to this shared drive and items inside this shared drive is restricted to users of the domain to which this shared drive belongs."
+        },
+        {
+          "name": "drive_members_only",
+          "type": "BOOL",
+          "description": "Indicates whether access to items inside this shared drive is restricted to its members, or not."
+        },
+        {
+          "name": "theme_id",
+          "type": "STRING",
+          "description": "The ID of the theme from which the background image and color will be set."
+        },
+        {
+          "name": "use_domain_admin_access",
+          "type": "BOOL",
+          "description": "Issue the request as a domain administrator; if set to true, then all shared drives of the domain in which the requester is an administrator are returned. Please refer Refer https://developers.google.com/drive/api/v3/ref-search-terms#drive_properties."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "Query string for [searching](https://developers.google.com/drive/api/v3/ref-search-terms#drive_properties) shared drives."
+        },
+        {
+          "name": "background_image_file",
+          "type": "JSON",
+          "description": "An image file and cropping parameters from which a background image for this shared drive is set."
+        },
+        {
+          "name": "capabilities",
+          "type": "JSON",
+          "description": "Describes the capabilities the current user has on this shared drive."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "use_domain_admin_access",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_drive_my_file",
+      "description": "Retrieves file's metadata or content owned by an user.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The ID of the file."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Specifies the name of the file."
+        },
+        {
+          "name": "mime_type",
+          "type": "STRING",
+          "description": "The MIME type of the file. Google Drive will attempt to automatically detect an appropriate value from uploaded content if no value is provided."
+        },
+        {
+          "name": "drive_id",
+          "type": "STRING",
+          "description": "ID of the shared drive the file resides in."
+        },
+        {
+          "name": "owned_by_me",
+          "type": "BOOL",
+          "description": "Indicates whether the user owns the file, or not."
+        },
+        {
+          "name": "shared",
+          "type": "BOOL",
+          "description": "Indicates whether the file has been shared, or not."
+        },
+        {
+          "name": "copy_requires_writer_permission",
+          "type": "BOOL",
+          "description": "Indicates whether the options to copy, print, or download this file, should be disabled for readers and commenters, or not."
+        },
+        {
+          "name": "created_time",
+          "type": "TIMESTAMP",
+          "description": "The time at which the file was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A short description of the file."
+        },
+        {
+          "name": "explicitly_trashed",
+          "type": "BOOL",
+          "description": "Indicates whether the file has been explicitly trashed, as opposed to recursively trashed from a parent folder."
+        },
+        {
+          "name": "file_extension",
+          "type": "STRING",
+          "description": "The final component of fullFileExtension."
+        },
+        {
+          "name": "folder_color_rgb",
+          "type": "STRING",
+          "description": "The color for a folder or shortcut to a folder as an RGB hex string."
+        },
+        {
+          "name": "full_file_extension",
+          "type": "STRING",
+          "description": "The full file extension extracted from the name field."
+        },
+        {
+          "name": "has_augmented_permissions",
+          "type": "BOOL",
+          "description": "Indicates whether there are permissions directly on this file, or not."
+        },
+        {
+          "name": "has_thumbnail",
+          "type": "BOOL",
+          "description": "Indicates whether this file has a thumbnail, or not."
+        },
+        {
+          "name": "head_revision_id",
+          "type": "STRING",
+          "description": "The ID of the file's head revision."
+        },
+        {
+          "name": "icon_link",
+          "type": "STRING",
+          "description": "A static, unauthenticated link to the file's icon."
+        },
+        {
+          "name": "is_app_authorized",
+          "type": "BOOL",
+          "description": "Indicates whether the file was created or opened by the requesting app, or not."
+        },
+        {
+          "name": "md5_checksum",
+          "type": "STRING",
+          "description": "The MD5 checksum for the content of the file."
+        },
+        {
+          "name": "modified_by_me",
+          "type": "BOOL",
+          "description": "Indicates whether the file has been modified by this user, or not."
+        },
+        {
+          "name": "modified_by_me_time",
+          "type": "TIMESTAMP",
+          "description": "The last time the file was modified by the use."
+        },
+        {
+          "name": "modified_time",
+          "type": "TIMESTAMP",
+          "description": "The last time the file was modified by anyone."
+        },
+        {
+          "name": "original_file_name",
+          "type": "STRING",
+          "description": "The original filename of the uploaded content if available, or else the original value of the name field."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "A search query combining one or more search terms to [filter](https://developers.google.com/drive/api/v3/search-files) the file results."
+        },
+        {
+          "name": "quota_bytes_used",
+          "type": "INT",
+          "description": "The number of storage quota bytes used by the file."
+        },
+        {
+          "name": "resource_key",
+          "type": "STRING",
+          "description": "A key needed to access the item via a shared link."
+        },
+        {
+          "name": "shared_with_me_time",
+          "type": "TIMESTAMP",
+          "description": "The time at which the file was shared with the user."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "The size of the file's content in bytes."
+        },
+        {
+          "name": "starred",
+          "type": "BOOL",
+          "description": "Indicates whether the user has starred the file, or not."
+        },
+        {
+          "name": "thumbnail_link",
+          "type": "STRING",
+          "description": "A short-lived link to the file's thumbnail, if available."
+        },
+        {
+          "name": "thumbnail_version",
+          "type": "INT",
+          "description": "The thumbnail version for use in thumbnail cache invalidation."
+        },
+        {
+          "name": "trashed",
+          "type": "BOOL",
+          "description": "Indicates whether the file has been trashed, either explicitly or from a trashed parent folder, or not."
+        },
+        {
+          "name": "trashed_time",
+          "type": "TIMESTAMP",
+          "description": "The time that the item was trashed."
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "description": "A monotonically increasing version number for the file."
+        },
+        {
+          "name": "viewed_by_me",
+          "type": "BOOL",
+          "description": "Indicates whether the the file has been viewed by this user, or not."
+        },
+        {
+          "name": "viewed_by_me_time",
+          "type": "TIMESTAMP",
+          "description": "The last time the file was viewed by the user."
+        },
+        {
+          "name": "web_content_link",
+          "type": "STRING",
+          "description": "A link for downloading the content of the file in a browser."
+        },
+        {
+          "name": "web_view_link",
+          "type": "STRING",
+          "description": "A link for opening the file in a relevant Google editor or viewer in a browser."
+        },
+        {
+          "name": "writers_can_share",
+          "type": "BOOL",
+          "description": "Indicates whether users with only writer permission can modify the file's permissions, or not."
+        },
+        {
+          "name": "app_properties",
+          "type": "JSON",
+          "description": "A collection of arbitrary key-value pairs which are private to the requesting app."
+        },
+        {
+          "name": "capabilities",
+          "type": "JSON",
+          "description": "Describes capabilities the current user has on this file."
+        },
+        {
+          "name": "content_hints",
+          "type": "JSON",
+          "description": "Additional information about the content of the file."
+        },
+        {
+          "name": "content_restrictions",
+          "type": "JSON",
+          "description": "Restrictions for accessing the content of the file."
+        },
+        {
+          "name": "export_links",
+          "type": "JSON",
+          "description": "Links for exporting Docs Editors files to specific formats."
+        },
+        {
+          "name": "image_media_metadata",
+          "type": "JSON",
+          "description": "Additional metadata about image media, if available."
+        },
+        {
+          "name": "last_modifying_user",
+          "type": "JSON",
+          "description": "The last user to modify the file."
+        },
+        {
+          "name": "link_share_metadata",
+          "type": "JSON",
+          "description": "Contains details about the link URLs that clients are using to refer to this item."
+        },
+        {
+          "name": "owners",
+          "type": "JSON",
+          "description": "The owner of this file. Only certain legacy files may have more than one owner."
+        },
+        {
+          "name": "parents",
+          "type": "JSON",
+          "description": "The IDs of the parent folders which contain the file."
+        },
+        {
+          "name": "permission_ids",
+          "type": "JSON",
+          "description": "List of permission IDs for users with access to this file."
+        },
+        {
+          "name": "permissions",
+          "type": "JSON",
+          "description": "The full list of permissions for the file."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "A collection of arbitrary key-value pairs which are visible to all apps."
+        },
+        {
+          "name": "sharing_user",
+          "type": "JSON",
+          "description": "The user who shared the file with the requesting user, if applicable."
+        },
+        {
+          "name": "shortcut_details",
+          "type": "JSON",
+          "description": "Shortcut file details. Only populated for shortcut files, which have the mimeType field set to application/vnd.google-apps.shortcut."
+        },
+        {
+          "name": "spaces",
+          "type": "JSON",
+          "description": "The list of spaces which contain the file."
+        },
+        {
+          "name": "trashing_user",
+          "type": "JSON",
+          "description": "Specifies the user who trashed the file explicitly."
+        },
+        {
+          "name": "video_media_metadata",
+          "type": "JSON",
+          "description": "Additional metadata about video media."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "mime_type",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_gmail_draft",
+      "description": "Retrieves draft messages in the specified user's mailbox.",
+      "columns": [
+        {
+          "name": "draft_id",
+          "type": "STRING",
+          "description": "The immutable ID of the draft."
+        },
+        {
+          "name": "message_id",
+          "type": "STRING",
+          "description": "The immutable ID of the message."
+        },
+        {
+          "name": "message_thread_id",
+          "type": "STRING",
+          "description": "The ID of the thread the message belongs to."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "User's email address. If not specified, indicates the current authenticated user."
+        },
+        {
+          "name": "message_history_id",
+          "type": "STRING",
+          "description": "The ID of the last history record that modified this message."
+        },
+        {
+          "name": "message_internal_date",
+          "type": "TIMESTAMP",
+          "description": "The internal message creation timestamp which determines ordering in the inbox."
+        },
+        {
+          "name": "message_raw",
+          "type": "STRING",
+          "description": "The entire email message in an RFC 2822 formatted and base64url encoded string."
+        },
+        {
+          "name": "message_size_estimate",
+          "type": "INT",
+          "description": "Estimated size in bytes of the message."
+        },
+        {
+          "name": "message_snippet",
+          "type": "STRING",
+          "description": "A short part of the message text."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "A string to filter messages matching the specified query."
+        },
+        {
+          "name": "message_label_ids",
+          "type": "JSON",
+          "description": "A list of IDs of labels applied to this message."
+        },
+        {
+          "name": "message_payload",
+          "type": "JSON",
+          "description": "The parsed email structure in the message parts."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "draft_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_gmail_message",
+      "description": "Retrieves messages in the specified user's mailbox.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The immutable ID of the message."
+        },
+        {
+          "name": "thread_id",
+          "type": "STRING",
+          "description": "The ID of the thread the message belongs to."
+        },
+        {
+          "name": "user_id",
+          "type": "STRING",
+          "description": "User's email address. If not specified, indicates the current authenticated user."
+        },
+        {
+          "name": "history_id",
+          "type": "STRING",
+          "description": "The ID of the last history record that modified this message."
+        },
+        {
+          "name": "sender_email",
+          "type": "STRING",
+          "description": "Specifies the email address of the sender."
+        },
+        {
+          "name": "internal_date",
+          "type": "TIMESTAMP",
+          "description": "The internal message creation timestamp which determines ordering in the inbox."
+        },
+        {
+          "name": "raw",
+          "type": "STRING",
+          "description": "The entire email message in an RFC 2822 formatted and base64url encoded string."
+        },
+        {
+          "name": "size_estimate",
+          "type": "INT",
+          "description": "Estimated size in bytes of the message."
+        },
+        {
+          "name": "snippet",
+          "type": "STRING",
+          "description": "A short part of the message text."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "A string to filter messages matching the specified query."
+        },
+        {
+          "name": "label_ids",
+          "type": "JSON",
+          "description": "A list of IDs of labels applied to this message."
+        },
+        {
+          "name": "payload",
+          "type": "JSON",
+          "description": "The parsed email structure in the message parts."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sender_email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "internal_date",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "user_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_gmail_my_draft",
+      "description": "Retrieves draft messages in the current authenticated user's mailbox.",
+      "columns": [
+        {
+          "name": "draft_id",
+          "type": "STRING",
+          "description": "The immutable ID of the draft."
+        },
+        {
+          "name": "message_id",
+          "type": "STRING",
+          "description": "The immutable ID of the message."
+        },
+        {
+          "name": "message_thread_id",
+          "type": "STRING",
+          "description": "The ID of the thread the message belongs to."
+        },
+        {
+          "name": "message_history_id",
+          "type": "STRING",
+          "description": "The ID of the last history record that modified this message."
+        },
+        {
+          "name": "message_internal_date",
+          "type": "TIMESTAMP",
+          "description": "The internal message creation timestamp which determines ordering in the inbox."
+        },
+        {
+          "name": "message_raw",
+          "type": "STRING",
+          "description": "The entire email message in an RFC 2822 formatted and base64url encoded string."
+        },
+        {
+          "name": "message_size_estimate",
+          "type": "INT",
+          "description": "Estimated size in bytes of the message."
+        },
+        {
+          "name": "message_snippet",
+          "type": "STRING",
+          "description": "A short part of the message text."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "A string to filter messages matching the specified query."
+        },
+        {
+          "name": "message_label_ids",
+          "type": "JSON",
+          "description": "A list of IDs of labels applied to this message."
+        },
+        {
+          "name": "message_payload",
+          "type": "JSON",
+          "description": "The parsed email structure in the message parts."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "message_internal_date",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "draft_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_gmail_my_message",
+      "description": "Retrieves messages in the current authenticated user's mailbox.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The immutable ID of the message."
+        },
+        {
+          "name": "thread_id",
+          "type": "STRING",
+          "description": "The ID of the thread the message belongs to."
+        },
+        {
+          "name": "history_id",
+          "type": "STRING",
+          "description": "The ID of the last history record that modified this message."
+        },
+        {
+          "name": "sender_email",
+          "type": "STRING",
+          "description": "Specifies the email address of the sender."
+        },
+        {
+          "name": "internal_date",
+          "type": "TIMESTAMP",
+          "description": "The internal message creation timestamp which determines ordering in the inbox."
+        },
+        {
+          "name": "raw",
+          "type": "STRING",
+          "description": "The entire email message in an RFC 2822 formatted and base64url encoded string."
+        },
+        {
+          "name": "size_estimate",
+          "type": "INT",
+          "description": "Estimated size in bytes of the message."
+        },
+        {
+          "name": "snippet",
+          "type": "STRING",
+          "description": "A short part of the message text."
+        },
+        {
+          "name": "query",
+          "type": "STRING",
+          "description": "A string to filter messages matching the specified query."
+        },
+        {
+          "name": "label_ids",
+          "type": "JSON",
+          "description": "A list of IDs of labels applied to this message."
+        },
+        {
+          "name": "payload",
+          "type": "JSON",
+          "description": "The parsed email structure in the message parts."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sender_email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "internal_date",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "query",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_gmail_my_settings",
+      "description": "Retrieves settings for the current authenticated user account.",
+      "columns": [
+        {
+          "name": "user_email",
+          "type": "STRING",
+          "description": "The user's email address."
+        },
+        {
+          "name": "display_language",
+          "type": "STRING",
+          "description": "Specifies the language settings for the specified account."
+        },
+        {
+          "name": "auto_forwarding",
+          "type": "JSON",
+          "description": "Describes the auto-forwarding setting for the specified account."
+        },
+        {
+          "name": "delegates",
+          "type": "JSON",
+          "description": "A list of delegates for the specified account."
+        },
+        {
+          "name": "imap",
+          "type": "JSON",
+          "description": "Describes the IMAP setting for the specified account."
+        },
+        {
+          "name": "pop",
+          "type": "JSON",
+          "description": "Describes the POP settings for the specified account."
+        },
+        {
+          "name": "vacation",
+          "type": "JSON",
+          "description": "Describes the vacation responder settings for the specified account."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_gmail_settings",
+      "description": "Retrieves settings for the specified account.",
+      "columns": [
+        {
+          "name": "user_email",
+          "type": "STRING",
+          "description": "The specified user's email address."
+        },
+        {
+          "name": "display_language",
+          "type": "STRING",
+          "description": "Specifies the language settings for the specified account."
+        },
+        {
+          "name": "auto_forwarding",
+          "type": "JSON",
+          "description": "Describes the auto-forwarding setting for the specified account."
+        },
+        {
+          "name": "delegates",
+          "type": "JSON",
+          "description": "A list of delegates for the specified account."
+        },
+        {
+          "name": "imap",
+          "type": "JSON",
+          "description": "Describes the IMAP setting for the specified account."
+        },
+        {
+          "name": "pop",
+          "type": "JSON",
+          "description": "Describes the POP settings for the specified account."
+        },
+        {
+          "name": "vacation",
+          "type": "JSON",
+          "description": "Describes the vacation responder settings for the specified account."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "user_email",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_people_contact",
+      "description": "Contacts owned by the authenticated user.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "description": "The resource name for the contact group, assigned by the server."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name formatted according to the locale specified by the viewer's account."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The given name of the user contact."
+        },
+        {
+          "name": "primary_email_address",
+          "type": "STRING",
+          "description": "The primary email address of the user contact."
+        },
+        {
+          "name": "gender",
+          "type": "STRING",
+          "description": "The gender for the person."
+        },
+        {
+          "name": "birthday",
+          "type": "JSON",
+          "description": "The date of the birthday."
+        },
+        {
+          "name": "email_addresses",
+          "type": "JSON",
+          "description": "The person's email addresses."
+        },
+        {
+          "name": "addresses",
+          "type": "JSON",
+          "description": "The person's street addresses."
+        },
+        {
+          "name": "biography",
+          "type": "JSON",
+          "description": "The person's biography."
+        },
+        {
+          "name": "calendar_urls",
+          "type": "JSON",
+          "description": "The person's calendar URLs."
+        },
+        {
+          "name": "client_data",
+          "type": "JSON",
+          "description": "The person's client data."
+        },
+        {
+          "name": "cover_photos",
+          "type": "JSON",
+          "description": "The person's cover photos."
+        },
+        {
+          "name": "events",
+          "type": "JSON",
+          "description": "The person's events."
+        },
+        {
+          "name": "external_ids",
+          "type": "JSON",
+          "description": "The person's external IDs."
+        },
+        {
+          "name": "interests",
+          "type": "JSON",
+          "description": "The person's interests."
+        },
+        {
+          "name": "locations",
+          "type": "JSON",
+          "description": "The person's locations."
+        },
+        {
+          "name": "memberships",
+          "type": "JSON",
+          "description": "The person's group memberships."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Metadata about the person."
+        },
+        {
+          "name": "nicknames",
+          "type": "JSON",
+          "description": "The person's nicknames."
+        },
+        {
+          "name": "occupations",
+          "type": "JSON",
+          "description": "The person's occupations."
+        },
+        {
+          "name": "organizations",
+          "type": "JSON",
+          "description": "The person's past or current organizations."
+        },
+        {
+          "name": "phone_numbers",
+          "type": "JSON",
+          "description": "The person's phone numbers."
+        },
+        {
+          "name": "photos",
+          "type": "JSON",
+          "description": "The person's photos."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_people_contact_group",
+      "description": "Contact groups owned by the authenticated user",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "description": "The resource name for the contact group, assigned by the server."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The contact group name set by the group owner or a system provided name for system groups."
+        },
+        {
+          "name": "group_type",
+          "type": "STRING",
+          "description": "The contact group type."
+        },
+        {
+          "name": "formatted_name",
+          "type": "STRING",
+          "description": "The name translated and formatted in the viewer's account locale or the `Accept-Language` HTTP header locale for system groups names."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "Indicates whether the contact group resource has been deleted, or not."
+        },
+        {
+          "name": "max_members",
+          "type": "INT",
+          "description": "Specifies the maximum number of members to return. Default is 2500, if no value provided."
+        },
+        {
+          "name": "member_count",
+          "type": "INT",
+          "description": "The total number of contacts in the group irrespective of max members in specified in the request."
+        },
+        {
+          "name": "updated_time",
+          "type": "TIMESTAMP",
+          "description": "The time the group was last updated."
+        },
+        {
+          "name": "client_data",
+          "type": "JSON",
+          "description": "The group's client data."
+        },
+        {
+          "name": "member_resource_names",
+          "type": "JSON",
+          "description": "A list of contact person resource names that are members of the contact group."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "max_members",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "googleworkspace_people_directory_people",
+      "description": "Domain contacts in the authenticated user's domain directory.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "description": "The resource name for the contact group, assigned by the server."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "The display name formatted according to the locale specified by the viewer's account."
+        },
+        {
+          "name": "given_name",
+          "type": "STRING",
+          "description": "The given name of the user contact."
+        },
+        {
+          "name": "primary_email_address",
+          "type": "STRING",
+          "description": "The primary email address of the user contact."
+        },
+        {
+          "name": "gender",
+          "type": "STRING",
+          "description": "The gender for the person."
+        },
+        {
+          "name": "birthday",
+          "type": "JSON",
+          "description": "The date of the birthday."
+        },
+        {
+          "name": "email_addresses",
+          "type": "JSON",
+          "description": "The person's email addresses."
+        },
+        {
+          "name": "addresses",
+          "type": "JSON",
+          "description": "The person's street addresses."
+        },
+        {
+          "name": "biography",
+          "type": "JSON",
+          "description": "The person's biography."
+        },
+        {
+          "name": "calendar_urls",
+          "type": "JSON",
+          "description": "The person's calendar URLs."
+        },
+        {
+          "name": "client_data",
+          "type": "JSON",
+          "description": "The person's client data."
+        },
+        {
+          "name": "cover_photos",
+          "type": "JSON",
+          "description": "The person's cover photos."
+        },
+        {
+          "name": "events",
+          "type": "JSON",
+          "description": "The person's events."
+        },
+        {
+          "name": "external_ids",
+          "type": "JSON",
+          "description": "The person's external IDs."
+        },
+        {
+          "name": "interests",
+          "type": "JSON",
+          "description": "The person's interests."
+        },
+        {
+          "name": "locations",
+          "type": "JSON",
+          "description": "The person's locations."
+        },
+        {
+          "name": "memberships",
+          "type": "JSON",
+          "description": "The person's group memberships."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Metadata about the person."
+        },
+        {
+          "name": "nicknames",
+          "type": "JSON",
+          "description": "The person's nicknames."
+        },
+        {
+          "name": "occupations",
+          "type": "JSON",
+          "description": "The person's occupations."
+        },
+        {
+          "name": "organizations",
+          "type": "JSON",
+          "description": "The person's past or current organizations."
+        },
+        {
+          "name": "phone_numbers",
+          "type": "JSON",
+          "description": "The person's phone numbers."
+        },
+        {
+          "name": "photos",
+          "type": "JSON",
+          "description": "The person's photos."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

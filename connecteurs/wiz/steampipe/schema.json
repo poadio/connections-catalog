@@ -1,0 +1,2044 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "wiz_cloud_config_rule",
+      "description": "Wiz Cloud Configuration Rule",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the cloud configuration rule."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the cloud configuration rule."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "Rule enabled status."
+        },
+        {
+          "name": "severity",
+          "type": "STRING",
+          "description": "Rule severity will outcome to finding severity. This filed initial value is set as the severity of the CSPM rule. Possible values are: CRITICAL, HIGH, INFORMATIONAL, LOW, MEDIUM."
+        },
+        {
+          "name": "cloud_provider",
+          "type": "STRING",
+          "description": "The cloud provider this rule is relevant to. Possible values are: AWS, GCP, OCI, Alibaba, Azure, Kubernetes, OpenShift, vSphere."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the rule was created."
+        },
+        {
+          "name": "built_in",
+          "type": "BOOL",
+          "description": "Indicates whether the rule is built-in or custom."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the rule."
+        },
+        {
+          "name": "short_id",
+          "type": "STRING",
+          "description": "A short unique identifier of the rule."
+        },
+        {
+          "name": "function_as_role",
+          "type": "BOOL",
+          "description": "Make this rule also function as a control which means findings by this control will also trigger Issues."
+        },
+        {
+          "name": "has_auto_remediation",
+          "type": "BOOL",
+          "description": "If true, the rule will automatically remediate the failed resources as per remediation steps defined in the rule."
+        },
+        {
+          "name": "remediation_instructions",
+          "type": "STRING",
+          "description": "A set of instructions provided for the remediation."
+        },
+        {
+          "name": "service_type",
+          "type": "STRING",
+          "description": "The service this rule is relevant to."
+        },
+        {
+          "name": "supports_nrt",
+          "type": "BOOL",
+          "description": "Indicates the support of 'near real time' updates."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the rule was last modified."
+        },
+        {
+          "name": "control",
+          "type": "JSON",
+          "description": "Specifies the control information, in case this rule also functions as a control."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "Specifies the user object that created the rule."
+        },
+        {
+          "name": "scoped_accounts",
+          "type": "JSON",
+          "description": "A list of target cloud accounts where the rule is applied to. If empty, the rule will run on all environment."
+        },
+        {
+          "name": "target_native_types",
+          "type": "JSON",
+          "description": "The identifier types of the objects targeted by this rule, as seen on the cloud provider service. e.g. 'ec2'."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "cloud_provider",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "has_auto_remediation",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "service_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "severity",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "supports_nrt",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_cloud_configuration_finding",
+      "description": "Wiz Cloud Configuration Finding",
+      "columns": [
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The name of the resource."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the finding."
+        },
+        {
+          "name": "result",
+          "type": "STRING",
+          "description": "The outcome of the finding. Possible values are: ERROR, FAIL, NOT_ASSESSED, PASS."
+        },
+        {
+          "name": "severity",
+          "type": "STRING",
+          "description": "The finding severity. Possible values: CRITICAL, HIGH, LOW, MEDIUM, NONE."
+        },
+        {
+          "name": "analyzed_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the finding was detected."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the finding. Possible values: IN_PROGRESS, OPEN, REJECTED, RESOLVED."
+        },
+        {
+          "name": "remediation",
+          "type": "STRING",
+          "description": "Specifies the steps to mitigate the issue that match this rule."
+        },
+        {
+          "name": "resolution_reason",
+          "type": "STRING",
+          "description": "The status resolution reason of the finding."
+        },
+        {
+          "name": "rule_id",
+          "type": "STRING",
+          "description": "Specifies the rule against which the finding is generated."
+        },
+        {
+          "name": "resource",
+          "type": "JSON",
+          "description": "Specifies the configuration of the resource detected through the finding."
+        },
+        {
+          "name": "subscription",
+          "type": "JSON",
+          "description": "Specifies the cloud account where the rule was applied and the finding is generated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "result",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "severity",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "rule_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "analyzed_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_control",
+      "description": "Wiz Control",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the control."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The wiz identifier for the control."
+        },
+        {
+          "name": "severity",
+          "type": "STRING",
+          "description": "The control severity. Possible values are: CRITICAL, HIGH, INFORMATIONAL, LOW, MEDIUM."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "True, if the control is enabled."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The control description."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The control type. Possible values are: CLOUD_CONFIGURATION, SECURITY_GRAPH."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the control was created."
+        },
+        {
+          "name": "enabled_for_hbi",
+          "type": "BOOL",
+          "description": "If true, the control has High Business Impact (HBI)."
+        },
+        {
+          "name": "enabled_for_mbi",
+          "type": "BOOL",
+          "description": "If true, the control has Medium Business Impact (MBI)."
+        },
+        {
+          "name": "enabled_for_lbi",
+          "type": "BOOL",
+          "description": "If true, the control has Low Business Impact (LBI)."
+        },
+        {
+          "name": "enabled_for_unattributed",
+          "type": "BOOL",
+          "description": "Enables control for projects which are not LBI/MBI/HBI. All controls should have this set to true by default."
+        },
+        {
+          "name": "has_auto_remediation",
+          "type": "BOOL",
+          "description": "If true, the cloud configuration has auto remediation enabled."
+        },
+        {
+          "name": "last_run_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the control was last run."
+        },
+        {
+          "name": "last_run_error",
+          "type": "STRING",
+          "description": "The error that the controls gets during the last run, if any."
+        },
+        {
+          "name": "last_successful_run_at",
+          "type": "TIMESTAMP",
+          "description": "The time of a successful control run."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "The project ID this control is scoped to."
+        },
+        {
+          "name": "resolution_recommendation",
+          "type": "STRING",
+          "description": "The guidance on how the user should address an issue that was created by this control."
+        },
+        {
+          "name": "supports_nrt",
+          "type": "BOOL",
+          "description": "Indicates the support of 'near real time' updates."
+        },
+        {
+          "name": "created_by",
+          "type": "JSON",
+          "description": "The owner information of the control."
+        },
+        {
+          "name": "source_cloud_configuration_rule",
+          "type": "JSON",
+          "description": "The information about the cloud configuration rule."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "The list of tags associated with the control."
+        },
+        {
+          "name": "query",
+          "type": "JSON",
+          "description": "The query that the control runs. If query is null, this is a built in control with custom logic."
+        },
+        {
+          "name": "framework_category_id",
+          "type": "STRING",
+          "description": "The security framework ID that the control is associated with."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "framework_category_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "has_auto_remediation",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "severity",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_issue",
+      "description": "Wiz Issue",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the issue."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the issue. Possible values are: OPEN, IN_PROGRESS, RESOLVED, REJECTED."
+        },
+        {
+          "name": "severity",
+          "type": "STRING",
+          "description": "The control severity. Possible values are: INFORMATIONAL, LOW, MEDIUM, HIGH, CRITICAL."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the issue was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the issue."
+        },
+        {
+          "name": "due_at",
+          "type": "TIMESTAMP",
+          "description": "The issue due date."
+        },
+        {
+          "name": "rejection_expired_at",
+          "type": "TIMESTAMP",
+          "description": "The issue rejection expired at date."
+        },
+        {
+          "name": "resolution_reason",
+          "type": "STRING",
+          "description": "The reason for issue resolution. Possible values are: OBJECT_DELETED, ISSUE_FIXED, CONTROL_CHANGED, CONTROL_DISABLED, CONTROL_DELETED, FALSE_POSITIVE, EXCEPTION, WONT_FIX."
+        },
+        {
+          "name": "resolved_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the issue was resolved."
+        },
+        {
+          "name": "status_changed_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the issue status was last changed."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the issue was last updated."
+        },
+        {
+          "name": "control_id",
+          "type": "STRING",
+          "description": "The control ID through which this issue is generated."
+        },
+        {
+          "name": "framework_category_id",
+          "type": "STRING",
+          "description": "The framework category under which the issue belongs."
+        },
+        {
+          "name": "entity",
+          "type": "JSON",
+          "description": "The graph entity to which this issue is related."
+        },
+        {
+          "name": "notes",
+          "type": "JSON",
+          "description": "The issue related notes."
+        },
+        {
+          "name": "projects",
+          "type": "JSON",
+          "description": "A list of projects to which the issue is related."
+        },
+        {
+          "name": "service_tickets",
+          "type": "JSON",
+          "description": "Specifies the related issues from ticket services."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "control_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created_at",
+          "operators": [
+            "=",
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "framework_category_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "resolution_reason",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "severity",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_kubernetes_cluster",
+      "description": "Wiz Kubernetes Cluster",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the cluster."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The Wiz identifier of the cluster."
+        },
+        {
+          "name": "external_id",
+          "type": "STRING",
+          "description": "The identifier of the cluster in its cloud provider."
+        },
+        {
+          "name": "provider_unique_id",
+          "type": "STRING",
+          "description": "The unique identifier of the cluster in its cloud provider (for example an ARN)."
+        },
+        {
+          "name": "cloud_platform",
+          "type": "STRING",
+          "description": "The cloud platform hosting the cluster, such as AWS, GCP, Azure or OpenShift."
+        },
+        {
+          "name": "native_type",
+          "type": "STRING",
+          "description": "The cluster type as named by the cloud provider."
+        },
+        {
+          "name": "kubernetes_flavor",
+          "type": "STRING",
+          "description": "The Kubernetes distribution, such as EKS, GKE or AKS."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The region of the cluster."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the cluster, such as Active or Inactive."
+        },
+        {
+          "name": "subscription_external_id",
+          "type": "STRING",
+          "description": "The external identifier of the cloud account (AWS account, GCP project, Azure subscription) the cluster runs in."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The Kubernetes version of the cluster."
+        },
+        {
+          "name": "is_version_end_of_life",
+          "type": "BOOL",
+          "description": "True, if the Kubernetes version of the cluster is end of life."
+        },
+        {
+          "name": "creation_date",
+          "type": "TIMESTAMP",
+          "description": "The time the cluster was created."
+        },
+        {
+          "name": "sensor_deployment_status",
+          "type": "STRING",
+          "description": "The deployment status of the Wiz runtime sensor on the cluster, such as Installed or NotInstalled."
+        },
+        {
+          "name": "sensor_installed",
+          "type": "BOOL",
+          "description": "True, if the Wiz runtime sensor is installed on the cluster."
+        },
+        {
+          "name": "sensor_version",
+          "type": "STRING",
+          "description": "The version of the Wiz runtime sensor running on the cluster."
+        },
+        {
+          "name": "sensor_is_end_of_life",
+          "type": "BOOL",
+          "description": "True, if the Wiz runtime sensor version on the cluster is end of life."
+        },
+        {
+          "name": "admission_controller_deployment_status",
+          "type": "STRING",
+          "description": "The deployment status of the Wiz admission controller on the cluster."
+        },
+        {
+          "name": "connector_deployment_status",
+          "type": "STRING",
+          "description": "The deployment status of the Wiz Kubernetes connector on the cluster."
+        },
+        {
+          "name": "first_seen",
+          "type": "TIMESTAMP",
+          "description": "The first time Wiz saw the cluster."
+        },
+        {
+          "name": "last_seen",
+          "type": "TIMESTAMP",
+          "description": "The last time Wiz saw the cluster."
+        },
+        {
+          "name": "projects",
+          "type": "JSON",
+          "description": "The projects the cluster belongs to."
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "description": "All properties of the cluster in the Wiz Security Graph."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_project",
+      "description": "Wiz Project",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the project."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the project."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "The project slug."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A human-readable description of the project."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "If true, the project was archived."
+        },
+        {
+          "name": "business_unit",
+          "type": "STRING",
+          "description": "The project business unit."
+        },
+        {
+          "name": "security_score",
+          "type": "INT",
+          "description": "Security score is based on the number of successful assessments that ran on this project out of the total assessments."
+        },
+        {
+          "name": "cloud_account_links",
+          "type": "JSON",
+          "description": "The cloud accounts linked to the project, each with the environment (PRODUCTION, STAGING, DEVELOPMENT, TESTING or OTHER) it has in this project."
+        },
+        {
+          "name": "cloud_account_count",
+          "type": "INT",
+          "description": "The count of cloud account associated with the project."
+        },
+        {
+          "name": "cloud_organization_count",
+          "type": "INT",
+          "description": "The count of cloud organizations associated with the project."
+        },
+        {
+          "name": "entity_count",
+          "type": "INT",
+          "description": "The count of the entity."
+        },
+        {
+          "name": "kubernetes_cluster_count",
+          "type": "INT",
+          "description": "The count of Kubernetes cluster created within the project."
+        },
+        {
+          "name": "repository_count",
+          "type": "INT",
+          "description": "The count of the repository."
+        },
+        {
+          "name": "team_member_count",
+          "type": "INT",
+          "description": "The count of the project team member."
+        },
+        {
+          "name": "technology_count",
+          "type": "INT",
+          "description": "The count of the technology."
+        },
+        {
+          "name": "workload_count",
+          "type": "INT",
+          "description": "The count of the workload."
+        },
+        {
+          "name": "identifiers",
+          "type": "JSON",
+          "description": "A list of project identifiers."
+        },
+        {
+          "name": "project_owners",
+          "type": "JSON",
+          "description": "A list of project owners."
+        },
+        {
+          "name": "resource_tag_links",
+          "type": "STRING",
+          "description": "A list of resource tags."
+        },
+        {
+          "name": "risk_profile",
+          "type": "STRING",
+          "description": "Specifies the project risk-profile."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_sbom_resource",
+      "description": "Wiz SBOM Resource",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the resource, such as owner/repository/branch for a repository branch."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The Wiz identifier of the resource."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the resource, such as REPOSITORY_BRANCH, CONTAINER_IMAGE, CONTAINER, VIRTUAL_MACHINE or SERVERLESS."
+        },
+        {
+          "name": "external_id",
+          "type": "STRING",
+          "description": "The identifier of the resource in its provider."
+        },
+        {
+          "name": "native_type",
+          "type": "STRING",
+          "description": "The resource type as named by its provider."
+        },
+        {
+          "name": "cloud_platform",
+          "type": "STRING",
+          "description": "The platform hosting the resource, such as AWS, GCP, Kubernetes or GitHub."
+        },
+        {
+          "name": "artifact_count",
+          "type": "INT",
+          "description": "The number of artifacts (packages, libraries, technologies) in the SBOM of the resource."
+        },
+        {
+          "name": "version_count",
+          "type": "INT",
+          "description": "The number of distinct artifact versions in the SBOM of the resource."
+        },
+        {
+          "name": "projects",
+          "type": "JSON",
+          "description": "The projects the resource belongs to."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_security_category",
+      "description": "Wiz Security Category",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the category."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the category."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the category."
+        },
+        {
+          "name": "framework_id",
+          "type": "STRING",
+          "description": "The ID of security framework, the category is part of."
+        },
+        {
+          "name": "sub_categories",
+          "type": "JSON",
+          "description": "A list of security sub-categories."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "framework_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_security_framework",
+      "description": "Wiz Security Framework",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the security framework."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the security framework."
+        },
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "description": "If true, the security framework is enabled."
+        },
+        {
+          "name": "built_in",
+          "type": "BOOL",
+          "description": "If true, the security framework is managed by Wiz."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description of the security framework."
+        },
+        {
+          "name": "policy_types",
+          "type": "JSON",
+          "description": "A list of security framework policy types."
+        },
+        {
+          "name": "categories",
+          "type": "JSON",
+          "description": "A list of security category."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "enabled",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_service_account",
+      "description": "Wiz Service Account",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the service account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the service account."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of the service account. Possible values are: THIRD_PARTY, SENSOR, KUBERNETES_ADMISSION_CONTROLLER, BROKER."
+        },
+        {
+          "name": "client_id",
+          "type": "STRING",
+          "description": "The client ID of the service account."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the service account was created."
+        },
+        {
+          "name": "authentication_source",
+          "type": "STRING",
+          "description": "The authentication source of the service account. Possible values: LEGACY, MODERN."
+        },
+        {
+          "name": "last_rotated_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the service account was last rotated."
+        },
+        {
+          "name": "assigned_projects",
+          "type": "JSON",
+          "description": "A list of projects where the service account was assigned. If null, the service account has access to all projects."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "A list of actions the service account is allowed to perform."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "authentication_source",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_subscription",
+      "description": "Wiz Subscription",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The display name for the account."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the account."
+        },
+        {
+          "name": "cloud_provider",
+          "type": "STRING",
+          "description": "The type of the cloud provider. Possible values are: AWS, GCP, OCI, Alibaba, Azure, Kubernetes, OpenShift, vSphere."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Cloud Account connectivity status as affected by configured connectors.  Possible values: CONNECTED, DISABLED, DISCONNECTED, DISCOVERED, ERROR, INITIAL_SCANNING, PARTIALLY_CONNECTED."
+        },
+        {
+          "name": "last_scanned_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the cloud account was last scanned."
+        },
+        {
+          "name": "container_count",
+          "type": "INT",
+          "description": "Number of containers that are part of this cloud account."
+        },
+        {
+          "name": "external_id",
+          "type": "STRING",
+          "description": "External subscription ID from a cloud provider (subscriptionId in security graph)."
+        },
+        {
+          "name": "resource_count",
+          "type": "INT",
+          "description": "Number of resources that are part of this cloud account."
+        },
+        {
+          "name": "virtual_machine_count",
+          "type": "INT",
+          "description": "Number of virtual machines that are part of this cloud account."
+        },
+        {
+          "name": "linked_projects",
+          "type": "JSON",
+          "description": "A list of projects, this cloud account is assigned to."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "cloud_provider",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_user",
+      "description": "Wiz User",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The display name of the user."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The email address of the user."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the user was created."
+        },
+        {
+          "name": "last_login_at",
+          "type": "TIMESTAMP",
+          "description": "The time when the user was last login to the console."
+        },
+        {
+          "name": "is_suspended",
+          "type": "BOOL",
+          "description": "If true, the user is suspended."
+        },
+        {
+          "name": "identity_provider_type",
+          "type": "STRING",
+          "description": "The auth provider type of the user. Possible values are: WIZ, SAML."
+        },
+        {
+          "name": "is_analytics_enabled",
+          "type": "BOOL",
+          "description": "If true, the user analytics is enabled."
+        },
+        {
+          "name": "ip_address",
+          "type": "IPADDR",
+          "description": "The IP address of the user."
+        },
+        {
+          "name": "role",
+          "type": "JSON",
+          "description": "Specifies the role assigned to the user."
+        },
+        {
+          "name": "effective_assigned_projects",
+          "type": "JSON",
+          "description": "A list of project ids this user was last logged in with. Null value means all projects are allowed."
+        },
+        {
+          "name": "tenant_id",
+          "type": "STRING",
+          "description": "Specifies the tenant the user is a member of."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "identity_provider_type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_user_role",
+      "description": "Wiz User Role",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The display name of the user role."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A unique identifier of the user role."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A human-readable description of the user role."
+        },
+        {
+          "name": "is_project_scoped",
+          "type": "BOOL",
+          "description": "If true, the role is scoped to a specific project."
+        },
+        {
+          "name": "scopes",
+          "type": "JSON",
+          "description": "A list of operation can be performed using the role."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "wiz_vulnerability_finding",
+      "description": "Wiz Vulnerability Finding",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the vulnerability."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The wiz identifier for the vulnerability."
+        },
+        {
+          "name": "detailed_name",
+          "type": "STRING",
+          "description": "The library/package name where the vulnerability was detected."
+        },
+        {
+          "name": "severity",
+          "type": "STRING",
+          "description": "The calculated CVSS 3.x severity from the vendor. Possible values are: NONE, LOW, MEDIUM, HIGH, CRITICAL."
+        },
+        {
+          "name": "fixed_version",
+          "type": "STRING",
+          "description": "The initial version of the library/package where the vulnerability was fixed."
+        },
+        {
+          "name": "detection_method",
+          "type": "STRING",
+          "description": "The detection method for this vulnerability finding. Possible values are: PACKAGE, DEFAULT_PACKAGE, LIBRARY, CONFIG_FILE, OPEN_PORT, STARTUP_SERVICE, CONFIGURATION, CLONED_REPOSITORY, OS, ARTIFACTS_ON_DISK, WINDOWS_REGISTRY, INSTALLED_PROGRAM, WINDOWS_SERVICE, INSTALLED_PROGRAM_BY_SERVICE, FILE_PATH, UNKNOWN."
+        },
+        {
+          "name": "has_exploit",
+          "type": "BOOL",
+          "description": "True, if the vulnerability has a known public exploit."
+        },
+        {
+          "name": "cve_description",
+          "type": "STRING",
+          "description": "The vulnerability description from NVD."
+        },
+        {
+          "name": "cvss_severity",
+          "type": "STRING",
+          "description": "The calculated CVSS 3.x severity from NVD."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The wiz verbose description of how the vulnerability finding was detected, with library/package, detection method, affected versions, severity and remediation suggestion."
+        },
+        {
+          "name": "exploitability_score",
+          "type": "DOUBLE",
+          "description": "The CVSS 3.x exploitability score from NVD."
+        },
+        {
+          "name": "first_detected_at",
+          "type": "TIMESTAMP",
+          "description": "The first time this vulnerability finding was detected on this resource."
+        },
+        {
+          "name": "has_cisa_kev_exploit",
+          "type": "BOOL",
+          "description": "True, if the vulnerability has an exploit in the CISA KEV published catalog."
+        },
+        {
+          "name": "impact_score",
+          "type": "DOUBLE",
+          "description": "The CVSS 3.x impact score from NVD."
+        },
+        {
+          "name": "last_detected_at",
+          "type": "TIMESTAMP",
+          "description": "The last time this vulnerability finding was seen on this resource."
+        },
+        {
+          "name": "link",
+          "type": "STRING",
+          "description": "The link to the vendor vulnerability advisory."
+        },
+        {
+          "name": "location_path",
+          "type": "STRING",
+          "description": "The local path to the package/library/file where the vulnerability was detected."
+        },
+        {
+          "name": "portal_url",
+          "type": "STRING",
+          "description": "The wiz URL for the vulnerability finding of a specific CVE on a specific resource."
+        },
+        {
+          "name": "remediation",
+          "type": "STRING",
+          "description": "The suggested command/method for remediating the vulnerability finding."
+        },
+        {
+          "name": "resolution_reason",
+          "type": "STRING",
+          "description": "The status resolution reason."
+        },
+        {
+          "name": "resolved_at",
+          "type": "TIMESTAMP",
+          "description": "The time this vulnerability finding was resolved."
+        },
+        {
+          "name": "score",
+          "type": "DOUBLE",
+          "description": "The CVSS 3.x score from NVD."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The resolution status of the finding. Possible values are: UNRESOLVED, RESOLVED, PASSED, IGNORED."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "The version of the library/package where the vulnerability was detected."
+        },
+        {
+          "name": "vulnerability_external_id",
+          "type": "STRING",
+          "description": "The vulnerability identifier."
+        },
+        {
+          "name": "vulnerable_asset",
+          "type": "JSON",
+          "description": "The details of the asset where the vulnerability was detected."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "detection_method",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "fixed_version",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "has_cisa_kev_exploit",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "has_exploit",
+          "operators": [
+            "\u003c\u003e",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "severity",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "vulnerability_external_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

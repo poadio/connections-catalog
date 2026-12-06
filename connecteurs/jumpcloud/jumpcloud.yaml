@@ -1,0 +1,53 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-jumpcloud v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: jumpcloud
+name: "JumpCloud"
+family: applications
+description: "Tables de JumpCloud lues par le plugin Steampipe turbot/steampipe-plugin-jumpcloud (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-jumpcloud/blob/v1.3.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://console.jumpcloud.com/api"
+auth:
+  type: "header"
+  header: "x-api-key"
+  secret: "api_key"
+test:
+  method: GET
+  path: "/systemusers?limit=1"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "console.jumpcloud.com"
+fields:
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+  - key: org_id
+    label: "Identifiant de l'organisation"
+    kind: text
+    placeholder: "123a45b6c78d8e9f6gh0769i"
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: jumpcloud
+  repo: turbot/steampipe-plugin-jumpcloud
+  version: v1.3.0
+  commit: 981386206bc205c46d13c6f0363fefa3f1fecedc
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "22f97868dcd88e5946e77bdcdcc67d828f26c5b52e04a47c6fff48f8d691b2a9"
+    linux_arm64: "fd3120195b22755fd7e5ecda549959a7a7e420f12d4c10e2275331841b472560"
+  config:
+    api_key: "{{api_key}}"
+    org_id: "{{org_id}}"

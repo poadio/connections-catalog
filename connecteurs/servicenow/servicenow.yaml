@@ -1,0 +1,64 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-servicenow v1.3.1 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: servicenow
+name: "ServiceNow"
+family: applications
+description: "Tables de ServiceNow lues par le plugin Steampipe turbot/steampipe-plugin-servicenow (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-servicenow/blob/v1.3.1/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "servicenow_sys_user"
+provides:
+  - tabular
+categories:
+  - customer-support
+hosts:
+  - "*.service-now.com"
+fields:
+  - key: instance_url
+    label: "Adresse de l'instance"
+    kind: text
+    required: true
+    placeholder: "https://monentreprise.service-now.com"
+  - key: client_id
+    label: "Identifiant client"
+    kind: text
+    placeholder: "9148ce34f5252110392c96f819dbd422"
+  - key: client_secret
+    label: "Secret client"
+    kind: secret
+  - key: username
+    label: "Identifiant"
+    kind: text
+    placeholder: "john.hill"
+  - key: password
+    label: "Mot de passe"
+    kind: secret
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: servicenow
+  repo: turbot/steampipe-plugin-servicenow
+  version: v1.3.1
+  commit: c9b97cce8c65c300887695cdadcf3d54414f3913
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "22cb4a8f02b099802c8818eebf32608c3d54cfe478c74034517098558f2032a2"
+    linux_arm64: "e7104f48d453fd3815b1c510a3ffcfb348f77e46f09c3c5aaffa2c564eacf503"
+  config:
+    instance_url: "{{instance_url}}"
+    client_id: "{{client_id}}"
+    client_secret: "{{client_secret}}"
+    username: "{{username}}"
+    password: "{{password}}"

@@ -1,0 +1,71 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-azure v1.19.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: azure
+name: "Azure"
+family: infra
+description: "Tables de Azure lues par le plugin Steampipe turbot/steampipe-plugin-azure (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-azure/blob/v1.19.0/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "azure_tenant"
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "login.microsoftonline.com"
+  - "management.azure.com"
+  - "graph.microsoft.com"
+  - "*.vault.azure.net"
+  - "*.core.windows.net"
+fields:
+  - key: tenant_id
+    label: "Identifiant du locataire (tenant)"
+    kind: text
+    required: true
+    placeholder: "00000000-0000-0000-0000-000000000000"
+  - key: subscription_id
+    label: "Identifiant de l'abonnement"
+    kind: text
+    required: true
+    placeholder: "00000000-0000-0000-0000-000000000000"
+  - key: client_id
+    label: "Identifiant client"
+    kind: text
+    required: true
+    placeholder: "00000000-0000-0000-0000-000000000000"
+  - key: client_secret
+    label: "Secret client"
+    kind: secret
+    required: true
+  - key: certificate_password
+    label: "Certificate password"
+    kind: secret
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: azure
+  repo: turbot/steampipe-plugin-azure
+  version: v1.19.0
+  commit: 307112883e015a71f5c46ec083f6f445f590b892
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "0eb5978ca04508de6bb8587d775946e69d57c39458f4bda20697bed0014376e1"
+    linux_arm64: "337e2bbf6a66ab500791a961553eefbde50906436fff632d53bc2f8628cb5199"
+  config:
+    tenant_id: "{{tenant_id}}"
+    subscription_id: "{{subscription_id}}"
+    client_id: "{{client_id}}"
+    client_secret: "{{client_secret}}"
+    certificate_password: "{{certificate_password}}"

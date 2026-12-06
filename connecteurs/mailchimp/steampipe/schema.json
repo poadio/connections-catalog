@@ -1,0 +1,1789 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "mailchimp_authorized_app",
+      "description": "Get a list of an account's registered, connected applications.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID for the application."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the application."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "A short description of the application."
+        },
+        {
+          "name": "users",
+          "type": "JSON",
+          "description": "An array of usernames for users who have linked the app."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_automation",
+      "description": "Get a summary of an account's classic automations.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the automation."
+        },
+        {
+          "name": "create_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the automation was created in ISO 8601 format."
+        },
+        {
+          "name": "emails_sent",
+          "type": "INT",
+          "description": "The total number of emails sent for the automation."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the automation was started in ISO 8601 format."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the automation."
+        },
+        {
+          "name": "recipients",
+          "type": "JSON",
+          "description": "List settings for the automation."
+        },
+        {
+          "name": "removed_subscribers",
+          "type": "JSON",
+          "description": "A list of subscribers removed from the automation workflow."
+        },
+        {
+          "name": "report_summary",
+          "type": "JSON",
+          "description": "A summary of opens and clicks for sent campaigns."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "The settings for the automation workflow."
+        },
+        {
+          "name": "tracking",
+          "type": "JSON",
+          "description": "The tracking options for the automation."
+        },
+        {
+          "name": "trigger_settings",
+          "type": "JSON",
+          "description": "Available triggers for Automation workflows."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the automation."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_automation_email",
+      "description": "Get a summary of the emails in a classic automation workflow.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the automation."
+        },
+        {
+          "name": "archive_url",
+          "type": "STRING",
+          "description": "The link to the campaign's archive version."
+        },
+        {
+          "name": "content_type",
+          "type": "STRING",
+          "description": "How the campaign's content is put together."
+        },
+        {
+          "name": "create_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the campaign was created in ISO 8601 format."
+        },
+        {
+          "name": "emails_sent",
+          "type": "INT",
+          "description": "The total number of emails sent for the campaign."
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "description": "The position of an automation email in a workflow."
+        },
+        {
+          "name": "send_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time a campaign was sent in ISO 8601 format."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the campaign was started in ISO 8601 format."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the automation."
+        },
+        {
+          "name": "workflow_id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies an automation workflow."
+        },
+        {
+          "name": "delay",
+          "type": "JSON",
+          "description": "The delay settings for the automation email."
+        },
+        {
+          "name": "recipients",
+          "type": "JSON",
+          "description": "List settings for the campaign."
+        },
+        {
+          "name": "report_summary",
+          "type": "JSON",
+          "description": "A summary of opens and clicks for sent campaigns."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings for the campaign including the email subject, from name, and from email address."
+        },
+        {
+          "name": "social_card",
+          "type": "JSON",
+          "description": "The preview for the campaign, rendered by social networks like Facebook and Twitter."
+        },
+        {
+          "name": "tracking",
+          "type": "JSON",
+          "description": "The tracking options for the automation."
+        },
+        {
+          "name": "trigger_settings",
+          "type": "JSON",
+          "description": "Available triggers for AutomationEmail workflows."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the automation email."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "workflow_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "workflow_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_automation_queue",
+      "description": "Get information about a classic automation email queue.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the automation."
+        },
+        {
+          "name": "email_address",
+          "type": "STRING",
+          "description": "The list member's email address."
+        },
+        {
+          "name": "email_id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies an email in an Automation workflow."
+        },
+        {
+          "name": "list_id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies a list."
+        },
+        {
+          "name": "next_send",
+          "type": "TIMESTAMP",
+          "description": "The date and time of the next send for the workflow email in ISO 8601 format."
+        },
+        {
+          "name": "workflow_id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies an automation workflow."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "email_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "workflow_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "workflow_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "email_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_batch_operation",
+      "description": "Get a summary of batch requests that have been made.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the batch request."
+        },
+        {
+          "name": "completed_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when all operations in the batch request completed in ISO 8601 format."
+        },
+        {
+          "name": "errored_operations",
+          "type": "INT",
+          "description": "The number of completed operations that returned an error."
+        },
+        {
+          "name": "finished_operations",
+          "type": "INT",
+          "description": "The number of completed operations. This includes operations that returned an error."
+        },
+        {
+          "name": "response_body_url",
+          "type": "STRING",
+          "description": "The URL of the gzipped archive of the results of all the operations."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the batch call."
+        },
+        {
+          "name": "submitted_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time when the server received the batch request in ISO 8601 format."
+        },
+        {
+          "name": "total_operations",
+          "type": "INT",
+          "description": "The total number of operations to complete as part of this batch request. For GET requests requiring pagination, each page counts as a separate operation."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_campaign",
+      "description": "Mailchimp Campaign.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies this campaign."
+        },
+        {
+          "name": "archive_url",
+          "type": "STRING",
+          "description": "The link to the campaign's archive version in ISO 8601 format."
+        },
+        {
+          "name": "content_type",
+          "type": "STRING",
+          "description": "How the campaign's content is put together."
+        },
+        {
+          "name": "create_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time the campaign was created in ISO 8601 format."
+        },
+        {
+          "name": "delivery_status_enabled",
+          "type": "BOOL",
+          "description": "Updates on campaigns in the process of sending."
+        },
+        {
+          "name": "emails_sent",
+          "type": "INT",
+          "description": "The total number of emails sent for this campaign."
+        },
+        {
+          "name": "long_archive_url",
+          "type": "STRING",
+          "description": "The original link to the campaign's archive version."
+        },
+        {
+          "name": "needs_block_refresh",
+          "type": "STRING",
+          "description": "Determines if the campaign needs its blocks refreshed by opening the web-based campaign editor. Deprecated and will always return false."
+        },
+        {
+          "name": "send_time",
+          "type": "TIMESTAMP",
+          "description": "The date and time a campaign was sent."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The current status of the campaign."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Type of the campaign."
+        },
+        {
+          "name": "web_id",
+          "type": "INT",
+          "description": "The ID used in the Mailchimp web application."
+        },
+        {
+          "name": "campaign_content",
+          "type": "JSON",
+          "description": "The HTML, plain-text, and template content for your Mailchimp campaigns."
+        },
+        {
+          "name": "recipients",
+          "type": "JSON",
+          "description": "List settings for the campaign."
+        },
+        {
+          "name": "report_summary",
+          "type": "JSON",
+          "description": "For sent campaigns, a summary of opens, clicks, and e-commerce data."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Settings for the campaign including the subject line, from name, reply-to address, and more."
+        },
+        {
+          "name": "tracking",
+          "type": "JSON",
+          "description": "The tracking options for a campaign."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the campaign."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "create_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "send_time",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_campaign_folder",
+      "description": "Get a list of an account's campaign folders.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies this campaign folder."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the folder."
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "description": "The number of campaigns in the folder."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_list",
+      "description": "Get information about all contact lists in the account.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies this list."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the list."
+        },
+        {
+          "name": "beamer_address",
+          "type": "STRING",
+          "description": "The list's email beamer address."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time that this list was created in ISO 8601 format."
+        },
+        {
+          "name": "email_type_option",
+          "type": "BOOL",
+          "description": "Whether the list supports multiple formats for emails."
+        },
+        {
+          "name": "list_rating",
+          "type": "INT",
+          "description": "An auto-generated activity score for the list (0-5)."
+        },
+        {
+          "name": "notify_on_subscribe",
+          "type": "STRING",
+          "description": "The email address to send subscribe notifications to."
+        },
+        {
+          "name": "notify_on_unsubscribe",
+          "type": "STRING",
+          "description": "The email address to send unsubscribe notifications to."
+        },
+        {
+          "name": "permission_reminder",
+          "type": "STRING",
+          "description": "The permission reminder for the list."
+        },
+        {
+          "name": "subscribe_url_long",
+          "type": "STRING",
+          "description": "The full version of this list's subscribe form (host will vary)."
+        },
+        {
+          "name": "subscribe_url_short",
+          "type": "STRING",
+          "description": "The full version of this list's subscribe form (host will vary)."
+        },
+        {
+          "name": "use_archive_bar",
+          "type": "BOOL",
+          "description": "Whether campaigns for this list use the Archive Bar in archives by default."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Legacy - visibility settings are no longer used Possible values: 'pub' or 'prv'."
+        },
+        {
+          "name": "campaign_defaults",
+          "type": "JSON",
+          "description": "Default values for campaigns created for this list."
+        },
+        {
+          "name": "contact",
+          "type": "JSON",
+          "description": "Contact information displayed in campaign footers to comply with international spam laws."
+        },
+        {
+          "name": "modules",
+          "type": "JSON",
+          "description": "Any list-specific modules installed for this list."
+        },
+        {
+          "name": "stats",
+          "type": "JSON",
+          "description": "Stats for the list. Many of these are cached for at least five minutes."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "date_created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_root",
+      "description": "The root directory returns details about the Mailchimp user account.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "account_name",
+          "type": "STRING",
+          "description": "The name of the account."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The account email address."
+        },
+        {
+          "name": "last_login",
+          "type": "TIMESTAMP",
+          "description": "The date and time of the last login for this account in ISO 8601 format."
+        },
+        {
+          "name": "pro_enabled",
+          "type": "BOOL",
+          "description": "Whether the account includes Mailchimp Pro."
+        },
+        {
+          "name": "role",
+          "type": "STRING",
+          "description": "The user role for the account."
+        },
+        {
+          "name": "total_subscribers",
+          "type": "INT",
+          "description": "The total number of subscribers across all lists in the account."
+        },
+        {
+          "name": "contact",
+          "type": "JSON",
+          "description": "Information about the account contact."
+        },
+        {
+          "name": "industry_stats",
+          "type": "JSON",
+          "description": "The average campaign statistics for all campaigns in the account's specified industry."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_store",
+      "description": "List of E-commerce Stores.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "The unique identifier for the store."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the store."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time the store was created in ISO 8601 format."
+        },
+        {
+          "name": "currency_code",
+          "type": "STRING",
+          "description": "The three-letter ISO 4217 code for the currency that the store accepts."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "The store domain. The store domain must be unique within a user account."
+        },
+        {
+          "name": "email_address",
+          "type": "STRING",
+          "description": "The email address for the store."
+        },
+        {
+          "name": "list_id",
+          "type": "STRING",
+          "description": "The unique identifier for the list that's associated with the store."
+        },
+        {
+          "name": "money_format",
+          "type": "STRING",
+          "description": "The currency format for the store."
+        },
+        {
+          "name": "phone",
+          "type": "STRING",
+          "description": "The store phone number."
+        },
+        {
+          "name": "platform",
+          "type": "STRING",
+          "description": "The e-commerce platform of the store."
+        },
+        {
+          "name": "primary_locale",
+          "type": "STRING",
+          "description": "The primary locale for the store."
+        },
+        {
+          "name": "timezone",
+          "type": "STRING",
+          "description": "The timezone for the store."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "The date and time the store was last updated in ISO 8601 format."
+        },
+        {
+          "name": "address",
+          "type": "JSON",
+          "description": "The store address."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_template",
+      "description": "Get a list of an account's templates.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "The ID for the application."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the application."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Returns whether the template is still active."
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "description": "If available, the category the template is listed in."
+        },
+        {
+          "name": "created_by",
+          "type": "STRING",
+          "description": "The login name for template's creator."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "The date and time the template was created in ISO 8601 format."
+        },
+        {
+          "name": "drag_and_drop",
+          "type": "BOOL",
+          "description": "Whether the template uses the drag and drop editor."
+        },
+        {
+          "name": "folder_id",
+          "type": "STRING",
+          "description": "The id of the folder the template is currently in."
+        },
+        {
+          "name": "responsive",
+          "type": "BOOL",
+          "description": "Whether the template contains media queries to make it responsive."
+        },
+        {
+          "name": "share_url",
+          "type": "STRING",
+          "description": "The URL used for template sharing."
+        },
+        {
+          "name": "thumbnail",
+          "type": "STRING",
+          "description": "If available, the URL for a thumbnail of the template."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The type of template."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created_by",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "date_created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "\u003c",
+            "\u003c=",
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "folder_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "type",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "mailchimp_template_folder",
+      "description": "Get a list of an account's template folders.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Mailchimp account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "A string that uniquely identifies this template folder."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the folder."
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "description": "The number of templates in the folder."
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "description": "The title of the resource."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

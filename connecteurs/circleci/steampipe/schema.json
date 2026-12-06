@@ -1,0 +1,1126 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "circleci_build",
+      "description": "A CircleCI build is a result of a single execution of a workflow.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "build_num",
+          "type": "INT",
+          "description": "Sequential number of build."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "A unique identification for the project in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e/\u003crepo_name\u003e."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "Organization that pipeline belongs to, in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e."
+        },
+        {
+          "name": "reponame",
+          "type": "STRING",
+          "description": "Repository name."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Organization username."
+        },
+        {
+          "name": "branch",
+          "type": "STRING",
+          "description": "Branch used to build the code."
+        },
+        {
+          "name": "build_url",
+          "type": "STRING",
+          "description": "Build URL."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the build."
+        },
+        {
+          "name": "all_commit_details",
+          "type": "JSON",
+          "description": "Commit details."
+        },
+        {
+          "name": "author_email",
+          "type": "STRING",
+          "description": "Author email."
+        },
+        {
+          "name": "author_name",
+          "type": "STRING",
+          "description": "Author name."
+        },
+        {
+          "name": "build_parameters",
+          "type": "JSON",
+          "description": "Any parameter optional or required to build."
+        },
+        {
+          "name": "build_time_millis",
+          "type": "INT",
+          "description": "Duration of the build."
+        },
+        {
+          "name": "canceled",
+          "type": "BOOL",
+          "description": "Indicates if the build was canceled."
+        },
+        {
+          "name": "committer_date",
+          "type": "TIMESTAMP",
+          "description": "Committer Date."
+        },
+        {
+          "name": "committer_email",
+          "type": "STRING",
+          "description": "Committer email."
+        },
+        {
+          "name": "committer_name",
+          "type": "STRING",
+          "description": "Committer name."
+        },
+        {
+          "name": "failed",
+          "type": "BOOL",
+          "description": "Indicates if the build failed."
+        },
+        {
+          "name": "infrastructure_fail",
+          "type": "BOOL",
+          "description": "Indicates if the build failed due to infrastructure."
+        },
+        {
+          "name": "is_first_green_build",
+          "type": "BOOL",
+          "description": "Indicates if this is the first succeeded build of the project."
+        },
+        {
+          "name": "lifecycle",
+          "type": "STRING",
+          "description": "Build lifecycle."
+        },
+        {
+          "name": "outcome",
+          "type": "STRING",
+          "description": "Result of the build."
+        },
+        {
+          "name": "parallel",
+          "type": "INT",
+          "description": "Number of parallel executions."
+        },
+        {
+          "name": "platform",
+          "type": "STRING",
+          "description": "Platform version where build ran."
+        },
+        {
+          "name": "previous",
+          "type": "JSON",
+          "description": "Previous build."
+        },
+        {
+          "name": "queued_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the build was queued."
+        },
+        {
+          "name": "retries",
+          "type": "JSON",
+          "description": "Number of build retries."
+        },
+        {
+          "name": "retry_of",
+          "type": "INT",
+          "description": "Precedent build of the retry."
+        },
+        {
+          "name": "ssh_users",
+          "type": "JSON",
+          "description": "SSH users with access to the build, if any."
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "description": "Start time of the build."
+        },
+        {
+          "name": "stop_time",
+          "type": "TIMESTAMP",
+          "description": "Stop time of the build."
+        },
+        {
+          "name": "subject",
+          "type": "STRING",
+          "description": "Commit message that triggered the build."
+        },
+        {
+          "name": "timed_out",
+          "type": "BOOL",
+          "description": "Indicates if the build got timed out."
+        },
+        {
+          "name": "usage_queued_at",
+          "type": "TIMESTAMP",
+          "description": "Usage queued time."
+        },
+        {
+          "name": "user",
+          "type": "JSON",
+          "description": "User who triggered the build to run."
+        },
+        {
+          "name": "vcs_revision",
+          "type": "STRING",
+          "description": "VCS Revision."
+        },
+        {
+          "name": "vcs_tag",
+          "type": "STRING",
+          "description": "VCS Tag."
+        },
+        {
+          "name": "vcs_url",
+          "type": "STRING",
+          "description": "VCS URL."
+        },
+        {
+          "name": "workflows",
+          "type": "JSON",
+          "description": "Workflow which ran the build."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_context",
+      "description": "CircleCI context provide a mechanism for securing and sharing environment variables across projects.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the context."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "A unique identification for the organization in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The context name."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when context was created."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_context_environment_variable",
+      "description": "CircleCI context environment variables store customer data that is used by projects.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "context_id",
+          "type": "STRING",
+          "description": "Unique key for the context."
+        },
+        {
+          "name": "variable",
+          "type": "STRING",
+          "description": "Variable name."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when pipeline was created."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when variable was updated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_insights_workflow_run",
+      "description": "Get insights on project workflows runs.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "A unique identification for the project in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e/\u003crepo_name\u003e."
+        },
+        {
+          "name": "workflow_name",
+          "type": "STRING",
+          "description": "The name of the workflow."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the workflow."
+        },
+        {
+          "name": "branch",
+          "type": "STRING",
+          "description": "The VCS branch of a Workflow's trigger."
+        },
+        {
+          "name": "duration",
+          "type": "INT",
+          "description": "Duration of the workflow in seconds."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the workflow was created."
+        },
+        {
+          "name": "stopped_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when workflow was stopped."
+        },
+        {
+          "name": "credits_used",
+          "type": "INT",
+          "description": "The number of credits used during execution."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Workflow status."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "workflow_name",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "branch",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created_at",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_organization",
+      "description": "CircleCI organization is a representation of a VCS account ownership.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the organization."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "A unique identification for the organization in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The organization name."
+        },
+        {
+          "name": "vcs_type",
+          "type": "STRING",
+          "description": "Version control system of the organization."
+        },
+        {
+          "name": "avatar_url",
+          "type": "STRING",
+          "description": "Avatar icon of the organization."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_pipeline",
+      "description": "CircleCI pipelines are the highest-level unit of work, encompassing a project’s full .circleci/config.yml file.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "A unique identification for the project in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e/\u003crepo_name\u003e."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the pipeline."
+        },
+        {
+          "name": "number",
+          "type": "INT",
+          "description": "A second identifier for the pipeline."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when the pipeline was created."
+        },
+        {
+          "name": "errors",
+          "type": "JSON",
+          "description": "A list of errors while executing pipeline's jobs."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The state of the pipeline."
+        },
+        {
+          "name": "trigger_parameters",
+          "type": "JSON",
+          "description": "Any parameter for pipeline triggering."
+        },
+        {
+          "name": "trigger",
+          "type": "JSON",
+          "description": "What triggers the pipeline to run."
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when pipeline was updated."
+        },
+        {
+          "name": "vcs",
+          "type": "JSON",
+          "description": "Version control system of the pipeline"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_slug",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_project",
+      "description": "A CircleCI project shares the name of the code repository for which it automates workflows, tests, and deployment.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "slug",
+          "type": "STRING",
+          "description": "A unique identification for the project in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e/\u003crepo_name\u003e."
+        },
+        {
+          "name": "organization_slug",
+          "type": "STRING",
+          "description": "Organization that pipeline belongs to, in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Organization or person's username who owns the repository."
+        },
+        {
+          "name": "reponame",
+          "type": "STRING",
+          "description": "Name of the repository the project represents."
+        },
+        {
+          "name": "vcs_url",
+          "type": "STRING",
+          "description": "VCS URL."
+        },
+        {
+          "name": "default_branch",
+          "type": "STRING",
+          "description": "Default branch name of the repository the project represents."
+        },
+        {
+          "name": "env_vars",
+          "type": "JSON",
+          "description": "Environment variables set on the project."
+        },
+        {
+          "name": "checkout_keys",
+          "type": "JSON",
+          "description": "Keys used to checkout the code from VCS."
+        },
+        {
+          "name": "branches",
+          "type": "JSON",
+          "description": "Branches of the repository the project represents."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "circleci_workflow",
+      "description": "Workflows define a list of jobs and their run order.",
+      "columns": [
+        {
+          "name": "login_id",
+          "type": "STRING",
+          "description": "Unique identifier for the account login."
+        },
+        {
+          "name": "canceled_by",
+          "type": "STRING",
+          "description": "ID of the user who canceled the workflow."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when workflow was created."
+        },
+        {
+          "name": "errored_by",
+          "type": "STRING",
+          "description": "ID of the user who caused the workflow to error."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique key for the workflow."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Human readable name of the workflow."
+        },
+        {
+          "name": "pipeline_id",
+          "type": "STRING",
+          "description": "Unique key for the pipeline."
+        },
+        {
+          "name": "pipeline_number",
+          "type": "INT",
+          "description": "A second identifier for the pipeline."
+        },
+        {
+          "name": "project_slug",
+          "type": "STRING",
+          "description": "A unique identification for the project in the form of: \u003cvcs_type\u003e/\u003corg_name\u003e/\u003crepo_name\u003e."
+        },
+        {
+          "name": "started_by",
+          "type": "STRING",
+          "description": "Id of the user who started the workflow."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Workflow status."
+        },
+        {
+          "name": "stopped_at",
+          "type": "TIMESTAMP",
+          "description": "Timestamp of when workflow was stopped."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "pipeline_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "login_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

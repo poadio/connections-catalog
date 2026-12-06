@@ -1,0 +1,61 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-newrelic v1.3.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: newrelic
+name: "New Relic"
+family: applications
+description: "Tables de New Relic lues par le plugin Steampipe turbot/steampipe-plugin-newrelic (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "simple-icons"
+  version: "16.39.0"
+  license: "CC0-1.0"
+  url: "https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/newrelic.svg"
+docs: "https://github.com/turbot/steampipe-plugin-newrelic/blob/v1.3.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://api.newrelic.com/v2"
+base_url_editable: true
+auth:
+  type: "header"
+  header: "Api-Key"
+  secret: "api_key"
+test:
+  method: GET
+  path: "/users.json"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "api.newrelic.com"
+  - "api.eu.newrelic.com"
+fields:
+  - key: api_key
+    label: "Clé d'API"
+    kind: secret
+    required: true
+  - key: region
+    label: "Région"
+    kind: select
+    default: "us"
+    placeholder: "us"
+    options:
+      - { value: "us", label: "États-Unis" }
+      - { value: "eu", label: "Europe" }
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: newrelic
+  repo: turbot/steampipe-plugin-newrelic
+  version: v1.3.0
+  commit: 5872b650ff1db1670b32b10db8c9e3ba2352b563
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "8ebe4e38425f3149c356195a11af61706ac80f5476d65f8526036c630a1f4ef7"
+    linux_arm64: "ca9e679189a174a5e9855478a447722d509bc24ac93fcaecd23e66d3ea120205"
+  config:
+    api_key: "{{api_key}}"
+    region: "{{region}}"

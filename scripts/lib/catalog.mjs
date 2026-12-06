@@ -21,10 +21,12 @@ export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
 // 3 : serveur MCP distant (`mcp` des types, lu à partir de l'engine 0.78) ; contient le 2
 export const SCHEMA_VERSION = 3;
 /** Le schéma 3 (clé « mcp ») n'est lu qu'à partir de l'engine 0.78.0 : min_engine du permalink. */
-export const MIN_ENGINE = '0.78.0';
+// 0.79.1 : auth et « Tester » faits par le plugin (auth.type plugin, test.kind plugin) ; les engines plus anciens
+// gardent le catalogue désigné par catalogs.connections du permalink
+export const MIN_ENGINE = '0.79.1';
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
-const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql']);
+const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql', 'plugin']);
 const TEMPLATE = /\{\{\s*([^}]*?)\s*\}\}/g;
 const FIELD_KEY = /^[a-z][a-z0-9_]{0,40}$/;
 
@@ -397,6 +399,11 @@ function checkResolved(t, file, err) {
       // L'adresse entière est le secret (flux iCal…) : son hôte doit être déclaré dans hosts
       needField('url', { secret: true });
       break;
+    case 'plugin':
+      // Auth faite par le plugin Steampipe seul (SigV4, client_credentials…) : ses champs lui vont par config
+      if (!t.steampipe) err(file, '/auth/type', 'auth.type « plugin » : seulement pour un type à plugin (steampipe)');
+      if (t.base_url) err(file, '/base_url', 'base_url sans objet pour auth.type « plugin »');
+      break;
     case 'postgres':
     case 'mysql':
       for (const key of ['host', 'port', 'database', 'user', 'password']) {
@@ -410,7 +417,13 @@ function checkResolved(t, file, err) {
   // Test.
   const testKind = t.test?.kind ?? 'http';
   if (t.test) {
-    if (testKind === 'http') {
+    if (testKind === 'plugin') {
+      // « Tester » lit une ligne d'une table du plugin (engine 0.79.1) ; meta (npm run meta-check) vérifie qu'elle en est une
+      if (!t.steampipe) err(file, '/test/kind', 'test « plugin » : seulement pour un type à plugin (steampipe)');
+      if (!t.test.table) err(file, '/test/table', 'test « plugin » : table obligatoire');
+    } else if (t.auth.type === 'plugin') {
+      err(file, '/test/kind', 'auth.type « plugin » : test.kind « plugin » attendu (meta n’appelle pas le service)');
+    } else if (testKind === 'http') {
       if (!t.test.path) err(file, '/test/path', 'un test http doit donner son chemin');
       if (!t.test.method) err(file, '/test/method', 'un test http doit donner sa méthode');
     } else if (testKind !== t.auth.type) {

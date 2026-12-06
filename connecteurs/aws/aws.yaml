@@ -1,0 +1,56 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-aws v1.38.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: aws
+name: "AWS"
+family: infra
+description: "Tables de AWS lues par le plugin Steampipe turbot/steampipe-plugin-aws (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-aws/blob/v1.38.0/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "aws_account"
+provides:
+  - tabular
+categories:
+  - developer-tools
+hosts:
+  - "*.amazonaws.com"
+fields:
+  - key: default_region
+    label: "Région"
+    kind: text
+    required: true
+    placeholder: "eu-west-3"
+  - key: access_key
+    label: "Identifiant de clé d'accès"
+    kind: text
+    required: true
+  - key: secret_key
+    label: "Clé d'accès secrète"
+    kind: secret
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: aws
+  repo: turbot/steampipe-plugin-aws
+  version: v1.38.0
+  commit: c9d9d1134eeee8b72e58603a22c0d367c4754084
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "32b2e53a0b75faad51109b1a0a298d1598c4d62ba51f78207758b584bcffd0cc"
+    linux_arm64: "54a29d31d4215d75892724447747884e6162a9a197b775d0c199355098c6501b"
+  config:
+    default_region: "{{default_region}}"
+    access_key: "{{access_key}}"
+    secret_key: "{{secret_key}}"

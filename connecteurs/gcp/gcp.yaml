@@ -1,0 +1,54 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-gcp v1.15.0 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: gcp
+name: "GCP"
+family: infra
+description: "Tables de GCP lues par le plugin Steampipe turbot/steampipe-plugin-gcp (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-gcp/blob/v1.15.0/docs/index.md"
+verified: false
+# Appel de « Tester » (GET léger du service) et appels HTTP de la connexion, par la sortie : le secret ne part que vers
+# les hôtes du type. Écrit depuis http: de scripts/steampipe/paquets.yaml.
+base_url: "https://cloudresourcemanager.googleapis.com/v1"
+auth:
+  type: "signature"
+  signature: "google-service-account"
+  service_account: "service_account"
+  scopes: ["https://www.googleapis.com/auth/cloud-platform.read-only"]
+test:
+  method: GET
+  path: "/projects?pageSize=1"
+provides:
+  - http
+categories:
+  - developer-tools
+hosts:
+  - "*.googleapis.com"
+fields:
+  - key: project
+    label: "Projet"
+    kind: text
+    required: true
+  - key: service_account
+    label: "Clé du compte de service (JSON)"
+    kind: secret_textarea
+    required: true
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: gcp
+  repo: turbot/steampipe-plugin-gcp
+  version: v1.15.0
+  commit: 6e82a0317aa2f421ae44516adccb7d458359625d
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "3d1477ef171dc680939e23f946b17f75a1425a3ab50f70ed3e2bd32c4e808160"
+    linux_arm64: "c049f171967ff0aae1ab82f066410d78bc1ab4c093e0a0adc63425c39f4ea8af"
+  config:
+    project: "{{project}}"
+    credentials: "{{service_account}}"

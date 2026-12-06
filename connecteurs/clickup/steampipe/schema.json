@@ -1,0 +1,1049 @@
+{
+  "sdk_version": "5.6.1",
+  "tables": [
+    {
+      "name": "clickup_folder",
+      "description": "Obtain folders by specifying either an id or a space_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the folder."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the given folder."
+        },
+        {
+          "name": "order_index",
+          "type": "INT",
+          "description": "The order index of the folder."
+        },
+        {
+          "name": "override_statuses",
+          "type": "BOOL",
+          "description": "Indicates if statuses can be overriden within the folder."
+        },
+        {
+          "name": "hidden",
+          "type": "BOOL",
+          "description": "Indicates if the folder is hidden."
+        },
+        {
+          "name": "space_id",
+          "type": "STRING",
+          "description": "Unique identifier of the space to which the folder belongs."
+        },
+        {
+          "name": "task_count",
+          "type": "INT",
+          "description": "Count of tasks within the folder."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates if the folder is archived."
+        },
+        {
+          "name": "statuses",
+          "type": "JSON",
+          "description": "An array of status objects for the valid statuses within the folder."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "space_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ]
+    },
+    {
+      "name": "clickup_folderless_list",
+      "description": "Obtain lists not associated to a folder by providing a space_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the list."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the list."
+        },
+        {
+          "name": "order_index",
+          "type": "INT",
+          "description": "Order index of the list."
+        },
+        {
+          "name": "content",
+          "type": "STRING",
+          "description": "Content description of the list."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the list."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "Priority of the list."
+        },
+        {
+          "name": "assignee_id",
+          "type": "INT",
+          "description": "Unique identifier of the user to whom the list is assigned."
+        },
+        {
+          "name": "assignee",
+          "type": "STRING",
+          "description": "Username of the user to whom the list is assigned."
+        },
+        {
+          "name": "assignee_email",
+          "type": "STRING",
+          "description": "Email address of the user to whom the list is assigned."
+        },
+        {
+          "name": "task_count",
+          "type": "STRING",
+          "description": "Count of tasks on the list."
+        },
+        {
+          "name": "due_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the list is due."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when work on the list was started."
+        },
+        {
+          "name": "folder_id",
+          "type": "STRING",
+          "description": "Unique identifier of the folder the list belongs to."
+        },
+        {
+          "name": "folder",
+          "type": "STRING",
+          "description": "Name of the folder the list belongs to."
+        },
+        {
+          "name": "space_id",
+          "type": "STRING",
+          "description": "Unique identifier of the space the list belongs to."
+        },
+        {
+          "name": "space",
+          "type": "STRING",
+          "description": "Name of the space the list belongs to."
+        },
+        {
+          "name": "statuses",
+          "type": "JSON",
+          "description": "An array of status objects for available statuses within the list."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates if the list is archived."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "space_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": []
+    },
+    {
+      "name": "clickup_goal",
+      "description": "Obtain goals by specifying either an id or a team_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the goal."
+        },
+        {
+          "name": "pretty_id",
+          "type": "STRING",
+          "description": "Pretty identifier for the goal."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the given goal."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "Identifier for the team to which the goal is assigned."
+        },
+        {
+          "name": "creator_id",
+          "type": "INT",
+          "description": "Identifier for the user whom created the goal."
+        },
+        {
+          "name": "owner_id",
+          "type": "INT",
+          "description": "Identifier for the user designated as the owner of the goal."
+        },
+        {
+          "name": "owner_email",
+          "type": "STRING",
+          "description": "Email address for the user designated as the owner of the goal."
+        },
+        {
+          "name": "owner_username",
+          "type": "STRING",
+          "description": "Username of the user designated as the owner of the goal."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The color associated with the goal."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the goal was created."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when work on the goal was started."
+        },
+        {
+          "name": "due_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the goal is due."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Textual description of the goal."
+        },
+        {
+          "name": "private",
+          "type": "BOOL",
+          "description": "Indicates if the goal is private."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates if the goal is archived."
+        },
+        {
+          "name": "multiple_owners",
+          "type": "BOOL",
+          "description": "Indicates if the goal has/supports multiple owners."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the goal was last updated."
+        },
+        {
+          "name": "folder_id",
+          "type": "STRING",
+          "description": "identifier for the folder of the goal."
+        },
+        {
+          "name": "pinned",
+          "type": "BOOL",
+          "description": "Indicates if the goal is pinned."
+        },
+        {
+          "name": "owners",
+          "type": "JSON",
+          "description": "An array of owners if multiple owners are assigned to the goal."
+        },
+        {
+          "name": "percent_completed",
+          "type": "DOUBLE",
+          "description": "Numeric representation of how complete the goal is."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "team_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ]
+    },
+    {
+      "name": "clickup_list",
+      "description": "Obtain lists that are associated to a folder by specifying either an id or a folder_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the list."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the list."
+        },
+        {
+          "name": "order_index",
+          "type": "INT",
+          "description": "Order index of the list."
+        },
+        {
+          "name": "content",
+          "type": "STRING",
+          "description": "Content description of the list."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the list."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "Priority of the list."
+        },
+        {
+          "name": "assignee_id",
+          "type": "INT",
+          "description": "Unique identifier of the user to whom the list is assigned."
+        },
+        {
+          "name": "assignee",
+          "type": "STRING",
+          "description": "Username of the user to whom the list is assigned."
+        },
+        {
+          "name": "assignee_email",
+          "type": "STRING",
+          "description": "Email address of the user to whom the list is assigned."
+        },
+        {
+          "name": "task_count",
+          "type": "STRING",
+          "description": "Count of tasks on the list."
+        },
+        {
+          "name": "due_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the list is due."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when work on the list was started."
+        },
+        {
+          "name": "folder_id",
+          "type": "STRING",
+          "description": "Unique identifier of the folder the list belongs to."
+        },
+        {
+          "name": "folder",
+          "type": "STRING",
+          "description": "Name of the folder the list belongs to."
+        },
+        {
+          "name": "space_id",
+          "type": "STRING",
+          "description": "Unique identifier of the space the list belongs to."
+        },
+        {
+          "name": "space",
+          "type": "STRING",
+          "description": "Name of the space the list belongs to."
+        },
+        {
+          "name": "statuses",
+          "type": "JSON",
+          "description": "An array of status objects for available statuses within the list."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates if the list is archived."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "folder_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ]
+    },
+    {
+      "name": "clickup_list_member",
+      "description": "Obtain members of a specific list by specifying a list_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Unique Identifier of the user."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username of the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address of the user."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "The color associated with the user."
+        },
+        {
+          "name": "profile_picture",
+          "type": "STRING",
+          "description": "URL of the profile picture for the user."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "Initials of the user."
+        },
+        {
+          "name": "list_id",
+          "type": "STRING",
+          "description": "Identifier for the list the user is a member of."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "list_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ],
+      "get": []
+    },
+    {
+      "name": "clickup_space",
+      "description": "Obtain spaces by specifying either an id or a team_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the space."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name of the space."
+        },
+        {
+          "name": "private",
+          "type": "BOOL",
+          "description": "Indicates if the space is designated as a private space."
+        },
+        {
+          "name": "multiple_assignees",
+          "type": "BOOL",
+          "description": "Indicates if the space supports multiple assignees to tasks, etc."
+        },
+        {
+          "name": "due_dates",
+          "type": "BOOL",
+          "description": "Indicates if the space has due dates enabled."
+        },
+        {
+          "name": "sprints",
+          "type": "BOOL",
+          "description": "Indicates if the space has sprints enabled."
+        },
+        {
+          "name": "time_tracking",
+          "type": "BOOL",
+          "description": "Indicates if the space has time tracking enabled."
+        },
+        {
+          "name": "time_estimates",
+          "type": "BOOL",
+          "description": "Indicates if the space has time estimates enabled."
+        },
+        {
+          "name": "points",
+          "type": "BOOL",
+          "description": "Indicates if the space has points enabled."
+        },
+        {
+          "name": "custom_items",
+          "type": "BOOL",
+          "description": "Indicates if the space has custom items enabled."
+        },
+        {
+          "name": "tags",
+          "type": "BOOL",
+          "description": "Indicates if the space has tags enabled."
+        },
+        {
+          "name": "milestones",
+          "type": "BOOL",
+          "description": "Indicates if the space has milestones enabled."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates if the space is archived."
+        },
+        {
+          "name": "statuses",
+          "type": "JSON",
+          "description": "An array os statuses available on the space."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING"
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "team_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ]
+    },
+    {
+      "name": "clickup_task",
+      "description": "Obtain tasks by a specific id or by providing either a team_id or list_id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique string identifier for the task."
+        },
+        {
+          "name": "custom_id",
+          "type": "STRING",
+          "description": "Custom identifier for the task."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name given to the task."
+        },
+        {
+          "name": "text_content",
+          "type": "STRING",
+          "description": "The textual content of the task."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "The description on the task."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of the task."
+        },
+        {
+          "name": "order_index",
+          "type": "STRING",
+          "description": "Order index of the task."
+        },
+        {
+          "name": "date_created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the task was created."
+        },
+        {
+          "name": "date_updated",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the task was last updated."
+        },
+        {
+          "name": "date_closed",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the task was closed."
+        },
+        {
+          "name": "archived",
+          "type": "BOOL",
+          "description": "Indicates if the task is archived."
+        },
+        {
+          "name": "creator_id",
+          "type": "INT",
+          "description": "Identifier for the user whom created the task."
+        },
+        {
+          "name": "creator",
+          "type": "STRING",
+          "description": "Username of the user whom created the task."
+        },
+        {
+          "name": "creator_email",
+          "type": "STRING",
+          "description": "Email address of the user whom created the task."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "An array of tags associated with the task."
+        },
+        {
+          "name": "parent",
+          "type": "STRING",
+          "description": "Unique identifier for the parent task."
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "description": "The priority of the task."
+        },
+        {
+          "name": "due_date",
+          "type": "STRING",
+          "description": "Timestamp when the task is due."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when work on the task was started."
+        },
+        {
+          "name": "points",
+          "type": "INT",
+          "description": "Points attributed to the task."
+        },
+        {
+          "name": "time_estimate",
+          "type": "INT",
+          "description": "Estimate (in ms) of how long is required to complete the task."
+        },
+        {
+          "name": "dependencies",
+          "type": "JSON",
+          "description": "An array of task dependencies."
+        },
+        {
+          "name": "linked_tasks",
+          "type": "JSON",
+          "description": "An array of json objects to identify linked tasks."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "Unique identifier for the team associated with the task."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Direct URL to the task."
+        },
+        {
+          "name": "permission_level",
+          "type": "STRING",
+          "description": "Permission level associated to the task."
+        },
+        {
+          "name": "list_id",
+          "type": "STRING",
+          "description": "Identifier of the list the task belongs to."
+        },
+        {
+          "name": "list",
+          "type": "STRING",
+          "description": "Name of the list the task belongs to."
+        },
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Identifier of the project the task belongs to."
+        },
+        {
+          "name": "project",
+          "type": "STRING",
+          "description": "Name of the project the task belongs to."
+        },
+        {
+          "name": "folder_id",
+          "type": "STRING",
+          "description": "Identifier of the folder the task belongs to."
+        },
+        {
+          "name": "folder",
+          "type": "STRING",
+          "description": "Name of the folder the task belongs to."
+        },
+        {
+          "name": "space_id",
+          "type": "STRING",
+          "description": "Identifier of the space the task belongs to."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "team_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "list_id",
+          "operators": [
+            "="
+          ],
+          "require": "any_of"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "archived",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ]
+    },
+    {
+      "name": "clickup_task_assignee",
+      "description": "Obtain assignees for a specific task by specifying a task_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Identifier for the task assignee."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username for the task assignee."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address for the task assignee."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Color associated with the task assignee."
+        },
+        {
+          "name": "profile_picture",
+          "type": "STRING",
+          "description": "URL for the profile picture of the task assignee."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The initials of the task assignee."
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "description": "Unique identifier for the task."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "task_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ],
+      "get": []
+    },
+    {
+      "name": "clickup_task_watcher",
+      "description": "Obtain watchers for a specific task by specifying a task_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Identifier for the task assignee."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username for the task assignee."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address for the task assignee."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Color associated with the task assignee."
+        },
+        {
+          "name": "profile_picture",
+          "type": "STRING",
+          "description": "URL for the profile picture of the task assignee."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The initials of the task assignee."
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "description": "Unique identifier for the task."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "task_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ],
+      "get": []
+    },
+    {
+      "name": "clickup_team",
+      "description": "Obtain teams associated with your user token.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the team."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name given to the team."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Color associated with the team."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [],
+      "get": []
+    },
+    {
+      "name": "clickup_team_member",
+      "description": "Obtain members for a specific team by specifying a task_id.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INT",
+          "description": "Identifier for the user."
+        },
+        {
+          "name": "username",
+          "type": "STRING",
+          "description": "Username for the user."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "Email address for the user."
+        },
+        {
+          "name": "color",
+          "type": "STRING",
+          "description": "Color associated with the user."
+        },
+        {
+          "name": "profile_picture",
+          "type": "STRING",
+          "description": "URL for the profile picture of the user."
+        },
+        {
+          "name": "initials",
+          "type": "STRING",
+          "description": "The initials of the user."
+        },
+        {
+          "name": "last_active",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the user was last active."
+        },
+        {
+          "name": "date_joined",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the user actually joined the team."
+        },
+        {
+          "name": "date_invited",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the user was invited to join the team."
+        },
+        {
+          "name": "team_id",
+          "type": "STRING",
+          "description": "Unique identifier for the team."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form, e.g. connection_name."
+        }
+      ],
+      "list": [
+        {
+          "name": "team_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        }
+      ],
+      "get": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Type écrit par scripts/steampipe/import.mjs depuis le plugin Steampipe turbot/steampipe-plugin-salesforce v1.3.1 (Apache-2.0,
+# voir NOTICE) : champs tirés de sa configuration, hôtes revus dans scripts/steampipe/paquets.yaml. Ne pas modifier
+# à la main : le script réécrit ce fichier.
+id: salesforce
+name: "Salesforce"
+family: applications
+description: "Tables de Salesforce lues par le plugin Steampipe turbot/steampipe-plugin-salesforce (Apache-2.0), exécuté par poad."
+icon: icon.svg
+icon_source:
+  origin: "poad"
+  license: "CC0-1.0"
+docs: "https://github.com/turbot/steampipe-plugin-salesforce/blob/v1.3.1/docs/index.md"
+verified: false
+# Auth et « Tester » par le plugin (engine 0.79.1) : les champs, secrets compris, vont au plugin par sa configuration ;
+# meta ne compose aucun en-tête. « Tester » lit une ligne de la table ci-dessous, par poad-files et la sortie.
+auth:
+  type: "plugin"
+test:
+  kind: plugin
+  table: "salesforce_user"
+provides:
+  - tabular
+categories:
+  - sales-crm
+hosts:
+  - "*.salesforce.com"
+fields:
+  - key: url
+    label: "Adresse de l'instance"
+    kind: text
+    required: true
+    placeholder: "https://monentreprise.my.salesforce.com"
+  - key: username
+    label: "Identifiant"
+    kind: text
+    placeholder: "user@example.com"
+  - key: password
+    label: "Mot de passe"
+    kind: secret
+  - key: token
+    label: "Jeton d'API"
+    kind: secret
+  - key: client_id
+    label: "Identifiant client"
+    kind: text
+    placeholder: "3MVG99E3Ry5mh4z_FakeID"
+# Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la CI de ce dépôt depuis
+# l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque lancement ; tables dans
+# steampipe/schema.json. Bloc écrit par scripts/steampipe/import.mjs (paquets.yaml).
+steampipe:
+  plugin: salesforce
+  repo: turbot/steampipe-plugin-salesforce
+  version: v1.3.1
+  commit: 9d6bb7d8d9eb99eaa8bfb641e3fbc3eabda74510
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "5880c2527fe6b85b9fc1424886fedceeb6fd489b5dd6b0cff0df37e2de5fca26"
+    linux_arm64: "1a09db9c03b69cc0732539f1b9c6384b327c056d8306bd2c38338f3d7c404c51"
+  config:
+    url: "{{url}}"
+    username: "{{username}}"
+    password: "{{password}}"
+    token: "{{token}}"
+    client_id: "{{client_id}}"
