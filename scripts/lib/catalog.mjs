@@ -18,7 +18,10 @@ export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
  * changement que les engines déjà publiés ne savent pas lire.
  */
 // 2 : tables d'API (`tables` des types, lues à partir de l'engine 0.77)
-export const SCHEMA_VERSION = 2;
+// 3 : serveur MCP distant (`mcp` des types, lu à partir de l'engine 0.78) ; contient le 2
+export const SCHEMA_VERSION = 3;
+/** Le schéma 3 (clé « mcp ») n'est lu qu'à partir de l'engine 0.78.0 : min_engine du permalink. */
+export const MIN_ENGINE = '0.78.0';
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
 const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql']);
@@ -321,6 +324,14 @@ function checkResolved(t, file, err) {
   for (const [name, value] of Object.entries(t.headers ?? {})) {
     if (!/^[A-Za-z0-9-]+$/.test(name)) err(file, `/headers/${name}`, `nom d’en-tête invalide : « ${name} »`);
     checkTemplates(`/headers/${name}`, value);
+  }
+  // Serveur MCP (schéma 3) : same_as vise une action REST du type ; un outil caché n'a pas à y être aussi
+  if (t.mcp) {
+    const ids = new Set((t.actions ?? []).map((a) => a.id));
+    for (const [tool, id] of Object.entries(t.mcp.same_as ?? {})) {
+      if (!ids.has(id)) err(file, `/mcp/same_as/${tool}`, `action REST « ${id} » inconnue du type`);
+    }
+    for (const tool of t.mcp.hide ?? []) if (t.mcp.same_as?.[tool]) err(file, `/mcp/hide`, `« ${tool} » est à la fois caché et associé à une action (same_as)`);
   }
   if (t.per_user === true && t.auth.type !== 'oauth2') err(file, '/per_user', 'per_user : seulement avec auth.type oauth2');
   if (t.per_user_default === true && t.auth.type !== 'oauth2') err(file, '/per_user_default', 'per_user_default : seulement avec auth.type oauth2');
