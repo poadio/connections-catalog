@@ -1,0 +1,90 @@
+# Converti depuis la pièce Activepieces « wafeq » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: wafeq
+name: Wafeq
+family: applications
+description: Logiciel de comptabilité dans le cloud pour la facturation, les factures, les dépenses et les rapports fiscaux (ZATCA, EAU FTA).
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/wafeq
+source:
+  origin: activepieces
+  piece: wafeq
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - accounting
+base_url: https://api.wafeq.com/v1
+base_url_editable: false
+hosts:
+  - api.wafeq.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "**How to get your Wafeq API Key:** 1. Log in to your [Wafeq account](https://app.wafeq.com/accounts/signup/). 2. In the left-side menu, open the **Developer** section and click **API Keys**. 3. Click **Create new key** and copy the key — you won't be able to see it again. 4. Click **Enable API**. The API is available on the **Starter plan** or higher (including free trials). 5. Paste the key…"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "Api-Key "
+test:
+  method: GET
+  path: /organization/
+provides:
+  - http
+actions:
+  - id: report_invoice_to_tax_authority
+    version: 1.0.0
+    label: Signaler la facture à l'autorité fiscale
+    label_en: Report Invoice to Tax Authority
+    description: Soumettre une facture à l'autorité fiscale (ZATCA en Arabie Saoudite, FTA en Émirats Arabes Unis). La facture doit déjà être finalisée dans Wafeq avant de pouvoir la signaler.
+    description_en: Submit an invoice to the tax authority (ZATCA in Saudi Arabia, FTA in UAE). The invoice must already be finalized in Wafeq before you can report it.
+    method: POST
+    path: /invoices/{{invoice}}/tax-authority/report/
+    headers:
+      X-Wafeq-Idempotency-Key: "{{idempotency_key}}"
+    params:
+      - key: invoice
+        label: Facture
+        label_en: Invoice
+        type: text
+        required: true
+        hint: Choisissez la facture à soumettre. ⚠️ La facture doit d'abord être dans le statut "Finalisé" - si vous venez de la créer en tant que brouillon, changer son statut à Finalized dans Wafeq avant d'exécuter cette action. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Pick which invoice to submit. ⚠️ The invoice must be in "Finalized" status first — if you just created it as a Draft, change its status to Finalized in Wafeq before running this action. Identifier, as the API expects it.
+      - key: idempotency_key
+        label: Clé de protection en double
+        label_en: Duplicate Protection Key
+        type: text
+        hint: Avancé. Si le flux tente cette étape, l'envoi de la même clé empêche de créer un doublon. La plupart des utilisateurs peuvent laisser ce champ vide.
+        hint_en: Advanced. If the flow retries this step, sending the same key prevents creating a duplicate. Most users can leave this blank.
+  - id: convert_quote_to_invoice
+    version: 1.0.0
+    label: Convertir le devis en facture
+    label_en: Convert Quote to Invoice
+    description: Transformez un devis accepté par le client en une facture réelle. La nouvelle facture copie le client, les articles de ligne et les totaux du devis.
+    description_en: Turn a customer-accepted quote into a real invoice. The new invoice copies the customer, line items, and totals from the quote.
+    method: POST
+    path: /quotes/{{quote}}/invoice/
+    headers:
+      X-Wafeq-Idempotency-Key: "{{idempotency_key}}"
+    params:
+      - key: quote
+        label: Devis
+        label_en: Quote
+        type: text
+        required: true
+        hint: Choisissez le devis que vous souhaitez convertir en facture. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Pick the quote you want to convert into an invoice. Identifier, as the API expects it.
+      - key: idempotency_key
+        label: Clé de protection en double
+        label_en: Duplicate Protection Key
+        type: text
+        hint: Avancé. Si le flux tente cette étape, l'envoi de la même clé empêche de créer un doublon. La plupart des utilisateurs peuvent laisser ce champ vide.
+        hint_en: Advanced. If the flow retries this step, sending the same key prevents creating a duplicate. Most users can leave this blank.

@@ -1,0 +1,102 @@
+{
+  "id": "sendr",
+  "piece": "sendr",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": null,
+  "actions": [
+    {
+      "id": "list_sheets",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sheet",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_sheet_columns",
+      "cases": [
+        {
+          "params": {
+            "sheet": "valeur-sheet"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/sheet/valeur-sheet/column",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_page_templates",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/page-template/list",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "get_page_template_variables",
+      "cases": [
+        {
+          "params": {
+            "template": "valeur-template"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/page-template/valeur-template/variables",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list_webhooks",
+      "cases": [
+        {
+          "params": {},
+          "expected": {
+            "method": "GET",
+            "path": "/api/v1/webhook",
+            "query": [],
+            "auth": {
+              "header": "x-api-key",
+              "value": "faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/sendr/sendr.yaml"
+}

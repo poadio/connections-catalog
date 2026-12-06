@@ -1,0 +1,57 @@
+# Converti depuis la pièce Activepieces « intruder » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: intruder
+name: Intruder
+family: applications
+description: Intruder est une puissante plate-forme de gestion de vulnérabilité qui aide les entreprises à identifier, évaluer et corriger les risques liés à la sécurité à travers leurs actifs numériques. Grâce à ses fonctions de numérisation complètes et à son interface conviviale, Intruder permet aux…
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/intruder
+source:
+  origin: activepieces
+  piece: intruder
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - developer-tools
+base_url: https://api.intruder.io/v1
+base_url_editable: false
+hosts:
+  - api.intruder.io
+fields:
+  - key: api_key
+    label: Intruder API Key
+    hint: Clé API pour Intruder. Téléchargez-la depuis votre compte Intruder.
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /health
+provides:
+  - http
+actions:
+  - id: search_for_atarget
+    version: 1.0.0
+    label: Rechercher une cible
+    label_en: Search For a Target
+    description: Rechercher des cibles par adresse
+    description_en: Search for targets by address
+    method: GET
+    path: /targets/
+    query:
+      address: "{{address}}"
+    params:
+      - key: address
+        label: Adresse cible
+        label_en: Target Address
+        type: text
+        required: true
+        hint: L'adresse ou le domaine à rechercher (par exemple, exemple.com, 192.168.1.1)
+        hint_en: The address or domain to search for (e.g., example.com, 192.168.1.1)

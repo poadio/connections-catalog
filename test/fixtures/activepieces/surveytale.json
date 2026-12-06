@@ -1,0 +1,20 @@
+{
+  "id": "surveytale",
+  "piece": "surveytale",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/api/v1/management/me",
+    "query": [],
+    "auth": {
+      "header": "x-api-key",
+      "value": "faux-secret-0123456789"
+    }
+  },
+  "actions": [],
+  "file": "connecteurs/surveytale/surveytale.yaml"
+}

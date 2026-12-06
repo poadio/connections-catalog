@@ -1,0 +1,109 @@
+# Converti depuis la pièce Activepieces « appfollow » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: appfollow
+name: AppFollow
+family: applications
+description: Appfollow aide à gérer et améliorer les avis et évaluations des applications.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/appfollow
+source:
+  origin: activepieces
+  piece: appfollow
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+base_url: https://api.appfollow.io/api/v2
+base_url_editable: false
+hosts:
+  - api.appfollow.io
+fields:
+  - key: api_key
+    label: Appfollow API Key
+    hint: "Pour obtenir votre clé API : 1. Allez à [Appfollow platform](https://watch.appfollow.io/apps/) 2. Inscrivez-vous ou connectez-vous à votre compte 3. Cliquez sur \"Intégrations\" dans la barre latérale de gauche 4. Naviguez vers la section \"Tableau de bord API\" 5. Créez un nouveau jeton API ou l'utilisation existante 6. Copiez et enregistrez votre jeton API"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-AppFollow-API-Token
+test:
+  method: GET
+  path: /account/users
+provides:
+  - http
+actions:
+  - id: add_user
+    version: 1.0.0
+    label: Ajouter un utilisateur
+    label_en: Add user
+    description: Ajoute un nouvel utilisateur au compte Appfollow
+    description_en: Adds a new user to the Appfollow account
+    method: POST
+    path: /users/add
+    body:
+      name: "{{name}}"
+      email: "{{email}}"
+      role: "{{role}}"
+    params:
+      - key: name
+        label: Nom
+        label_en: Name
+        type: text
+        required: true
+        hint: Nom de l'utilisateur à ajouter
+        hint_en: Name of the user to be added
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        required: true
+        hint: Courriel de l'utilisateur à ajouter
+        hint_en: Email of the user to be added
+      - key: role
+        label: Rôle
+        label_en: Role
+        type: text
+        required: true
+        hint: Rôle de l'utilisateur à ajouter
+        hint_en: Role of the user to be added
+  - id: reply_to_review
+    version: 1.0.0
+    label: Répondre à la revue
+    label_en: Reply to Review
+    description: Répondre à un examen spécifique dans une plage de dates pour une demande sélectionnée et la collecte
+    description_en: Reply to a specific review within a date range for a selected application and collection
+    method: POST
+    path: /reviews/reply
+    body:
+      ext_id: "{{app_ext_id}}"
+      review_id: "{{review_id}}"
+      answer_text: "{{answer_text}}"
+    params:
+      - key: app_ext_id
+        label: Application
+        label_en: Application
+        type: text
+        required: true
+        hint: Sélectionnez l'application Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the application Identifier, as the API expects it.
+      - key: review_id
+        label: ID de la revue
+        label_en: Review ID
+        type: text
+        required: true
+        hint: Sélectionnez l'ID de la revue Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the Review ID Identifier, as the API expects it.
+      - key: answer_text
+        label: Texte de réponse
+        label_en: Answer Text
+        type: textarea
+        required: true
+        hint: Texte de la réponse à la révision
+        hint_en: Text of the reply to the review

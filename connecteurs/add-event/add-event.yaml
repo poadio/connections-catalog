@@ -1,0 +1,71 @@
+# Converti depuis la pièce Activepieces « add-event » 0.1.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: add-event
+name: AddEvent
+family: applications
+description: Create and manage calendars, events, and RSVPs with AddEvent — the add-to-calendar service.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/add-event
+source:
+  origin: activepieces
+  piece: add-event
+  version: 0.1.4
+  license: MIT
+verified: false
+categories:
+  - productivity
+base_url: https://api.addevent.com/calevent/v2
+base_url_editable: false
+hosts:
+  - api.addevent.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "**Authenticate with your AddEvent API key.** 1. Sign in to your AddEvent account at https://dashboard.addevent.com. 2. Open **Account → Settings** (https://dashboard.addevent.com/account/settings). 3. Copy your **API key** and paste it below. Note: API access requires a paid AddEvent plan — the free Hobby plan does not support the API."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /calendars?page_size=1
+provides:
+  - http
+actions:
+  - id: delete_event
+    version: 1.0.0
+    label: Supprimer l'événement
+    label_en: Delete Event
+    description: Deletes an event on your AddEvent calendar.
+    description_en: Deletes an event on your AddEvent calendar.
+    method: DELETE
+    path: /events/{{event_id}}
+    params:
+      - key: event_id
+        label: Evénement
+        label_en: Event
+        type: text
+        required: true
+        hint: Start typing to search your events by title. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Start typing to search your events by title. Identifier, as the API expects it.
+  - id: delete_calendar_subscriber
+    version: 1.0.0
+    label: Delete Calendar Subscriber
+    label_en: Delete Calendar Subscriber
+    description: Deletes a subscriber from your AddEvent calendar.
+    description_en: Deletes a subscriber from your AddEvent calendar.
+    method: DELETE
+    path: /subscribers/{{subscriber_id}}
+    params:
+      - key: subscriber_id
+        label: Subscriber
+        label_en: Subscriber
+        type: text
+        required: true
+        hint: Pick a calendar above to narrow this list. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Pick a calendar above to narrow this list. Identifier, as the API expects it.

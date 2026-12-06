@@ -1,0 +1,41 @@
+# Converti depuis la pièce Activepieces « surveytale » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: surveytale
+name: SurveyTale
+family: applications
+description: Expérimentez la plateforme de gestion des enquêtes et des commentaires
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/surveytale
+source:
+  origin: activepieces
+  piece: surveytale
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - business-intelligence
+  - forms-surveys
+base_url: https://app.surveytale.com/api/v1
+base_url_editable: false
+hosts:
+  - app.surveytale.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "**How to get your API Key:** 1. Login to your SurveyTale account. 2. On the bottom-left, click on your account dropdown. 3. Select 'Organization' from the popup menu. 4. Select the 'API Keys' tab. 5. Click on 'Add API Key'. 6. On the popup form, enter the 'API Key Label' and under Project Access click \"Add Permission\", select the desired project and assign \"Read\" permission. 7. Copy the API key…"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: x-api-key
+test:
+  method: GET
+  path: /management/me
+provides:
+  - http

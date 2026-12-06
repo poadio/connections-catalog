@@ -1,0 +1,168 @@
+# Converti depuis la pièce Activepieces « waitwhile » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: waitwhile
+name: WaitWhile
+family: applications
+description: Attendre Alors est une plate-forme de planification de rendez-vous et de gestion de file d'attente.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/waitwhile
+source:
+  origin: activepieces
+  piece: waitwhile
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - commerce
+base_url: https://api.waitwhile.com/v2
+base_url_editable: false
+hosts:
+  - api.waitwhile.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "To get your Waitwhile API Key: 1. Go to the [Integrations Settings](https://v2.waitwhile.com/account/integrations) page in your Waitwhile account 2. Create a new API Key (or use an existing one) 3. Copy the API Key and paste it here"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: apikey
+test:
+  method: GET
+  path: /locations
+provides:
+  - http
+actions:
+  - id: create_acustomer
+    version: 1.0.0
+    label: Créer un client
+    label_en: Create a customer
+    description: Créer un nouveau client en attente pendant
+    description_en: Create a new customer in Waitwhile
+    method: POST
+    path: /customers
+    body:
+      firstName: "{{first_name}}"
+      lastName: "{{last_name}}"
+      phone: "{{phone}}"
+      email: "{{email}}"
+      tags: "{{tags}}"
+    params:
+      - key: first_name
+        label: First Name
+        label_en: First Name
+        type: text
+        required: true
+        hint: Prénom du client
+        hint_en: Customer first name
+      - key: last_name
+        label: Last Name
+        label_en: Last Name
+        type: text
+        hint: Nom du client
+        hint_en: Customer last name
+      - key: phone
+        label: Téléphone
+        label_en: Phone
+        type: text
+        hint: Numéro de téléphone du client
+        hint_en: Customer phone number
+      - key: email
+        label: Courriel
+        label_en: Email
+        type: text
+        hint: Adresse e-mail du client
+        hint_en: Customer email address
+      - key: tags
+        label: Tags
+        label_en: Tags
+        type: list
+        items: text
+        hint: Tags associés au client
+        hint_en: Tags associated with the customer
+  - id: create_or_update_avisit
+    version: 1.0.0
+    label: Créer ou mettre à jour une visite
+    label_en: Create or Update a Visit
+    description: Créer une nouvelle visite ou mettre à jour une visite existante en attente
+    description_en: Create a new visit or update an existing visit in Waitwhile
+    method: POST
+    path: /visits
+    body:
+      id: "{{id}}"
+      customerId: "{{customer_id}}"
+      locationId: "{{location_id}}"
+      notes: "{{notes}}"
+      partySize: "{{party_size}}"
+      startDate: "{{start_date}}"
+    params:
+      - key: id
+        label: ID de la visite
+        label_en: Visit ID
+        type: text
+        hint: Sélectionnez un ID de visite Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select a Visit ID Identifier, as the API expects it.
+      - key: customer_id
+        label: ID du client
+        label_en: Customer ID
+        type: text
+        required: true
+        hint: Sélectionnez un ID client
+        hint_en: Select a Customer ID
+        options_from:
+          path: /customers
+          items: results
+          value: id
+          label: name
+      - key: location_id
+        label: Localisation
+        label_en: Location
+        type: text
+        required: true
+        hint: Sélectionnez un emplacement
+        hint_en: Select a Location
+        options_from:
+          path: /locations
+          items: results
+          value: id
+          label: name
+      - key: notes
+        label: Notes
+        label_en: Notes
+        type: textarea
+        hint: Notes de visite
+        hint_en: Visit notes
+      - key: party_size
+        label: Taille de la fête
+        label_en: Party Size
+        type: number
+        hint: Nombre de personnes dans le groupe
+        hint_en: Number of people in the party
+      - key: start_date
+        label: Date de début
+        label_en: Start Date
+        type: text
+        hint: Date/heure de début au format ISO (par exemple, 2024-01-01T10:00:00Z)
+        hint_en: Start date/time in ISO format (e.g., 2024-01-01T10:00:00Z)
+  - id: delete_avisit
+    version: 1.0.0
+    label: Supprimer une visite
+    label_en: Delete a visit
+    description: Supprimer définitivement une visite de la base de données. La visite ne sera plus récupérable et ne sera plus prise en compte dans les analyses.
+    description_en: Permanently remove a visit from the database. The visit will no longer be retrievable and will not be factored into analytics.
+    method: DELETE
+    path: /visits/{{visit_id}}
+    params:
+      - key: visit_id
+        label: ID de la visite
+        label_en: Visit ID
+        type: text
+        required: true
+        hint: Sélectionnez un ID de visite Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select a Visit ID Identifier, as the API expects it.

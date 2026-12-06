@@ -1,0 +1,38 @@
+# Converti depuis la pièce Activepieces « bonjoro » 0.2.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: bonjoro
+name: Bonjoro
+family: applications
+description: Envoyer des messages vidéo personnels pour ravir les clients
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/bonjoro
+source:
+  origin: activepieces
+  piece: bonjoro
+  version: 0.2.2
+  license: MIT
+verified: false
+categories:
+  - customer-support
+base_url: https://www.bonjoro.com/api/v2
+base_url_editable: false
+hosts:
+  - www.bonjoro.com
+fields:
+  - key: api_key
+    label: Clé API
+    hint: La clé API de votre compte Bonjoro
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /users
+provides:
+  - http

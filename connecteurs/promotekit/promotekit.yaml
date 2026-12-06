@@ -1,0 +1,294 @@
+# Converti depuis la pièce Activepieces « promotekit » 0.4.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: promotekit
+name: PromoteKit
+family: applications
+description: Plateforme de marketing d'affiliation intégrée à Stripe.
+extends: generique-bearer
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/promotekit
+source:
+  origin: activepieces
+  piece: promotekit
+  version: 0.4.4
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://www.promotekit.com/api/v1
+base_url_editable: false
+hosts:
+  - www.promotekit.com
+fields:
+  - key: api_key
+    label: API Key
+    hint: "Pour obtenir votre clé API : 1. Connectez-vous à votre tableau de bord PromoteKit. 2. Allez dans **Settings > API Keys**. 3. Cliquez sur **Create API Key**. 4. Copiez la clé et collez-la ici."
+    kind: secret
+    required: true
+auth:
+  secret: api_key
+test:
+  method: GET
+  path: /affiliates?limit=1
+provides:
+  - http
+actions:
+  - id: list_affiliates
+    version: 1.0.0
+    label: Lister les affiliés
+    label_en: List Affiliates
+    description: Lister tous les affiliés de votre compte PromoteKit.
+    description_en: List all affiliates in your PromoteKit account.
+    method: GET
+    path: /affiliates
+    query:
+      page: "{{page}}"
+      limit: "{{limit}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: "Numéro de page à récupérer. Par défaut : 1."
+        hint_en: Page number to retrieve. Defaults to 1.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: "Nombre d'affiliés par page (max 100). Par défaut : 10."
+        hint_en: Number of affiliates per page (max 100). Defaults to 10.
+  - id: find_affiliate
+    version: 1.0.0
+    label: Trouver un affilié
+    label_en: Find Affiliate
+    description: Obtenir les détails d'un affilié spécifique par son ID.
+    description_en: Get details of a specific affiliate by ID.
+    method: GET
+    path: /affiliates/{{affiliate_id}}
+    params:
+      - key: affiliate_id
+        label: ID de l'affilié
+        label_en: Affiliate ID
+        type: text
+        required: true
+        hint: L'ID de l'affilié à récupérer.
+        hint_en: The ID of the affiliate to retrieve.
+  - id: create_affiliate
+    version: 1.0.0
+    label: Créer un affilié
+    label_en: Create Affiliate
+    description: Créer un nouvel affilié dans PromoteKit.
+    description_en: Create a new affiliate in PromoteKit.
+    method: POST
+    path: /affiliates
+    body:
+      email: "{{email}}"
+      first_name: "{{first_name}}"
+      last_name: "{{last_name}}"
+      campaign_id: "{{campaign_id}}"
+    params:
+      - key: email
+        label: E-mail
+        label_en: Email
+        type: text
+        required: true
+        hint: L'adresse e-mail du nouvel affilié.
+        hint_en: The email address of the new affiliate.
+      - key: first_name
+        label: Prénom
+        label_en: First Name
+        type: text
+      - key: last_name
+        label: Nom
+        label_en: Last Name
+        type: text
+      - key: campaign_id
+        label: Campagne
+        label_en: Campaign
+        type: text
+        hint: Sélectionnez la campagne pour cet affilié. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the campaign for this affiliate. Identifier, as the API expects it.
+  - id: list_referrals
+    version: 1.0.0
+    label: Lister les parrainages
+    label_en: List Referrals
+    description: Lister tous les parrainages de votre compte PromoteKit.
+    description_en: List all referrals in your PromoteKit account.
+    method: GET
+    path: /referrals
+    query:
+      page: "{{page}}"
+      limit: "{{limit}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: "Numéro de page à récupérer. Par défaut : 1."
+        hint_en: Page number to retrieve. Defaults to 1.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: "Nombre de parrainages par page (max 100). Par défaut : 10."
+        hint_en: Number of referrals per page (max 100). Defaults to 10.
+  - id: find_referral
+    version: 1.0.0
+    label: Trouver un parrainage
+    label_en: Find Referral
+    description: Obtenir les détails d'un parrainage spécifique par son ID.
+    description_en: Get details of a specific referral by ID.
+    method: GET
+    path: /referrals/{{referral_id}}
+    params:
+      - key: referral_id
+        label: ID du parrainage
+        label_en: Referral ID
+        type: text
+        required: true
+        hint: L'ID du parrainage à récupérer.
+        hint_en: The ID of the referral to retrieve.
+  - id: create_referral
+    version: 1.0.0
+    label: Créer un parrainage
+    label_en: Create Referral
+    description: Créer un nouveau parrainage dans PromoteKit.
+    description_en: Create a new referral in PromoteKit.
+    method: POST
+    path: /referrals
+    body:
+      email: "{{email}}"
+      affiliate_id: "{{affiliate_id}}"
+    params:
+      - key: email
+        label: E-mail
+        label_en: Email
+        type: text
+        required: true
+        hint: L'adresse e-mail de la personne parrainée.
+        hint_en: The email address of the referred person.
+      - key: affiliate_id
+        label: Affilié
+        label_en: Affiliate
+        type: text
+        required: true
+        hint: Sélectionnez l'affilié. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the affiliate. Identifier, as the API expects it.
+  - id: list_commissions
+    version: 1.0.0
+    label: Lister les commissions
+    label_en: List Commissions
+    description: Lister toutes les commissions de votre compte PromoteKit.
+    description_en: List all commissions in your PromoteKit account.
+    method: GET
+    path: /commissions
+    query:
+      page: "{{page}}"
+      limit: "{{limit}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: "Numéro de page à récupérer. Par défaut : 1."
+        hint_en: Page number to retrieve. Defaults to 1.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: "Nombre de commissions par page (max 100). Par défaut : 10."
+        hint_en: Number of commissions per page (max 100). Defaults to 10.
+  - id: find_commission
+    version: 1.0.0
+    label: Trouver une commission
+    label_en: Find Commission
+    description: Obtenir les détails d'une commission spécifique par son ID.
+    description_en: Get details of a specific commission by ID.
+    method: GET
+    path: /commissions/{{commission_id}}
+    params:
+      - key: commission_id
+        label: ID de la commission
+        label_en: Commission ID
+        type: text
+        required: true
+        hint: L'ID de la commission à récupérer.
+        hint_en: The ID of the commission to retrieve.
+  - id: list_campaigns
+    version: 1.0.0
+    label: Lister les campagnes
+    label_en: List Campaigns
+    description: Lister toutes les campagnes de votre compte PromoteKit.
+    description_en: List all campaigns in your PromoteKit account.
+    method: GET
+    path: /campaigns
+    query:
+      limit: "100"
+  - id: find_campaign
+    version: 1.0.0
+    label: Trouver une campagne
+    label_en: Find Campaign
+    description: Obtenir les détails d'une campagne spécifique par son ID.
+    description_en: Get details of a specific campaign by ID.
+    method: GET
+    path: /campaigns/{{campaign_id}}
+    params:
+      - key: campaign_id
+        label: ID de la campagne
+        label_en: Campaign ID
+        type: text
+        required: true
+        hint: L'ID de la campagne à récupérer.
+        hint_en: The ID of the campaign to retrieve.
+  - id: list_payouts
+    version: 1.0.0
+    label: Lister les paiements
+    label_en: List Payouts
+    description: Lister tous les paiements de votre compte PromoteKit.
+    description_en: List all payouts in your PromoteKit account.
+    method: GET
+    path: /payouts
+    query:
+      page: "{{page}}"
+      limit: "{{limit}}"
+    params:
+      - key: page
+        label: Page
+        label_en: Page
+        type: number
+        default: 1
+        hint: "Numéro de page à récupérer. Par défaut : 1."
+        hint_en: Page number to retrieve. Defaults to 1.
+      - key: limit
+        label: Limite
+        label_en: Limit
+        type: number
+        default: 10
+        hint: "Nombre de paiements par page (max 100). Par défaut : 10."
+        hint_en: Number of payouts per page (max 100). Defaults to 10.
+  - id: find_payout
+    version: 1.0.0
+    label: Trouver un paiement
+    label_en: Find Payout
+    description: Obtenir les détails d'un paiement spécifique par son ID.
+    description_en: Get details of a specific payout by ID.
+    method: GET
+    path: /payouts/{{payout_id}}
+    params:
+      - key: payout_id
+        label: ID du paiement
+        label_en: Payout ID
+        type: text
+        required: true
+        hint: L'ID du paiement à récupérer.
+        hint_en: The ID of the payout to retrieve.

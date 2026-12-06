@@ -1,0 +1,56 @@
+# Converti depuis la pièce Activepieces « slidespeak » 0.2.3 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: slidespeak
+name: SlideSpeak
+family: applications
+description: SlideSpeak
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://app.slidespeak.co/settings/developer
+source:
+  origin: activepieces
+  piece: slidespeak
+  version: 0.2.3
+  license: MIT
+verified: false
+categories:
+  - content-files
+  - productivity
+base_url: https://api.slidespeak.co/api/v1
+base_url_editable: false
+hosts:
+  - api.slidespeak.co
+fields:
+  - key: api_key
+    label: API Key
+    hint: Vous pouvez obtenir votre clé API en accédant à [API Settings](https://app.slidespeak.co/settings/developer).
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-API-key
+test:
+  method: GET
+  path: /me
+provides:
+  - http
+actions:
+  - id: get_task_status
+    version: 1.0.0
+    label: Get Task Status
+    label_en: Get Task Status
+    description: Obtient le statut de la tâche par ID.
+    description_en: Gets status of task by id.
+    method: GET
+    path: /task_status/{{task_id}}
+    params:
+      - key: task_id
+        label: Task ID
+        label_en: Task ID
+        type: text
+        required: true

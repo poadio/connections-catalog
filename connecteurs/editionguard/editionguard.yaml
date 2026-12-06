@@ -1,0 +1,105 @@
+# Converti depuis la pièce Activepieces « editionguard » 0.2.4 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: editionguard
+name: EditionGuard
+family: applications
+description: DRM et exécution sécurisées du livre électronique — protéger et livrer des fichiers EPUB, MOBI et PDF avec Adobe DRM, Readium LCP ou DRM social.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/editionguard
+source:
+  origin: activepieces
+  piece: editionguard
+  version: 0.2.4
+  license: MIT
+verified: false
+categories:
+  - content-files
+base_url: https://app.editionguard.com/api/v2
+base_url_editable: false
+hosts:
+  - app.editionguard.com
+fields:
+  - key: api_key
+    label: API Token
+    hint: Votre jeton API EditionGuard. **Comment obtenir votre jeton API :** 1. Connectez-vous à votre [tableau de bord EditionGuard](https://app.editionguard.com) 2. Allez dans **Paramètres** (menu du haut) 3. Trouvez la section **API** et copiez votre **Jeton d'API de repo**
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: Authorization
+  prefix: "token "
+test:
+  method: GET
+  path: /book?page_size=1
+provides:
+  - http
+actions:
+  - id: send_ebook_download_links
+    version: 1.0.0
+    label: Envoyer des liens de téléchargement de livres électroniques
+    label_en: Send eBook Download Links
+    description: Crée une transaction pour un livre électronique et envoie le(s) lien(s) de téléchargement à votre client. Renvoie le lien de téléchargement que vous pouvez livrer par e-mail ou tout autre canal.
+    description_en: Creates a transaction for an eBook and sends the download link(s) to your customer. Returns the download link you can deliver by email or any other channel.
+    method: POST
+    path: /transaction
+    body:
+      resource_id: "{{resource_id}}"
+      customer_email: "{{customer_email}}"
+      order_number: "{{order_number}}"
+      quantity: "{{quantity}}"
+      watermark_name: "{{watermark_name}}"
+      watermark_email: "{{watermark_email}}"
+      watermark_phone: "{{watermark_phone}}"
+    params:
+      - key: resource_id
+        label: livre électronique
+        label_en: eBook
+        type: text
+        required: true
+        hint: Sélectionnez le livre électronique à envoyer à votre client. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the eBook to send to your customer. Identifier, as the API expects it.
+      - key: customer_email
+        label: E-mail du client
+        label_en: Customer Email
+        type: text
+        required: true
+        hint: L'adresse e-mail du client où les instructions de téléchargement seront envoyées.
+        hint_en: The customer's email address where the download instructions will be sent.
+      - key: order_number
+        label: Numéro de commande
+        label_en: Order Number
+        type: text
+        required: true
+        hint: Votre numéro de référence de commande ou de transaction (par exemple depuis votre plateforme eCommerce). Utilisé pour le suivi et le reporting.
+        hint_en: Your order or transaction reference number (e.g. from your eCommerce platform). Used for tracking and reporting.
+      - key: quantity
+        label: Quantité
+        label_en: Quantity
+        type: number
+        default: 1
+        hint: Nombre de liens de téléchargement à générer. Utilisez 1 pour une seule copie. Augmentez pour les licences multi-sièges ou multi-périphériques.
+        hint_en: Number of download links to generate. Use 1 for a single copy. Increase for multi-seat or multi-device licenses.
+      - key: watermark_name
+        label: Nom complet du client (Social DRM)
+        label_en: Customer's Full Name (Social DRM)
+        type: text
+        hint: Ne s'applique que lorsque le livre électronique utilise **DRM social (EditionMark)**. Le nom du client sera intégré comme filigrane visible dans le livre électronique. Laissez vide pour les livres Adobe DRM ou Readium LCP.
+        hint_en: Only applies when the eBook uses **Social DRM (EditionMark)**. The customer's name will be embedded as a visible watermark in the eBook. Leave empty for Adobe DRM or Readium LCP books.
+      - key: watermark_email
+        label: Courriel du client pour filigrane (Social DRM)
+        label_en: Customer's Email for Watermark (Social DRM)
+        type: text
+        hint: Ne s'applique que lorsque le livre électronique utilise **DRM social (EditionMark)**. Cet e-mail sera intégré comme filigrane. Laissez vide pour les livres Adobe DRM ou Readium LCP.
+        hint_en: Only applies when the eBook uses **Social DRM (EditionMark)**. This email will be embedded as a watermark. Leave empty for Adobe DRM or Readium LCP books.
+      - key: watermark_phone
+        label: Téléphone du client pour le filigrane (Social DRM)
+        label_en: Customer's Phone for Watermark (Social DRM)
+        type: text
+        hint: Ne s'applique que lorsque le livre électronique utilise **DRM social (EditionMark)**. Ce numéro de téléphone sera intégré comme filigrane. Laissez vide pour les livres Adobe DRM ou Readium LCP.
+        hint_en: Only applies when the eBook uses **Social DRM (EditionMark)**. This phone number will be embedded as a watermark. Leave empty for Adobe DRM or Readium LCP books.

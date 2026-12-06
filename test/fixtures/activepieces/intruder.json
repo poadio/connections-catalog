@@ -1,0 +1,45 @@
+{
+  "id": "intruder",
+  "piece": "intruder",
+  "version": "0.1.2",
+  "auth": {},
+  "fields": {
+    "api_key": "faux-secret-0123456789"
+  },
+  "test": {
+    "method": "GET",
+    "path": "/v1/health",
+    "query": [],
+    "auth": {
+      "header": "authorization",
+      "value": "Bearer faux-secret-0123456789"
+    }
+  },
+  "actions": [
+    {
+      "id": "search_for_atarget",
+      "cases": [
+        {
+          "params": {
+            "address": "valeur-address"
+          },
+          "expected": {
+            "method": "GET",
+            "path": "/v1/targets/",
+            "query": [
+              [
+                "address",
+                "valeur-address"
+              ]
+            ],
+            "auth": {
+              "header": "authorization",
+              "value": "Bearer faux-secret-0123456789"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "file": "connecteurs/intruder/intruder.yaml"
+}

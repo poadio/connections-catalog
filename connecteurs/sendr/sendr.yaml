@@ -1,0 +1,97 @@
+# Converti depuis la pièce Activepieces « sendr » 0.1.2 (licence MIT, voir NOTICE) par
+# scripts/import-activepieces : non vérifié contre le service (verified: false). Ne pas modifier à la main sans retirer
+# la pièce du paquet : le convertisseur réécrit ce fichier.
+id: sendr
+name: Sendr
+family: applications
+description: Créez des pages de destination personnalisées, de l'audio dynamique, de la vidéo et de la gestion des campagnes avec Sendr.
+extends: generique-header
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://www.activepieces.com/pieces/sendr
+source:
+  origin: activepieces
+  piece: sendr
+  version: 0.1.2
+  license: MIT
+verified: false
+categories:
+  - marketing
+base_url: https://api.sendr.io/api/v1
+base_url_editable: false
+hosts:
+  - api.sendr.io
+fields:
+  - key: api_key
+    label: API Key
+    hint: "**How to get your API key:** 1. Log in to your Sendr dashboard at https://app.sendr.io. 2. Go to **Settings > API Keys**. 3. Click **Create New Key**. 4. Copy the key and paste it below. Need help? Contact Sendr support at https://sendr.io/support"
+    kind: secret
+    required: true
+auth:
+  type: header
+  secret: api_key
+  header: X-API-Key
+test:
+  method: GET
+  path: /sheet
+provides:
+  - http
+actions:
+  - id: list_sheets
+    version: 1.0.0
+    label: Lister les feuilles
+    label_en: List Sheets
+    description: Liste toutes les listes de contacts disponibles (feuilles) dans votre espace de travail Sendr.
+    description_en: Lists all available contact lists (sheets) in your Sendr workspace.
+    method: GET
+    path: /sheet
+  - id: get_sheet_columns
+    version: 1.0.0
+    label: Get Sheet Columns
+    label_en: Get Sheet Columns
+    description: Renvoie toutes les colonnes (champs) d'une liste de contacts, y compris leur statut d'enrichissement.
+    description_en: Returns all columns (fields) of a contact list, including their enrichment status.
+    method: GET
+    path: /sheet/{{sheet}}/column
+    params:
+      - key: sheet
+        label: Feuille
+        label_en: Sheet
+        type: text
+        required: true
+        hint: Sélectionnez la liste de contacts (feuille) à utiliser. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select the contact list (sheet) to use. Identifier, as the API expects it.
+  - id: list_page_templates
+    version: 1.0.0
+    label: Lister les modèles de page
+    label_en: List Page Templates
+    description: Liste tous les modèles de page Sendr disponibles que vous pouvez utiliser pour créer des pages de destination personnalisées.
+    description_en: Lists all available Sendr Page templates you can use to create personalized landing pages.
+    method: GET
+    path: /page-template/list
+  - id: get_page_template_variables
+    version: 1.0.0
+    label: Récupérer les variables de modèle de page
+    label_en: Get Page Template Variables
+    description: Retourne les variables personnalisées (placeholders) définies dans un modèle de page sélectionné – par exemple prénom, entreprise ou email.
+    description_en: Returns the custom variables (placeholders) defined in a selected page template � for example first_name, company, or email.
+    method: GET
+    path: /page-template/{{template}}/variables
+    params:
+      - key: template
+        label: Modèle de page
+        label_en: Page Template
+        type: text
+        required: true
+        hint: Sélectionnez un modèle de page Sendr à partir duquel générer du contenu. Identifiant, tel que l’attend l’API (la liste d’Activepieces n’est pas reprise).
+        hint_en: Select a Sendr Page template to generate content from. Identifier, as the API expects it.
+  - id: list_webhooks
+    version: 1.0.0
+    label: Liste des Webhooks
+    label_en: List Webhooks
+    description: Liste tous les webhooks enregistrés dans votre espace de travail Sendr.
+    description_en: Lists all registered webhooks in your Sendr workspace.
+    method: GET
+    path: /webhook
