@@ -22,6 +22,56 @@ fields:
 test:
   method: GET
   path: /projects
+# Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
+# que ce qui change. Une connexion enregistre son mode ; alias : l’ancien type (schéma 3), toujours reconnu.
+auth_modes:
+  - id: token
+    label: Jeton
+    label_en: Token
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+    alias: todoist-oauth
+    name: Todoist (OAuth)
+    description: Tâches, projets et étiquettes Todoist lus comme des tables, autorisés par OAuth 2 ; en option, chaque utilisateur de l'application branche son propre compte. Webhooks Todoist vérifiés (signature HMAC).
+    docs: https://developer.todoist.com/guides/#authorization
+    base_url: https://api.todoist.com/api/v1
+    base_url_editable: false
+    hosts: [api.todoist.com]
+    fields:
+      - key: client_id
+        label: Client ID
+        kind: text
+        required: true
+        hint: Sur developer.todoist.com/appconsole.html, créez une application ; l'adresse de rappel (OAuth redirect URL) est montrée par poad.
+      - key: client_secret
+        label: Client secret
+        kind: secret
+        required: true
+        hint: Sert aussi à vérifier la signature des webhooks Todoist.
+    # Service personnel : une nouvelle connexion agit par défaut avec le compte de l'utilisateur qui déclenche ;
+    # « compte du projet » (per_user: false dans la connexion) reste possible
+    per_user_default: true
+    auth:
+      type: oauth2
+      client_id: client_id
+      client_secret: client_secret
+      authorize_url: https://app.todoist.com/oauth/authorize
+      token_url: https://api.todoist.com/oauth/access_token
+      scopes: [data:read]
+      scope_separator: ","
+      pkce: true
+    webhooks:
+      signature:
+        type: hmac-sha256
+        header: X-Todoist-Hmac-SHA256
+        encoding: base64
+        secret: client_secret
+      event: event_name
+      id: event_data.id
+    test:
+      method: GET
+      path: /projects
 provides: [http, tabular]
 tabular:
   objects:

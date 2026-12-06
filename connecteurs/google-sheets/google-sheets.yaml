@@ -26,6 +26,49 @@ auth:
 test:
   method: GET
   path: /spreadsheets/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms?fields=spreadsheetId
+# Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
+# que ce qui change. Une connexion enregistre son mode ; alias : l’ancien type (schéma 3), toujours reconnu.
+auth_modes:
+  - id: service-account
+    label: Compte de service
+    label_en: Service account
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+    alias: google-sheets-oauth
+    name: Google Sheets (OAuth)
+    description: Feuilles de calcul Google Sheets lues comme des tables, avec le compte Google autorisé par OAuth 2 (lecture seule) ; en option, chaque utilisateur de l'application branche son propre compte.
+    docs: https://developers.google.com/identity/protocols/oauth2/web-server
+    base_url: https://sheets.googleapis.com/v4
+    hosts: [sheets.googleapis.com]
+    fields:
+      - key: client_id
+        label: Identifiant client OAuth
+        kind: text
+        required: true
+        hint: Google Cloud › API et services › Identifiants › ID client OAuth (application Web) ; déclarez l'adresse de rappel montrée par poad.
+      - key: client_secret
+        label: Code secret du client
+        kind: secret
+        required: true
+    # Service personnel : une nouvelle connexion agit par défaut avec le compte de l'utilisateur qui déclenche ;
+    # « compte du projet » (per_user: false dans la connexion) reste possible
+    per_user_default: true
+    auth:
+      type: oauth2
+      client_id: client_id
+      client_secret: client_secret
+      authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+      token_url: https://oauth2.googleapis.com/token
+      revoke_url: https://oauth2.googleapis.com/revoke
+      scopes: [https://www.googleapis.com/auth/spreadsheets]  # lecture et écriture (action « Ajouter une ligne ») ; le partage de la feuille décide
+      authorize_params:
+        access_type: offline
+        prompt: consent
+      pkce: true
+    test:
+      method: GET
+      path: /spreadsheets/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms?fields=spreadsheetId
 provides: [http, tabular]
 tabular:
   objects:

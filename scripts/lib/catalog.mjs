@@ -19,11 +19,37 @@ export const FAMILIES = ['applications', 'ia', 'infra', 'bases', 'generique'];
  */
 // 2 : tables d'API (`tables` des types, lues à partir de l'engine 0.77)
 // 3 : serveur MCP distant (`mcp` des types, lu à partir de l'engine 0.78) ; contient le 2
-export const SCHEMA_VERSION = 3;
-/** Le schéma 3 (clé « mcp ») n'est lu qu'à partir de l'engine 0.78.0 : min_engine du permalink. */
-// 0.79.1 : auth et « Tester » faits par le plugin (auth.type plugin, test.kind plugin) ; les engines plus anciens
-// gardent le catalogue désigné par catalogs.connections du permalink
-export const MIN_ENGINE = '0.79.1';
+// 4 : modes d'authentification d'un même service (`auth_modes`, lus à partir de l'engine 0.81) ; contient le 3
+export const SCHEMA_VERSION = 4;
+/** Le schéma 4 (clé « auth_modes ») n'est lu qu'à partir de l'engine 0.81.0 : min_engine de son entrée du permalink. */
+export const MIN_ENGINE = '0.81.0';
+/**
+ * Catalogue du schéma précédent, publié à côté (dist/catalog.json, <commit>/catalog.json) pour les engines déjà
+ * déployées : chaque mode d'authentification y redevient un type à part (todoist-oauth étend todoist), comme avant.
+ */
+// min_engine 0.79.1 : auth et « Tester » faits par le plugin (auth.type plugin, test.kind plugin) ; les engines plus
+// anciens gardent le catalogue désigné par catalogs.connections du permalink
+export const LEGACY_SCHEMA_VERSION = 3;
+export const LEGACY_MIN_ENGINE = '0.79.1';
+/** Clés qu'un mode d'authentification peut donner (le reste du type est commun à tous les modes) */
+export const MODE_KEYS = ['name', 'description', 'docs', 'base_url', 'base_url_editable', 'per_user', 'per_user_default', 'webhooks', 'hosts', 'fields', 'auth', 'headers', 'test', 'rules'];
+/** Identifiant du type d'un mode : l'alias (ancien type), sinon <type>-<mode> ; le premier mode est le type lui-même */
+export const modeTypeId = (type, mode, index) => (index === 0 ? type.id : (mode.alias ?? `${type.id}-${mode.id}`));
+
+/**
+ * Les modes autres que le premier, en types à part qui étendent le type (forme du schéma 3) : ce que lisent les
+ * engines d'avant la 0.81, et ce que meta reconstruit lui-même. Pure.
+ */
+export function modeTypes(type) {
+  if (!Array.isArray(type?.auth_modes)) return [];
+  return type.auth_modes.slice(1).map((m, i) => {
+    const out = { id: modeTypeId(type, m, i + 1), name: m.name ?? `${type.name} (${m.label})`, family: type.family };
+    if (m.description) out.description = m.description;
+    out.extends = type.id;
+    for (const k of MODE_KEYS) if (k !== 'name' && k !== 'description' && m[k] !== undefined) out[k] = m[k];
+    return out;
+  });
+}
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
 const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql', 'plugin']);
@@ -254,6 +280,7 @@ export function validateCatalog(root) {
       }
     }
     checkResolved(resolved, file, err);
+    if (type.auth_modes) checkModes(type, resolved, byId, file, err);
   }
 
   // 3. Tables d'API (connecteurs/<id>/tables/*.yaml, tables.mjs), rangées sous `tables` de leur type.
@@ -276,6 +303,29 @@ export function validateCatalog(root) {
   }
 
   return { errors, entries };
+}
+
+/** Modes d'authentification (schéma 4) : identifiants, premier mode sans surcharge, chaque mode contrôlé résolu. */
+function checkModes(type, resolved, byId, file, err) {
+  const seen = new Set();
+  const ids = new Set();
+  type.auth_modes.forEach((m, i) => {
+    const at = `/auth_modes/${i}`;
+    if (seen.has(m.id)) err(file, `${at}/id`, `mode « ${m.id} » en double`);
+    seen.add(m.id);
+    if (i === 0) {
+      const extra = Object.keys(m).filter((k) => !['id', 'label', 'label_en'].includes(k));
+      if (extra.length) err(file, at, `le premier mode est le type tel que décrit : id, label et label_en seulement (${extra.join(', ')})`);
+      return;
+    }
+    const id = modeTypeId(type, m, i);
+    if (byId.has(id)) err(file, `${at}/alias`, `le type « ${id} » existe déjà : un mode ne peut pas porter l’id d’un autre type`);
+    if (ids.has(id)) err(file, `${at}/alias`, `id « ${id} » donné par deux modes`);
+    ids.add(id);
+    if (!MODE_KEYS.some((k) => m[k] !== undefined)) err(file, at, 'un mode autre que le premier change au moins une clé (fields, auth, test…)');
+  });
+  const prefixed = (i) => (f, path, message) => err(f, `/auth_modes/${i}${path}`, message);
+  modeTypes(type).forEach((child, j) => checkResolved(merge(resolved, child), file, prefixed(j + 1)));
 }
 
 /** Règles portant sur le type une fois `extends` résolu. */

@@ -27,6 +27,62 @@ test:
   path: /users/me
 rules:
   rate: 3/s
+# Modes d’authentification (schéma 4, auth_modes) : le premier est celui décrit plus haut ; les autres ne donnent
+# que ce qui change. Une connexion enregistre son mode ; alias : l’ancien type (schéma 3), toujours reconnu.
+auth_modes:
+  - id: token
+    label: Jeton
+    label_en: Token
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+    alias: notion-oauth
+    name: Notion (OAuth)
+    description: Bases de données Notion lues comme des tables, autorisées par OAuth 2 (intégration publique) ; en option, chaque utilisateur de l'application branche son propre espace Notion.
+    docs: https://developers.notion.com/docs/authorization
+    base_url: https://api.notion.com/v1
+    base_url_editable: false
+    hosts: [api.notion.com]
+    fields:
+      - key: client_id
+        label: Identifiant OAuth (client ID)
+        kind: text
+        required: true
+        hint: Sur notion.so/my-integrations, créez une intégration publique ; l'adresse de rappel à déclarer est montrée par poad.
+      - key: client_secret
+        label: Secret OAuth (client secret)
+        kind: secret
+        required: true
+      - key: webhook_token
+        label: Jeton de vérification des webhooks
+        kind: secret
+        hint: Facultatif. Rendu par Notion à l'abonnement d'un webhook ; sert à vérifier la signature des événements.
+    # Service personnel : une nouvelle connexion agit par défaut avec le compte de l'utilisateur qui déclenche ;
+    # « compte du projet » (per_user: false dans la connexion) reste possible
+    per_user_default: true
+    auth:
+      type: oauth2
+      client_id: client_id
+      client_secret: client_secret
+      authorize_url: https://api.notion.com/v1/oauth/authorize
+      token_url: https://api.notion.com/v1/oauth/token
+      client_auth: basic
+      authorize_params:
+        owner: user
+      account: workspace_name
+      pkce: true
+    webhooks:
+      signature:
+        type: hmac-sha256
+        header: X-Notion-Signature
+        prefix: "sha256="
+        encoding: hex
+        secret: webhook_token
+      event: type
+      id: id
+    test:
+      method: GET
+      path: /users/me
 provides: [http, tabular]
 tabular:
   objects:
