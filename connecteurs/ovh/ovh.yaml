@@ -81,3 +81,20 @@ tabular:
     method: GET
     path: /me/bill
     pagination: { type: none }
+# Plugin Steampipe (Apache-2.0, voir NOTICE) exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la
+# CI de ce dépôt depuis l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque
+# lancement ; ses tables sont décrites par steampipe/schema.json (écrit par le même script).
+steampipe:
+  plugin: ovh
+  repo: francois2metz/steampipe-plugin-ovh
+  version: v0.14.0
+  commit: 65a9e0c131311401420136e6da4cf7c97824c2f3
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "bbf3e8194337be8e43a54dca01f540874c069833c1d2a422b056244f9dd9e76f"
+    linux_arm64: "463f1755a31c9786f3248ac6ab95be6acb5276b0ef42a624d1861ca1073fe4c2"
+  config:
+    endpoint: "{{endpoint}}"
+    application_key: "{{application_key}}"
+    application_secret: "{{application_secret}}"
+    consumer_key: "{{consumer_key}}"

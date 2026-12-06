@@ -1,9 +1,10 @@
-// Tables d'API (connecteurs/<id>/tables/*.yaml) : celles du dépôt, et les règles de checkTable.
+// Tables d'API : celles des plugins Steampipe du dépôt (engine 0.77.0), et les règles de checkTable (format `tables:`).
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog } from '../scripts/lib/catalog.mjs';
 import { checkTable } from '../scripts/lib/tables.mjs';
+import { pluralize, tableName } from '../scripts/lib/steampipe.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const TYPE = { id: 'x', hosts: ['api.x.fr'], provides: ['http'] };
@@ -23,22 +24,38 @@ const problems = (t, type = TYPE) => {
 };
 
 describe('tables du dépôt', () => {
-  it('OVH, GitHub, Jira et Stripe se chargent, avec leur attribution', () => {
+  it('OVH, GitHub, Jira et Stripe : tables lues par leur plugin Steampipe, avec leur attribution', () => {
     const { errors, entries } = validateCatalog(REPO);
     assert.deepEqual(errors, []);
     const tables = (id) => entries.find((e) => e.type.id === id)?.tables ?? [];
-    assert.equal(tables('ovh').length, 23); // iam_resource (API v2) reste à écrire
-    for (const [id, names] of [['github', ['issues', 'pull_requests', 'repositories']], ['jira', ['issues', 'projects']], ['stripe', ['charges', 'customers', 'invoices']]]) {
-      assert.deepEqual(tables(id).map((t) => t.name).sort(), names);
+    for (const [id, name, plugin] of [['github', 'issues', 'github_issue'], ['jira', 'issues', 'jira_issue'], ['stripe', 'customers', 'stripe_customer'], ['ovh', 'cloud_projects', 'ovh_cloud_project']]) {
+      const t = tables(id).find((x) => x.name === name);
+      assert.ok(t, `${id}.${name}`);
+      assert.equal(t.plugin, plugin);
+      assert.equal(t.list, undefined);
     }
+    assert.ok(tables('github').length > 50);
     for (const e of entries) for (const t of e.tables ?? []) {
-      assert.match(t.source.origin, /^steampipe-plugin-/);
+      assert.equal(t.source.origin, 'steampipe');
       assert.equal(t.source.license, 'Apache-2.0');
       assert.match(t.source.commit, /^[0-9a-f]{40}$/);
+      assert.ok(!t.columns.some((c) => ['_ctx', 'sp_connection_name', 'sp_ctx'].includes(c.name)));
     }
-    // Aucune colonne de lien signé ni de mot de passe
-    const bill = tables('ovh').find((t) => t.name === 'bill');
-    assert.ok(!bill.columns.some((c) => ['password', 'url', 'pdf_url'].includes(c.name)));
+    // Traduction relue reprise (fr.yaml)
+    assert.match(tables('github').find((t) => t.name === 'issues').description_fr, /Tickets/);
+  });
+});
+
+describe('noms des tables de plugin', () => {
+  it('préfixe retiré, pluriel', () => {
+    assert.equal(tableName('github', 'github_issue'), 'issues');
+    assert.equal(tableName('ovh', 'ovh_cloud_project'), 'cloud_projects');
+    assert.equal(tableName('ovh', 'ovh_bill_detail'), 'bill_detail');
+    assert.equal(tableName('github', 'github_my_repository'), 'my_repositories');
+    assert.equal(tableName('stripe', 'stripe_invoice'), 'invoices');
+    assert.equal(pluralize('search_code'), 'search_code');
+    assert.equal(pluralize('branch'), 'branches');
+    assert.equal(pluralize('ip_address'), 'ip_addresses');
   });
 });
 

@@ -1,0 +1,1912 @@
+# Traductions relues des tables du plugin Steampipe (clé : nom de la table chez le plugin).
+# description : l'anglais du plugin (schema.json) ; description_fr : sa traduction, affichée par la console et
+# reprise dans les commentaires SQL. Une table absente d'ici garde l'anglais.
+github_actions_artifact:
+  description_fr: Les artefacts permettent de partager des données entre les jobs d'un workflow et de les conserver une fois le workflow terminé.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient l'artefact.
+    name: Nom de l'artefact.
+    id: Identifiant unique de l'artefact.
+    size_in_bytes: Taille de l'artefact, en octets.
+    archive_download_url: URL de téléchargement de l'archive de l'artefact.
+    created_at: Date de création de l'artefact.
+    expired: Indique si l'artefact a expiré.
+    expires_at: Date d'expiration de l'artefact.
+    node_id: Identifiant du nœud sous lequel GitHub stocke cette donnée en interne.
+github_actions_cache:
+  description_fr: Les caches sont un mécanisme de stockage intégré qui accélère les jobs d'un workflow en conservant des données pour les réutiliser.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient le cache.
+    id: Identifiant unique du cache.
+    key: Identifiant textuel du cache, défini par le développeur.
+    ref: Référence git du cache.
+    version: Empreinte calculée à partir de l'outil de compression, du système du runner et du chemin.
+    last_accessed_at: Date du dernier accès au cache.
+    created_at: Date de création du cache.
+    size_in_bytes: Taille du cache, en octets.
+github_actions_environment_variable:
+  description_fr: Variables d'environnement non chiffrées créées dans un environnement de dépôt pour les workflows GitHub Actions.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient l'environnement.
+    environment_name: Nom de l'environnement.
+    name: Nom de la variable.
+    value: Valeur de la variable.
+    created_at: Date de création de la variable.
+    updated_at: Date de mise à jour de la variable.
+github_actions_organization_variable:
+  description_fr: Variables d'environnement non chiffrées créées dans une organisation pour les workflows GitHub Actions.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Nom de l'organisation.
+    name: Nom de la variable.
+    value: Valeur de la variable.
+    visibility: Visibilité de la variable (all, private ou selected).
+    selected_repositories_url: URL d'API des dépôts sélectionnés (si la visibilité vaut selected).
+    created_at: Date de création de la variable.
+    updated_at: Date de mise à jour de la variable.
+github_actions_repository_runner:
+  description_fr: Le runner est l'application qui exécute un job d'un workflow GitHub Actions.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient les runners.
+    id: Identifiant unique du runner.
+    name: Nom du runner.
+    os: Système d'exploitation du runner.
+    status: État du runner.
+    busy: Indique si le runner est en cours d'utilisation.
+    labels: Étiquettes attachées au runner.
+github_actions_repository_secret:
+  description_fr: Les secrets sont des variables d'environnement chiffrées créées dans un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient les secrets.
+    name: Nom du secret.
+    visibility: Visibilité du secret.
+    selected_repositories_url: URL GitHub du dépôt.
+    created_at: Date de création du secret.
+    updated_at: Date de mise à jour du secret.
+github_actions_repository_variable:
+  description_fr: Variables d'environnement non chiffrées créées dans un dépôt pour les workflows GitHub Actions.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient la variable.
+    name: Nom de la variable.
+    value: Valeur de la variable.
+    created_at: Date de création de la variable.
+    updated_at: Date de mise à jour de la variable.
+github_actions_repository_workflow_job:
+  description_fr: Jobs des exécutions de workflow GitHub Actions d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui définit le job de workflow.
+    run_id: Identifiant unique de l'exécution du workflow.
+    id: Identifiant unique du job de workflow.
+    name: Nom du job de workflow.
+    workflow_name: Nom du workflow du job.
+    node_id: Identifiant de nœud du job de workflow.
+    conclusion: Conclusion du job de workflow.
+    status: État du job de workflow.
+    run_url: Adresse d'API de l'exécution de workflow à laquelle appartient le job.
+    check_run_url: Adresse d'API de la vérification (check run) associée au job.
+    head_branch: Branche de tête du job de workflow.
+    head_sha: SHA de tête du job de workflow.
+    html_url: Adresse de la page web GitHub du job de workflow.
+    url: Adresse de la page web GitHub du job de workflow.
+    steps: Détails des étapes du job de workflow.
+    labels: Étiquettes du job de workflow.
+    created_at: Date de création du job de workflow.
+    started_at: Date de démarrage du job de workflow.
+    completed_at: Date de fin du job de workflow.
+    run_attempt: Numéro de tentative de l'exécution du workflow.
+    runner_id: Identifiant unique du runner du job.
+    runner_name: Nom du runner du job.
+    runner_group_id: Identifiant unique du groupe de runners du job.
+    runner_group_name: Nom du groupe de runners du job.
+github_actions_repository_workflow_run:
+  description_fr: Exécutions de workflow GitHub Actions d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui définit l'exécution du workflow.
+    id: Identifiant unique de l'exécution du workflow.
+    event: Événement qui a déclenché le workflow.
+    workflow_id: Identifiant du workflow de l'exécution.
+    node_id: Identifiant de nœud de l'exécution du workflow.
+    conclusion: Conclusion de l'exécution du workflow.
+    status: État de l'exécution du workflow.
+    run_number: Numéro d'exécution du workflow.
+    artifacts_url: Adresse de la page GitHub des artefacts.
+    cancel_url: Adresse de la page GitHub d'annulation de l'exécution.
+    check_suite_url: Adresse de la page GitHub de la suite de vérifications du workflow.
+    head_branch: Branche de tête de l'exécution du workflow.
+    head_sha: SHA de tête de l'exécution du workflow.
+    html_url: Adresse de la page web GitHub de l'organisation.
+    jobs_url: Adresse de la page web GitHub des jobs du workflow.
+    logs_url: Adresse de la page GitHub des journaux du workflow.
+    rerun_url: Adresse de la page GitHub de relance du workflow.
+    previous_attempt_url: Adresse de la page GitHub de la tentative précédente.
+    url: Adresse de la page web GitHub de l'exécution du workflow.
+    workflow_url: Adresse de la page web GitHub du workflow.
+    created_at: Date de création de l'exécution du workflow.
+    head_commit: Détails du commit de tête de l'exécution du workflow.
+    head_repository: Informations sur le dépôt de tête de l'exécution du workflow.
+    pull_requests: Détails des demandes de fusion de l'exécution du workflow.
+    repository: Informations sur le dépôt de l'exécution du workflow.
+    run_attempt: Numéro de tentative de l'exécution du workflow.
+    run_started_at: Date de démarrage de l'exécution du workflow.
+    updated_at: Date de mise à jour de l'exécution du workflow.
+    actor: Utilisateur qui a lancé la première instance de cette exécution du workflow.
+    actor_login: Login de l'utilisateur qui a lancé la première instance de l'exécution du workflow.
+    triggering_actor: Utilisateur qui a lancé la dernière instance de cette exécution du workflow.
+    triggering_actor_login: Login de l'utilisateur qui a lancé la dernière instance de cette exécution du workflow.
+github_audit_log:
+  description_fr: Journal d'audit d'une organisation.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation GitHub.
+    phrase: Expression de recherche des événements d'audit.
+    include: "Types d'événements à inclure : web, git ou all."
+    id: Identifiant de l'événement d'audit.
+    created_at: Horodatage de l'événement d'audit.
+    action: Action effectuée.
+    actor: Utilisateur GitHub qui a effectué l'action.
+    actor_location: Localisation de l'acteur au moment de l'action.
+    team: Équipe GitHub, quand l'action concerne une équipe.
+    user_login: Utilisateur GitHub, quand l'action concerne un utilisateur.
+    repo: Dépôt GitHub, quand l'action concerne un dépôt.
+    data: Données complémentaires de l'événement d'audit.
+github_blob:
+  description_fr: Blob d'un dépôt.
+  columns:
+    repository_full_name: Nom complet du dépôt qui contient le blob.
+    blob_sha: SHA1 du blob.
+    node_id: Identifiant de nœud du blob.
+    url: URL du blob.
+    content: Contenu encodé du blob.
+    encoding: Encodage du blob.
+    size: Taille du blob.
+github_branch:
+  description_fr: Branches du dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient la branche.
+    name: Nom de la branche.
+    commit: Dernier commit de la branche.
+    protected: Vrai si la branche est protégée.
+    branch_protection_rule: Règle de protection de la branche, si elle est protégée.
+github_branch_protection:
+  description_fr: La protection de branche définit les règles de push et de gestion d'une branche.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    id: Identifiant de la règle de protection de branche.
+    node_id: Identifiant de nœud de la règle de protection de branche.
+    matching_branches: Nombre de branches concernées par cette règle.
+    is_admin_enforced: Si vrai, toutes les restrictions configurées s'appliquent aussi aux administrateurs.
+    allows_deletions: Si vrai, les utilisateurs ayant le droit de push peuvent supprimer les branches concernées.
+    allows_force_pushes: Si vrai, les push forcés sont permis à tous les utilisateurs ayant le droit de push.
+    blocks_creations: Si vrai, la création de branche est une opération protégée.
+    creator_login: Login de l'utilisateur qui a créé la règle de protection de branche.
+    dismisses_stale_reviews: Si vrai, les nouveaux commits poussés sur les branches concernées annulent les approbations de revue.
+    lock_allows_fetch_and_merge: Si vrai, les utilisateurs peuvent récupérer les modifications de l'amont quand la branche est verrouillée.
+    lock_branch: Si vrai, les branches concernées sont en lecture seule et n'acceptent aucun push.
+    pattern: Motif de la règle de protection.
+    require_last_push_approval: Si vrai, le dernier push doit être approuvé par une autre personne que son auteur.
+    requires_approving_reviews: Si vrai, des revues d'approbation sont exigées pour modifier les branches concernées.
+    required_approving_review_count: Nombre de revues d'approbation exigées pour modifier les branches concernées.
+    requires_conversation_resolution: Si vrai, tous les commentaires de la demande de fusion doivent être résolus avant de pouvoir la fusionner dans une branche protégée.
+    requires_code_owner_reviews: Si vrai, des revues des propriétaires du code sont exigées pour modifier les branches concernées.
+    requires_commit_signatures: Si vrai, les commits doivent porter une signature vérifiée.
+    requires_deployments: Si vrai, les branches concernées doivent être déployées dans des environnements donnés avant toute fusion.
+    required_deployment_environments: Environnements de déploiement où le déploiement doit réussir pour modifier les branches concernées.
+    requires_linear_history: Si vrai, interdit de pousser des commits de fusion sur les branches concernées.
+    requires_status_checks: Si vrai, des vérifications d'état sont exigées pour modifier les branches concernées.
+    required_status_checks: Vérifications d'état qui doivent réussir avant de fusionner une branche dans les branches concernées par cette règle.
+    requires_strict_status_checks: Si vrai, les branches doivent être à jour avant la fusion.
+    restricts_review_dismissals: Si vrai, l'annulation des revues est restreinte.
+    restricts_pushes: Si vrai, le push sur les branches concernées est restreint.
+    push_allowance_apps: Seules les applications de cette liste peuvent pousser sur la branche.
+    push_allowance_teams: Seules les équipes de cette liste peuvent pousser sur la branche.
+    push_allowance_users: Seuls les utilisateurs de cette liste peuvent pousser sur la branche.
+    bypass_force_push_allowance_apps: Seules les applications de cette liste peuvent forcer un push sur la branche.
+    bypass_force_push_allowance_teams: Seules les équipes de cette liste peuvent forcer un push sur la branche.
+    bypass_force_push_allowance_users: Seuls les utilisateurs de cette liste peuvent forcer un push sur la branche.
+    bypass_pull_request_allowance_apps: Seules les applications de cette liste peuvent contourner les demandes de fusion sur la branche.
+    bypass_pull_request_allowance_teams: Seules les équipes de cette liste peuvent contourner les demandes de fusion sur la branche.
+    bypass_pull_request_allowance_users: Seuls les utilisateurs de cette liste peuvent contourner les demandes de fusion sur la branche.
+github_code_owner:
+  description_fr: Personnes ou équipes responsables du code d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt, avec le propriétaire et le nom du dépôt.
+    line: Numéro de ligne de la règle dans le fichier CODEOWNERS.
+    pattern: Motif qui désigne le code dont une équipe ou une personne est responsable.
+    users: Utilisateurs responsables du code du dépôt.
+    teams: Équipes responsables du code du dépôt.
+    pre_comments: Commentaires ajoutés au-dessus d'une clé.
+    line_comment: Commentaire qui suit le nœud, avant les lignes vides.
+github_commit:
+  description_fr: Commits d'un dépôt GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient le commit.
+    sha: SHA du commit.
+    short_sha: SHA court du commit.
+    message: Message du commit.
+    author_login: Login de l'auteur du commit.
+    authored_date: Date à laquelle l'auteur a fait ce commit.
+    author: Auteur du commit.
+    committer_login: Login du committer.
+    committed_date: Date à laquelle le commit a été enregistré (committed).
+    committer: Committer.
+    additions: Nombre d'ajouts dans le commit.
+    authored_by_committer: Indique si le committer et l'auteur sont la même personne.
+    deletions: Nombre de suppressions dans le commit.
+    changed_files: Nombre de fichiers modifiés dans le commit.
+    committed_via_web: Si vrai, le commit a été fait depuis l'interface web de GitHub.
+    commit_url: URL du commit.
+    signature: Signature du commit.
+    status: État du commit.
+    tarball_url: URL de téléchargement du commit en archive tar.
+    zipball_url: URL de téléchargement du commit en archive zip.
+    tree_url: URL de l'arbre du commit.
+    can_subscribe: Si vrai, l'utilisateur peut s'abonner à ce commit.
+    subscription: État de l'abonnement de l'utilisateur au commit.
+    url: URL du commit.
+    node_id: Identifiant de nœud du commit.
+    message_headline: Titre du message de commit Git.
+github_community_profile:
+  description_fr: Profil communautaire du dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient le tag.
+    code_of_conduct: Code de conduite du dépôt.
+    contributing: Guide de contribution du dépôt.
+    issue_templates: Modèle de ticket du dépôt.
+    pull_request_templates: Modèle de demande de fusion du dépôt.
+    license_info: Licence du dépôt.
+    readme: README du dépôt.
+    security: Sécurité du dépôt.
+github_gist:
+  description_fr: GitHub Gist permet de partager simplement des extraits de code et des textes.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant unique du gist.
+    description: Description du gist.
+    public: Si vrai, le gist est public ; sinon il est privé.
+    html_url: URL HTML du gist.
+    comments: Nombre de commentaires du gist.
+    created_at: Date de création du gist.
+    git_pull_url: URL https pour récupérer (pull) ou cloner le gist.
+    git_push_url: URL https pour pousser (push) le gist.
+    node_id: Identifiant de nœud du gist.
+    owner_id: Identifiant (numérique) de l'utilisateur propriétaire du gist.
+    owner_login: Login du propriétaire du gist.
+    owner_type: Type de propriétaire du gist (User ou Organization).
+    updated_at: Date de dernière mise à jour du gist.
+    files: Fichiers du gist.
+github_gitignore:
+  description_fr: Modèles .gitignore définis par GitHub, à associer à un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    name: Nom du modèle gitignore.
+    source: Code source du modèle gitignore.
+github_issue:
+  description_fr: Tickets (issues) d'un dépôt GitHub, demandes de fusion exclues.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (propriétaire/dépôt).
+    number: Numéro du ticket.
+    id: Identifiant du ticket.
+    node_id: Identifiant de nœud (GraphQL).
+    active_lock_reason: Raison du verrouillage.
+    author: Auteur du ticket (acteur).
+    author_login: Login de l'auteur du ticket.
+    author_association: Lien de l'auteur avec le dépôt (OWNER, MEMBER, CONTRIBUTOR…).
+    body: Texte du ticket (Markdown).
+    body_url: URL du corps de ce ticket.
+    closed: Si vrai, le ticket est fermé.
+    closed_at: Date de fermeture.
+    created_at: Date de création.
+    created_via_email: Si vrai, le ticket a été créé par e-mail.
+    editor: Acteur qui a modifié le ticket.
+    full_database_id: Clé primaire en base, sous forme de BigInt.
+    includes_created_edit: Si vrai, le ticket a été modifié et comporte une modification avec les données de création.
+    is_pinned: Si vrai, ce ticket est épinglé dans la liste des tickets du dépôt.
+    is_read_by_user: Si vrai, l'utilisateur a lu ce ticket.
+    last_edited_at: Date de dernière modification du ticket.
+    locked: Conversation verrouillée.
+    milestone: Jalon.
+    published_at: Date de publication du ticket.
+    state: "État : open ou closed."
+    state_reason: Raison de l'état (completed, not_planned, reopened).
+    title: Titre.
+    updated_at: Date de dernière modification.
+    url: Adresse du ticket sur github.com.
+    assignees_total_count: Nombre de personnes assignées au ticket.
+    comments_total_count: Nombre de commentaires.
+    labels_total_count: Nombre d'étiquettes du ticket.
+    labels_src: Les 100 premières étiquettes associées au ticket.
+    labels: Étiquettes.
+    user_can_close: Si vrai, l'utilisateur peut fermer le ticket.
+    user_can_react: Si vrai, l'utilisateur peut réagir au ticket.
+    user_can_reopen: Si vrai, l'utilisateur peut rouvrir le ticket.
+    user_can_subscribe: Si vrai, l'utilisateur peut s'abonner au ticket.
+    user_can_update: Si vrai, l'utilisateur peut modifier le ticket.
+    user_cannot_update_reasons: Raisons pour lesquelles l'utilisateur ne peut pas modifier le ticket.
+    user_did_author: Si vrai, l'utilisateur est l'auteur du ticket.
+    user_subscription: État de l'abonnement de l'utilisateur au ticket.
+    assignees: Personnes assignées.
+github_issue_comment:
+  description_fr: Commentaires des tickets (issues) GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    number: Numéro du ticket ou de la demande de fusion.
+    id: Identifiant du commentaire.
+    node_id: Identifiant de nœud du commentaire.
+    author: Acteur auteur du commentaire.
+    author_login: Login de l'auteur du commentaire.
+    author_association: Lien de l'auteur avec le sujet du ticket ou de la demande de fusion commenté.
+    body: Contenu du commentaire, en Markdown.
+    body_text: Contenu du commentaire, en texte brut.
+    created_at: Date de création du commentaire.
+    created_via_email: Si vrai, le commentaire a été créé par e-mail.
+    editor: Acteur qui a modifié le commentaire.
+    editor_login: Login de la personne qui a modifié le commentaire.
+    includes_created_edit: Si vrai, le commentaire a été modifié et comporte une modification avec les données de création.
+    is_minimized: Si vrai, le commentaire a été masqué.
+    minimized_reason: Raison du masquage du commentaire.
+    last_edited_at: Date de dernière modification du commentaire.
+    published_at: Date de publication du commentaire.
+    updated_at: Date de dernière mise à jour du commentaire.
+    url: URL du commentaire.
+    can_delete: Si vrai, l'utilisateur peut supprimer le commentaire.
+    can_minimize: Si vrai, l'utilisateur peut masquer le commentaire.
+    can_react: Si vrai, l'utilisateur peut réagir au commentaire.
+    can_update: Si vrai, l'utilisateur peut modifier le commentaire.
+    cannot_update_reasons: Raisons pour lesquelles l'utilisateur ne peut pas modifier le commentaire.
+    did_author: Si vrai, l'utilisateur est l'auteur du commentaire.
+github_license:
+  description_fr: Licences logicielles courantes, à associer à un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    spdx_id: Identifiant SPDX (Software Package Data Exchange) de la licence.
+    name: Nom de la licence.
+    url: URL HTML de la licence.
+    conditions: Conditions de la licence (include-copyright, disclose-source…).
+    description: Description de la licence.
+    featured: Si vrai, la licence est mise en avant dans l'interface de GitHub.
+    hidden: Indique si la licence doit être proposée dans les sélecteurs de licence.
+    implementation: Instructions de mise en œuvre de la licence.
+    key: Clé unique de la licence.
+    limitations: Limitations de la licence (trademark-use, liability, warranty…).
+    permissions: Permissions accordées par la licence (private-use, commercial-use, modifications…).
+    nickname: Nom court usuel de la licence.
+    pseudo_license: Indique si la licence est une pseudo-licence de substitution (other, no-license…).
+github_my_gist:
+  description_fr: Vos gists GitHub. GitHub Gist permet de partager simplement des extraits de code et des textes.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant unique du gist.
+    description: Description du gist.
+    public: Si vrai, le gist est public ; sinon il est privé.
+    html_url: URL HTML du gist.
+    comments: Nombre de commentaires du gist.
+    created_at: Date de création du gist.
+    git_pull_url: URL https pour récupérer (pull) ou cloner le gist.
+    git_push_url: URL https pour pousser (push) le gist.
+    node_id: Identifiant de nœud du gist.
+    owner_id: Identifiant (numérique) de l'utilisateur propriétaire du gist.
+    owner_login: Login du propriétaire du gist.
+    owner_type: Type de propriétaire du gist (User ou Organization).
+    updated_at: Date de dernière mise à jour du gist.
+    files: Fichiers du gist.
+github_my_issue:
+  description_fr: Vos tickets (issues) GitHub. Les tickets servent à suivre idées, améliorations, tâches ou bogues sur GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    number: Numéro du ticket.
+    id: Identifiant du ticket.
+    node_id: Identifiant de nœud du ticket.
+    active_lock_reason: Raison du verrouillage de la conversation.
+    author: Acteur auteur du ticket.
+    author_login: Login de l'auteur du ticket.
+    author_association: Lien de l'auteur avec le sujet du ticket.
+    body: Corps du ticket.
+    body_url: URL du corps de ce ticket.
+    closed: Si vrai, le ticket est fermé.
+    closed_at: Date de fermeture du ticket.
+    created_at: Date de création du ticket.
+    created_via_email: Si vrai, le ticket a été créé par e-mail.
+    editor: Acteur qui a modifié le ticket.
+    full_database_id: Clé primaire en base, sous forme de BigInt.
+    includes_created_edit: Si vrai, le ticket a été modifié et comporte une modification avec les données de création.
+    is_pinned: Si vrai, ce ticket est épinglé dans la liste des tickets du dépôt.
+    is_read_by_user: Si vrai, l'utilisateur a lu ce ticket.
+    last_edited_at: Date de dernière modification du ticket.
+    locked: Si vrai, le ticket est verrouillé.
+    milestone: Jalon associé au ticket.
+    published_at: Date de publication du ticket.
+    state: État du ticket.
+    state_reason: Raison de l'état du ticket.
+    title: Titre du ticket.
+    updated_at: Date de dernière mise à jour du ticket.
+    url: URL du ticket.
+    assignees_total_count: Nombre de personnes assignées au ticket.
+    comments_total_count: Nombre de commentaires du ticket.
+    labels_total_count: Nombre d'étiquettes du ticket.
+    labels_src: Les 100 premières étiquettes associées au ticket.
+    labels: Étiquettes du ticket.
+    user_can_close: Si vrai, l'utilisateur peut fermer le ticket.
+    user_can_react: Si vrai, l'utilisateur peut réagir au ticket.
+    user_can_reopen: Si vrai, l'utilisateur peut rouvrir le ticket.
+    user_can_subscribe: Si vrai, l'utilisateur peut s'abonner au ticket.
+    user_can_update: Si vrai, l'utilisateur peut modifier le ticket.
+    user_cannot_update_reasons: Raisons pour lesquelles l'utilisateur ne peut pas modifier le ticket.
+    user_did_author: Si vrai, l'utilisateur est l'auteur du ticket.
+    user_subscription: État de l'abonnement de l'utilisateur au ticket.
+    assignees: Utilisateurs assignés au ticket.
+github_my_organization:
+  description_fr: Organisations GitHub dont vous êtes membre. Une organisation est un compte partagé où entreprises et projets open source collaborent sur de nombreux projets à la fois.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    login: Login de l'organisation.
+    id: Identifiant numérique de l'organisation.
+    node_id: Identifiant de nœud de l'organisation.
+    name: Nom affiché de l'organisation.
+    created_at: Date de création de l'organisation.
+    updated_at: Date de dernière mise à jour de l'organisation.
+    description: Description de l'organisation.
+    email: Adresse e-mail associée à l'organisation.
+    url: URL de l'organisation.
+    announcement: Texte de l'annonce.
+    announcement_expires_at: Date d'expiration de l'annonce, le cas échéant.
+    announcement_user_dismissible: Si vrai, l'utilisateur peut masquer l'annonce.
+    any_pinnable_items: Si vrai, l'organisation a des éléments qui peuvent être épinglés à son profil.
+    avatar_url: URL de l'avatar public de l'organisation.
+    estimated_next_sponsors_payout_in_cents: Estimation du prochain versement GitHub Sponsors à l'organisation, en cents (USD).
+    has_sponsors_listing: Si vrai, l'organisation a une fiche GitHub Sponsors.
+    interaction_ability: Paramètres de limitation des interactions de l'organisation.
+    is_sponsoring_you: Si vrai, cette organisation vous parraine.
+    is_verified: Si vrai, l'organisation a vérifié l'adresse e-mail et le site de son profil.
+    location: Localisation indiquée sur le profil public de l'organisation.
+    monthly_estimated_sponsors_income_in_cents: Estimation des revenus GitHub Sponsors mensuels de l'organisation, en cents (USD).
+    new_team_url: URL de création d'une nouvelle équipe.
+    pinned_items_remaining: Nombre d'éléments que l'organisation peut encore épingler à son profil.
+    projects_url: URL de la liste des projets de l'organisation.
+    saml_identity_provider: Fournisseur d'identité SAML de l'organisation. Visible (1) des propriétaires de l'organisation, (2) de leurs jetons d'accès personnels (classic) avec la portée read:org ou admin:org, (3) d'une GitHub App dont le jeton d'installation a un accès en lecture ou en écriture aux membres ; sinon null.
+    sponsors_listing: Fiche GitHub Sponsors de l'organisation.
+    teams_url: URL de la liste des équipes de l'organisation.
+    total_sponsorship_amount_as_sponsor_in_cents: Montant, en cents américains (500 = 5,00 USD), dépensé sur GitHub par cette entité pour financer des parrainages. Renseigné seulement pour l'utilisateur lui-même ou pour un utilisateur qui gère les parrainages de l'organisation.
+    twitter_username: Nom d'utilisateur Twitter de l'organisation.
+    can_administer: Si vrai, vous pouvez administrer l'organisation.
+    can_changed_pinned_items: Si vrai, vous pouvez changer les éléments épinglés au profil de l'organisation.
+    can_create_projects: Si vrai, vous pouvez créer des projets pour l'organisation.
+    can_create_repositories: Si vrai, vous pouvez créer des dépôts pour l'organisation.
+    can_create_teams: Si vrai, vous pouvez créer des équipes dans l'organisation.
+    can_sponsor: Si vrai, vous pouvez parrainer cette organisation.
+    is_a_member: Si vrai, vous êtes membre actif de l'organisation.
+    is_following: Si vrai, vous suivez l'organisation.
+    is_sponsoring: Si vrai, vous parrainez l'organisation.
+    website_url: URL du site web public de l'organisation.
+    hooks: Hooks de l'organisation.
+    billing_email: Adresse e-mail de facturation.
+    two_factor_requirement_enabled: Si vrai, tous les membres de l'organisation doivent activer l'authentification à deux facteurs.
+    default_repo_permission: Permissions par défaut sur les dépôts de l'organisation.
+    members_allowed_repository_creation_type: Types de dépôts que les membres non administrateurs de l'organisation peuvent créer.
+    members_can_create_internal_repos: Si vrai, les membres peuvent créer des dépôts internes.
+    members_can_create_pages: Si vrai, les membres peuvent créer des pages.
+    members_can_create_private_repos: Si vrai, les membres peuvent créer des dépôts privés.
+    members_can_create_public_repos: Si vrai, les membres peuvent créer des dépôts publics.
+    members_can_create_repos: Si vrai, les membres peuvent créer des dépôts.
+    members_can_fork_private_repos: Si vrai, les membres peuvent dériver (fork) les dépôts privés de l'organisation.
+    plan_filled_seats: Nombre de sièges utilisés de l'offre.
+    plan_name: Nom de l'offre GitHub.
+    plan_private_repos: Nombre de dépôts privés de l'offre.
+    plan_seats: Nombre de sièges disponibles de l'offre.
+    plan_space: Espace total alloué à l'offre.
+    followers: Nombre d'utilisateurs qui suivent l'organisation.
+    following: Nombre d'utilisateurs suivis par l'organisation.
+    collaborators: Nombre de collaborateurs de l'organisation.
+    has_organization_projects: Si vrai, l'organisation peut utiliser les projets d'organisation.
+    has_repository_projects: Si vrai, l'organisation peut utiliser les projets de dépôt.
+    web_commit_signoff_required: Si vrai, les contributeurs doivent signer (sign-off) les commits faits depuis le web dans les dépôts de cette organisation.
+    members_with_role_total_count: Nombre de membres ayant un rôle dans l'organisation.
+    packages_total_count: Nombre de paquets de l'organisation.
+    pinnable_items_total_count: Nombre d'éléments épinglables de l'organisation.
+    pinned_items_total_count: Nombre d'éléments épinglés au profil de l'organisation.
+    projects_v2_total_count: Nombre de projets V2 de l'organisation.
+    repositories_total_count: Nombre total de dépôts de l'organisation.
+    sponsoring_total_count: Nombre d'utilisateurs parrainés par l'organisation.
+    sponsors_total_count: Nombre de parrains de l'organisation.
+    teams_total_count: Nombre d'équipes de l'organisation.
+    repositories_total_disk_usage: Espace disque total occupé par les dépôts de l'organisation.
+    private_repositories_total_count: Nombre de dépôts privés de l'organisation.
+    public_repositories_total_count: Nombre de dépôts publics de l'organisation.
+github_my_repository:
+  description_fr: Dépôts GitHub auxquels vous êtes associé. Un dépôt contient tous les fichiers d'un projet et l'historique des révisions de chaque fichier.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant numérique du dépôt.
+    node_id: Identifiant de nœud du dépôt.
+    name: Nom du dépôt.
+    allow_update_branch: Si vrai, la branche de tête d'une demande de fusion en retard sur sa branche de base peut toujours être mise à jour, même si ce n'est pas exigé avant la fusion.
+    archived_at: Date d'archivage du dépôt.
+    auto_merge_allowed: Si vrai, la fusion automatique peut être activée sur les demandes de fusion de ce dépôt.
+    code_of_conduct: Code de conduite du dépôt.
+    contact_links: Liens de contact associés au dépôt.
+    created_at: Date de création du dépôt.
+    default_branch_ref: Informations sur la référence par défaut.
+    delete_branch_on_merge: Si vrai, les branches sont supprimées automatiquement une fois fusionnées dans ce dépôt.
+    description: Description du dépôt.
+    disk_usage: Espace disque occupé par ce dépôt, en kilooctets.
+    fork_count: Nombre de dérivés (forks) de ce dépôt dans tout le réseau.
+    forking_allowed: Si vrai, le dépôt autorise les dérivés (forks).
+    funding_links: Liens de financement du dépôt.
+    has_discussions_enabled: Si vrai, les discussions sont activées sur le dépôt.
+    has_issues_enabled: Si vrai, les tickets sont activés sur le dépôt.
+    has_projects_enabled: Si vrai, les projets sont activés sur le dépôt.
+    has_vulnerability_alerts_enabled: Si vrai, les alertes de vulnérabilité sont activées sur le dépôt.
+    has_wiki_enabled: Si vrai, le wiki est activé sur le dépôt.
+    homepage_url: URL externe du dépôt, si elle est définie.
+    interaction_ability: Paramètres de limitation des interactions du dépôt.
+    is_archived: Si vrai, le dépôt n'est plus maintenu (archivé).
+    is_blank_issues_enabled: Si vrai, la création de tickets vierges est autorisée.
+    is_disabled: Si vrai, ce dépôt est désactivé.
+    is_empty: Si vrai, ce dépôt est vide.
+    is_fork: Si vrai, le dépôt est un dérivé (fork).
+    is_in_organization: Si vrai, le dépôt appartient à une organisation ou est un dérivé privé d'un dépôt d'organisation.
+    is_locked: Si vrai, le dépôt est verrouillé.
+    is_mirror: Si vrai, le dépôt est un miroir.
+    is_private: Si vrai, le dépôt est privé ou interne.
+    is_security_policy_enabled: Si vrai, le dépôt a une politique de sécurité.
+    is_template: Si vrai, le dépôt est un modèle qui peut servir à générer de nouveaux dépôts.
+    is_user_configuration_repository: Si vrai, il s'agit d'un dépôt de configuration utilisateur.
+    issue_templates: Modèles de ticket associés au dépôt.
+    license_info: Licence associée au dépôt.
+    lock_reason: Raison du verrouillage du dépôt.
+    merge_commit_allowed: Si vrai, les demandes de fusion sont fusionnées avec un commit de fusion dans ce dépôt.
+    merge_commit_message: Mode de génération du message de commit par défaut lors de la fusion d'une demande de fusion.
+    merge_commit_title: Mode de génération du titre de commit par défaut lors de la fusion d'une demande de fusion.
+    mirror_url: URL d'origine du miroir du dépôt.
+    name_with_owner: Nom du dépôt avec son propriétaire.
+    open_graph_image_url: Image qui représente ce dépôt dans les données Open Graph.
+    owner_login: Login du propriétaire du dépôt.
+    primary_language: Langage principal du code du dépôt.
+    projects_url: URL de la liste des projets du dépôt.
+    pull_request_templates: Modèles de demande de fusion associés au dépôt.
+    pushed_at: Date du dernier push sur le dépôt.
+    rebase_merge_allowed: Si vrai, la fusion par rebase est activée sur ce dépôt.
+    security_policy_url: URL de la politique de sécurité.
+    squash_merge_allowed: Si vrai, la fusion par squash est activée sur ce dépôt.
+    squash_merge_commit_message: Mode de génération du message de commit par défaut lors d'une fusion par squash.
+    squash_merge_commit_title: Mode de génération du titre de commit par défaut lors d'une fusion par squash.
+    ssh_url: URL SSH pour cloner ce dépôt.
+    stargazer_count: Nombre d'utilisateurs qui ont étoilé ce dépôt.
+    updated_at: Date de dernière mise à jour du dépôt.
+    url: URL du dépôt.
+    uses_custom_open_graph_image: Si vrai, ce dépôt a une image personnalisée pour Open Graph, au lieu de l'avatar du propriétaire.
+    can_administer: Si vrai, vous pouvez administrer ce dépôt.
+    can_create_projects: Si vrai, vous pouvez créer des projets dans ce dépôt.
+    can_subscribe: Si vrai, vous pouvez vous abonner à ce dépôt.
+    can_update_topics: Si vrai, vous pouvez modifier les sujets (topics) de ce dépôt.
+    has_starred: Si vrai, vous avez étoilé ce dépôt.
+    possible_commit_emails: Adresses e-mail avec lesquelles vous pouvez commiter dans ce dépôt.
+    subscription: Indique si l'utilisateur courant suit, ne suit pas ou ignore le dépôt.
+    visibility: Niveau de visibilité du dépôt.
+    your_permission: Votre niveau de permission sur le dépôt. Null si l'authentification se fait en tant que GitHub App.
+    web_commit_signoff_required: Si vrai, les contributeurs doivent signer (sign-off) les commits faits depuis le web dans ce dépôt.
+    repository_topics_total_count: Nombre de sujets (topics) associés au dépôt.
+    open_issues_total_count: Nombre de tickets ouverts sur le dépôt.
+    watchers_total_count: Nombre d'observateurs (watchers) du dépôt.
+    custom_properties: Propriétés personnalisées attribuées au dépôt (nom et valeur).
+    hooks: URL d'API des hooks.
+    topics: Sujets (topics, comparables à des étiquettes) associés au dépôt.
+    subscribers_count: Nombre d'utilisateurs abonnés au dépôt.
+    has_downloads: Si vrai, la fonction GitHub Downloads est activée sur le dépôt.
+    has_pages: Si vrai, GitHub Pages est activé sur le dépôt.
+    network_count: Nombre de dépôts membres du réseau.
+github_my_star:
+  description_fr: Vos étoiles GitHub, c'est-à-dire les dépôts que vous avez étoilés.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt, avec le propriétaire et le nom du dépôt.
+    starred_at: Date à laquelle le dépôt a été étoilé.
+    url: URL du dépôt.
+github_my_team:
+  description_fr: Équipes GitHub de votre organisation dont vous faites partie. Une équipe regroupe des membres de l'organisation à l'image de la structure de l'entreprise ou du groupe, avec permissions d'accès en cascade et mentions.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle l'équipe est associée.
+    slug: Slug de l'équipe.
+    name: Nom de l'équipe.
+    id: Identifiant de l'équipe.
+    node_id: Identifiant de nœud de l'équipe.
+    description: Description de l'équipe.
+    created_at: Date de création de l'équipe.
+    updated_at: Date de dernière mise à jour de l'équipe.
+    combined_slug: Slug combinant l'organisation et l'équipe.
+    parent_team: Équipe parente.
+    privacy: Confidentialité de l'équipe (VISIBLE ou SECRET).
+    ancestors_total_count: Nombre d'équipes ancêtres de cette équipe.
+    child_teams_total_count: Nombre d'équipes enfants de cette équipe.
+    invitations_total_count: Nombre d'invitations de membres en attente pour l'équipe.
+    members_total_count: Nombre de membres de l'équipe.
+    projects_v2_total_count: Nombre de projets V2 de l'équipe.
+    repositories_total_count: Nombre de dépôts de l'équipe.
+    url: URL de la page de l'équipe sur GitHub.
+    avatar_url: URL de l'avatar de l'équipe.
+    edit_team_url: URL de modification de cette équipe.
+    members_url: URL des membres de l'équipe.
+    new_team_url: URL HTTP de création d'une nouvelle équipe.
+    repositories_url: URL des dépôts de l'équipe.
+    teams_url: URL des équipes de cette équipe.
+    can_administer: Si vrai, l'utilisateur courant peut administrer l'équipe.
+    can_subscribe: Si vrai, l'utilisateur courant peut s'abonner à l'équipe.
+    subscription: État de l'abonnement de l'utilisateur courant à l'équipe.
+github_organization:
+  description_fr: Une organisation GitHub est un compte partagé où entreprises et projets open source collaborent sur de nombreux projets à la fois.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    login: Login de l'organisation.
+    id: Identifiant numérique de l'organisation.
+    node_id: Identifiant de nœud de l'organisation.
+    name: Nom affiché de l'organisation.
+    created_at: Date de création de l'organisation.
+    updated_at: Date de dernière mise à jour de l'organisation.
+    description: Description de l'organisation.
+    email: Adresse e-mail associée à l'organisation.
+    url: URL de l'organisation.
+    announcement: Texte de l'annonce.
+    announcement_expires_at: Date d'expiration de l'annonce, le cas échéant.
+    announcement_user_dismissible: Si vrai, l'utilisateur peut masquer l'annonce.
+    any_pinnable_items: Si vrai, l'organisation a des éléments qui peuvent être épinglés à son profil.
+    avatar_url: URL de l'avatar public de l'organisation.
+    estimated_next_sponsors_payout_in_cents: Estimation du prochain versement GitHub Sponsors à l'organisation, en cents (USD).
+    has_sponsors_listing: Si vrai, l'organisation a une fiche GitHub Sponsors.
+    interaction_ability: Paramètres de limitation des interactions de l'organisation.
+    is_sponsoring_you: Si vrai, cette organisation vous parraine.
+    is_verified: Si vrai, l'organisation a vérifié l'adresse e-mail et le site de son profil.
+    location: Localisation indiquée sur le profil public de l'organisation.
+    monthly_estimated_sponsors_income_in_cents: Estimation des revenus GitHub Sponsors mensuels de l'organisation, en cents (USD).
+    new_team_url: URL de création d'une nouvelle équipe.
+    pinned_items_remaining: Nombre d'éléments que l'organisation peut encore épingler à son profil.
+    projects_url: URL de la liste des projets de l'organisation.
+    saml_identity_provider: Fournisseur d'identité SAML de l'organisation. Visible (1) des propriétaires de l'organisation, (2) de leurs jetons d'accès personnels (classic) avec la portée read:org ou admin:org, (3) d'une GitHub App dont le jeton d'installation a un accès en lecture ou en écriture aux membres ; sinon null.
+    sponsors_listing: Fiche GitHub Sponsors de l'organisation.
+    teams_url: URL de la liste des équipes de l'organisation.
+    total_sponsorship_amount_as_sponsor_in_cents: Montant, en cents américains (500 = 5,00 USD), dépensé sur GitHub par cette entité pour financer des parrainages. Renseigné seulement pour l'utilisateur lui-même ou pour un utilisateur qui gère les parrainages de l'organisation.
+    twitter_username: Nom d'utilisateur Twitter de l'organisation.
+    can_administer: Si vrai, vous pouvez administrer l'organisation.
+    can_changed_pinned_items: Si vrai, vous pouvez changer les éléments épinglés au profil de l'organisation.
+    can_create_projects: Si vrai, vous pouvez créer des projets pour l'organisation.
+    can_create_repositories: Si vrai, vous pouvez créer des dépôts pour l'organisation.
+    can_create_teams: Si vrai, vous pouvez créer des équipes dans l'organisation.
+    can_sponsor: Si vrai, vous pouvez parrainer cette organisation.
+    is_a_member: Si vrai, vous êtes membre actif de l'organisation.
+    is_following: Si vrai, vous suivez l'organisation.
+    is_sponsoring: Si vrai, vous parrainez l'organisation.
+    website_url: URL du site web public de l'organisation.
+    hooks: Hooks de l'organisation.
+    billing_email: Adresse e-mail de facturation.
+    two_factor_requirement_enabled: Si vrai, tous les membres de l'organisation doivent activer l'authentification à deux facteurs.
+    default_repo_permission: Permissions par défaut sur les dépôts de l'organisation.
+    members_allowed_repository_creation_type: Types de dépôts que les membres non administrateurs de l'organisation peuvent créer.
+    members_can_create_internal_repos: Si vrai, les membres peuvent créer des dépôts internes.
+    members_can_create_pages: Si vrai, les membres peuvent créer des pages.
+    members_can_create_private_repos: Si vrai, les membres peuvent créer des dépôts privés.
+    members_can_create_public_repos: Si vrai, les membres peuvent créer des dépôts publics.
+    members_can_create_repos: Si vrai, les membres peuvent créer des dépôts.
+    members_can_fork_private_repos: Si vrai, les membres peuvent dériver (fork) les dépôts privés de l'organisation.
+    plan_filled_seats: Nombre de sièges utilisés de l'offre.
+    plan_name: Nom de l'offre GitHub.
+    plan_private_repos: Nombre de dépôts privés de l'offre.
+    plan_seats: Nombre de sièges disponibles de l'offre.
+    plan_space: Espace total alloué à l'offre.
+    followers: Nombre d'utilisateurs qui suivent l'organisation.
+    following: Nombre d'utilisateurs suivis par l'organisation.
+    collaborators: Nombre de collaborateurs de l'organisation.
+    has_organization_projects: Si vrai, l'organisation peut utiliser les projets d'organisation.
+    has_repository_projects: Si vrai, l'organisation peut utiliser les projets de dépôt.
+    web_commit_signoff_required: Si vrai, les contributeurs doivent signer (sign-off) les commits faits depuis le web dans les dépôts de cette organisation.
+    members_with_role_total_count: Nombre de membres ayant un rôle dans l'organisation.
+    packages_total_count: Nombre de paquets de l'organisation.
+    pinnable_items_total_count: Nombre d'éléments épinglables de l'organisation.
+    pinned_items_total_count: Nombre d'éléments épinglés au profil de l'organisation.
+    projects_v2_total_count: Nombre de projets V2 de l'organisation.
+    repositories_total_count: Nombre total de dépôts de l'organisation.
+    sponsoring_total_count: Nombre d'utilisateurs parrainés par l'organisation.
+    sponsors_total_count: Nombre de parrains de l'organisation.
+    teams_total_count: Nombre d'équipes de l'organisation.
+    repositories_total_disk_usage: Espace disque total occupé par les dépôts de l'organisation.
+    private_repositories_total_count: Nombre de dépôts privés de l'organisation.
+    public_repositories_total_count: Nombre de dépôts publics de l'organisation.
+github_organization_collaborator:
+  description_fr: Collaborateurs d'une organisation GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle le membre est associé.
+    affiliation: "Filtre d'affiliation : ALL (par défaut), OUTSIDE ou DIRECT."
+    repository_name: Nom du dépôt.
+    permission: Permission du collaborateur sur le dépôt.
+    user_login: Login du collaborateur.
+github_organization_dependabot_alert:
+  description_fr: Alertes Dependabot d'une organisation.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    alert_number: Numéro de l'alerte de sécurité.
+    state: État de l'alerte Dependabot.
+    dependency_package_ecosystem: Langage ou écosystème de gestion de paquets du paquet.
+    dependency_package_name: Nom unique du paquet dans son écosystème.
+    dependency_manifest_path: Chemin unique du manifeste dans l'écosystème.
+    dependency_scope: Portée d'exécution de la dépendance vulnérable.
+    security_advisory_ghsa_id: Identifiant unique GitHub Security Advisory (GHSA) attribué à l'avis.
+    security_advisory_cve_id: Identifiant CVE unique attribué à l'avis.
+    security_advisory_summary: Résumé court de l'avis, en texte brut.
+    security_advisory_description: Description longue de l'avis, en Markdown.
+    security_advisory_severity: Gravité de l'avis.
+    security_advisory_cvss_score: Score CVSS global de l'avis.
+    security_advisory_cvss_vector_string: Chaîne vectorielle CVSS complète de l'avis.
+    security_advisory_cwes: CWE associées.
+    security_advisory_published_at: Date de publication de l'avis.
+    security_advisory_updated_at: Date de dernière modification de l'avis.
+    security_advisory_withdrawn_at: Date de retrait de l'avis.
+    url: URL d'API REST de l'alerte.
+    html_url: URL GitHub de l'alerte.
+    created_at: Date de création de l'alerte.
+    updated_at: Date de dernière mise à jour de l'alerte.
+    dismissed_at: Date à laquelle l'alerte a été écartée.
+    dismissed_reason: Raison pour laquelle l'alerte a été écartée.
+    dismissed_comment: Commentaire facultatif associé au rejet de l'alerte.
+    fixed_at: Date à laquelle l'alerte n'a plus été détectée et a été considérée comme corrigée.
+    organization: Login de l'organisation.
+github_organization_external_identity:
+  description_fr: Identités externes des membres d'une organisation GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle l'identité externe est associée.
+    guid: Identifiant GUID de l'identité externe.
+    user_login: Login de l'utilisateur GitHub.
+    user_detail: Détails de l'utilisateur GitHub.
+    saml_identity: Identité SAML externe.
+    scim_identity: Identité SCIM externe.
+    organization_invitation: Invitation à rejoindre l'organisation.
+github_organization_member:
+  description_fr: Membres d'une organisation GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle le membre est associé.
+    role: Rôle de cet utilisateur dans l'organisation. Null si l'information n'est pas accessible au lecteur.
+    has_two_factor_enabled: Indique si le membre de l'organisation a activé l'authentification à deux facteurs. Null si l'information n'est pas accessible au lecteur.
+    login: Login de l'utilisateur.
+    id: Identifiant de l'utilisateur.
+    name: Nom de l'utilisateur.
+    node_id: Identifiant de nœud de l'utilisateur.
+    email: Adresse e-mail de l'utilisateur.
+    url: URL de la page GitHub de l'utilisateur.
+    created_at: Date de création de l'utilisateur.
+    updated_at: Date de dernière mise à jour de l'utilisateur.
+    any_pinnable_items: Si vrai, l'utilisateur a des éléments épinglables.
+    avatar_url: URL de l'avatar de l'utilisateur.
+    bio: Biographie de l'utilisateur.
+    company: Entreprise indiquée sur le profil de l'utilisateur.
+    estimated_next_sponsors_payout_in_cents: Estimation du prochain versement GitHub Sponsors à cet utilisateur, en cents (USD).
+    has_sponsors_listing: Si vrai, l'utilisateur a une fiche GitHub Sponsors.
+    interaction_ability: Paramètres de limitation des interactions de cet utilisateur.
+    is_bounty_hunter: Si vrai, l'utilisateur participe au programme de primes aux bogues de sécurité de GitHub.
+    is_campus_expert: Si vrai, l'utilisateur participe au programme GitHub Campus Experts.
+    is_developer_program_member: Si vrai, l'utilisateur est membre du programme développeur de GitHub.
+    is_employee: Si vrai, l'utilisateur est employé de GitHub.
+    is_following_you: Si vrai, l'utilisateur vous suit.
+    is_github_star: Si vrai, l'utilisateur est membre du programme GitHub Stars.
+    is_hireable: Si vrai, l'utilisateur s'est déclaré disponible à l'embauche.
+    is_site_admin: Si vrai, l'utilisateur est administrateur du site.
+    is_sponsoring_you: Si vrai, cet utilisateur vous parraine.
+    is_you: Si vrai, l'utilisateur, c'est vous.
+    location: Localisation de l'utilisateur.
+    monthly_estimated_sponsors_income_in_cents: Estimation des revenus GitHub Sponsors mensuels de cet utilisateur, en cents (USD).
+    pinned_items_remaining: Nombre d'éléments que cet utilisateur peut encore épingler à son profil.
+    projects_url: URL de la liste des projets de l'utilisateur.
+    pronouns: Pronoms de l'utilisateur.
+    sponsors_listing: Fiche GitHub Sponsors de cet utilisateur.
+    status: Statut de l'utilisateur.
+    twitter_username: Nom d'utilisateur Twitter de l'utilisateur.
+    can_changed_pinned_items: Si vrai, vous pouvez changer les éléments épinglés de cet utilisateur.
+    can_create_projects: Si vrai, vous pouvez créer des projets pour cet utilisateur.
+    can_follow: Si vrai, vous pouvez suivre cet utilisateur.
+    can_sponsor: Si vrai, vous pouvez parrainer cet utilisateur.
+    is_following: Si vrai, vous suivez cet utilisateur.
+    is_sponsoring: Si vrai, vous parrainez cet utilisateur.
+    website_url: URL du site web ou du blog public de l'utilisateur.
+github_organization_ruleset:
+  description_fr: Ensembles de règles (rulesets) d'une organisation GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Login de l'organisation.
+    name: Nom de l'ensemble de règles.
+    id: Identifiant de l'ensemble de règles.
+    created_at: Date et heure de création de l'ensemble de règles.
+    database_id: Identifiant en base de l'ensemble de règles.
+    enforcement: Niveau d'application de l'ensemble de règles.
+    rules: Règles de l'ensemble.
+    bypass_actors: Acteurs qui peuvent contourner l'ensemble de règles.
+    conditions: Conditions d'application de l'ensemble de règles.
+github_package:
+  description_fr: GitHub Packages stocke et gère des paquets, comme des images de conteneur ou d'autres artefacts, dans les dépôts GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant unique du paquet.
+    name: Nom du paquet.
+    package_type: "Type de paquet : npm, maven, rubygems, nuget, docker ou container."
+    organization: Nom de l'organisation GitHub.
+    visibility: Visibilité du paquet (public ou private).
+    url: URL d'API du paquet.
+    html_url: URL HTML du paquet.
+    created_at: Date de création du paquet.
+    updated_at: Date de dernière mise à jour du paquet.
+    repository_full_name: Nom complet du dépôt associé au paquet.
+    repository: Informations sur le dépôt.
+    owner: Informations sur le propriétaire.
+github_package_version:
+  description_fr: Versions des paquets GitHub Packages, qui stocke et gère des paquets comme des images de conteneur ou d'autres artefacts dans les dépôts GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    package_name: Nom du paquet.
+    id: Identifiant unique de la version du paquet.
+    name: Empreinte (shasum) de la version du paquet.
+    html_url: URL HTML de la version du paquet.
+    organization: Nom de l'organisation GitHub.
+    package_type: Type de paquet (container, npm…).
+    visibility: Visibilité du paquet (public ou private).
+    prerelease: Indique si la version du paquet est une préversion.
+    url: URL de la version du paquet.
+    created_at: Date de création de la version du paquet.
+    updated_at: Date de dernière mise à jour de la version du paquet.
+    tags: Tags associés à la version du paquet.
+    metadata: Métadonnées de la version du paquet.
+    author: Auteur de la version du paquet.
+    release: Informations de publication (release) de la version du paquet.
+github_project_v2:
+  description_fr: Les projets GitHub servent à organiser et gérer le travail. Ils sont listés par propriétaire, à fournir par le filtre organization ou user_login.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Nom de l'organisation. À fournir, sinon user_login.
+    user_login: Login de l'utilisateur. À fournir, sinon organization.
+    number: Numéro du projet.
+    id: Identifiant du projet.
+    node_id: Identifiant de nœud du projet.
+    owner: Propriétaire du projet.
+    creator: Créateur du projet.
+    title: Titre du projet.
+    description: Description du projet (shortDescription en GraphQL).
+    is_public: Si vrai, le projet est public.
+    closed_at: Date de fermeture du projet.
+    created_at: Date de création du projet.
+    updated_at: Date de dernière mise à jour du projet.
+    state: État du projet (open ou closed), déduit du booléen closed de GraphQL.
+    latest_status_update: Dernière mise à jour d'état du projet.
+    is_template: Si vrai, le projet est un modèle.
+    readme: README du projet.
+    resource_path: Chemin HTTP de ce projet.
+    url: URL HTTP de ce projet.
+    repositories: Noms complets (propriétaire/dépôt) des dépôts liés au projet (100 premiers seulement ; le total réel est dans repositories_total_count).
+    repositories_total_count: Nombre de dépôts liés au projet.
+    teams: Slugs des équipes liées au projet (100 premières seulement ; le total réel est dans teams_total_count).
+    teams_total_count: Nombre d'équipes liées au projet.
+github_project_v2_item:
+  description_fr: Éléments (tickets, demandes de fusion et brouillons de tickets) d'un projet GitHub (V2).
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation propriétaire du projet. À fournir, sinon user_login.
+    user_login: Utilisateur propriétaire du projet. À fournir, sinon organization.
+    project_number: Numéro du projet auquel appartient l'élément.
+    id: Identifiant de l'élément du projet.
+    node_id: Identifiant de nœud de l'élément du projet.
+    type: "Type d'élément : ISSUE, PULL_REQUEST, DRAFT_ISSUE ou REDACTED. Les éléments REDACTED sont ceux dont le jeton ne peut pas lire le contenu ; leurs colonnes de contenu sont vides."
+    is_archived: Si vrai, l'élément est archivé.
+    created_at: Date d'ajout de l'élément au projet.
+    updated_at: Date de dernière mise à jour de l'élément.
+    creator: Acteur qui a ajouté l'élément au projet.
+    field_values: Valeurs de l'élément pour les champs personnalisés du projet (Status, Iteration…), par nom de champ (50 premiers champs). Les champs intégrés comme Title, Assignees et Labels ont leurs propres colonnes.
+    content_id: Identifiant du ticket ou de la demande de fusion. Null pour les brouillons de ticket.
+    content_node_id: Identifiant de nœud du ticket, de la demande de fusion ou du brouillon de ticket.
+    repository_full_name: Nom complet du dépôt du ticket ou de la demande de fusion.
+    number: Numéro du ticket ou de la demande de fusion.
+    title: Titre du ticket, de la demande de fusion ou du brouillon de ticket.
+    body: Corps du ticket, de la demande de fusion ou du brouillon de ticket.
+    url: URL du ticket ou de la demande de fusion.
+    state: État du ticket (OPEN, CLOSED) ou de la demande de fusion (OPEN, CLOSED, MERGED).
+    closed: Si vrai, le ticket ou la demande de fusion est fermé.
+    closed_at: Date de fermeture du ticket ou de la demande de fusion.
+    author: Acteur auteur du ticket ou de la demande de fusion, ou créateur du brouillon de ticket.
+    assignees: Utilisateurs assignés au ticket, à la demande de fusion ou au brouillon de ticket (10 premiers).
+    assignees_total_count: Nombre d'utilisateurs assignés au ticket, à la demande de fusion ou au brouillon de ticket.
+    labels: Étiquettes du ticket ou de la demande de fusion (100 premières).
+    milestone: Jalon du ticket ou de la demande de fusion.
+    content_created_at: Date de création du ticket, de la demande de fusion ou du brouillon de ticket.
+    content_updated_at: Date de dernière mise à jour du ticket, de la demande de fusion ou du brouillon de ticket.
+github_pull_request:
+  description_fr: Demandes de fusion (pull requests) d'un dépôt GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (propriétaire/dépôt).
+    number: Numéro de la demande de fusion.
+    id: Identifiant.
+    node_id: Identifiant de nœud (GraphQL).
+    active_lock_reason: Raison du verrouillage de la conversation.
+    additions: Nombre d'ajouts dans cette demande de fusion.
+    author: Auteur de la demande de fusion (acteur).
+    author_association: Lien de l'auteur avec le dépôt.
+    base_ref_name: Branche visée.
+    body: Description (Markdown).
+    changed_files: Nombre de fichiers modifiés dans cette demande de fusion.
+    checks_url: URL des vérifications (checks) de cette demande de fusion.
+    closed: Si vrai, la demande de fusion est fermée.
+    closed_at: Date de fermeture.
+    created_at: Date de création.
+    created_via_email: Si vrai, la demande de fusion a été créée par e-mail.
+    deletions: Nombre de suppressions dans cette demande de fusion.
+    editor: Acteur qui a modifié le corps de la demande de fusion.
+    head_ref_name: Branche proposée.
+    head_ref_oid: Commit de tête.
+    includes_created_edit: Si vrai, cette demande de fusion a été modifiée et comporte une modification avec les données de création.
+    is_cross_repository: Si vrai, les dépôts de tête et de base sont différents.
+    is_draft: Brouillon.
+    is_read_by_user: Si vrai, l'utilisateur courant a lu cette demande de fusion.
+    last_edited_at: Date de la dernière modification par l'éditeur.
+    locked: Conversation verrouillée.
+    maintainer_can_modify: Si vrai, les mainteneurs peuvent modifier la demande de fusion.
+    mergeable: Indique si la demande de fusion peut être fusionnée, selon la présence de conflits.
+    merged: Si vrai, la demande de fusion a été fusionnée.
+    merged_at: Date de fusion.
+    merged_by: Acteur qui a fusionné la demande de fusion.
+    milestone: Jalon.
+    permalink: URL permanente de la demande de fusion.
+    published_at: Date de publication de la demande de fusion.
+    revert_url: URL d'annulation (revert) de la demande de fusion.
+    review_decision: État actuel de la demande de fusion vis-à-vis de la revue de code.
+    state: "État : open ou closed."
+    title: Titre.
+    total_comments_count: Nombre de commentaires de la demande de fusion.
+    updated_at: Date de dernière modification.
+    url: Adresse sur github.com.
+    assignees: Personnes assignées.
+    base_ref: Référence de base associée à la demande de fusion.
+    head_ref: Référence de tête associée à la demande de fusion.
+    merge_commit: Commit de fusion.
+    suggested_reviewers: Relecteurs suggérés pour la demande de fusion.
+    can_apply_suggestion: Si vrai, l'utilisateur courant peut appliquer des suggestions.
+    can_close: Si vrai, l'utilisateur courant peut fermer la demande de fusion.
+    can_delete_head_ref: Si vrai, l'utilisateur courant peut supprimer ou restaurer la référence de tête.
+    can_disable_auto_merge: Si vrai, l'utilisateur courant peut désactiver la fusion automatique.
+    can_edit_files: Si vrai, l'utilisateur courant peut modifier des fichiers de cette demande de fusion.
+    can_enable_auto_merge: Si vrai, l'utilisateur courant peut activer la fusion automatique.
+    can_merge_as_admin: Si vrai, l'utilisateur courant peut contourner les protections de branche et fusionner immédiatement la demande de fusion.
+    can_react: Si vrai, l'utilisateur courant peut réagir à la demande de fusion.
+    can_reopen: Si vrai, l'utilisateur courant peut rouvrir la demande de fusion.
+    can_subscribe: Si vrai, l'utilisateur courant peut s'abonner à la demande de fusion.
+    can_update: Si vrai, l'utilisateur courant peut modifier la demande de fusion.
+    can_update_branch: Si vrai, l'utilisateur courant peut mettre à jour la référence de tête de la demande de fusion par fusion ou rebase de la référence de base.
+    did_author: Si vrai, l'utilisateur courant est l'auteur de la demande de fusion.
+    cannot_update_reasons: Raisons pour lesquelles l'utilisateur courant ne peut pas modifier la demande de fusion, le cas échéant.
+    subscription: État de l'abonnement de l'utilisateur courant à la demande de fusion.
+    labels_src: Les 100 premières étiquettes associées à la demande de fusion.
+    labels: Étiquettes.
+    assignees_total_count: Nombre d'utilisateurs assignés à la demande de fusion.
+    labels_total_count: Nombre d'étiquettes appliquées à la demande de fusion.
+    commits_total_count: Nombre de commits de la demande de fusion.
+    review_requests_total_count: Nombre de revues demandées sur la demande de fusion.
+    reviews_total_count: Nombre de revues terminées sur la demande de fusion.
+github_pull_request_comment:
+  description_fr: Commentaires des demandes de fusion (pull requests).
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    number: Numéro du ticket ou de la demande de fusion.
+    id: Identifiant du commentaire.
+    node_id: Identifiant de nœud du commentaire.
+    author: Acteur auteur du commentaire.
+    author_login: Login de l'auteur du commentaire.
+    author_association: Lien de l'auteur avec le sujet du ticket ou de la demande de fusion commenté.
+    body: Contenu du commentaire, en Markdown.
+    body_text: Contenu du commentaire, en texte brut.
+    created_at: Date de création du commentaire.
+    created_via_email: Si vrai, le commentaire a été créé par e-mail.
+    editor: Acteur qui a modifié le commentaire.
+    editor_login: Login de la personne qui a modifié le commentaire.
+    includes_created_edit: Si vrai, le commentaire a été modifié et comporte une modification avec les données de création.
+    is_minimized: Si vrai, le commentaire a été masqué.
+    minimized_reason: Raison du masquage du commentaire.
+    last_edited_at: Date de dernière modification du commentaire.
+    published_at: Date de publication du commentaire.
+    updated_at: Date de dernière mise à jour du commentaire.
+    url: URL du commentaire.
+    can_delete: Si vrai, l'utilisateur peut supprimer le commentaire.
+    can_minimize: Si vrai, l'utilisateur peut masquer le commentaire.
+    can_react: Si vrai, l'utilisateur peut réagir au commentaire.
+    can_update: Si vrai, l'utilisateur peut modifier le commentaire.
+    cannot_update_reasons: Raisons pour lesquelles l'utilisateur ne peut pas modifier le commentaire.
+    did_author: Si vrai, l'utilisateur est l'auteur du commentaire.
+github_pull_request_review:
+  description_fr: "Revues de demande de fusion : groupes de commentaires de revue sur une pull request."
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    number: Numéro de la demande de fusion.
+    id: Identifiant de la revue.
+    node_id: Identifiant de nœud de la revue.
+    author: Acteur auteur de la revue.
+    author_login: Login de l'auteur de la revue.
+    author_association: Lien de l'auteur avec le sujet de la demande de fusion revue.
+    author_can_push_to_repository: Indique si l'auteur de cette revue a le droit de push sur le dépôt.
+    body: Corps de la revue.
+    state: État de la revue.
+    url: URL HTTP permanente de cette revue.
+    submitted_at: Date de soumission de la revue.
+github_rate_limit:
+  description_fr: Limite de débit de l'API GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    core_limit: Nombre de requêtes par heure auquel le client est actuellement limité.
+    core_remaining: Nombre de requêtes que le client peut encore faire cette heure-ci.
+    core_reset: Date de réinitialisation de la limite de débit en cours.
+    search_limit: Nombre de requêtes par heure auquel le client est actuellement limité.
+    search_remaining: Nombre de requêtes que le client peut encore faire cette heure-ci.
+    search_reset: Date de réinitialisation de la limite de débit en cours.
+github_rate_limit_graphql:
+  description_fr: Limite de débit de l'API GraphQL de GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    cost: Nombre de points consommés par cette requête.
+    used: Nombre de points consommés sur l'allocation en cours.
+    remaining: Nombre de points restants sur l'allocation en cours.
+    limit: Nombre maximal de points utilisables sur l'allocation en cours.
+    reset_at: Date de réinitialisation de l'allocation.
+    node_count: Nombre de nœuds renvoyés par cette requête.
+github_release:
+  description_fr: Versions publiées (releases) d'un dépôt GitHub, qui regroupent les fichiers du projet à télécharger.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient la version publiée.
+    assets: Fichiers (assets) de la version publiée.
+    assets_url: URL des fichiers (assets) de la version publiée.
+    author_login: Login de l'utilisateur qui a créé la version publiée.
+    body: Texte décrivant le contenu du tag.
+    created_at: Date de création de la version publiée.
+    draft: Vrai s'il s'agit d'un brouillon (non publié).
+    html_url: URL HTML de la version publiée.
+    id: Identifiant unique de la version publiée.
+    name: Nom de la version publiée.
+    node_id: Identifiant du nœud sous lequel GitHub stocke cette donnée en interne.
+    prerelease: Vrai s'il s'agit d'une préversion.
+    published_at: Date de publication de la version.
+    tag_name: Nom du tag associé à la version publiée.
+    tarball_url: URL de l'archive tar de la version publiée.
+    target_commitish: "Valeur commitish à partir de laquelle le tag Git est créé : une branche ou un SHA de commit."
+    upload_url: URL de téléversement de la version publiée.
+    url: URL de la version publiée.
+    zipball_url: URL de l'archive zip de la version publiée.
+github_repository:
+  description_fr: "Dépôts GitHub : un dépôt précis (full_name), ou ceux d'un propriétaire (owner_login)."
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    full_name: Nom complet (propriétaire/dépôt).
+    id: Identifiant numérique.
+    node_id: Identifiant de nœud (GraphQL).
+    name: Nom du dépôt.
+    allow_update_branch: Si vrai, la branche de tête d'une demande de fusion en retard sur sa branche de base peut toujours être mise à jour, même si ce n'est pas exigé avant la fusion.
+    archived_at: Date d'archivage du dépôt.
+    auto_merge_allowed: Si vrai, la fusion automatique peut être activée sur les demandes de fusion de ce dépôt.
+    code_of_conduct: Code de conduite du dépôt.
+    contact_links: Liens de contact associés au dépôt.
+    created_at: Date de création.
+    default_branch_ref: Branche par défaut.
+    delete_branch_on_merge: Si vrai, les branches sont supprimées automatiquement une fois fusionnées dans ce dépôt.
+    description: Description.
+    disk_usage: Taille en Kio.
+    fork_count: Nombre de dérivés.
+    forking_allowed: Si vrai, le dépôt autorise les dérivés (forks).
+    funding_links: Liens de financement du dépôt.
+    has_discussions_enabled: Si vrai, les discussions sont activées sur le dépôt.
+    has_issues_enabled: Si vrai, les tickets sont activés sur le dépôt.
+    has_projects_enabled: Si vrai, les projets sont activés sur le dépôt.
+    has_vulnerability_alerts_enabled: Si vrai, les alertes de vulnérabilité sont activées sur le dépôt.
+    has_wiki_enabled: Si vrai, le wiki est activé sur le dépôt.
+    homepage_url: Site du projet.
+    interaction_ability: Paramètres de limitation des interactions du dépôt.
+    is_archived: Dépôt archivé.
+    is_blank_issues_enabled: Si vrai, la création de tickets vierges est autorisée.
+    is_disabled: Si vrai, ce dépôt est désactivé.
+    is_empty: Si vrai, ce dépôt est vide.
+    is_fork: Dépôt dérivé (fork).
+    is_in_organization: Si vrai, le dépôt appartient à une organisation ou est un dérivé privé d'un dépôt d'organisation.
+    is_locked: Si vrai, le dépôt est verrouillé.
+    is_mirror: Si vrai, le dépôt est un miroir.
+    is_private: Dépôt privé.
+    is_security_policy_enabled: Si vrai, le dépôt a une politique de sécurité.
+    is_template: Modèle de dépôt.
+    is_user_configuration_repository: Si vrai, il s'agit d'un dépôt de configuration utilisateur.
+    issue_templates: Modèles de ticket associés au dépôt.
+    license_info: Licence.
+    lock_reason: Raison du verrouillage du dépôt.
+    merge_commit_allowed: Si vrai, les demandes de fusion sont fusionnées avec un commit de fusion dans ce dépôt.
+    merge_commit_message: Mode de génération du message de commit par défaut lors de la fusion d'une demande de fusion.
+    merge_commit_title: Mode de génération du titre de commit par défaut lors de la fusion d'une demande de fusion.
+    mirror_url: URL d'origine du miroir du dépôt.
+    name_with_owner: Nom du dépôt avec son propriétaire.
+    open_graph_image_url: Image qui représente ce dépôt dans les données Open Graph.
+    owner_login: Login du propriétaire.
+    primary_language: Langage principal.
+    projects_url: URL de la liste des projets du dépôt.
+    pull_request_templates: Modèles de demande de fusion associés au dépôt.
+    pushed_at: Date du dernier push.
+    rebase_merge_allowed: Si vrai, la fusion par rebase est activée sur ce dépôt.
+    security_policy_url: URL de la politique de sécurité.
+    squash_merge_allowed: Si vrai, la fusion par squash est activée sur ce dépôt.
+    squash_merge_commit_message: Mode de génération du message de commit par défaut lors d'une fusion par squash.
+    squash_merge_commit_title: Mode de génération du titre de commit par défaut lors d'une fusion par squash.
+    ssh_url: URL SSH pour cloner ce dépôt.
+    stargazer_count: Nombre d'étoiles.
+    updated_at: Date de dernière modification.
+    url: Adresse sur github.com.
+    uses_custom_open_graph_image: Si vrai, ce dépôt a une image personnalisée pour Open Graph, au lieu de l'avatar du propriétaire.
+    can_administer: Si vrai, vous pouvez administrer ce dépôt.
+    can_create_projects: Si vrai, vous pouvez créer des projets dans ce dépôt.
+    can_subscribe: Si vrai, vous pouvez vous abonner à ce dépôt.
+    can_update_topics: Si vrai, vous pouvez modifier les sujets (topics) de ce dépôt.
+    has_starred: Si vrai, vous avez étoilé ce dépôt.
+    possible_commit_emails: Adresses e-mail avec lesquelles vous pouvez commiter dans ce dépôt.
+    subscription: Indique si l'utilisateur courant suit, ne suit pas ou ignore le dépôt.
+    visibility: Visibilité (public, private, internal).
+    your_permission: Votre niveau de permission sur le dépôt. Null si l'authentification se fait en tant que GitHub App.
+    web_commit_signoff_required: Si vrai, les contributeurs doivent signer (sign-off) les commits faits depuis le web dans ce dépôt.
+    repository_topics_total_count: Nombre de sujets (topics) associés au dépôt.
+    open_issues_total_count: Tickets et demandes de fusion ouverts.
+    watchers_total_count: Nombre d'observateurs (watchers) du dépôt.
+    custom_properties: Propriétés personnalisées attribuées au dépôt (nom et valeur).
+    hooks: URL d'API des hooks.
+    topics: Sujets.
+    subscribers_count: Nombre d'utilisateurs abonnés au dépôt.
+    has_downloads: Si vrai, la fonction GitHub Downloads est activée sur le dépôt.
+    has_pages: Si vrai, GitHub Pages est activé sur le dépôt.
+    network_count: Nombre de dépôts membres du réseau.
+github_repository_collaborator:
+  description_fr: Collaborateurs du dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt, avec le propriétaire et le nom du dépôt.
+    affiliation: "Filtre d'affiliation : ALL (par défaut), OUTSIDE ou DIRECT."
+    permission: Permission du collaborateur sur le dépôt.
+    user_login: Login du collaborateur.
+github_repository_content:
+  description_fr: Contenu d'un dépôt (liste d'un répertoire ou contenu d'un fichier).
+  columns:
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    type: Type d'entrée (répertoire ou fichier).
+    name: Nom du fichier.
+    oid: Identifiant de l'objet Git.
+    abbreviated_oid: Forme abrégée de l'identifiant de l'objet Git.
+    repository_content_path: Chemin demandé dans le dépôt.
+    path: Chemin du fichier.
+    path_raw: Chemin du fichier encodé en Base64.
+    mode: Mode du fichier.
+    size: Taille du fichier (en Ko).
+    line_count: Nombre de lignes du fichier.
+    content: Contenu décodé du fichier (si l'élément est un fichier).
+    is_generated: Indique si cette entrée de l'arbre est générée.
+    is_binary: Indique si le blob est binaire ou texte.
+    commit_url: URL Git (avec SHA) du fichier.
+github_repository_dependabot_alert:
+  description_fr: Alertes Dependabot d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    alert_number: Numéro de l'alerte de sécurité.
+    state: État de l'alerte Dependabot.
+    dependency_package_ecosystem: Langage ou écosystème de gestion de paquets du paquet.
+    dependency_package_name: Nom unique du paquet dans son écosystème.
+    dependency_manifest_path: Chemin unique du manifeste dans l'écosystème.
+    dependency_scope: Portée d'exécution de la dépendance vulnérable.
+    security_advisory_ghsa_id: Identifiant unique GitHub Security Advisory (GHSA) attribué à l'avis.
+    security_advisory_cve_id: Identifiant CVE unique attribué à l'avis.
+    security_advisory_summary: Résumé court de l'avis, en texte brut.
+    security_advisory_description: Description longue de l'avis, en Markdown.
+    security_advisory_severity: Gravité de l'avis.
+    security_advisory_cvss_score: Score CVSS global de l'avis.
+    security_advisory_cvss_vector_string: Chaîne vectorielle CVSS complète de l'avis.
+    security_advisory_cwes: CWE associées.
+    security_advisory_published_at: Date de publication de l'avis.
+    security_advisory_updated_at: Date de dernière modification de l'avis.
+    security_advisory_withdrawn_at: Date de retrait de l'avis.
+    url: URL d'API REST de l'alerte.
+    html_url: URL GitHub de l'alerte.
+    created_at: Date de création de l'alerte.
+    updated_at: Date de dernière mise à jour de l'alerte.
+    dismissed_at: Date à laquelle l'alerte a été écartée.
+    dismissed_reason: Raison pour laquelle l'alerte a été écartée.
+    dismissed_comment: Commentaire facultatif associé au rejet de l'alerte.
+    fixed_at: Date à laquelle l'alerte n'a plus été détectée et a été considérée comme corrigée.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+github_repository_deployment:
+  description_fr: "Déploiements GitHub : mises en production de l'application ou du service dans un environnement."
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    id: Identifiant du déploiement.
+    node_id: Identifiant de nœud du déploiement.
+    commit_sha: SHA du commit utilisé par le déploiement.
+    created_at: Date de création du déploiement.
+    creator: Créateur du déploiement.
+    description: Description du déploiement.
+    environment: Nom de l'environnement visé par le déploiement.
+    latest_environment: Nom du dernier environnement visé par le déploiement.
+    latest_status: Dernier état du déploiement.
+    original_environment: Environnement d'origine du déploiement.
+    payload: Informations complémentaires dont un système de déploiement peut avoir besoin.
+    ref: Référence du déploiement, s'il a été créé à partir d'une référence.
+    state: État actuel du déploiement.
+    task: Tâche de déploiement.
+    updated_at: Date de dernière mise à jour du déploiement.
+github_repository_discussion:
+  description_fr: Les discussions GitHub sont des conversations que chacun peut lancer, rangées par catégories.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    id: Identifiant de la discussion.
+    node_id: Identifiant de nœud de la discussion.
+    number: Numéro de la discussion.
+    title: Titre de la discussion.
+    url: URL de la discussion.
+    created_at: Date de création de la discussion.
+    updated_at: Date de dernière mise à jour de la discussion.
+    author: Acteur auteur de la discussion.
+    author_login: Login de l'auteur de la discussion.
+    category: Catégorie de la discussion.
+    category_name: Nom de la catégorie de la discussion.
+    answer: Réponse retenue pour la discussion, le cas échéant.
+    comments_total_count: Nombre total de commentaires de la discussion.
+    comments: Tous les commentaires de la discussion.
+    replies: Toutes les réponses aux commentaires de la discussion.
+github_repository_environment:
+  description_fr: "Les environnements GitHub sont des cibles de déploiement nommées, en général isolées selon l'usage : test, prod, staging…"
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    id: Identifiant de l'environnement.
+    node_id: Identifiant de nœud de l'environnement.
+    name: Nom de l'environnement.
+github_repository_ruleset:
+  description_fr: Ensembles de règles (rulesets) d'un dépôt GitHub.
+  columns:
+    repository_full_name: Nom complet du dépôt qui contient l'ensemble de règles.
+    name: Nom de l'ensemble de règles.
+    id: Identifiant de l'ensemble de règles.
+    created_at: Date et heure de création de l'ensemble de règles.
+    database_id: Identifiant en base de l'ensemble de règles.
+    enforcement: Niveau d'application de l'ensemble de règles.
+    rules: Règles de l'ensemble.
+    bypass_actors: Acteurs qui peuvent contourner l'ensemble de règles.
+    conditions: Conditions d'application de l'ensemble de règles.
+github_repository_sbom:
+  description_fr: Nomenclature logicielle (SBOM) d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    spdx_id: Identifiant SPDX du document SPDX.
+    spdx_version: Version de la spécification SPDX à laquelle ce document se conforme.
+    creation_info: Date de création du SBOM et son créateur.
+    name: Nom du document SPDX.
+    data_license: Licence du document SPDX.
+    document_describes: Nom du dépôt décrit par le document SPDX.
+    document_namespace: Espace de noms du document SPDX.
+    packages: Paquets au format SPDX.
+github_repository_vulnerability_alert:
+  description_fr: Alertes de vulnérabilité d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt, avec le propriétaire et le nom du dépôt.
+    number: Numéro de l'alerte de vulnérabilité.
+    node_id: Identifiant de nœud de l'alerte de vulnérabilité.
+    auto_dismissed_at: Date à laquelle l'alerte de vulnérabilité a été écartée automatiquement.
+    created_at: Date de création de l'alerte de vulnérabilité.
+    dependency_scope: "Portée de la dépendance de l'alerte : RUNTIME ou DEVELOPMENT."
+    dismiss_comment: Commentaire sur le rejet de l'alerte de vulnérabilité.
+    dismiss_reason: Raison du rejet de l'alerte de vulnérabilité.
+    dismissed_at: Date à laquelle l'alerte de vulnérabilité a été écartée.
+    dismisser: Utilisateur qui a écarté l'alerte de vulnérabilité.
+    fixed_at: Date à laquelle l'alerte de vulnérabilité a été marquée comme corrigée.
+    state: "État de l'alerte de vulnérabilité : OPEN, FIXED ou DISMISSED."
+    security_advisory: Avis de sécurité associé à l'alerte de vulnérabilité.
+    security_vulnerability: Vulnérabilité associée à l'alerte.
+    vulnerable_manifest_filename: Nom du fichier manifeste vulnérable.
+    vulnerable_manifest_path: Chemin du manifeste vulnérable.
+    vulnerable_requirements: Exigences vulnérables du manifeste.
+    severity: Gravité de la vulnérabilité.
+    cvss_score: Score CVSS de l'avis associé à l'alerte de vulnérabilité.
+github_search_code:
+  description_fr: Recherche de termes dans le contenu des fichiers.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    name: Nom du fichier où la correspondance a été trouvée.
+    query: Requête utilisée pour trouver le code.
+    html_url: URL complète du fichier où la correspondance a été trouvée.
+    sha: SHA du fichier où la correspondance a été trouvée.
+    path: Chemin du fichier où la correspondance a été trouvée.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    repository: Détails du dépôt du fichier où la correspondance a été trouvée.
+    text_matches: Détails des correspondances dans le texte.
+github_search_commit:
+  description_fr: Recherche de commits selon divers critères sur la branche par défaut (souvent master).
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    sha: SHA du commit.
+    query: Requête utilisée pour trouver le commit.
+    comments_url: URL d'API des commentaires du commit.
+    html_url: URL GitHub du commit.
+    url: URL d'API du commit.
+    score: Score du commit.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    author: Détails de l'auteur.
+    commit: Détails du commit.
+    committer: Détails du committer.
+    parents: Détails des parents.
+    repository: Détails du dépôt du commit.
+github_search_issue:
+  description_fr: Recherche de tickets par état et mot-clé.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    query: Requête fournie pour la recherche.
+    text_matches: Détails des correspondances dans le texte.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    number: Numéro du ticket.
+    id: Identifiant du ticket.
+    node_id: Identifiant de nœud du ticket.
+    active_lock_reason: Raison du verrouillage de la conversation.
+    author: Acteur auteur du ticket.
+    author_login: Login de l'auteur du ticket.
+    author_association: Lien de l'auteur avec le sujet du ticket.
+    body: Corps du ticket.
+    body_url: URL du corps de ce ticket.
+    closed: Si vrai, le ticket est fermé.
+    closed_at: Date de fermeture du ticket.
+    created_at: Date de création du ticket.
+    created_via_email: Si vrai, le ticket a été créé par e-mail.
+    editor: Acteur qui a modifié le ticket.
+    full_database_id: Clé primaire en base, sous forme de BigInt.
+    includes_created_edit: Si vrai, le ticket a été modifié et comporte une modification avec les données de création.
+    is_pinned: Si vrai, ce ticket est épinglé dans la liste des tickets du dépôt.
+    is_read_by_user: Si vrai, l'utilisateur a lu ce ticket.
+    last_edited_at: Date de dernière modification du ticket.
+    locked: Si vrai, le ticket est verrouillé.
+    milestone: Jalon associé au ticket.
+    published_at: Date de publication du ticket.
+    state: État du ticket.
+    state_reason: Raison de l'état du ticket.
+    title: Titre du ticket.
+    updated_at: Date de dernière mise à jour du ticket.
+    url: URL du ticket.
+    assignees_total_count: Nombre de personnes assignées au ticket.
+    comments_total_count: Nombre de commentaires du ticket.
+    labels_total_count: Nombre d'étiquettes du ticket.
+    labels_src: Les 100 premières étiquettes associées au ticket.
+    labels: Étiquettes du ticket.
+    user_can_close: Si vrai, l'utilisateur peut fermer le ticket.
+    user_can_react: Si vrai, l'utilisateur peut réagir au ticket.
+    user_can_reopen: Si vrai, l'utilisateur peut rouvrir le ticket.
+    user_can_subscribe: Si vrai, l'utilisateur peut s'abonner au ticket.
+    user_can_update: Si vrai, l'utilisateur peut modifier le ticket.
+    user_cannot_update_reasons: Raisons pour lesquelles l'utilisateur ne peut pas modifier le ticket.
+    user_did_author: Si vrai, l'utilisateur est l'auteur du ticket.
+    user_subscription: État de l'abonnement de l'utilisateur au ticket.
+    assignees: Utilisateurs assignés au ticket.
+github_search_label:
+  description_fr: Recherche des étiquettes d'un dépôt dont le nom ou la description correspond aux mots-clés.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant de l'étiquette.
+    repository_id: Identifiant du dépôt.
+    repository_full_name: Nom complet du dépôt (login/dépôt).
+    name: Nom de l'étiquette.
+    query: Requête utilisée pour trouver l'étiquette.
+    color: Couleur attribuée à l'étiquette.
+    default: Indique s'il s'agit d'une étiquette par défaut.
+    description: Description de l'étiquette.
+    score: Score de l'étiquette.
+    url: URL d'API des détails de l'étiquette.
+    text_matches: Détails des correspondances dans le texte.
+github_search_pull_request:
+  description_fr: Recherche de demandes de fusion par état et mot-clé.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    query: Requête fournie pour la recherche.
+    text_matches: Détails des correspondances dans le texte.
+    repository_full_name: Nom complet du dépôt auquel appartient la demande de fusion.
+    number: Numéro de la demande de fusion.
+    id: Identifiant de la demande de fusion.
+    node_id: Identifiant de nœud de la demande de fusion.
+    active_lock_reason: Raison du verrouillage de la conversation.
+    additions: Nombre d'ajouts dans cette demande de fusion.
+    author: Auteur de la demande de fusion.
+    author_association: Lien de l'auteur avec la demande de fusion.
+    base_ref_name: Nom de la référence de base associée à la demande de fusion, même si elle a été supprimée.
+    body: Corps, en Markdown.
+    changed_files: Nombre de fichiers modifiés dans cette demande de fusion.
+    checks_url: URL des vérifications (checks) de cette demande de fusion.
+    closed: Si vrai, la demande de fusion est fermée.
+    closed_at: Date de fermeture de la demande de fusion.
+    created_at: Date de création de la demande de fusion.
+    created_via_email: Si vrai, la demande de fusion a été créée par e-mail.
+    deletions: Nombre de suppressions dans cette demande de fusion.
+    editor: Acteur qui a modifié le corps de la demande de fusion.
+    head_ref_name: Nom de la référence de tête associée à la demande de fusion, même si elle a été supprimée.
+    head_ref_oid: OID/SHA de la référence de tête associée à la demande de fusion, même si elle a été supprimée.
+    includes_created_edit: Si vrai, cette demande de fusion a été modifiée et comporte une modification avec les données de création.
+    is_cross_repository: Si vrai, les dépôts de tête et de base sont différents.
+    is_draft: Si vrai, la demande de fusion est un brouillon.
+    is_read_by_user: Si vrai, l'utilisateur courant a lu cette demande de fusion.
+    last_edited_at: Date de la dernière modification par l'éditeur.
+    locked: Si vrai, la demande de fusion est verrouillée.
+    maintainer_can_modify: Si vrai, les mainteneurs peuvent modifier la demande de fusion.
+    mergeable: Indique si la demande de fusion peut être fusionnée, selon la présence de conflits.
+    merged: Si vrai, la demande de fusion a été fusionnée.
+    merged_at: Date de fusion de la demande de fusion.
+    merged_by: Acteur qui a fusionné la demande de fusion.
+    milestone: Jalon associé à la demande de fusion.
+    permalink: URL permanente de la demande de fusion.
+    published_at: Date de publication de la demande de fusion.
+    revert_url: URL d'annulation (revert) de la demande de fusion.
+    review_decision: État actuel de la demande de fusion vis-à-vis de la revue de code.
+    state: État actuel de la demande de fusion.
+    title: Titre de la demande de fusion.
+    total_comments_count: Nombre de commentaires de la demande de fusion.
+    updated_at: Date de dernière mise à jour de la demande de fusion.
+    url: URL de la demande de fusion.
+    assignees: Utilisateurs assignés à la demande de fusion.
+github_search_repository:
+  description_fr: Recherche de dépôts selon divers critères.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    query: Requête fournie pour la recherche.
+    text_matches: Détails des correspondances dans le texte.
+    id: Identifiant numérique du dépôt.
+    node_id: Identifiant de nœud du dépôt.
+    name: Nom du dépôt.
+    allow_update_branch: Si vrai, la branche de tête d'une demande de fusion en retard sur sa branche de base peut toujours être mise à jour, même si ce n'est pas exigé avant la fusion.
+    archived_at: Date d'archivage du dépôt.
+    auto_merge_allowed: Si vrai, la fusion automatique peut être activée sur les demandes de fusion de ce dépôt.
+    code_of_conduct: Code de conduite du dépôt.
+    contact_links: Liens de contact associés au dépôt.
+    created_at: Date de création du dépôt.
+    default_branch_ref: Informations sur la référence par défaut.
+    delete_branch_on_merge: Si vrai, les branches sont supprimées automatiquement une fois fusionnées dans ce dépôt.
+    description: Description du dépôt.
+    disk_usage: Espace disque occupé par ce dépôt, en kilooctets.
+    fork_count: Nombre de dérivés (forks) de ce dépôt dans tout le réseau.
+    forking_allowed: Si vrai, le dépôt autorise les dérivés (forks).
+    funding_links: Liens de financement du dépôt.
+    has_discussions_enabled: Si vrai, les discussions sont activées sur le dépôt.
+    has_issues_enabled: Si vrai, les tickets sont activés sur le dépôt.
+    has_projects_enabled: Si vrai, les projets sont activés sur le dépôt.
+    has_vulnerability_alerts_enabled: Si vrai, les alertes de vulnérabilité sont activées sur le dépôt.
+    has_wiki_enabled: Si vrai, le wiki est activé sur le dépôt.
+    homepage_url: URL externe du dépôt, si elle est définie.
+    interaction_ability: Paramètres de limitation des interactions du dépôt.
+    is_archived: Si vrai, le dépôt n'est plus maintenu (archivé).
+    is_blank_issues_enabled: Si vrai, la création de tickets vierges est autorisée.
+    is_disabled: Si vrai, ce dépôt est désactivé.
+    is_empty: Si vrai, ce dépôt est vide.
+    is_fork: Si vrai, le dépôt est un dérivé (fork).
+    is_in_organization: Si vrai, le dépôt appartient à une organisation ou est un dérivé privé d'un dépôt d'organisation.
+    is_locked: Si vrai, le dépôt est verrouillé.
+    is_mirror: Si vrai, le dépôt est un miroir.
+    is_private: Si vrai, le dépôt est privé ou interne.
+    is_security_policy_enabled: Si vrai, le dépôt a une politique de sécurité.
+    is_template: Si vrai, le dépôt est un modèle qui peut servir à générer de nouveaux dépôts.
+    is_user_configuration_repository: Si vrai, il s'agit d'un dépôt de configuration utilisateur.
+    issue_templates: Modèles de ticket associés au dépôt.
+    license_info: Licence associée au dépôt.
+    lock_reason: Raison du verrouillage du dépôt.
+    merge_commit_allowed: Si vrai, les demandes de fusion sont fusionnées avec un commit de fusion dans ce dépôt.
+    merge_commit_message: Mode de génération du message de commit par défaut lors de la fusion d'une demande de fusion.
+    merge_commit_title: Mode de génération du titre de commit par défaut lors de la fusion d'une demande de fusion.
+    mirror_url: URL d'origine du miroir du dépôt.
+    name_with_owner: Nom du dépôt avec son propriétaire.
+    open_graph_image_url: Image qui représente ce dépôt dans les données Open Graph.
+    owner_login: Login du propriétaire du dépôt.
+    primary_language: Langage principal du code du dépôt.
+    projects_url: URL de la liste des projets du dépôt.
+    pull_request_templates: Modèles de demande de fusion associés au dépôt.
+    pushed_at: Date du dernier push sur le dépôt.
+    rebase_merge_allowed: Si vrai, la fusion par rebase est activée sur ce dépôt.
+    security_policy_url: URL de la politique de sécurité.
+    squash_merge_allowed: Si vrai, la fusion par squash est activée sur ce dépôt.
+    squash_merge_commit_message: Mode de génération du message de commit par défaut lors d'une fusion par squash.
+    squash_merge_commit_title: Mode de génération du titre de commit par défaut lors d'une fusion par squash.
+    ssh_url: URL SSH pour cloner ce dépôt.
+    stargazer_count: Nombre d'utilisateurs qui ont étoilé ce dépôt.
+    updated_at: Date de dernière mise à jour du dépôt.
+    url: URL du dépôt.
+    uses_custom_open_graph_image: Si vrai, ce dépôt a une image personnalisée pour Open Graph, au lieu de l'avatar du propriétaire.
+    can_administer: Si vrai, vous pouvez administrer ce dépôt.
+    can_create_projects: Si vrai, vous pouvez créer des projets dans ce dépôt.
+    can_subscribe: Si vrai, vous pouvez vous abonner à ce dépôt.
+    can_update_topics: Si vrai, vous pouvez modifier les sujets (topics) de ce dépôt.
+    has_starred: Si vrai, vous avez étoilé ce dépôt.
+    possible_commit_emails: Adresses e-mail avec lesquelles vous pouvez commiter dans ce dépôt.
+    subscription: Indique si l'utilisateur courant suit, ne suit pas ou ignore le dépôt.
+    visibility: Niveau de visibilité du dépôt.
+    your_permission: Votre niveau de permission sur le dépôt. Null si l'authentification se fait en tant que GitHub App.
+    web_commit_signoff_required: Si vrai, les contributeurs doivent signer (sign-off) les commits faits depuis le web dans ce dépôt.
+    repository_topics_total_count: Nombre de sujets (topics) associés au dépôt.
+    open_issues_total_count: Nombre de tickets ouverts sur le dépôt.
+    watchers_total_count: Nombre d'observateurs (watchers) du dépôt.
+    custom_properties: Propriétés personnalisées attribuées au dépôt (nom et valeur).
+    hooks: URL d'API des hooks.
+    topics: Sujets (topics, comparables à des étiquettes) associés au dépôt.
+    subscribers_count: Nombre d'utilisateurs abonnés au dépôt.
+    has_downloads: Si vrai, la fonction GitHub Downloads est activée sur le dépôt.
+    has_pages: Si vrai, GitHub Pages est activé sur le dépôt.
+    network_count: Nombre de dépôts membres du réseau.
+github_search_topic:
+  description_fr: Recherche de sujets (topics) selon divers critères.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    name: Nom du sujet.
+    query: Requête utilisée pour trouver le sujet.
+    created_at: Date de création du sujet.
+    created_by: Créateur du sujet.
+    curated: Indique si le sujet est organisé (curated).
+    description: Description du sujet.
+    display_name: Nom affiché du sujet.
+    featured: Indique si le sujet est mis en avant.
+    score: Score du sujet.
+    short_description: Description courte du sujet.
+    updated_at: Date de mise à jour du sujet.
+github_search_user:
+  description_fr: Recherche d'utilisateurs selon divers critères.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    query: Requête fournie pour la recherche.
+    text_matches: Détails des correspondances dans le texte.
+    login: Login de l'utilisateur ou de l'organisation.
+    type: Indique s'il s'agit d'un utilisateur (User) ou d'une organisation (Organization).
+    id: Identifiant de l'utilisateur ou de l'organisation.
+    node_id: Identifiant de nœud de l'utilisateur ou de l'organisation.
+    name: Nom affiché de l'utilisateur ou de l'organisation.
+    email: Adresse e-mail de l'utilisateur ou de l'organisation.
+    url: URL de la page GitHub de l'utilisateur ou de l'organisation.
+    created_at: Date de création de l'utilisateur ou de l'organisation.
+    updated_at: Date de dernière mise à jour de l'utilisateur ou de l'organisation.
+    avatar_url: URL de l'avatar de l'utilisateur ou de l'organisation.
+    bio: Biographie de l'utilisateur.
+    company: Entreprise indiquée sur le profil de l'utilisateur.
+    description: Description de l'organisation.
+    location: Localisation de l'utilisateur ou de l'organisation.
+    twitter_username: Nom d'utilisateur Twitter de l'utilisateur ou de l'organisation.
+    projects_url: URL de la liste des projets de l'utilisateur ou de l'organisation.
+    can_follow: Si vrai, vous pouvez suivre cet utilisateur ou cette organisation.
+    can_sponsor: Si vrai, vous pouvez parrainer cet utilisateur ou cette organisation.
+    is_following: Si vrai, vous suivez cet utilisateur ou cette organisation.
+    is_sponsoring: Si vrai, vous parrainez cet utilisateur ou cette organisation.
+    is_bounty_hunter: Si vrai, l'utilisateur participe au programme de primes aux bogues de sécurité de GitHub.
+    is_campus_expert: Si vrai, l'utilisateur participe au programme GitHub Campus Experts.
+    is_developer_program_member: Si vrai, l'utilisateur est membre du programme développeur de GitHub.
+    is_employee: Si vrai, l'utilisateur est employé de GitHub.
+    is_following_you: Si vrai, l'utilisateur vous suit.
+    is_github_star: Si vrai, l'utilisateur est membre du programme GitHub Stars.
+    is_hireable: Si vrai, l'utilisateur s'est déclaré disponible à l'embauche.
+    is_site_admin: Si vrai, l'utilisateur est administrateur du site.
+    is_you: Si vrai, l'utilisateur, c'est vous.
+    website_url: URL du site web ou du blog public de l'utilisateur ou de l'organisation.
+github_stargazer:
+  description_fr: Utilisateurs qui ont étoilé le dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt étoilé.
+    starred_at: Date à laquelle le dépôt a été étoilé.
+    user_login: Login de l'utilisateur qui a étoilé le dépôt.
+    user_detail: Détails de l'utilisateur qui a étoilé le dépôt.
+github_tag:
+  description_fr: Tags des commits du dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient le tag.
+    name: Nom du tag.
+    tagger_date: Date de création du tag.
+    tagger_name: Nom de l'utilisateur qui a créé le tag.
+    tagger_login: Login de l'utilisateur qui a créé le tag.
+    message: Message associé au tag.
+    commit: Commit associé au tag.
+github_team:
+  description_fr: Équipes d'une organisation GitHub. Une équipe regroupe des membres de l'organisation à l'image de la structure de l'entreprise ou du groupe, avec permissions d'accès en cascade et mentions.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle l'équipe est associée.
+    slug: Slug de l'équipe.
+    name: Nom de l'équipe.
+    id: Identifiant de l'équipe.
+    node_id: Identifiant de nœud de l'équipe.
+    description: Description de l'équipe.
+    created_at: Date de création de l'équipe.
+    updated_at: Date de dernière mise à jour de l'équipe.
+    combined_slug: Slug combinant l'organisation et l'équipe.
+    parent_team: Équipe parente.
+    privacy: Confidentialité de l'équipe (VISIBLE ou SECRET).
+    ancestors_total_count: Nombre d'équipes ancêtres de cette équipe.
+    child_teams_total_count: Nombre d'équipes enfants de cette équipe.
+    invitations_total_count: Nombre d'invitations de membres en attente pour l'équipe.
+    members_total_count: Nombre de membres de l'équipe.
+    projects_v2_total_count: Nombre de projets V2 de l'équipe.
+    repositories_total_count: Nombre de dépôts de l'équipe.
+    url: URL de la page de l'équipe sur GitHub.
+    avatar_url: URL de l'avatar de l'équipe.
+    edit_team_url: URL de modification de cette équipe.
+    members_url: URL des membres de l'équipe.
+    new_team_url: URL HTTP de création d'une nouvelle équipe.
+    repositories_url: URL des dépôts de l'équipe.
+    teams_url: URL des équipes de cette équipe.
+    can_administer: Si vrai, l'utilisateur courant peut administrer l'équipe.
+    can_subscribe: Si vrai, l'utilisateur courant peut s'abonner à l'équipe.
+    subscription: État de l'abonnement de l'utilisateur courant à l'équipe.
+github_team_member:
+  description_fr: Membres d'une équipe GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle l'équipe est associée.
+    slug: Slug de l'équipe.
+    role: Rôle du membre dans l'équipe (MEMBER, MAINTAINER).
+    login: Login de l'utilisateur.
+    id: Identifiant de l'utilisateur.
+    name: Nom de l'utilisateur.
+    node_id: Identifiant de nœud de l'utilisateur.
+    email: Adresse e-mail de l'utilisateur.
+    url: URL de la page GitHub de l'utilisateur.
+    created_at: Date de création de l'utilisateur.
+    updated_at: Date de dernière mise à jour de l'utilisateur.
+    any_pinnable_items: Si vrai, l'utilisateur a des éléments épinglables.
+    avatar_url: URL de l'avatar de l'utilisateur.
+    bio: Biographie de l'utilisateur.
+    company: Entreprise indiquée sur le profil de l'utilisateur.
+    estimated_next_sponsors_payout_in_cents: Estimation du prochain versement GitHub Sponsors à cet utilisateur, en cents (USD).
+    has_sponsors_listing: Si vrai, l'utilisateur a une fiche GitHub Sponsors.
+    interaction_ability: Paramètres de limitation des interactions de cet utilisateur.
+    is_bounty_hunter: Si vrai, l'utilisateur participe au programme de primes aux bogues de sécurité de GitHub.
+    is_campus_expert: Si vrai, l'utilisateur participe au programme GitHub Campus Experts.
+    is_developer_program_member: Si vrai, l'utilisateur est membre du programme développeur de GitHub.
+    is_employee: Si vrai, l'utilisateur est employé de GitHub.
+    is_following_you: Si vrai, l'utilisateur vous suit.
+    is_github_star: Si vrai, l'utilisateur est membre du programme GitHub Stars.
+    is_hireable: Si vrai, l'utilisateur s'est déclaré disponible à l'embauche.
+    is_site_admin: Si vrai, l'utilisateur est administrateur du site.
+    is_sponsoring_you: Si vrai, cet utilisateur vous parraine.
+    is_you: Si vrai, l'utilisateur, c'est vous.
+    location: Localisation de l'utilisateur.
+    monthly_estimated_sponsors_income_in_cents: Estimation des revenus GitHub Sponsors mensuels de cet utilisateur, en cents (USD).
+    pinned_items_remaining: Nombre d'éléments que cet utilisateur peut encore épingler à son profil.
+    projects_url: URL de la liste des projets de l'utilisateur.
+    pronouns: Pronoms de l'utilisateur.
+    sponsors_listing: Fiche GitHub Sponsors de cet utilisateur.
+    status: Statut de l'utilisateur.
+    twitter_username: Nom d'utilisateur Twitter de l'utilisateur.
+    can_changed_pinned_items: Si vrai, vous pouvez changer les éléments épinglés de cet utilisateur.
+    can_create_projects: Si vrai, vous pouvez créer des projets pour cet utilisateur.
+    can_follow: Si vrai, vous pouvez suivre cet utilisateur.
+    can_sponsor: Si vrai, vous pouvez parrainer cet utilisateur.
+    is_following: Si vrai, vous suivez cet utilisateur.
+    is_sponsoring: Si vrai, vous parrainez cet utilisateur.
+    website_url: URL du site web ou du blog public de l'utilisateur.
+github_team_repository:
+  description_fr: Dépôts GitHub associés à une équipe. Un dépôt contient tous les fichiers d'un projet et l'historique des révisions de chaque fichier.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    organization: Organisation à laquelle l'équipe est associée.
+    slug: Slug de l'équipe.
+    permission: Niveau de permission de l'équipe sur le dépôt.
+    id: Identifiant numérique du dépôt.
+    node_id: Identifiant de nœud du dépôt.
+    name: Nom du dépôt.
+    allow_update_branch: Si vrai, la branche de tête d'une demande de fusion en retard sur sa branche de base peut toujours être mise à jour, même si ce n'est pas exigé avant la fusion.
+    archived_at: Date d'archivage du dépôt.
+    auto_merge_allowed: Si vrai, la fusion automatique peut être activée sur les demandes de fusion de ce dépôt.
+    code_of_conduct: Code de conduite du dépôt.
+    contact_links: Liens de contact associés au dépôt.
+    created_at: Date de création du dépôt.
+    default_branch_ref: Informations sur la référence par défaut.
+    delete_branch_on_merge: Si vrai, les branches sont supprimées automatiquement une fois fusionnées dans ce dépôt.
+    description: Description du dépôt.
+    disk_usage: Espace disque occupé par ce dépôt, en kilooctets.
+    fork_count: Nombre de dérivés (forks) de ce dépôt dans tout le réseau.
+    forking_allowed: Si vrai, le dépôt autorise les dérivés (forks).
+    funding_links: Liens de financement du dépôt.
+    has_discussions_enabled: Si vrai, les discussions sont activées sur le dépôt.
+    has_issues_enabled: Si vrai, les tickets sont activés sur le dépôt.
+    has_projects_enabled: Si vrai, les projets sont activés sur le dépôt.
+    has_vulnerability_alerts_enabled: Si vrai, les alertes de vulnérabilité sont activées sur le dépôt.
+    has_wiki_enabled: Si vrai, le wiki est activé sur le dépôt.
+    homepage_url: URL externe du dépôt, si elle est définie.
+    interaction_ability: Paramètres de limitation des interactions du dépôt.
+    is_archived: Si vrai, le dépôt n'est plus maintenu (archivé).
+    is_blank_issues_enabled: Si vrai, la création de tickets vierges est autorisée.
+    is_disabled: Si vrai, ce dépôt est désactivé.
+    is_empty: Si vrai, ce dépôt est vide.
+    is_fork: Si vrai, le dépôt est un dérivé (fork).
+    is_in_organization: Si vrai, le dépôt appartient à une organisation ou est un dérivé privé d'un dépôt d'organisation.
+    is_locked: Si vrai, le dépôt est verrouillé.
+    is_mirror: Si vrai, le dépôt est un miroir.
+    is_private: Si vrai, le dépôt est privé ou interne.
+    is_security_policy_enabled: Si vrai, le dépôt a une politique de sécurité.
+    is_template: Si vrai, le dépôt est un modèle qui peut servir à générer de nouveaux dépôts.
+    is_user_configuration_repository: Si vrai, il s'agit d'un dépôt de configuration utilisateur.
+    issue_templates: Modèles de ticket associés au dépôt.
+    license_info: Licence associée au dépôt.
+    lock_reason: Raison du verrouillage du dépôt.
+    merge_commit_allowed: Si vrai, les demandes de fusion sont fusionnées avec un commit de fusion dans ce dépôt.
+    merge_commit_message: Mode de génération du message de commit par défaut lors de la fusion d'une demande de fusion.
+    merge_commit_title: Mode de génération du titre de commit par défaut lors de la fusion d'une demande de fusion.
+    mirror_url: URL d'origine du miroir du dépôt.
+    name_with_owner: Nom du dépôt avec son propriétaire.
+    open_graph_image_url: Image qui représente ce dépôt dans les données Open Graph.
+    owner_login: Login du propriétaire du dépôt.
+    primary_language: Langage principal du code du dépôt.
+    projects_url: URL de la liste des projets du dépôt.
+    pull_request_templates: Modèles de demande de fusion associés au dépôt.
+    pushed_at: Date du dernier push sur le dépôt.
+    rebase_merge_allowed: Si vrai, la fusion par rebase est activée sur ce dépôt.
+    security_policy_url: URL de la politique de sécurité.
+    squash_merge_allowed: Si vrai, la fusion par squash est activée sur ce dépôt.
+    squash_merge_commit_message: Mode de génération du message de commit par défaut lors d'une fusion par squash.
+    squash_merge_commit_title: Mode de génération du titre de commit par défaut lors d'une fusion par squash.
+    ssh_url: URL SSH pour cloner ce dépôt.
+    stargazer_count: Nombre d'utilisateurs qui ont étoilé ce dépôt.
+    updated_at: Date de dernière mise à jour du dépôt.
+    url: URL du dépôt.
+    uses_custom_open_graph_image: Si vrai, ce dépôt a une image personnalisée pour Open Graph, au lieu de l'avatar du propriétaire.
+    can_administer: Si vrai, vous pouvez administrer ce dépôt.
+    can_create_projects: Si vrai, vous pouvez créer des projets dans ce dépôt.
+    can_subscribe: Si vrai, vous pouvez vous abonner à ce dépôt.
+    can_update_topics: Si vrai, vous pouvez modifier les sujets (topics) de ce dépôt.
+    has_starred: Si vrai, vous avez étoilé ce dépôt.
+    possible_commit_emails: Adresses e-mail avec lesquelles vous pouvez commiter dans ce dépôt.
+    subscription: Indique si l'utilisateur courant suit, ne suit pas ou ignore le dépôt.
+    visibility: Niveau de visibilité du dépôt.
+    your_permission: Votre niveau de permission sur le dépôt. Null si l'authentification se fait en tant que GitHub App.
+    web_commit_signoff_required: Si vrai, les contributeurs doivent signer (sign-off) les commits faits depuis le web dans ce dépôt.
+    repository_topics_total_count: Nombre de sujets (topics) associés au dépôt.
+    open_issues_total_count: Nombre de tickets ouverts sur le dépôt.
+    watchers_total_count: Nombre d'observateurs (watchers) du dépôt.
+    custom_properties: Propriétés personnalisées attribuées au dépôt (nom et valeur).
+    hooks: URL d'API des hooks.
+    topics: Sujets (topics, comparables à des étiquettes) associés au dépôt.
+    subscribers_count: Nombre d'utilisateurs abonnés au dépôt.
+    has_downloads: Si vrai, la fonction GitHub Downloads est activée sur le dépôt.
+    has_pages: Si vrai, GitHub Pages est activé sur le dépôt.
+    network_count: Nombre de dépôts membres du réseau.
+github_traffic_clone_daily:
+  description_fr: Clones quotidiens du dépôt sur les 14 derniers jours.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt.
+    timestamp: Date des données de clone.
+    count: Nombre de clones du jour.
+    uniques: Nombre de clones uniques du jour.
+github_traffic_clone_weekly:
+  description_fr: Clones hebdomadaires du dépôt sur les 14 derniers jours.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt.
+    timestamp: Date des données de clone.
+    count: Nombre de clones de la semaine.
+    uniques: Nombre de clones uniques de la semaine.
+github_traffic_view_daily:
+  description_fr: Vues quotidiennes du dépôt sur les 14 derniers jours.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient la branche.
+    timestamp: Date des données de vue.
+    count: Nombre de vues du jour.
+    uniques: Nombre de visiteurs uniques du jour.
+github_traffic_view_weekly:
+  description_fr: Vues hebdomadaires du dépôt sur les 14 derniers jours.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient la branche.
+    timestamp: Date des données de vue.
+    count: Nombre de vues de la semaine.
+    uniques: Nombre de visiteurs uniques de la semaine.
+github_tree:
+  description_fr: Répertoires et fichiers de l'arbre git du dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient l'arbre.
+    tree_sha: SHA1 de l'arbre.
+    recursive: Si vrai, renvoie les objets ou sous-arbres référencés par l'arbre. Faux par défaut.
+    truncated: Vrai si les entrées ont été tronquées parce que l'arbre dépasse la limite maximale de GitHub.
+    mode: "Mode du fichier : 100644 (fichier blob), 100755 (blob exécutable), 040000 (sous-répertoire tree), 160000 (sous-module commit), 120000 (blob qui indique le chemin d'un lien symbolique)."
+    path: Fichier référencé dans l'arbre.
+    sha: Somme de contrôle SHA1 de l'objet dans l'arbre.
+    size: Taille du blob.
+    type: blob, tree ou commit.
+    url: URL du fichier référencé dans l'arbre.
+github_user:
+  description_fr: Comptes utilisateur GitHub.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    login: Login de l'utilisateur.
+    id: Identifiant de l'utilisateur.
+    name: Nom de l'utilisateur.
+    node_id: Identifiant de nœud de l'utilisateur.
+    email: Adresse e-mail de l'utilisateur.
+    url: URL de la page GitHub de l'utilisateur.
+    created_at: Date de création de l'utilisateur.
+    updated_at: Date de dernière mise à jour de l'utilisateur.
+    any_pinnable_items: Si vrai, l'utilisateur a des éléments épinglables.
+    avatar_url: URL de l'avatar de l'utilisateur.
+    bio: Biographie de l'utilisateur.
+    company: Entreprise indiquée sur le profil de l'utilisateur.
+    estimated_next_sponsors_payout_in_cents: Estimation du prochain versement GitHub Sponsors à cet utilisateur, en cents (USD).
+    has_sponsors_listing: Si vrai, l'utilisateur a une fiche GitHub Sponsors.
+    interaction_ability: Paramètres de limitation des interactions de cet utilisateur.
+    is_bounty_hunter: Si vrai, l'utilisateur participe au programme de primes aux bogues de sécurité de GitHub.
+    is_campus_expert: Si vrai, l'utilisateur participe au programme GitHub Campus Experts.
+    is_developer_program_member: Si vrai, l'utilisateur est membre du programme développeur de GitHub.
+    is_employee: Si vrai, l'utilisateur est employé de GitHub.
+    is_following_you: Si vrai, l'utilisateur vous suit.
+    is_github_star: Si vrai, l'utilisateur est membre du programme GitHub Stars.
+    is_hireable: Si vrai, l'utilisateur s'est déclaré disponible à l'embauche.
+    is_site_admin: Si vrai, l'utilisateur est administrateur du site.
+    is_sponsoring_you: Si vrai, cet utilisateur vous parraine.
+    is_you: Si vrai, l'utilisateur, c'est vous.
+    location: Localisation de l'utilisateur.
+    monthly_estimated_sponsors_income_in_cents: Estimation des revenus GitHub Sponsors mensuels de cet utilisateur, en cents (USD).
+    pinned_items_remaining: Nombre d'éléments que cet utilisateur peut encore épingler à son profil.
+    projects_url: URL de la liste des projets de l'utilisateur.
+    pronouns: Pronoms de l'utilisateur.
+    sponsors_listing: Fiche GitHub Sponsors de cet utilisateur.
+    status: Statut de l'utilisateur.
+    twitter_username: Nom d'utilisateur Twitter de l'utilisateur.
+    can_changed_pinned_items: Si vrai, vous pouvez changer les éléments épinglés de cet utilisateur.
+    can_create_projects: Si vrai, vous pouvez créer des projets pour cet utilisateur.
+    can_follow: Si vrai, vous pouvez suivre cet utilisateur.
+    can_sponsor: Si vrai, vous pouvez parrainer cet utilisateur.
+    is_following: Si vrai, vous suivez cet utilisateur.
+    is_sponsoring: Si vrai, vous parrainez cet utilisateur.
+    website_url: URL du site web ou du blog public de l'utilisateur.
+    repositories_total_disk_usage: Espace disque total occupé par les dépôts de l'utilisateur.
+    followers_total_count: Nombre d'utilisateurs qui suivent cet utilisateur.
+    following_total_count: Nombre d'utilisateurs suivis par cet utilisateur.
+    public_repositories_total_count: Nombre de dépôts publics de l'utilisateur.
+    private_repositories_total_count: Nombre de dépôts privés de l'utilisateur.
+    public_gists_total_count: Nombre de gists publics de l'utilisateur.
+    issues_total_count: Nombre de tickets associés à l'utilisateur.
+    organizations_total_count: Nombre d'organisations dont l'utilisateur est membre.
+    public_keys_total_count: Nombre de clés publiques associées à l'utilisateur.
+    open_pull_requests_total_count: Nombre de demandes de fusion ouvertes associées à l'utilisateur.
+    merged_pull_requests_total_count: Nombre de demandes de fusion fusionnées associées à l'utilisateur.
+    closed_pull_requests_total_count: Nombre de demandes de fusion fermées associées à l'utilisateur.
+    packages_total_count: Nombre de paquets hébergés par l'utilisateur.
+    pinned_items_total_count: Nombre d'éléments épinglés au profil de l'utilisateur.
+    sponsoring_total_count: Nombre d'utilisateurs parrainés par cet utilisateur.
+    sponsors_total_count: Nombre d'utilisateurs qui parrainent cet utilisateur.
+    starred_repositories_total_count: Nombre de dépôts étoilés par l'utilisateur.
+    watching_total_count: Nombre de dépôts suivis par l'utilisateur.
+github_workflow:
+  description_fr: Workflows GitHub Actions d'un dépôt.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    repository_full_name: Nom complet du dépôt qui contient le workflow.
+    name: Nom du workflow.
+    id: Identifiant unique du workflow.
+    path: Chemin du workflow.
+    badge_url: URL du badge du workflow.
+    created_at: Date de création du workflow.
+    html_url: URL HTML du workflow.
+    node_id: Identifiant du nœud sous lequel GitHub stocke cette donnée en interne.
+    state: État du workflow.
+    updated_at: Date de mise à jour du workflow.
+    url: URL du workflow.
+    workflow_file_content: Contenu du fichier de workflow GitHub, au format texte.
+    workflow_file_content_json: Contenu du fichier de workflow GitHub, au format JSON.
+    pipeline: Workflow GitHub au format générique d'entité pipeline, utilisable sur toutes les plateformes CI/CD.

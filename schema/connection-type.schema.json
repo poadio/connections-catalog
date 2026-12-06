@@ -107,6 +107,31 @@
       "items": { "type": "string", "enum": ["http", "tabular", "postgres", "mysql", "ai"] }
     },
     "tabular": { "$ref": "#/$defs/tabular" },
+    "steampipe": {
+      "type": "object",
+      "description": "Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0, catalogue schéma 2) : binaire compilé par la CI depuis l'étiquette épinglée, vérifié par son sha256 ; tables dans steampipe/schema.json",
+      "required": ["plugin", "repo", "version", "commit", "license", "sha256", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "version": { "type": "string", "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]{1,40})?$" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "license": { "type": "string", "enum": ["Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "MPL-2.0"] },
+        "sha256": {
+          "type": "object",
+          "required": ["linux_amd64", "linux_arm64"],
+          "additionalProperties": false,
+          "properties": { "linux_amd64": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "linux_arm64": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+        },
+        "config": {
+          "type": "object",
+          "description": "Configuration HCL de la connexion Steampipe : clé → gabarit ({{champ}} de la connexion, {{base_url}}, {{access_token}} en OAuth 2) ; une valeur vide est omise",
+          "propertyNames": { "pattern": "^[a-z_][a-z0-9_]{0,40}$" },
+          "additionalProperties": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
     "actions": {
       "type": "array",
       "description": "Actions utilisables dans une étape de flow : une requête décrite, jamais du code (README, « Actions »).",

@@ -1,0 +1,2849 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "ovh_bill",
+      "description": "Bills of your account.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the bill."
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Date of the bill."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL to download the bill."
+        },
+        {
+          "name": "pdf_url",
+          "type": "STRING",
+          "description": "URL to download the bill in PDF format (maybe same as url field)."
+        },
+        {
+          "name": "order_id",
+          "type": "INT",
+          "description": "Order id."
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "description": "Category of the bill (autorenew, earlyrenewal...)."
+        },
+        {
+          "name": "password",
+          "type": "STRING",
+          "description": "Password to download the bill."
+        },
+        {
+          "name": "price_with_tax",
+          "type": "DOUBLE",
+          "description": "Price with tax."
+        },
+        {
+          "name": "price_without_tax",
+          "type": "DOUBLE",
+          "description": "Price without tax."
+        },
+        {
+          "name": "tax",
+          "type": "DOUBLE",
+          "description": "Amount of the tax."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_bill_detail",
+      "description": "Detail of a bill.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of detail's bill."
+        },
+        {
+          "name": "bill_id",
+          "type": "STRING",
+          "description": "ID of bill."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of detail."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain."
+        },
+        {
+          "name": "period_start",
+          "type": "TIMESTAMP",
+          "description": "Period start of the product detail."
+        },
+        {
+          "name": "period_end",
+          "type": "TIMESTAMP",
+          "description": "Period end of the product detail."
+        },
+        {
+          "name": "quantity",
+          "type": "STRING",
+          "description": "Quantity of detail."
+        },
+        {
+          "name": "total_price",
+          "type": "DOUBLE",
+          "description": "Total price of this detail."
+        },
+        {
+          "name": "unit_price",
+          "type": "DOUBLE",
+          "description": "Unit price of this detail."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "bill_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "bill_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_ceph",
+      "description": "Cephs services.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the ceph."
+        },
+        {
+          "name": "ceph_mons",
+          "type": "JSON",
+          "description": "Ceph monitors."
+        },
+        {
+          "name": "ceph_version",
+          "type": "STRING",
+          "description": "Ceph version."
+        },
+        {
+          "name": "create_date",
+          "type": "STRING",
+          "description": "Creation date."
+        },
+        {
+          "name": "update_date",
+          "type": "STRING",
+          "description": "Last update date."
+        },
+        {
+          "name": "service_name",
+          "type": "STRING",
+          "description": "Ceph Name."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region where the Ceph cluster is located."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "Size of the Ceph cluster in TB."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "State of the Ceph cluster."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the Ceph cluster."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_ai_app",
+      "description": "OVHcloud AI Deploy lets you easily deploy machine learning models and applications to production, create your API access points effortlessly, and make effective predictions.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "UUID of the app."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the app."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the app."
+        },
+        {
+          "name": "image",
+          "type": "STRING",
+          "description": "Docker image used by the app."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Date when the app was created."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "State of the app."
+        },
+        {
+          "name": "replicas",
+          "type": "INT",
+          "description": "Available replicas of the app."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Access URL of the app."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_ai_job",
+      "description": "OVHcloud AI Training lets you train your AI, machine learning and deep learning models efficiently and easily, and optimise your GPU usage.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "UUID of the job."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the job."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the job."
+        },
+        {
+          "name": "image",
+          "type": "STRING",
+          "description": "Docker image used by the job."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Date when the job was created."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "State of the job."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Access URL of the job."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_ai_notebook",
+      "description": "OVHcloud AI Notebook gives a quick and simple start launching your Jupyter or VS Code notebooks in the cloud.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "UUID of the notebook."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the notebook."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the job."
+        },
+        {
+          "name": "framework",
+          "type": "STRING",
+          "description": "Framework used by the notebook."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "Framework version used by the notebook."
+        },
+        {
+          "name": "editor",
+          "type": "STRING",
+          "description": "Editor used by the notebook."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Date when the notebook was created."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "State of the notebook."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "Access URL of the notebook."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_data_job",
+      "description": "A data job is processed by OVH by Apache Spark.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "UUID of the job."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "name of the job."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Openstack region of the job."
+        },
+        {
+          "name": "container_name",
+          "type": "STRING",
+          "description": "Name of the container where the code and the log of the job is."
+        },
+        {
+          "name": "engine",
+          "type": "STRING",
+          "description": "Engine of the job."
+        },
+        {
+          "name": "engine_version",
+          "type": "STRING",
+          "description": "Version of the engine."
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "description": "Start date of the job."
+        },
+        {
+          "name": "ended_at",
+          "type": "TIMESTAMP",
+          "description": "End date of the job."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Creation date of the job."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current state of the job."
+        },
+        {
+          "name": "ttl",
+          "type": "STRING",
+          "description": "Maximum 'Time To Live' (in RFC3339 (duration)) of this job, after which it will be automatically terminated."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_database",
+      "description": "An hosted database service.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Service ID."
+        },
+        {
+          "name": "engine",
+          "type": "STRING",
+          "description": "Name of the engine of the service."
+        },
+        {
+          "name": "plan",
+          "type": "STRING",
+          "description": "Plan of the cluster."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Date of the creation of the cluster."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of the cluster."
+        },
+        {
+          "name": "node_number",
+          "type": "STRING",
+          "description": "Number of nodes in the cluster."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the cluster."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "Version of the engine deployed on the cluster."
+        },
+        {
+          "name": "network_type",
+          "type": "STRING",
+          "description": "Type of network of the cluster."
+        },
+        {
+          "name": "flavor",
+          "type": "STRING",
+          "description": "The VM flavor used for this cluster."
+        },
+        {
+          "name": "backup_time",
+          "type": "STRING",
+          "description": "Time on which backups start every day."
+        },
+        {
+          "name": "maintenance_time",
+          "type": "STRING",
+          "description": "Time on which maintenances can start every day."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_flavor",
+      "description": "A flavor is the instance model defining its characteristics in terms of resources.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Flavor ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Flavor name."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Flavor region."
+        },
+        {
+          "name": "ram",
+          "type": "INT",
+          "description": "Ram quantity (Gio)."
+        },
+        {
+          "name": "disk",
+          "type": "INT",
+          "description": "Number of disk."
+        },
+        {
+          "name": "vcpus",
+          "type": "INT",
+          "description": "Number of VCPUs."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Flavor type."
+        },
+        {
+          "name": "os_type",
+          "type": "STRING",
+          "description": "OS to install on."
+        },
+        {
+          "name": "inbound_bandwidth",
+          "type": "INT",
+          "description": "Max capacity of inbound traffic in Mbit/s."
+        },
+        {
+          "name": "outbound_bandwidth",
+          "type": "INT",
+          "description": "Max capacity of outbound traffic in Mbit/s."
+        },
+        {
+          "name": "available",
+          "type": "BOOL",
+          "description": "Available in stock."
+        },
+        {
+          "name": "quota",
+          "type": "INT",
+          "description": "Number instance you can spawn with your actual quota."
+        },
+        {
+          "name": "plan_codes_monthly",
+          "type": "STRING",
+          "description": "Plan code to order monthly instance"
+        },
+        {
+          "name": "plan_codes_hourly",
+          "type": "STRING",
+          "description": "Plan code to order hourly instance"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_image",
+      "description": "An image is a pre-installed, ready-to-use operating system.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Image ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Image name."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Image region."
+        },
+        {
+          "name": "visibility",
+          "type": "STRING",
+          "description": "Image visibility."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Image type."
+        },
+        {
+          "name": "min_disk",
+          "type": "INT",
+          "description": "Minimum disks required to use image."
+        },
+        {
+          "name": "min_ram",
+          "type": "INT",
+          "description": "Minimum RAM required to use image."
+        },
+        {
+          "name": "size",
+          "type": "DOUBLE",
+          "description": "Image size (in GiB)."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Image creation date."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Image status."
+        },
+        {
+          "name": "user",
+          "type": "STRING",
+          "description": "User to connect with."
+        },
+        {
+          "name": "flavor_type",
+          "type": "STRING",
+          "description": "Image usable only for this type of flavor if not null."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Tags about the image."
+        },
+        {
+          "name": "plan_code",
+          "type": "STRING",
+          "description": "Order plan code."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_instance",
+      "description": "An instance is a virtual server in the OVH cloud.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Instance ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Instance name."
+        },
+        {
+          "name": "flavor_id",
+          "type": "STRING",
+          "description": "Instance flavor ID."
+        },
+        {
+          "name": "image_id",
+          "type": "STRING",
+          "description": "Instance image ID."
+        },
+        {
+          "name": "ssh_key_id",
+          "type": "STRING",
+          "description": "Instance ssh key ID."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Instance creation date."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the instance."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Instance status."
+        },
+        {
+          "name": "plan_code",
+          "type": "STRING",
+          "description": "Order plan code."
+        },
+        {
+          "name": "current_month_outgoing_traffic",
+          "type": "INT",
+          "description": "Instance outgoing network traffic for the current month (in bytes)."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_postgres",
+      "description": "An hosted PostgreSQL database.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Service ID."
+        },
+        {
+          "name": "engine",
+          "type": "STRING",
+          "description": "Name of the engine of the service."
+        },
+        {
+          "name": "plan",
+          "type": "STRING",
+          "description": "Plan of the cluster."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Date of the creation of the cluster."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Current status of the cluster."
+        },
+        {
+          "name": "node_number",
+          "type": "STRING",
+          "description": "Number of nodes in the cluster."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the cluster."
+        },
+        {
+          "name": "version",
+          "type": "STRING",
+          "description": "Version of the engine deployed on the cluster."
+        },
+        {
+          "name": "network_type",
+          "type": "STRING",
+          "description": "Type of network of the cluster."
+        },
+        {
+          "name": "flavor",
+          "type": "STRING",
+          "description": "The VM flavor used for this cluster."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_project",
+      "description": "A cloud project is a way to regroup instance, storage, database, ... under a name.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Project name."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Project description."
+        },
+        {
+          "name": "plan_code",
+          "type": "STRING",
+          "description": "Order plan code."
+        },
+        {
+          "name": "order_id",
+          "type": "STRING",
+          "description": "Project order ID."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Project status (creating, deleted, deleting, ok, suspended)"
+        },
+        {
+          "name": "unleash",
+          "type": "BOOL",
+          "description": "Project unleashed."
+        },
+        {
+          "name": "manual_quota",
+          "type": "BOOL",
+          "description": "Manual quota prevent automatic quota upgrade."
+        },
+        {
+          "name": "expiration_at",
+          "type": "TIMESTAMP",
+          "description": "Expiration date of your project. After this date, your project will be deleted."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Project creation date."
+        },
+        {
+          "name": "iam",
+          "type": "JSON",
+          "description": "IAM resource metadata."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_region",
+      "description": "Regions available for a cloud project.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Name of the region."
+        },
+        {
+          "name": "continent_code",
+          "type": "STRING",
+          "description": "Region continent code."
+        },
+        {
+          "name": "datacenter_location",
+          "type": "STRING",
+          "description": "Location of the datacenter where the region is."
+        },
+        {
+          "name": "ip_countries",
+          "type": "JSON",
+          "description": "Allowed countries for failover ip."
+        },
+        {
+          "name": "services",
+          "type": "JSON",
+          "description": "Details about components status."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "OpenStack region status."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Region type."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_ssh_key",
+      "description": "An ssh key allows you to connect to an instance.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "SSH Key ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "SSH Key name."
+        },
+        {
+          "name": "public_key",
+          "type": "STRING",
+          "description": "SSH public key."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_storage_s3",
+      "description": "A S3 storage is an object storage.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Container name."
+        },
+        {
+          "name": "virtual_host",
+          "type": "STRING",
+          "description": "Container virtual host."
+        },
+        {
+          "name": "owner_id",
+          "type": "INT",
+          "description": "Container owner userID."
+        },
+        {
+          "name": "objects_count",
+          "type": "INT",
+          "description": "Container total objects count."
+        },
+        {
+          "name": "objects_size",
+          "type": "INT",
+          "description": "Container total objects size (bytes)."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the container."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "The date and timestamp when the resource was created."
+        },
+        {
+          "name": "encryption_sse_algorithm",
+          "type": "STRING",
+          "description": "Encryption configuration."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "region",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "region",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_storage_swift",
+      "description": "A Swift storage is the OpenStack object storage.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Container ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Container name."
+        },
+        {
+          "name": "stored_objects",
+          "type": "INT",
+          "description": "Total objects stored."
+        },
+        {
+          "name": "stored_bytes",
+          "type": "INT",
+          "description": "Total bytes stored."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Region of the container."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_volume",
+      "description": "A volume is an independent additional disk.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Volume ID."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Volume name."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Volume region."
+        },
+        {
+          "name": "attached_to",
+          "type": "JSON",
+          "description": "Volume attached to instances ID."
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "description": "Volume creation date."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Volume description."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "Volume size (in GB)."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Volume status."
+        },
+        {
+          "name": "bootable",
+          "type": "BOOL",
+          "description": "Volume bootable."
+        },
+        {
+          "name": "planCode",
+          "type": "STRING",
+          "description": "Order plan code."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Volume type (classic, high-speed, high-speed-gen2"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_cloud_volume_snapshot",
+      "description": "A volume snapshot a copy of the state of a storage volume at a particular point in time.",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "STRING",
+          "description": "Project ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Volume Snapshot ID."
+        },
+        {
+          "name": "creationDate",
+          "type": "TIMESTAMP",
+          "description": "Volume Snapshot creation date."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Volume Snapshot Name."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Volume Snapshot Description."
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "description": "Volume Snapshot size (in GB)."
+        },
+        {
+          "name": "volumeId",
+          "type": "STRING",
+          "description": "Volume Snapshot Source ID."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Volume Snapshot Region."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Volume Snapshot Status. (available, creating, deleting, error, error_deleting)."
+        },
+        {
+          "name": "planCode",
+          "type": "STRING",
+          "description": "Volume Snapshot Plan Code."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "project_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_dedicated_server",
+      "description": "OVH Dedicated Server inventory with hardware and configuration details.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The name/hostname of the dedicated server."
+        },
+        {
+          "name": "server_id",
+          "type": "INT",
+          "description": "The unique server ID."
+        },
+        {
+          "name": "ip",
+          "type": "IPADDR",
+          "description": "The main IP address of the server."
+        },
+        {
+          "name": "reverse",
+          "type": "STRING",
+          "description": "The reverse DNS hostname for the IP."
+        },
+        {
+          "name": "state",
+          "type": "STRING",
+          "description": "The current state of the server (ok, error, etc.)."
+        },
+        {
+          "name": "power_state",
+          "type": "STRING",
+          "description": "The power state of the server (poweron, poweroff, etc.)."
+        },
+        {
+          "name": "monitoring",
+          "type": "BOOL",
+          "description": "Whether monitoring is enabled for this server."
+        },
+        {
+          "name": "os",
+          "type": "STRING",
+          "description": "The operating system installed on the server."
+        },
+        {
+          "name": "datacenter",
+          "type": "STRING",
+          "description": "The datacenter where the server is located."
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "The region where the server is located."
+        },
+        {
+          "name": "availability_zone",
+          "type": "STRING",
+          "description": "The availability zone of the server."
+        },
+        {
+          "name": "rack",
+          "type": "STRING",
+          "description": "The physical rack location of the server."
+        },
+        {
+          "name": "commercial_range",
+          "type": "STRING",
+          "description": "The commercial range/model of the server."
+        },
+        {
+          "name": "link_speed",
+          "type": "INT",
+          "description": "The network link speed in Mbps."
+        },
+        {
+          "name": "support_level",
+          "type": "STRING",
+          "description": "The support level for this server."
+        },
+        {
+          "name": "professional_use",
+          "type": "BOOL",
+          "description": "Whether the server is for professional use."
+        },
+        {
+          "name": "no_intervention",
+          "type": "BOOL",
+          "description": "Whether interventions are disabled on this server."
+        },
+        {
+          "name": "boot_id",
+          "type": "INT",
+          "description": "The boot configuration ID."
+        },
+        {
+          "name": "boot_script",
+          "type": "STRING",
+          "description": "The boot script configuration."
+        },
+        {
+          "name": "root_device",
+          "type": "STRING",
+          "description": "The root device configuration."
+        },
+        {
+          "name": "rescue_ssh_key",
+          "type": "STRING",
+          "description": "SSH key for rescue mode."
+        },
+        {
+          "name": "rescue_mail",
+          "type": "STRING",
+          "description": "Email address for rescue notifications."
+        },
+        {
+          "name": "new_upgrade_system",
+          "type": "BOOL",
+          "description": "Whether the new upgrade system is enabled."
+        },
+        {
+          "name": "efi_bootloader_path",
+          "type": "STRING",
+          "description": "The EFI bootloader path if configured."
+        },
+        {
+          "name": "iam_display_name",
+          "type": "STRING",
+          "description": "The IAM display name for the server."
+        },
+        {
+          "name": "iam_id",
+          "type": "STRING",
+          "description": "The IAM ID for the server."
+        },
+        {
+          "name": "iam_urn",
+          "type": "STRING",
+          "description": "The IAM URN for the server."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "name",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_iam_resource",
+      "description": "IAM resources in the OVH account.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Resource unique identifier (UUID)."
+        },
+        {
+          "name": "urn",
+          "type": "STRING",
+          "description": "Unique resource name used in policies."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "Resource name."
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "description": "Resource display name."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "Resource type."
+        },
+        {
+          "name": "owner",
+          "type": "STRING",
+          "description": "Resource owner."
+        },
+        {
+          "name": "tags",
+          "type": "JSON",
+          "description": "Resource tags. Tags that were internally computed are prefixed with ovh:."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_log_self",
+      "description": "Logs of your account.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the log."
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Date of the log."
+        },
+        {
+          "name": "account",
+          "type": "STRING",
+          "description": "User performing the action."
+        },
+        {
+          "name": "ip",
+          "type": "STRING",
+          "description": "Origin IP of the action."
+        },
+        {
+          "name": "method",
+          "type": "STRING",
+          "description": "Method requested."
+        },
+        {
+          "name": "route",
+          "type": "STRING",
+          "description": "Route used for the action."
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "description": "Path used for the action with project and object IDs."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_refund",
+      "description": "Refunds of your account.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of the refund."
+        },
+        {
+          "name": "date",
+          "type": "TIMESTAMP",
+          "description": "Date of the refund."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "URL to download the refund document."
+        },
+        {
+          "name": "pdf_url",
+          "type": "STRING",
+          "description": "URL to download the refund document in PDF format (maybe same as url field)."
+        },
+        {
+          "name": "order_id",
+          "type": "INT",
+          "description": "Order id."
+        },
+        {
+          "name": "original_bill_id",
+          "type": "STRING",
+          "description": "Original Bill id."
+        },
+        {
+          "name": "password",
+          "type": "STRING",
+          "description": "Password to download the refund document."
+        },
+        {
+          "name": "price_with_tax",
+          "type": "DOUBLE",
+          "description": "Price with tax."
+        },
+        {
+          "name": "price_without_tax",
+          "type": "DOUBLE",
+          "description": "Price without tax."
+        },
+        {
+          "name": "tax",
+          "type": "DOUBLE",
+          "description": "Amount of the tax."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "ovh_refund_detail",
+      "description": "Detail of a refund.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "ID of detail's refund."
+        },
+        {
+          "name": "refund_id",
+          "type": "STRING",
+          "description": "ID of refund detail."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of detail."
+        },
+        {
+          "name": "domain",
+          "type": "STRING",
+          "description": "Domain."
+        },
+        {
+          "name": "quantity",
+          "type": "STRING",
+          "description": "Quantity of detail."
+        },
+        {
+          "name": "total_price",
+          "type": "DOUBLE",
+          "description": "Total price of this detail."
+        },
+        {
+          "name": "unit_price",
+          "type": "DOUBLE",
+          "description": "Unit price of this detail."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "refund_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "refund_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

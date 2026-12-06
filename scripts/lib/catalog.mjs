@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { validateSchema } from './schema.mjs';
 import { loadTables } from './tables.mjs';
+import { steampipeTables } from './steampipe.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 export const SCHEMA_PATH = join(HERE, '..', '..', 'schema', 'connection-type.schema.json');
@@ -256,6 +257,18 @@ export function validateCatalog(root) {
   const tables = loadTables(root, resolvedById);
   errors.push(...tables.errors);
   for (const [id, list] of tables.byType) if (byId.has(id)) byId.get(id).tables = list;
+  // 4. Tables d'un plugin Steampipe exécuté tel quel (steampipe.mjs) : jamais en plus de tables décrites à la main
+  for (const [id, e] of byId) {
+    const sp = e.schemaOk ? e.type.steampipe : undefined;
+    if (!sp) continue;
+    if (e.tables?.length) {
+      errors.push({ file: `connecteurs/${id}/tables`, path: '/', message: 'un type à plugin Steampipe ne décrit pas de tables à la main (le plugin lit)' });
+      continue;
+    }
+    const r = steampipeTables(root, id, sp);
+    errors.push(...r.errors);
+    e.tables = r.tables;
+  }
 
   return { errors, entries };
 }

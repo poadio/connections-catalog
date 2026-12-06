@@ -35,3 +35,19 @@ test:
 rules:
   rate: 5/s
 provides: [http]
+# Plugin Steampipe (Apache-2.0, voir NOTICE) exécuté tel quel par poad-files (engine 0.77.0) : binaire compilé par la
+# CI de ce dépôt depuis l'étiquette épinglée (scripts/steampipe/build.sh), vérifié par son sha256 avant chaque
+# lancement ; ses tables sont décrites par steampipe/schema.json (écrit par le même script).
+steampipe:
+  plugin: jira
+  repo: turbot/steampipe-plugin-jira
+  version: v2.0.5
+  commit: 20063acd4a86671c5126a838e2f0f27f5f98cc27
+  license: Apache-2.0
+  sha256:
+    linux_amd64: "6bccf3a3f48c2c5e9aee5e02be7234a979f55d4cf6b03b77c4acf16e219687c1"
+    linux_arm64: "6879fbd59fb1d3ad5de3beacefb3fdec450be50646de72f098988cc177a0b30f"
+  config:
+    base_url: "{{base_url}}"
+    username: "{{email}}"
+    token: "{{api_token}}"

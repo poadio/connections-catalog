@@ -1,0 +1,326 @@
+# Traductions relues des tables du plugin Steampipe (clé : nom de la table chez le plugin).
+# description : l'anglais du plugin (schema.json) ; description_fr : sa traduction, affichée par la console et
+# reprise dans les commentaires SQL. Une table absente d'ici garde l'anglais.
+ovh_bill:
+  description_fr: Factures du compte.
+  columns:
+    id: Identifiant de la facture.
+    date: Date de la facture.
+    url: URL de téléchargement de la facture.
+    pdf_url: URL de téléchargement de la facture au format PDF (parfois identique au champ url).
+    order_id: Identifiant de la commande.
+    category: Catégorie de la facture (autorenew, earlyrenewal...).
+    password: Mot de passe de téléchargement de la facture.
+    price_with_tax: Prix TTC.
+    price_without_tax: Prix HT.
+    tax: Montant de la taxe.
+ovh_bill_detail:
+  description_fr: Détail d'une facture.
+  columns:
+    id: Identifiant de la ligne de détail de la facture.
+    bill_id: Identifiant de la facture.
+    description: Description de la ligne de détail.
+    domain: Domaine.
+    period_start: Début de la période facturée pour cette ligne de détail.
+    period_end: Fin de la période facturée pour cette ligne de détail.
+    quantity: Quantité de la ligne de détail.
+    total_price: Prix total de cette ligne de détail.
+    unit_price: Prix unitaire de cette ligne de détail.
+ovh_ceph:
+  description_fr: Services Ceph.
+  columns:
+    id: Identifiant du service Ceph.
+    ceph_mons: Moniteurs Ceph.
+    ceph_version: Version de Ceph.
+    create_date: Date de création.
+    update_date: Date de dernière mise à jour.
+    service_name: Nom du service Ceph.
+    region: Région où se trouve le cluster Ceph.
+    size: Taille du cluster Ceph, en To.
+    state: État du cluster Ceph.
+    status: Statut du cluster Ceph.
+ovh_cloud_ai_app:
+  description_fr: OVHcloud AI Deploy permet de déployer facilement en production des modèles et des applications d'apprentissage automatique, de créer sans effort des points d'accès d'API et d'obtenir des prédictions efficaces.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: UUID de l'application.
+    name: Nom de l'application.
+    region: Région de l'application.
+    image: Image Docker utilisée par l'application.
+    created_at: Date de création de l'application.
+    state: État de l'application.
+    replicas: Réplicas disponibles de l'application.
+    url: URL d'accès à l'application.
+ovh_cloud_ai_job:
+  description_fr: OVHcloud AI Training permet d'entraîner facilement et efficacement des modèles d'IA, d'apprentissage automatique et d'apprentissage profond, en optimisant l'utilisation des GPU.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: UUID du job.
+    name: Nom du job.
+    region: Région du job.
+    image: Image Docker utilisée par le job.
+    created_at: Date de création du job.
+    state: État du job.
+    url: URL d'accès au job.
+ovh_cloud_ai_notebook:
+  description_fr: OVHcloud AI Notebook permet de lancer rapidement et simplement des notebooks Jupyter ou VS Code dans le cloud.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: UUID du notebook.
+    name: Nom du notebook.
+    region: Région du job.
+    framework: Framework utilisé par le notebook.
+    version: Version du framework utilisé par le notebook.
+    editor: Éditeur utilisé par le notebook.
+    created_at: Date de création du notebook.
+    state: État du notebook.
+    url: URL d'accès au notebook.
+ovh_cloud_data_job:
+  description_fr: Job de traitement de données exécuté par OVH avec Apache Spark.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: UUID du job.
+    name: Nom du job.
+    region: Région OpenStack du job.
+    container_name: Nom du conteneur qui contient le code et le journal du job.
+    engine: Moteur du job.
+    engine_version: Version du moteur.
+    started_at: Date de début du job.
+    ended_at: Date de fin du job.
+    created_at: Date de création du job.
+    status: État actuel du job.
+    ttl: Durée de vie maximale ('Time To Live', durée au format RFC3339) du job, au-delà de laquelle il est arrêté automatiquement.
+ovh_cloud_database:
+  description_fr: Service de base de données hébergé.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant du service.
+    engine: Nom du moteur du service.
+    plan: Offre du cluster.
+    created_at: Date de création du cluster.
+    status: Statut actuel du cluster.
+    node_number: Nombre de nœuds du cluster.
+    description: Description du cluster.
+    version: Version du moteur déployée sur le cluster.
+    network_type: Type de réseau du cluster.
+    flavor: Modèle de VM (flavor) utilisé par ce cluster.
+    backup_time: Heure de début des sauvegardes quotidiennes.
+    maintenance_time: Heure à partir de laquelle les maintenances peuvent commencer chaque jour.
+ovh_cloud_flavor:
+  description_fr: Un modèle (flavor) définit les caractéristiques d'une instance en termes de ressources.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant du modèle.
+    name: Nom du modèle.
+    region: Région du modèle.
+    ram: Quantité de RAM (Gio).
+    disk: Nombre de disques.
+    vcpus: Nombre de vCPU.
+    type: Type du modèle.
+    os_type: Système d'exploitation à installer.
+    inbound_bandwidth: Débit entrant maximal, en Mbit/s.
+    outbound_bandwidth: Débit sortant maximal, en Mbit/s.
+    available: Disponible en stock.
+    quota: Nombre d'instances qu'il est possible de créer avec le quota actuel.
+    plan_codes_monthly: Code d'offre pour commander une instance au mois
+    plan_codes_hourly: Code d'offre pour commander une instance à l'heure
+ovh_cloud_image:
+  description_fr: Une image est un système d'exploitation préinstallé, prêt à l'emploi.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant de l'image.
+    name: Nom de l'image.
+    region: Région de l'image.
+    visibility: Visibilité de l'image.
+    type: Type d'image.
+    min_disk: Taille de disque minimale requise pour utiliser l'image.
+    min_ram: RAM minimale requise pour utiliser l'image.
+    size: Taille de l'image (en Gio).
+    created_at: Date de création de l'image.
+    status: Statut de l'image.
+    user: Utilisateur de connexion.
+    flavor_type: Si renseigné, image utilisable seulement avec ce type de modèle.
+    tags: Étiquettes de l'image.
+    plan_code: Code d'offre pour la commande.
+ovh_cloud_instance:
+  description_fr: Une instance est un serveur virtuel du cloud OVH.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant de l'instance.
+    name: Nom de l'instance.
+    flavor_id: Identifiant du modèle de l'instance.
+    image_id: Identifiant de l'image de l'instance.
+    ssh_key_id: Identifiant de la clé SSH de l'instance.
+    created_at: Date de création de l'instance.
+    region: Région de l'instance.
+    status: Statut de l'instance.
+    plan_code: Code d'offre pour la commande.
+    current_month_outgoing_traffic: Trafic réseau sortant de l'instance pour le mois en cours (en octets).
+ovh_cloud_postgres:
+  description_fr: Base de données PostgreSQL hébergée.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant du service.
+    engine: Nom du moteur du service.
+    plan: Offre du cluster.
+    created_at: Date de création du cluster.
+    status: Statut actuel du cluster.
+    node_number: Nombre de nœuds du cluster.
+    description: Description du cluster.
+    version: Version du moteur déployée sur le cluster.
+    network_type: Type de réseau du cluster.
+    flavor: Modèle de VM (flavor) utilisé par ce cluster.
+ovh_cloud_project:
+  description_fr: Un projet Public Cloud regroupe des instances, du stockage, des bases de données... sous un même nom.
+  columns:
+    id: Identifiant du projet Public Cloud.
+    name: Nom du projet.
+    description: Description du projet.
+    plan_code: Code d'offre pour la commande.
+    order_id: Identifiant de commande du projet.
+    status: Statut du projet (creating, deleted, deleting, ok, suspended)
+    unleash: Projet débridé (unleashed).
+    manual_quota: Le quota manuel empêche l'augmentation automatique du quota.
+    expiration_at: Date d'expiration du projet. Passé cette date, le projet sera supprimé.
+    created_at: Date de création du projet.
+    iam: Métadonnées de ressource IAM.
+ovh_cloud_region:
+  description_fr: Régions disponibles pour un projet Public Cloud.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    name: Nom de la région.
+    continent_code: Code du continent de la région.
+    datacenter_location: Emplacement du datacenter de la région.
+    ip_countries: Pays autorisés pour les IP failover.
+    services: Détail du statut des composants.
+    status: Statut de la région OpenStack.
+    type: Type de région.
+ovh_cloud_ssh_key:
+  description_fr: Une clé SSH permet de se connecter à une instance.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant de la clé SSH.
+    name: Nom de la clé SSH.
+    public_key: Clé publique SSH.
+ovh_cloud_storage_s3:
+  description_fr: Un stockage S3 est un stockage objet.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    name: Nom du conteneur.
+    virtual_host: Hôte virtuel du conteneur.
+    owner_id: Identifiant utilisateur du propriétaire du conteneur.
+    objects_count: Nombre total d'objets du conteneur.
+    objects_size: Taille totale des objets du conteneur (octets).
+    region: Région du conteneur.
+    created_at: Date et heure de création de la ressource.
+    encryption_sse_algorithm: Configuration du chiffrement.
+ovh_cloud_storage_swift:
+  description_fr: Un stockage Swift est le stockage objet d'OpenStack.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant du conteneur.
+    name: Nom du conteneur.
+    stored_objects: Nombre total d'objets stockés.
+    stored_bytes: Nombre total d'octets stockés.
+    region: Région du conteneur.
+ovh_cloud_volume:
+  description_fr: Un volume est un disque supplémentaire indépendant.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant du volume.
+    name: Nom du volume.
+    region: Région du volume.
+    attached_to: Identifiants des instances auxquelles le volume est attaché.
+    created_at: Date de création du volume.
+    description: Description du volume.
+    size: Taille du volume (en Go).
+    status: Statut du volume.
+    bootable: Volume amorçable.
+    planCode: Code d'offre pour la commande.
+    type: Type de volume (classic, high-speed, high-speed-gen2
+ovh_cloud_volume_snapshot:
+  description_fr: Un instantané de volume est une copie de l'état d'un volume de stockage à un instant donné.
+  columns:
+    project_id: Identifiant du projet Public Cloud.
+    id: Identifiant de l'instantané de volume.
+    creationDate: Date de création de l'instantané de volume.
+    name: Nom de l'instantané de volume.
+    description: Description de l'instantané de volume.
+    size: Taille de l'instantané de volume (en Go).
+    volumeId: Identifiant du volume source de l'instantané.
+    region: Région de l'instantané de volume.
+    status: Statut de l'instantané de volume (available, creating, deleting, error, error_deleting).
+    planCode: Code d'offre de l'instantané de volume.
+ovh_dedicated_server:
+  description_fr: Serveurs dédiés OVHcloud du compte.
+  columns:
+    name: Nom (nom d'hôte) du serveur dédié.
+    server_id: Identifiant unique du serveur.
+    ip: Adresse IP principale du serveur.
+    reverse: Nom d'hôte du DNS inverse (reverse) de l'IP.
+    state: État actuel du serveur (ok, error, etc.).
+    power_state: État d'alimentation du serveur (poweron, poweroff, etc.).
+    monitoring: Indique si la supervision (monitoring) est activée pour ce serveur.
+    os: Système d'exploitation installé sur le serveur.
+    datacenter: Datacenter où se trouve le serveur.
+    region: Région où se trouve le serveur.
+    availability_zone: Zone de disponibilité du serveur.
+    rack: Emplacement physique (baie) du serveur.
+    commercial_range: Gamme commerciale (modèle) du serveur.
+    link_speed: Débit du lien réseau, en Mbit/s.
+    support_level: Niveau de support de ce serveur.
+    professional_use: Indique si le serveur est à usage professionnel.
+    no_intervention: Indique si les interventions sont désactivées sur ce serveur.
+    boot_id: Identifiant de la configuration de démarrage.
+    boot_script: Script de démarrage configuré.
+    root_device: Configuration du périphérique racine.
+    rescue_ssh_key: Clé SSH du mode secours (rescue).
+    rescue_mail: Adresse e-mail des notifications du mode rescue.
+    new_upgrade_system: Indique si le nouveau système de mise à niveau est activé.
+    efi_bootloader_path: Chemin du chargeur d'amorçage EFI, s'il est configuré.
+    iam_display_name: Nom d'affichage IAM du serveur.
+    iam_id: Identifiant IAM du serveur.
+    iam_urn: URN IAM du serveur.
+ovh_iam_resource:
+  description_fr: Ressources IAM du compte OVH.
+  columns:
+    id: Identifiant unique de la ressource (UUID).
+    urn: Nom unique de la ressource (URN), utilisé dans les politiques.
+    name: Nom de la ressource.
+    display_name: Nom affiché de la ressource.
+    type: Type de la ressource.
+    owner: Propriétaire de la ressource.
+    tags: Étiquettes de la ressource. Les étiquettes calculées en interne sont préfixées par ovh:.
+ovh_log_self:
+  description_fr: Journaux du compte.
+  columns:
+    id: Identifiant de l'entrée de journal.
+    date: Date de l'entrée de journal.
+    account: Utilisateur qui a effectué l'action.
+    ip: Adresse IP d'origine de l'action.
+    method: Méthode appelée.
+    route: Route utilisée pour l'action.
+    path: Chemin utilisé pour l'action, avec les identifiants du projet et des objets.
+ovh_refund:
+  description_fr: Remboursements du compte.
+  columns:
+    id: Identifiant du remboursement.
+    date: Date du remboursement.
+    url: URL de téléchargement du document de remboursement.
+    pdf_url: URL de téléchargement du document de remboursement au format PDF (parfois identique au champ url).
+    order_id: Identifiant de la commande.
+    original_bill_id: Identifiant de la facture d'origine.
+    password: Mot de passe de téléchargement du document de remboursement.
+    price_with_tax: Prix TTC.
+    price_without_tax: Prix HT.
+    tax: Montant de la taxe.
+ovh_refund_detail:
+  description_fr: Détail d'un remboursement.
+  columns:
+    id: Identifiant de la ligne de détail du remboursement.
+    refund_id: Identifiant du remboursement.
+    description: Description de la ligne de détail.
+    domain: Domaine.
+    quantity: Quantité de la ligne de détail.
+    total_price: Prix total de cette ligne de détail.
+    unit_price: Prix unitaire de cette ligne de détail.

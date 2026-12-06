@@ -1,0 +1,269 @@
+# Traductions relues des tables du plugin Steampipe (clé : nom de la table chez le plugin).
+# description : l'anglais du plugin (schema.json) ; description_fr : sa traduction, affichée par la console et
+# reprise dans les commentaires SQL. Une table absente d'ici garde l'anglais.
+stripe_account:
+  description_fr: Compte Stripe.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant unique du compte.
+    email: "Adresse e-mail associée au compte. Simple métadonnée : elle ne sert ni à l'authentification ni à écrire aux titulaires du compte."
+    business_profile: Informations commerciales du compte.
+    business_type: Type d'entreprise.
+    capabilities: Ensemble des capacités demandées pour ce compte et leur état. Les clés sont les noms des capacités ; les valeurs peuvent être active, inactive ou pending.
+    charges_enabled: Indique si le compte peut créer des paiements réels.
+    company: Informations sur la société ou l'entreprise. Disponible quel que soit business_type.
+    country: Pays du compte.
+    created: Date de création du compte.
+    default_currency: Code ISO à trois lettres de la devise par défaut du compte.
+    deleted: Vrai si le client est marqué comme supprimé.
+    details_submitted: Indique si les détails du compte ont été transmis. Un compte Standard ne peut pas recevoir de virements avant.
+    external_accounts: Comptes externes (comptes bancaires et cartes de débit) rattachés à ce compte.
+    individual: Informations sur la personne représentée par le compte. Vaut null sauf si business_type vaut individual.
+    metadata: Paires clé-valeur attachées au compte, utiles pour stocker des informations complémentaires sous une forme structurée.
+    payouts_enabled: Indique si Stripe peut envoyer des virements à ce compte.
+    requirements: "Exigences du compte : les informations à recueillir et la date limite."
+    settings: Options qui personnalisent le fonctionnement du compte dans Stripe.
+    tos_acceptance: Détails de l'acceptation du contrat de services Stripe.
+    type: "Type de compte Stripe : standard, express ou custom."
+stripe_charge:
+  description_fr: Paiements (charges) Stripe.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant du paiement (ch_…).
+    amount: Montant, en plus petite unité de la devise.
+    amount_refunded: Montant remboursé.
+    authorization_code: Code d'autorisation du paiement.
+    balance_transaction: Transaction de solde liée au paiement.
+    captured: Capturé.
+    created: Date de création.
+    currency: Devise.
+    customer: Client (cus_…).
+    description: Description.
+    disputed: Contesté.
+    failure_code: Code d'échec.
+    failure_message: Message d'échec.
+    livemode: "Mode réel (false : mode test)."
+    paid: Payé.
+    payment_intent: PaymentIntent lié.
+    payment_method: Moyen de paiement utilisé.
+    receipt_email: Adresse e-mail du reçu.
+    receipt_number: Numéro du reçu.
+    receipt_url: URL du reçu du paiement.
+    refunded: Entièrement remboursé.
+    status: "État : succeeded, pending ou failed."
+    transfer_group: Groupe de transferts lié au paiement.
+    application: Application à l'origine du paiement.
+    application_fee: Frais d'application liés au paiement.
+    billing_details: Coordonnées de facturation.
+    destination: Compte destinataire des fonds.
+    dispute: Détails du litige, si le paiement est contesté.
+    fraud_details: Détails de fraude du paiement.
+    invoice: Facture liée.
+    level3: Données de niveau 3 du paiement.
+    metadata: Métadonnées.
+    outcome: Résultat de l'analyse du paiement.
+    payment_method_details: Moyen de paiement (sans numéro complet).
+    refunds: Remboursements appliqués au paiement.
+    review: Examen associé au paiement.
+    shipping: Détails de livraison du paiement.
+    source: Source de paiement.
+    source_transfer: Transfert lié à la source du paiement.
+    transfer: Transfert lié au paiement.
+    transfer_data: Données de transfert du paiement.
+stripe_coupon:
+  description_fr: Coupons disponibles à l'achat ou à l'abonnement.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant unique du coupon.
+    name: Nom complet ou nom commercial du coupon.
+    amount_off: Montant (dans la devise indiquée) déduit du sous-total de toutes les factures de ce client.
+    created: Date de création du coupon.
+    currency: Si amount_off est renseigné, code ISO à trois lettres de la devise du montant déduit.
+    deleted: Vrai si le client est marqué comme supprimé.
+    duration: "forever, once ou repeating : durée pendant laquelle le client qui applique ce coupon bénéficie de la remise."
+    duration_in_months: Si duration vaut repeating, nombre de mois d'application du coupon. Null si la durée est forever ou once.
+    livemode: Vrai si le coupon existe en mode réel, faux s'il existe en mode test.
+    max_redemptions: Nombre maximal d'utilisations du coupon, tous clients confondus, avant qu'il ne soit plus valide.
+    metadata: Paires clé-valeur attachées au coupon, utiles pour stocker des informations complémentaires sous une forme structurée.
+    percent_off: Pourcentage déduit du sous-total de toutes les factures de ce client pendant la durée du coupon. Par exemple, un coupon avec percent_off à 50 ramène une facture de 100 $ à 50 $.
+    redeem_by: Date après laquelle le coupon ne peut plus être utilisé.
+    times_redeemed: Nombre de fois où ce coupon a été appliqué à un client.
+    valid: Compte tenu des propriétés ci-dessus, indique si ce coupon peut encore être appliqué à un client.
+stripe_customer:
+  description_fr: Clients Stripe.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant du client (cus_…).
+    email: Adresse e-mail.
+    address: Adresse.
+    balance: Solde, en plus petite unité de la devise.
+    created: Date de création.
+    currency: Devise par défaut.
+    default_source: Identifiant de la source de paiement par défaut du client.
+    deleted: Vrai si le client est marqué comme supprimé.
+    delinquent: Dernier paiement en échec.
+    description: Description.
+    discount: Remise en cours pour le client, s'il y en a une.
+    invoice_prefix: Préfixe des numéros de facture.
+    invoice_settings: Paramètres de facturation par défaut du client.
+    livemode: "Mode réel (false : mode test)."
+    metadata: Métadonnées.
+    name: Nom.
+    next_invoice_sequence: Suffixe du prochain numéro de facture du client, par exemple 0001.
+    phone: Téléphone.
+    preferred_locales: Langues préférées du client, par ordre de préférence.
+    shipping: Adresse de livraison.
+    tax_exempt: "Statut d'exonération de taxe du client : none, exempt ou reverse."
+    tax_ids: Numéros fiscaux du client.
+stripe_invoice:
+  description_fr: Factures Stripe.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant de la facture (in_…).
+    number: Numéro de facture.
+    amount_due: Montant dû.
+    amount_paid: Montant payé.
+    amount_remaining: Reste à payer.
+    created: Date de création.
+    status: "État : draft, open, paid, uncollectible ou void."
+    account_country: Pays de l'entreprise associée à cette facture, le plus souvent celle qui l'émet.
+    account_name: Nom public de l'entreprise associée à cette facture, le plus souvent celle qui l'émet.
+    application_fee_amount: Frais, en centimes, appliqués à la facture et transférés au compte Stripe du propriétaire de l'application lors du paiement.
+    attempt_count: Tentatives de paiement.
+    attempted: "Indique si une tentative de paiement de la facture a eu lieu. Par exemple, aucune tentative n'a lieu avant une heure après le webhook invoice.created : mieux vaut alors ne pas afficher la facture comme impayée."
+    auto_advance: Indique si Stripe procède au recouvrement automatique de la facture. À false, l'état de la facture n'avance pas sans action explicite.
+    billing_reason: Raison de la facture.
+    charge: Identifiant du dernier paiement généré pour cette facture, le cas échéant.
+    collection_method: charge_automatically ou send_invoice.
+    currency: Devise.
+    custom_fields: Champs personnalisés affichés sur la facture.
+    customer: Client (cus_…).
+    customer_address: Adresse du client. Égale à customer.address tant que la facture n'est pas finalisée, puis n'est plus mise à jour.
+    customer_email: Adresse e-mail du client.
+    customer_name: Nom du client.
+    customer_phone: Téléphone du client. Égal à customer.phone tant que la facture n'est pas finalisée, puis n'est plus mis à jour.
+    customer_shipping: Informations de livraison du client. Égales à customer.shipping tant que la facture n'est pas finalisée, puis ne sont plus mises à jour.
+    customer_tax_exempt: Statut d'exonération de taxe du client. Égal à customer.tax_exempt tant que la facture n'est pas finalisée, puis n'est plus mis à jour.
+    customer_tax_ids: Numéros fiscaux du client. Identiques à customer.tax_ids tant que la facture n'est pas finalisée, puis ne sont plus mis à jour.
+    default_payment_method: Identifiant du moyen de paiement par défaut de la facture. Il doit appartenir au client de la facture. À défaut, celui de l'abonnement s'il existe, sinon celui des paramètres de facturation du client.
+    default_source: Identifiant de la source de paiement par défaut de la facture. Elle doit appartenir au client de la facture et pouvoir être débitée. À défaut, celle de l'abonnement s'il existe, sinon celle du client.
+    default_tax_rates: Taux de taxe appliqués à cette facture, le cas échéant.
+    description: Texte libre attaché à l'objet, souvent utile à afficher aux utilisateurs. Appelé « memo » dans le Dashboard.
+    discount: Remise appliquée à cette facture, s'il y en a une. Non renseigné en cas de remises multiples.
+    due_date: Date d'échéance.
+    ending_balance: Solde du client après finalisation de la facture. Les factures sont finalisées environ une heure après la bonne livraison du webhook ou à la tentative de recouvrement. Null tant que la facture n'est pas finalisée.
+    footer: Pied de page affiché sur la facture.
+    hosted_invoice_url: URL de la page de facture hébergée, où le client peut consulter et payer la facture. Null tant que la facture n'est pas finalisée.
+    invoice_pdf: Lien de téléchargement du PDF de la facture. Null tant que la facture n'est pas finalisée.
+    lines: Premières lignes de la facture.
+    livemode: "Mode réel (false : mode test)."
+    metadata: Métadonnées.
+    next_payment_attempt: Date de la prochaine tentative de paiement. Null pour les factures où collection_method=send_invoice.
+    paid: Payée.
+    payment_intent: PaymentIntent associé à cette facture. Il est généré à la finalisation de la facture et sert ensuite à la payer. Annuler (void) la facture annule le PaymentIntent.
+    period_end: Fin de la période.
+    period_start: Début de la période.
+    post_payment_credit_notes_amount: Montant total des avoirs émis après paiement pour cette facture.
+    pre_payment_credit_notes_amount: Montant total des avoirs émis avant paiement pour cette facture.
+    receipt_number: Numéro de transaction qui figure sur les reçus envoyés par e-mail pour cette facture.
+    starting_balance: Solde du client avant finalisation de la facture. Tant que la facture n'est pas finalisée, il s'agit du solde actuel du client.
+    statement_descriptor: Informations complémentaires sur la facture pour le relevé de carte bancaire du client.
+    status_transitions: Dates des changements d'état de la facture.
+    subscription_id: Abonnement lié.
+    subscription_proration_date: "Renseigné seulement pour les factures à venir qui prévisualisent des proratas : date servant au calcul des proratas."
+    subtotal: Sous-total.
+    tax: "Montant de la taxe sur cette facture : somme de tous ses montants de taxe."
+    threshold_reason: Si billing_reason vaut subscription_threshold, précise quelles règles de seuil ont déclenché la facture.
+    total: Total.
+    total_tax_amounts: Montants agrégés par taux de taxe pour toutes les lignes.
+    transfer_data: Compte éventuel auquel le paiement est attribué pour la déclaration fiscale, et vers lequel les fonds du paiement de la facture sont transférés.
+    webhooks_delivered_at: Les factures sont payées ou envoyées automatiquement une heure après la livraison des webhooks, ou après épuisement des tentatives de livraison. Ce champ indique quand les webhooks de cette facture ont été livrés ; s'il n'y en avait aucun, il est renseigné à la création de la facture.
+stripe_plan:
+  description_fr: Les plans définissent le prix de base, la devise et le cycle de facturation des achats récurrents de produits.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant unique du plan.
+    nickname: Courte description du plan, cachée aux clients.
+    active: Indique si le plan est actuellement disponible à l'achat.
+    aggregate_usage: "Stratégie d'agrégation de l'usage pour les plans usage_type=metered : sum additionne tout l'usage de la période, last_during_period prend le dernier relevé de la période, last_ever le dernier relevé tous périodes confondues, max le relevé le plus élevé de la période. Par défaut sum."
+    amount: Montant unitaire facturé, en centimes, en entier si possible. Renseigné seulement si billing_scheme=per_unit.
+    amount_decimal: Montant unitaire facturé, en centimes, sous forme de chaîne décimale d'au plus 12 décimales. Renseigné seulement si billing_scheme=per_unit.
+    billing_scheme: "Mode de calcul du prix par période : per_unit ou tiered."
+    created: Date de création du plan.
+    currency: Code ISO à trois lettres de la devise, en minuscules. Doit être une devise prise en charge.
+    deleted: Vrai si le plan est marqué comme supprimé.
+    interval: "Fréquence de facturation de l'abonnement : day, week, month ou year."
+    interval_count: Nombre d'intervalles (indiqués par interval) entre deux facturations. Par exemple, interval=month et interval_count=3 facturent tous les 3 mois.
+    livemode: Vrai si le plan existe en mode réel, faux s'il existe en mode test.
+    metadata: Paires clé-valeur attachées au plan, utiles pour stocker des informations complémentaires sous une forme structurée.
+    product_id: Identifiant du produit dont ce plan fixe le prix.
+    tiers: Chaque élément représente un palier de prix. Exige billing_scheme à tiered.
+    tiers_mode: Indique si la tarification par paliers est progressive (graduated) ou au volume (volume). Au volume, la quantité maximale de la période fixe le prix unitaire ; en progressif, le prix peut changer à mesure que la quantité augmente.
+    transform_usage: Transformation appliquée à l'usage relevé ou à la quantité avant le calcul du montant facturé.
+    trial_period_days: Nombre de jours d'essai par défaut quand un client s'abonne à ce plan avec trial_from_plan=true.
+    usage_type: "Mode de détermination de la quantité par période : metered ou licensed. licensed facture automatiquement la quantité fixée à l'ajout à un abonnement ; metered agrège l'usage total à partir des relevés. Par défaut licensed."
+stripe_product:
+  description_fr: Produits disponibles à l'achat ou à l'abonnement.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant unique du produit.
+    name: Nom complet ou nom commercial du produit.
+    type: Type de produit.
+    unit_label: Libellé des unités de ce produit dans Stripe et sur les reçus et factures des clients. S'il est renseigné, il figure dans la description des lignes de facture associées.
+    active: Indique si le produit est actuellement disponible à l'achat.
+    created: Date de création du produit.
+    description: Texte libre attaché au produit, souvent utile à afficher aux utilisateurs.
+    images: Jusqu'à 8 URL d'images du produit, destinées à être montrées au client.
+    livemode: Vrai si le produit existe en mode réel, faux s'il existe en mode test.
+    metadata: Paires clé-valeur attachées au produit, utiles pour stocker des informations complémentaires sous une forme structurée.
+    package_dimensions: Dimensions du produit pour l'expédition.
+    shippable: Indique si ce produit est expédié (bien physique).
+    statement_descriptor: Informations complémentaires sur le produit qui apparaissent sur le relevé de carte bancaire du client. Si plusieurs produits sont facturés ensemble, le premier libellé est utilisé.
+    updated: Date de mise à jour du produit.
+    url: URL d'une page web publique pour ce produit.
+stripe_subscription:
+  description_fr: Abonnements disponibles à l'achat ou à l'abonnement.
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant unique de l'abonnement.
+    customer_id: Identifiant du client titulaire de l'abonnement.
+    status: "Valeurs possibles : incomplete, incomplete_expired, trialing, active, past_due, canceled ou unpaid."
+    application_fee_percent: "Décimal positif ou nul entre 0 et 100, à deux décimales au plus : pourcentage du sous-total des factures de l'abonnement transféré au compte Stripe du propriétaire de l'application."
+    billing_cycle_anchor: Détermine la date de la première facture complète et, pour les plans mensuels ou annuels, le jour du mois des factures suivantes.
+    billing_thresholds: Seuils auxquels une facture est envoyée et l'abonnement passe à une nouvelle période de facturation.
+    cancel_at: Date future à laquelle l'abonnement sera automatiquement annulé.
+    cancel_at_period_end: Vrai si l'abonnement a été annulé avec at_period_end à true. Permet de savoir si un abonnement à l'état active sera annulé à la fin de la période en cours.
+    canceled_at: Date d'annulation de l'abonnement, s'il a été annulé. Avec cancel_at_period_end, il s'agit de la dernière demande de modification, pas de la fin de période où l'abonnement passe automatiquement à l'état annulé.
+    collection_method: charge_automatically ou send_invoice. En prélèvement automatique, Stripe tente de payer l'abonnement en fin de cycle avec la source par défaut du client ; en envoi de facture, Stripe envoie au client par e-mail une facture avec les instructions de paiement.
+    created: Date de création de l'abonnement.
+    current_period_end: Fin de la période en cours déjà facturée. À la fin de cette période, une nouvelle facture est créée.
+    current_period_start: Début de la période en cours déjà facturée.
+    days_until_due: Nombre de jours dont dispose le client pour payer les factures de cet abonnement. Null pour les abonnements où collection_method=charge_automatically.
+    default_payment_method: Identifiant du moyen de paiement par défaut de l'abonnement. Il doit appartenir au client de l'abonnement et prime sur default_source. À défaut des deux, les factures utilisent invoice_settings.default_payment_method ou default_source du client.
+    default_source: Identifiant de la source de paiement par défaut de l'abonnement. Elle doit appartenir au client de l'abonnement et pouvoir être débitée. default_payment_method prime s'il est aussi renseigné. À défaut des deux, les factures utilisent invoice_settings.default_payment_method ou default_source du client.
+    default_tax_rates: Taux de taxe appliqués aux éléments d'abonnement sans tax_rates. Les factures créées reprennent ces default_tax_rates de l'abonnement.
+    discount: Remise appliquée à cet abonnement, s'il y en a une. À la facturation, elle remplace une remise appliquée à l'ensemble du client.
+    ended_at: Date de fin de l'abonnement, s'il est terminé.
+    items: Éléments de l'abonnement, chacun avec son prix.
+    latest_invoice_id: Identifiant de la dernière facture générée par cet abonnement.
+    livemode: Vrai si l'abonnement existe en mode réel, faux s'il existe en mode test.
+    metadata: Paires clé-valeur attachées à l'abonnement, utiles pour stocker des informations complémentaires sous une forme structurée.
+    next_pending_invoice_item_invoice: Date approximative à laquelle les éléments de facture en attente seront facturés, selon le rythme fixé par pending_invoice_item_interval.
+    pause_collection: S'il est renseigné, le recouvrement des paiements de cet abonnement est suspendu.
+    pending_invoice_item_interval: Rythme de facturation des éléments de facture en attente, comme si l'on créait une facture pour l'abonnement à cet intervalle.
+    pending_setup_intent: SetupIntent servant à recueillir l'authentification de l'utilisateur quand on crée un abonnement sans paiement immédiat ou qu'on change son moyen de paiement, pour optimiser les paiements hors session. Voir le guide de migration SCA.
+    pending_update: S'il est renseigné, modifications en attente appliquées à l'abonnement une fois latest_invoice payée.
+    schedule: Calendrier (schedule) rattaché à l'abonnement.
+    start_date: Date de première création de l'abonnement. Elle peut différer de la date de création en cas d'antidatage.
+    transfer_data: Compte éventuel auquel les paiements de l'abonnement sont attribués pour la déclaration fiscale, et vers lequel les fonds de chaque paiement sont transférés pour chaque facture de l'abonnement.
+    trial_end: Fin de la période d'essai, si l'abonnement en a une.
+    trial_start: Début de la période d'essai, si l'abonnement en a une.
+stripe_subscription_item:
+  description_fr: "Éléments d'abonnement : chaque produit auquel un client est abonné."
+  columns:
+    account_id: Identifiant du compte Stripe.
+    id: Identifiant unique de l'abonnement.
+    plan: Un plan représente une configuration de facturation (obsolète).
+    price: "Un prix représente le coût unitaire d'un produit : montant, devise et fréquence de facturation."
+    subscription_id: Identifiant de l'abonnement auquel appartient cet élément.
+    usage_record_summaries: Synthèses des relevés d'usage.

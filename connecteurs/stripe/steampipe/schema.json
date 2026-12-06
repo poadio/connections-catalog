@@ -1,0 +1,2130 @@
+{
+  "sdk_version": "5.14.0",
+  "tables": [
+    {
+      "name": "stripe_account",
+      "description": "This is an object representing a Stripe account.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the account."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "An email address associated with the account. You can treat this as metadata: it is not used for authentication or messaging account holders."
+        },
+        {
+          "name": "business_profile",
+          "type": "JSON",
+          "description": "Business information about the account."
+        },
+        {
+          "name": "business_type",
+          "type": "STRING",
+          "description": "The business type."
+        },
+        {
+          "name": "capabilities",
+          "type": "JSON",
+          "description": "A hash containing the set of capabilities that was requested for this account and their associated states. Keys are names of capabilities. You can see the full list here. Values may be active, inactive, or pending."
+        },
+        {
+          "name": "charges_enabled",
+          "type": "BOOL",
+          "description": "Whether the account can create live charges."
+        },
+        {
+          "name": "company",
+          "type": "JSON",
+          "description": "Information about the company or business. This field is available for any business_type."
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "The account’s country."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the account was created."
+        },
+        {
+          "name": "default_currency",
+          "type": "STRING",
+          "description": "Three-letter ISO currency code representing the default currency for the account."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the customer is marked as deleted."
+        },
+        {
+          "name": "details_submitted",
+          "type": "BOOL",
+          "description": "Whether account details have been submitted. Standard accounts cannot receive payouts before this is true."
+        },
+        {
+          "name": "external_accounts",
+          "type": "JSON",
+          "description": "External accounts (bank accounts and debit cards) currently attached to this account."
+        },
+        {
+          "name": "individual",
+          "type": "JSON",
+          "description": "Information about the person represented by the account. This field is null unless business_type is set to individual."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an account. This can be useful for storing additional information about the account in a structured format."
+        },
+        {
+          "name": "payouts_enabled",
+          "type": "BOOL",
+          "description": "Whether Stripe can send payouts to this account."
+        },
+        {
+          "name": "requirements",
+          "type": "JSON",
+          "description": "Information about the requirements for the account, including what information needs to be collected, and by when."
+        },
+        {
+          "name": "settings",
+          "type": "JSON",
+          "description": "Options for customizing how the account functions within Stripe."
+        },
+        {
+          "name": "tos_acceptance",
+          "type": "JSON",
+          "description": "Details on the acceptance of the Stripe Services Agreement."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The Stripe account type. Can be standard, express, or custom."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_charge",
+      "description": "Retrieves comprehensive details of historical Stripe charges or a specific charge by ID.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the charge."
+        },
+        {
+          "name": "amount",
+          "type": "INT",
+          "description": "Amount charged in cents."
+        },
+        {
+          "name": "amount_refunded",
+          "type": "INT",
+          "description": "Amount refunded in cents."
+        },
+        {
+          "name": "authorization_code",
+          "type": "STRING",
+          "description": "Authorization code for the charge."
+        },
+        {
+          "name": "balance_transaction",
+          "type": "STRING",
+          "description": "Balance transaction related to the charge."
+        },
+        {
+          "name": "captured",
+          "type": "BOOL",
+          "description": "Indicates whether the charge was captured."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the charge was created."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "Currency of the charge."
+        },
+        {
+          "name": "customer",
+          "type": "STRING",
+          "description": "Customer related to the charge."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "Description of the charge."
+        },
+        {
+          "name": "disputed",
+          "type": "BOOL",
+          "description": "Indicates whether the charge is disputed."
+        },
+        {
+          "name": "failure_code",
+          "type": "STRING",
+          "description": "Failure code if the charge failed."
+        },
+        {
+          "name": "failure_message",
+          "type": "STRING",
+          "description": "Failure message if the charge failed."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Indicates whether the charge was created in live mode."
+        },
+        {
+          "name": "paid",
+          "type": "BOOL",
+          "description": "Indicates whether the charge was paid."
+        },
+        {
+          "name": "payment_intent",
+          "type": "STRING",
+          "description": "Payment intent related to the charge."
+        },
+        {
+          "name": "payment_method",
+          "type": "STRING",
+          "description": "Payment method used for the charge."
+        },
+        {
+          "name": "receipt_email",
+          "type": "STRING",
+          "description": "Receipt email for the charge."
+        },
+        {
+          "name": "receipt_number",
+          "type": "STRING",
+          "description": "Receipt number for the charge."
+        },
+        {
+          "name": "receipt_url",
+          "type": "STRING",
+          "description": "URL to the receipt of the charge."
+        },
+        {
+          "name": "refunded",
+          "type": "BOOL",
+          "description": "Indicates whether the charge was refunded."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Status of the charge (e.g., succeeded, pending, failed)."
+        },
+        {
+          "name": "transfer_group",
+          "type": "STRING",
+          "description": "Transfer group related to the charge."
+        },
+        {
+          "name": "application",
+          "type": "JSON",
+          "description": "Application that initiated the charge."
+        },
+        {
+          "name": "application_fee",
+          "type": "JSON",
+          "description": "Application fee related to the charge."
+        },
+        {
+          "name": "billing_details",
+          "type": "JSON",
+          "description": "Billing details associated with the charge."
+        },
+        {
+          "name": "destination",
+          "type": "JSON",
+          "description": "Destination account receiving the funds."
+        },
+        {
+          "name": "dispute",
+          "type": "JSON",
+          "description": "Details about the dispute if the charge is disputed."
+        },
+        {
+          "name": "fraud_details",
+          "type": "JSON",
+          "description": "Fraud details for the charge."
+        },
+        {
+          "name": "invoice",
+          "type": "JSON",
+          "description": "Invoice associated with the charge."
+        },
+        {
+          "name": "level3",
+          "type": "JSON",
+          "description": "Level 3 data for the charge."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Metadata associated with the charge."
+        },
+        {
+          "name": "outcome",
+          "type": "JSON",
+          "description": "Details about the outcome of the charge."
+        },
+        {
+          "name": "payment_method_details",
+          "type": "JSON",
+          "description": "Details about the payment method used for the charge."
+        },
+        {
+          "name": "refunds",
+          "type": "JSON",
+          "description": "List of refunds applied to the charge."
+        },
+        {
+          "name": "review",
+          "type": "JSON",
+          "description": "Review associated with the charge."
+        },
+        {
+          "name": "shipping",
+          "type": "JSON",
+          "description": "Shipping details for the charge."
+        },
+        {
+          "name": "source",
+          "type": "JSON",
+          "description": "Payment source for the charge."
+        },
+        {
+          "name": "source_transfer",
+          "type": "JSON",
+          "description": "Transfer related to the charge source."
+        },
+        {
+          "name": "transfer",
+          "type": "JSON",
+          "description": "Transfer related to the charge."
+        },
+        {
+          "name": "transfer_data",
+          "type": "JSON",
+          "description": "Transfer data for the charge."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "payment_intent",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "transfer_group",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "customer",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_coupon",
+      "description": "Coupons available for purchase or subscription.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the coupon."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The coupon’s full name or business name."
+        },
+        {
+          "name": "amount_off",
+          "type": "INT",
+          "description": "Amount (in the currency specified) that will be taken off the subtotal of any invoices for this customer."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the coupon was created."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "If amount_off has been set, the three-letter ISO code for the currency of the amount to take off."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the customer is marked as deleted."
+        },
+        {
+          "name": "duration",
+          "type": "STRING",
+          "description": "One of forever, once, and repeating. Describes how long a customer who applies this coupon will get the discount."
+        },
+        {
+          "name": "duration_in_months",
+          "type": "INT",
+          "description": "If duration is repeating, the number of months the coupon applies. Null if coupon duration is forever or once."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Has the value true if the coupon exists in live mode or the value false if the coupon exists in test mode."
+        },
+        {
+          "name": "max_redemptions",
+          "type": "INT",
+          "description": "Maximum number of times this coupon can be redeemed, in total, across all customers, before it is no longer valid."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an coupon. This can be useful for storing additional information about the coupon in a structured format."
+        },
+        {
+          "name": "percent_off",
+          "type": "DOUBLE",
+          "description": "Percent that will be taken off the subtotal of any invoices for this customer for the duration of the coupon. For example, a coupon with percent_off of 50 will make a $100 invoice $50 instead."
+        },
+        {
+          "name": "redeem_by",
+          "type": "TIMESTAMP",
+          "description": "Date after which the coupon can no longer be redeemed."
+        },
+        {
+          "name": "times_redeemed",
+          "type": "INT",
+          "description": "Number of times this coupon has been applied to a customer."
+        },
+        {
+          "name": "valid",
+          "type": "BOOL",
+          "description": "Taking account of the above properties, whether this coupon can still be applied to a customer."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_customer",
+      "description": "Customer details.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the customer."
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "description": "The customer’s email address."
+        },
+        {
+          "name": "address",
+          "type": "JSON",
+          "description": "The customer’s address."
+        },
+        {
+          "name": "balance",
+          "type": "INT",
+          "description": "Current balance, if any, being stored on the customer. If negative, the customer has credit to apply to their next invoice. If positive, the customer has an amount owed that will be added to their next invoice. The balance does not refer to any unpaid invoices; it solely takes into account amounts that have yet to be successfully applied to any invoice. This balance is only taken into account as invoices are finalized."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the object was created."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "Three-letter ISO code for the currency the customer can be charged in for recurring billing purposes."
+        },
+        {
+          "name": "default_source",
+          "type": "JSON",
+          "description": "ID of the default payment source for the customer."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the customer is marked as deleted."
+        },
+        {
+          "name": "delinquent",
+          "type": "BOOL",
+          "description": "When the customer’s latest invoice is billed by charging automatically, delinquent is true if the invoice’s latest charge failed. When the customer’s latest invoice is billed by sending an invoice, delinquent is true if the invoice isn’t paid by its due date. If an invoice is marked uncollectible by dunning, delinquent doesn’t get reset to false."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An arbitrary string attached to the object. Often useful for displaying to users."
+        },
+        {
+          "name": "discount",
+          "type": "JSON",
+          "description": "Describes the current discount active on the customer, if there is one."
+        },
+        {
+          "name": "invoice_prefix",
+          "type": "STRING",
+          "description": "The prefix for the customer used to generate unique invoice numbers."
+        },
+        {
+          "name": "invoice_settings",
+          "type": "JSON",
+          "description": "The customer’s default invoice settings."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Has the value true if the object exists in live mode or the value false if the object exists in test mode."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The customer’s full name or business name."
+        },
+        {
+          "name": "next_invoice_sequence",
+          "type": "INT",
+          "description": "The suffix of the customer’s next invoice number, e.g., 0001."
+        },
+        {
+          "name": "phone",
+          "type": "STRING",
+          "description": "The customer’s phone number."
+        },
+        {
+          "name": "preferred_locales",
+          "type": "JSON",
+          "description": "The customer’s preferred locales (languages), ordered by preference."
+        },
+        {
+          "name": "shipping",
+          "type": "JSON",
+          "description": "Mailing and shipping address for the customer. Appears on invoices emailed to this customer."
+        },
+        {
+          "name": "tax_exempt",
+          "type": "STRING",
+          "description": "Describes the customer’s tax exemption status. One of none, exempt, or reverse."
+        },
+        {
+          "name": "tax_ids",
+          "type": "JSON",
+          "description": "The customer’s tax IDs."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "email",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_invoice",
+      "description": "Invoices available for purchase or subscription.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the invoice."
+        },
+        {
+          "name": "number",
+          "type": "STRING",
+          "description": "A unique, identifying string that appears on emails sent to the customer for this invoice. This starts with the customer’s unique invoice_prefix if it is specified."
+        },
+        {
+          "name": "amount_due",
+          "type": "INT",
+          "description": "Final amount due at this time for this invoice. If the invoice’s total is smaller than the minimum charge amount, for example, or if there is account credit that can be applied to the invoice, the amount_due may be 0. If there is a positive starting_balance for the invoice (the customer owes money), the amount_due will also take that into account. The charge that gets generated for the invoice will be for the amount specified in amount_due."
+        },
+        {
+          "name": "amount_paid",
+          "type": "INT",
+          "description": "The amount, in cents, that was paid."
+        },
+        {
+          "name": "amount_remaining",
+          "type": "INT",
+          "description": "The amount remaining, in cents, that is due."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the invoice was created."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "The status of the invoice, one of draft, open, paid, uncollectible, or void."
+        },
+        {
+          "name": "account_country",
+          "type": "STRING",
+          "description": "The country of the business associated with this invoice, most often the business creating the invoice."
+        },
+        {
+          "name": "account_name",
+          "type": "STRING",
+          "description": "The public name of the business associated with this invoice, most often the business creating the invoice."
+        },
+        {
+          "name": "application_fee_amount",
+          "type": "INT",
+          "description": "The fee in cents that will be applied to the invoice and transferred to the application owner’s Stripe account when the invoice is paid."
+        },
+        {
+          "name": "attempt_count",
+          "type": "INT",
+          "description": "Number of payment attempts made for this invoice, from the perspective of the payment retry schedule. Any payment attempt counts as the first attempt, and subsequently only automatic retries increment the attempt count. In other words, manual payment attempts after the first attempt do not affect the retry schedule."
+        },
+        {
+          "name": "attempted",
+          "type": "BOOL",
+          "description": "Whether an attempt has been made to pay the invoice. An invoice is not attempted until 1 hour after the invoice.created webhook, for example, so you might not want to display that invoice as unpaid to your users."
+        },
+        {
+          "name": "auto_advance",
+          "type": "BOOL",
+          "description": "Controls whether Stripe will perform automatic collection of the invoice. When false, the invoice’s state will not automatically advance without an explicit action."
+        },
+        {
+          "name": "billing_reason",
+          "type": "STRING",
+          "description": "Indicates the reason why the invoice was created. subscription_cycle indicates an invoice created by a subscription advancing into a new period. subscription_create indicates an invoice created due to creating a subscription. subscription_update indicates an invoice created due to updating a subscription. subscription is set for all old invoices to indicate either a change to a subscription or a period advancement. manual is set for all invoices unrelated to a subscription (for example: created via the invoice editor). The upcoming value is reserved for simulated invoices per the upcoming invoice endpoint. subscription_threshold indicates an invoice created due to a billing threshold being reached."
+        },
+        {
+          "name": "charge",
+          "type": "JSON",
+          "description": "ID of the latest charge generated for this invoice, if any."
+        },
+        {
+          "name": "collection_method",
+          "type": "STRING",
+          "description": "Either charge_automatically, or send_invoice. When charging automatically, Stripe will attempt to pay this invoice using the default source attached to the customer. When sending an invoice, Stripe will email this invoice to the customer with payment instructions."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "Three-letter ISO currency code, in lowercase. Must be a supported currency."
+        },
+        {
+          "name": "custom_fields",
+          "type": "JSON",
+          "description": "Custom fields displayed on the invoice."
+        },
+        {
+          "name": "customer",
+          "type": "JSON",
+          "description": "The ID of the customer who will be billed."
+        },
+        {
+          "name": "customer_address",
+          "type": "JSON",
+          "description": "The customer’s address. Until the invoice is finalized, this field will equal customer.address. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "customer_email",
+          "type": "STRING",
+          "description": "The customer’s email. Until the invoice is finalized, this field will equal customer.email. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "customer_name",
+          "type": "STRING",
+          "description": "The customer’s name. Until the invoice is finalized, this field will equal customer.name. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "customer_phone",
+          "type": "STRING",
+          "description": "The customer’s phone number. Until the invoice is finalized, this field will equal customer.phone. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "customer_shipping",
+          "type": "JSON",
+          "description": "The customer’s shipping information. Until the invoice is finalized, this field will equal customer.shipping. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "customer_tax_exempt",
+          "type": "STRING",
+          "description": "The customer’s tax exempt status. Until the invoice is finalized, this field will equal customer.tax_exempt. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "customer_tax_ids",
+          "type": "JSON",
+          "description": "The customer’s tax IDs. Until the invoice is finalized, this field will contain the same tax IDs as customer.tax_ids. Once the invoice is finalized, this field will no longer be updated."
+        },
+        {
+          "name": "default_payment_method",
+          "type": "STRING",
+          "description": "ID of the default payment method for the invoice. It must belong to the customer associated with the invoice. If not set, defaults to the subscription’s default payment method, if any, or to the default payment method in the customer’s invoice settings."
+        },
+        {
+          "name": "default_source",
+          "type": "STRING",
+          "description": "ID of the default payment source for the invoice. It must belong to the customer associated with the invoice and be in a chargeable state. If not set, defaults to the subscription’s default source, if any, or to the customer’s default source."
+        },
+        {
+          "name": "default_tax_rates",
+          "type": "JSON",
+          "description": "The tax rates applied to this invoice, if any."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An arbitrary string attached to the object. Often useful for displaying to users. Referenced as ‘memo’ in the Dashboard."
+        },
+        {
+          "name": "discount",
+          "type": "JSON",
+          "description": "Describes the current discount applied to this invoice, if there is one. Not populated if there are multiple discounts."
+        },
+        {
+          "name": "due_date",
+          "type": "TIMESTAMP",
+          "description": "The date on which payment for this invoice is due. This value will be null for invoices where collection_method=charge_automatically."
+        },
+        {
+          "name": "ending_balance",
+          "type": "INT",
+          "description": "Ending customer balance after the invoice is finalized. Invoices are finalized approximately an hour after successful webhook delivery or when payment collection is attempted for the invoice. If the invoice has not been finalized yet, this will be null."
+        },
+        {
+          "name": "footer",
+          "type": "STRING",
+          "description": "Footer displayed on the invoice."
+        },
+        {
+          "name": "hosted_invoice_url",
+          "type": "STRING",
+          "description": "The URL for the hosted invoice page, which allows customers to view and pay an invoice. If the invoice has not been finalized yet, this will be null."
+        },
+        {
+          "name": "invoice_pdf",
+          "type": "STRING",
+          "description": "The link to download the PDF for the invoice. If the invoice has not been finalized yet, this will be null."
+        },
+        {
+          "name": "lines",
+          "type": "JSON",
+          "description": "The individual line items that make up the invoice. lines is sorted as follows: invoice items in reverse chronological order, followed by the subscription, if any."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Has the value true if the invoice exists in live mode or the value false if the invoice exists in test mode."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an invoice. This can be useful for storing additional information about the invoice in a structured format."
+        },
+        {
+          "name": "next_payment_attempt",
+          "type": "TIMESTAMP",
+          "description": "The time at which payment will next be attempted. This value will be null for invoices where collection_method=send_invoice."
+        },
+        {
+          "name": "paid",
+          "type": "BOOL",
+          "description": "Whether payment was successfully collected for this invoice. An invoice can be paid (most commonly) with a charge or with credit from the customer’s account balance."
+        },
+        {
+          "name": "payment_intent",
+          "type": "JSON",
+          "description": "The PaymentIntent associated with this invoice. The PaymentIntent is generated when the invoice is finalized, and can then be used to pay the invoice. Note that voiding an invoice will cancel the PaymentIntent."
+        },
+        {
+          "name": "period_end",
+          "type": "TIMESTAMP",
+          "description": "End of the usage period during which invoice items were added to this invoice."
+        },
+        {
+          "name": "period_start",
+          "type": "TIMESTAMP",
+          "description": "Start of the usage period during which invoice items were added to this invoice."
+        },
+        {
+          "name": "post_payment_credit_notes_amount",
+          "type": "INT",
+          "description": "Total amount of all post-payment credit notes issued for this invoice."
+        },
+        {
+          "name": "pre_payment_credit_notes_amount",
+          "type": "INT",
+          "description": "Total amount of all pre-payment credit notes issued for this invoice."
+        },
+        {
+          "name": "receipt_number",
+          "type": "STRING",
+          "description": "This is the transaction number that appears on email receipts sent for this invoice."
+        },
+        {
+          "name": "starting_balance",
+          "type": "INT",
+          "description": "Starting customer balance before the invoice is finalized. If the invoice has not been finalized yet, this will be the current customer balance."
+        },
+        {
+          "name": "statement_descriptor",
+          "type": "STRING",
+          "description": "Extra information about an invoice for the customer’s credit card statement."
+        },
+        {
+          "name": "status_transitions",
+          "type": "JSON",
+          "description": "The timestamps at which the invoice status was updated."
+        },
+        {
+          "name": "subscription_id",
+          "type": "STRING",
+          "description": "ID of the subscription that this invoice was prepared for, if any."
+        },
+        {
+          "name": "subscription_proration_date",
+          "type": "TIMESTAMP",
+          "description": "Only set for upcoming invoices that preview prorations. The time used to calculate prorations."
+        },
+        {
+          "name": "subtotal",
+          "type": "INT",
+          "description": "Total of all subscriptions, invoice items, and prorations on the invoice before any invoice level discount or tax is applied. Item discounts are already incorporated"
+        },
+        {
+          "name": "tax",
+          "type": "INT",
+          "description": "The amount of tax on this invoice. This is the sum of all the tax amounts on this invoice."
+        },
+        {
+          "name": "threshold_reason",
+          "type": "JSON",
+          "description": "If billing_reason is set to subscription_threshold this returns more information on which threshold rules triggered the invoice."
+        },
+        {
+          "name": "total",
+          "type": "INT",
+          "description": "Total after discounts and taxes."
+        },
+        {
+          "name": "total_tax_amounts",
+          "type": "JSON",
+          "description": "The aggregate amounts calculated per tax rate for all line items."
+        },
+        {
+          "name": "transfer_data",
+          "type": "JSON",
+          "description": "The account (if any) the payment will be attributed to for tax reporting, and where funds from the payment will be transferred to for the invoice."
+        },
+        {
+          "name": "webhooks_delivered_at",
+          "type": "TIMESTAMP",
+          "description": "Invoices are automatically paid or sent 1 hour after webhooks are delivered, or until all webhook delivery attempts have been exhausted. This field tracks the time when webhooks for this invoice were successfully delivered. If the invoice had no webhooks to deliver, this will be set while the invoice is being created."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "collection_method",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "due_date",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "subscription_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_plan",
+      "description": "Plans define the base price, currency, and billing cycle for recurring purchases of products.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the plan."
+        },
+        {
+          "name": "nickname",
+          "type": "STRING",
+          "description": "A brief description of the plan, hidden from customers."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Whether the plan is currently available for purchase."
+        },
+        {
+          "name": "aggregate_usage",
+          "type": "STRING",
+          "description": "Specifies a usage aggregation strategy for plans of usage_type=metered. Allowed values are sum for summing up all usage during a period, last_during_period for using the last usage record reported within a period, last_ever for using the last usage record ever (across period bounds) or max which uses the usage record with the maximum reported usage during a period. Defaults to sum."
+        },
+        {
+          "name": "amount",
+          "type": "INT",
+          "description": "The unit amount in cents to be charged, represented as a whole integer if possible. Only set if billing_scheme=per_unit."
+        },
+        {
+          "name": "amount_decimal",
+          "type": "DOUBLE",
+          "description": "The unit amount in cents to be charged, represented as a decimal string with at most 12 decimal places. Only set if billing_scheme=per_unit."
+        },
+        {
+          "name": "billing_scheme",
+          "type": "STRING",
+          "description": "Describes how to compute the price per period. Either per_unit or tiered."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the plan was created."
+        },
+        {
+          "name": "currency",
+          "type": "STRING",
+          "description": "Three-letter ISO currency code, in lowercase. Must be a supported currency."
+        },
+        {
+          "name": "deleted",
+          "type": "BOOL",
+          "description": "True if the plan is marked as deleted."
+        },
+        {
+          "name": "interval",
+          "type": "STRING",
+          "description": "The frequency at which a subscription is billed. One of day, week, month or year."
+        },
+        {
+          "name": "interval_count",
+          "type": "INT",
+          "description": "The number of intervals (specified in the interval attribute) between subscription billings. For example, interval=month and interval_count=3 bills every 3 months."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Has the value true if the plan exists in live mode or the value false if the plan exists in test mode."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an plan. This can be useful for storing additional information about the plan in a structured format."
+        },
+        {
+          "name": "product_id",
+          "type": "STRING",
+          "description": "ID of the product whose pricing this plan determines."
+        },
+        {
+          "name": "tiers",
+          "type": "JSON",
+          "description": "Each element represents a pricing tier. This parameter requires billing_scheme to be set to tiered."
+        },
+        {
+          "name": "tiers_mode",
+          "type": "STRING",
+          "description": "Defines if the tiering price should be graduated or volume based. In volume-based tiering, the maximum quantity within a period determines the per unit price. In graduated tiering, pricing can change as the quantity grows."
+        },
+        {
+          "name": "transform_usage",
+          "type": "JSON",
+          "description": "Apply a transformation to the reported usage or set quantity before computing the amount billed."
+        },
+        {
+          "name": "trial_period_days",
+          "type": "INT",
+          "description": "Default number of trial days when subscribing a customer to this plan using trial_from_plan=true."
+        },
+        {
+          "name": "usage_type",
+          "type": "STRING",
+          "description": "Configures how the quantity per period should be determined. Can be either metered or licensed. licensed automatically bills the quantity set when adding it to a subscription. metered aggregates the total usage based on usage records. Defaults to licensed."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "active",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "product_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_product",
+      "description": "Products available for purchase or subscription.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the product."
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "description": "The product’s full name or business name."
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "description": "The product type."
+        },
+        {
+          "name": "unit_label",
+          "type": "STRING",
+          "description": "A label that represents units of this product in Stripe and on customers’ receipts and invoices. When set, this will be included in associated invoice line item descriptions."
+        },
+        {
+          "name": "active",
+          "type": "BOOL",
+          "description": "Whether the product is currently available for purchase."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the product was created."
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "description": "An arbitrary string attached to the product. Often useful for displaying to users."
+        },
+        {
+          "name": "images",
+          "type": "JSON",
+          "description": "A list of up to 8 URLs of images for this product, meant to be displayable to the customer."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Has the value true if the product exists in live mode or the value false if the product exists in test mode."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an product. This can be useful for storing additional information about the product in a structured format."
+        },
+        {
+          "name": "package_dimensions",
+          "type": "JSON",
+          "description": "The dimensions of this product for shipping purposes."
+        },
+        {
+          "name": "shippable",
+          "type": "BOOL",
+          "description": "Whether this product is shipped (i.e., physical goods)."
+        },
+        {
+          "name": "statement_descriptor",
+          "type": "STRING",
+          "description": "Extra information about a product which will appear on your customer’s credit card statement. In the case that multiple products are billed at once, the first statement descriptor will be used."
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP",
+          "description": "Time at which the product was updated."
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "description": "A URL of a publicly-accessible webpage for this product."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "active",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "shippable",
+          "operators": [
+            "=",
+            "\u003c\u003e"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "url",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_subscription",
+      "description": "Subscriptions available for purchase or subscription.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the subscription."
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "description": "ID of the customer who owns the subscription."
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "description": "Possible values are incomplete, incomplete_expired, trialing, active, past_due, canceled, or unpaid."
+        },
+        {
+          "name": "application_fee_percent",
+          "type": "DOUBLE",
+          "description": "A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice subtotal that will be transferred to the application owner’s Stripe account."
+        },
+        {
+          "name": "billing_cycle_anchor",
+          "type": "TIMESTAMP",
+          "description": "Determines the date of the first full invoice, and, for plans with month or year intervals, the day of the month for subsequent invoices."
+        },
+        {
+          "name": "billing_thresholds",
+          "type": "JSON",
+          "description": "Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period."
+        },
+        {
+          "name": "cancel_at",
+          "type": "TIMESTAMP",
+          "description": "A date in the future at which the subscription will automatically get canceled."
+        },
+        {
+          "name": "cancel_at_period_end",
+          "type": "BOOL",
+          "description": "If the subscription has been canceled with the at_period_end flag set to true, cancel_at_period_end on the subscription will be true. You can use this attribute to determine whether a subscription that has a status of active is scheduled to be canceled at the end of the current period."
+        },
+        {
+          "name": "canceled_at",
+          "type": "TIMESTAMP",
+          "description": "If the subscription has been canceled, the date of that cancellation. If the subscription was canceled with cancel_at_period_end, canceled_at will reflect the time of the most recent update request, not the end of the subscription period when the subscription is automatically moved to a canceled state."
+        },
+        {
+          "name": "collection_method",
+          "type": "STRING",
+          "description": "Either charge_automatically, or send_invoice. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions."
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP",
+          "description": "Time at which the subscription was created."
+        },
+        {
+          "name": "current_period_end",
+          "type": "TIMESTAMP",
+          "description": "End of the current period that the subscription has been invoiced for. At the end of this period, a new invoice will be created."
+        },
+        {
+          "name": "current_period_start",
+          "type": "TIMESTAMP",
+          "description": "Start of the current period that the subscription has been invoiced for."
+        },
+        {
+          "name": "days_until_due",
+          "type": "INT",
+          "description": "Number of days a customer has to pay invoices generated by this subscription. This value will be null for subscriptions where collection_method=charge_automatically."
+        },
+        {
+          "name": "default_payment_method",
+          "type": "JSON",
+          "description": "ID of the default payment method for the subscription. It must belong to the customer associated with the subscription. This takes precedence over default_source. If neither are set, invoices will use the customer’s invoice_settings.default_payment_method or default_source."
+        },
+        {
+          "name": "default_source",
+          "type": "JSON",
+          "description": "ID of the default payment source for the subscription. It must belong to the customer associated with the subscription and be in a chargeable state. If default_payment_method is also set, default_payment_method will take precedence. If neither are set, invoices will use the customer’s invoice_settings.default_payment_method or default_source."
+        },
+        {
+          "name": "default_tax_rates",
+          "type": "JSON",
+          "description": "The tax rates that will apply to any subscription item that does not have tax_rates set. Invoices created will have their default_tax_rates populated from the subscription."
+        },
+        {
+          "name": "discount",
+          "type": "JSON",
+          "description": "Describes the current discount applied to this subscription, if there is one. When billing, a discount applied to a subscription overrides a discount applied on a customer-wide basis."
+        },
+        {
+          "name": "ended_at",
+          "type": "TIMESTAMP",
+          "description": "If the subscription has ended, the date the subscription ended."
+        },
+        {
+          "name": "items",
+          "type": "JSON",
+          "description": "List of subscription items, each with an attached price."
+        },
+        {
+          "name": "latest_invoice_id",
+          "type": "STRING",
+          "description": "ID of the most recent invoice this subscription has generated."
+        },
+        {
+          "name": "livemode",
+          "type": "BOOL",
+          "description": "Has the value true if the subscription exists in live mode or the value false if the subscription exists in test mode."
+        },
+        {
+          "name": "metadata",
+          "type": "JSON",
+          "description": "Set of key-value pairs that you can attach to an subscription. This can be useful for storing additional information about the subscription in a structured format."
+        },
+        {
+          "name": "next_pending_invoice_item_invoice",
+          "type": "TIMESTAMP",
+          "description": "Specifies the approximate timestamp on which any pending invoice items will be billed according to the schedule provided at pending_invoice_item_interval."
+        },
+        {
+          "name": "pause_collection",
+          "type": "JSON",
+          "description": "If specified, payment collection for this subscription will be paused."
+        },
+        {
+          "name": "pending_invoice_item_interval",
+          "type": "JSON",
+          "description": "Specifies an interval for how often to bill for any pending invoice items. It is analogous to calling Create an invoice for the given subscription at the specified interval."
+        },
+        {
+          "name": "pending_setup_intent",
+          "type": "STRING",
+          "description": "You can use this SetupIntent to collect user authentication when creating a subscription without immediate payment or updating a subscription’s payment method, allowing you to optimize for off-session payments. Learn more in the SCA Migration Guide."
+        },
+        {
+          "name": "pending_update",
+          "type": "JSON",
+          "description": "If specified, pending updates that will be applied to the subscription once the latest_invoice has been paid."
+        },
+        {
+          "name": "schedule",
+          "type": "JSON",
+          "description": "The schedule attached to the subscription."
+        },
+        {
+          "name": "start_date",
+          "type": "TIMESTAMP",
+          "description": "Date when the subscription was first created. The date might differ from the created date due to backdating."
+        },
+        {
+          "name": "transfer_data",
+          "type": "JSON",
+          "description": "The account (if any) the subscription’s payments will be attributed to for tax reporting, and where funds from each payment will be transferred to for each of the subscription’s invoices."
+        },
+        {
+          "name": "trial_end",
+          "type": "TIMESTAMP",
+          "description": "If the subscription has a trial, the end of that trial."
+        },
+        {
+          "name": "trial_start",
+          "type": "TIMESTAMP",
+          "description": "If the subscription has a trial, the start of that trial."
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "collection_method",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "customer_id",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "created",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "current_period_end",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "current_period_start",
+          "operators": [
+            "\u003e",
+            "\u003e=",
+            "=",
+            "\u003c",
+            "\u003c="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "status",
+          "operators": [
+            "="
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    },
+    {
+      "name": "stripe_subscription_item",
+      "description": "Subscription Items in Stripe represent the individual products that a customer is subscribed to.",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING",
+          "description": "The Stripe account ID."
+        },
+        {
+          "name": "id",
+          "type": "STRING",
+          "description": "Unique identifier for the subscription."
+        },
+        {
+          "name": "plan",
+          "type": "JSON",
+          "description": "A plan represents a billing configuration. (Deprecated)"
+        },
+        {
+          "name": "price",
+          "type": "JSON",
+          "description": "A price represents a unit cost for a product, specifying the amount, currency, and billing frequency."
+        },
+        {
+          "name": "subscription_id",
+          "type": "STRING",
+          "description": "The ID of the subscription this item belongs to."
+        },
+        {
+          "name": "usage_record_summaries",
+          "type": "JSON"
+        },
+        {
+          "name": "sp_connection_name",
+          "type": "STRING",
+          "description": "Steampipe connection name."
+        },
+        {
+          "name": "sp_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        },
+        {
+          "name": "_ctx",
+          "type": "JSON",
+          "description": "Steampipe context in JSON form."
+        }
+      ],
+      "list": [
+        {
+          "name": "subscription_id",
+          "operators": [
+            "="
+          ],
+          "require": "required"
+        },
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ],
+      "get": [
+        {
+          "name": "account_id",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        },
+        {
+          "name": "sp_connection_name",
+          "operators": [
+            "=",
+            "\u003c\u003e",
+            "~~",
+            "~~*",
+            "!~~",
+            "!~~*"
+          ],
+          "require": "optional"
+        }
+      ]
+    }
+  ]
+}

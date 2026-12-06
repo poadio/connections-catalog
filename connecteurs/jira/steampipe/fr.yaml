@@ -1,0 +1,288 @@
+# Traductions relues des tables du plugin Steampipe (clé : nom de la table chez le plugin).
+# description : l'anglais du plugin (schema.json) ; description_fr : sa traduction, affichée par la console et
+# reprise dans les commentaires SQL. Une table absente d'ici garde l'anglais.
+jira_advanced_setting:
+  description_fr: Propriétés de l'application accessibles depuis la page « Paramètres avancés ».
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant de la propriété de l'application.
+    name: Nom de la propriété de l'application.
+    description: Description de la propriété de l'application.
+    key: Clé de la propriété de l'application.
+    type: Type de données de la propriété de l'application.
+    value: Nouvelle valeur.
+    allowed_values: Valeurs autorisées, le cas échéant.
+    title: Titre de la ressource.
+jira_backlog_issue:
+  description_fr: Le backlog contient les tickets inachevés qui ne sont affectés à aucun sprint futur ou actif.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du ticket.
+    key: Clé du ticket.
+    self: URL des détails du ticket.
+    board_name: Nom du tableau auquel appartient le ticket.
+    board_id: Identifiant du tableau auquel appartient le ticket.
+    project_key: Clé lisible qui identifie le projet.
+    project_id: Clé lisible qui identifie le projet.
+    status: État du ticket, par exemple To Do, In Progress, Done.
+    assignee_account_id: Identifiant de compte de l'utilisateur ou de l'application à qui le ticket est assigné.
+    assignee_display_name: Nom affiché de l'utilisateur ou de l'application à qui le ticket est assigné.
+    created: Date de création du ticket.
+    creator_account_id: Identifiant de compte de l'utilisateur ou de l'application qui a créé le ticket.
+    creator_display_name: Nom affiché de l'utilisateur ou de l'application qui a créé le ticket.
+    description: Description du ticket.
+    due_date: Date à laquelle le ticket doit être terminé.
+    epic_key: Clé de l'épopée à laquelle appartient le ticket.
+    priority: Priorité attribuée au ticket.
+    project_name: Nom du projet auquel appartient le ticket.
+    reporter_account_id: Identifiant de compte de l'utilisateur ou de l'application qui a signalé le ticket.
+    reporter_display_name: Nom affiché de l'utilisateur ou de l'application qui a signalé le ticket.
+    summary: Résumé du ticket.
+    type: Nom du type de ticket.
+    updated: Date de dernière modification du ticket.
+    components: Composants associés au ticket.
+    fields: Objet JSON contenant les principaux sous-champs du ticket.
+    labels: Étiquettes appliquées au ticket.
+    tags: Étiquettes associées au ticket, au format standard de Steampipe.
+    title: Titre de la ressource.
+jira_board:
+  description_fr: Un tableau affiche les tickets d'un ou plusieurs projets, pour consulter, gérer et suivre le travail en cours de façon souple.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du tableau.
+    name: Nom du tableau.
+    self: URL des détails du tableau.
+    type: "Type de tableau : simple, scrum ou kanban."
+    filter_id: Identifiant du filtre du tableau.
+    sub_query: Sous-requête JQL utilisée par le tableau (Kanban uniquement).
+    title: Titre de la ressource.
+jira_component:
+  description_fr: Composants de projet. Permet d'obtenir, créer, modifier et supprimer des composants, d'obtenir les composants d'un projet et le nombre de tickets par composant.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant unique du composant.
+    name: Nom du composant.
+    description: Description du composant.
+    self: URL du décompte des tickets du composant.
+    project: Clé du projet auquel le composant est rattaché.
+    assignee_account_id: Identifiant de compte de l'utilisateur associé à assigneeType, le cas échéant.
+    assignee_display_name: Nom affiché de l'utilisateur associé à assigneeType, le cas échéant.
+    assignee_type: Type d'utilisateur nominal servant à déterminer la personne assignée aux tickets créés avec ce composant.
+    is_assignee_type_valid: Indique si un utilisateur est associé à assigneeType.
+    issue_count: Nombre de tickets du composant.
+    lead_account_id: Identifiant de compte du responsable du composant.
+    lead_display_name: Nom affiché du responsable du composant.
+    project_id: Identifiant du projet auquel appartient le composant.
+    real_assignee_account_id: Identifiant de compte de l'utilisateur assigné aux tickets créés avec ce composant, quand assigneeType ne désigne pas une personne assignée valide.
+    real_assignee_display_name: Nom affiché de l'utilisateur assigné aux tickets créés avec ce composant, quand assigneeType ne désigne pas une personne assignée valide.
+    real_assignee_type: Type de la personne assignée aux tickets créés avec ce composant, quand elle ne peut pas être déduite d'assigneeType.
+    title: Titre de la ressource.
+jira_dashboard:
+  description_fr: Le tableau de bord est l'affichage principal que vous voyez en vous connectant à Jira.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du tableau de bord.
+    name: Nom du tableau de bord.
+    self: URL des détails du tableau de bord.
+    is_favourite: Indique si l'utilisateur a mis le tableau de bord en favori.
+    owner_account_id: Identifiant de compte du propriétaire du tableau de bord.
+    owner_display_name: Nom affiché du propriétaire du tableau de bord.
+    popularity: Nombre d'utilisateurs qui ont mis ce tableau de bord en favori.
+    rank: Rang du tableau de bord.
+    view: URL du tableau de bord.
+    edit_permissions: Détails des permissions de partage en modification du tableau de bord.
+    share_permissions: Détails des permissions de partage en lecture du tableau de bord.
+    title: Titre de la ressource.
+jira_epic:
+  description_fr: Une épopée (epic) est une grande user story qui peut être découpée en plusieurs stories plus petites. Une épopée peut couvrir plusieurs projets.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant de l'épopée.
+    name: Nom de l'épopée.
+    key: Clé de l'épopée.
+    done: Indique l'état de l'épopée (terminée ou non).
+    self: URL des détails de l'épopée.
+    summary: Description de l'épopée.
+    color: Couleur de l'étiquette de l'épopée.
+    title: Titre de la ressource.
+jira_global_setting:
+  description_fr: Paramètres globaux de Jira.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    voting_enabled: Indique si les utilisateurs peuvent voter pour les tickets.
+    watching_enabled: Indique si les utilisateurs peuvent suivre les tickets.
+    unassigned_issues_allowed: Indique si la création de tickets non assignés est autorisée.
+    sub_tasks_enabled: Indique si la création de sous-tâches est autorisée.
+    issue_linking_enabled: Indique si la liaison entre tickets est autorisée.
+    time_tracking_enabled: Indique si le suivi du temps est activé.
+    attachments_enabled: Indique si l'ajout de pièces jointes aux tickets est autorisé.
+    time_tracking_configuration: Configuration du suivi du temps.
+jira_group:
+  description_fr: Un groupe est un ensemble d'utilisateurs. Les administrateurs créent des groupes pour attribuer des permissions à plusieurs personnes à la fois.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    name: Nom du groupe.
+    id: Identifiant du groupe, s'il existe, unique dans tous les produits Atlassian. Par exemple 952d12c3-5b5b-4d04-bb32-44d383afc4b2.
+    member_ids: Identifiants de compte des utilisateurs du groupe.
+    member_names: Noms des utilisateurs du groupe.
+    title: Titre de la ressource.
+jira_issue:
+  description_fr: "Tickets Jira : les filtres deviennent une requête JQL (GET /rest/api/3/search/jql)."
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du ticket.
+    key: Clé du ticket (PROJ-123).
+    self: Adresse du ticket dans l'API.
+    project_key: Clé du projet.
+    project_id: Identifiant du projet.
+    status: État.
+    status_category: Catégorie d'état (À faire, En cours, Terminé).
+    epic_key: Ticket parent (épopée).
+    sprint_ids: Identifiants des sprints auxquels appartient le ticket.
+    sprint_names: Noms des sprints auxquels appartient le ticket.
+    assignee_account_id: Compte de la personne assignée.
+    assignee_display_name: Nom de la personne assignée.
+    creator_account_id: Compte du créateur.
+    creator_display_name: Nom du créateur.
+    created: Date de création.
+    duedate: Échéance.
+    description: Description (Atlassian Document Format).
+    type: Type de ticket.
+    labels: Étiquettes.
+    priority: Priorité.
+    project_name: Nom du projet.
+    reporter_account_id: Compte du rapporteur.
+    reporter_display_name: Nom du rapporteur.
+    resolution_date: Date de résolution.
+    summary: Résumé.
+    updated: Date de dernière modification.
+    components: Composants.
+    work_log: Journaux de travail associés au ticket.
+    fields: Objet JSON contenant les principaux sous-champs du ticket.
+    changelog: Objet JSON contenant l'historique des modifications du ticket.
+    tags: Étiquettes associées au ticket, au format standard de Steampipe.
+    title: Titre de la ressource.
+jira_issue_comment:
+  description_fr: Commentaires des tickets.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du commentaire.
+    issue_id: Identifiant du ticket.
+    self: URL du commentaire.
+    body: Contenu du commentaire.
+    created: Date de création du commentaire.
+    updated: Date de dernière modification du commentaire.
+    jsd_public: JsdPublic à false ne masque pas les commentaires dans les projets Service Desk.
+    author: Informations sur l'utilisateur qui a ajouté le commentaire.
+    update_author: Informations sur l'utilisateur qui a modifié le commentaire.
+    title: Titre de la ressource.
+jira_issue_type:
+  description_fr: Les types de ticket distinguent les différentes sortes de travail et aident à identifier, classer et suivre le travail de l'équipe sur l'ensemble du site Jira.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du type de ticket.
+    name: Nom du type de ticket.
+    self: URL des détails du type de ticket.
+    description: Description du type de ticket.
+    avatar_id: Identifiant de l'avatar du type de ticket.
+    entity_id: Identifiant unique pour les projets next-gen.
+    hierarchy_level: Niveau hiérarchique du type de ticket.
+    icon_url: URL de l'avatar du type de ticket.
+    subtask: Indique si ce type de ticket sert à créer des sous-tâches.
+    scope: Détails des projets next-gen dans lesquels le type de ticket est disponible.
+    title: Titre de la ressource.
+jira_issue_worklog:
+  description_fr: "Journaux de travail (worklogs) Jira : le temps passé par les utilisateurs sur les tâches ou les tickets."
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant unique de l'entrée du journal de travail.
+    issue_id: Identifiant du ticket.
+    self: URL des journaux de travail.
+    comment: Commentaires ou descriptions ajoutés à l'entrée du journal de travail.
+    started: Date et heure de début de l'activité.
+    created: Date et heure de création de l'entrée du journal de travail.
+    updated: Date et heure de dernière modification de l'entrée du journal de travail.
+    time_spent: Durée enregistrée pour la tâche, souvent en heures ou en minutes.
+    time_spent_seconds: Durée enregistrée, en secondes.
+    properties: Propriétés de chaque journal de travail.
+    author: Informations sur l'utilisateur qui a créé l'entrée du journal de travail, souvent avec son identifiant, son nom affiché et les détails de son compte.
+    update_author: Détails de l'utilisateur qui a modifié en dernier l'entrée du journal de travail, comme pour l'auteur.
+    title: Titre de la ressource.
+jira_priority:
+  description_fr: Détails de la priorité de ticket.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    name: Nom de la priorité.
+    id: Identifiant de la priorité.
+    description: Description de la priorité.
+    self: URL de la priorité.
+    icon_url: URL de l'icône de la priorité.
+    status_color: Couleur qui signale la priorité.
+    title: Titre de la ressource.
+jira_project:
+  description_fr: Projets Jira.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du projet.
+    name: Nom.
+    key: Clé du projet.
+    self: Adresse du projet dans l'API.
+    description: Description.
+    email: Adresse e-mail associée au projet.
+    lead_account_id: Compte du responsable.
+    lead_display_name: Nom du responsable.
+    project_type_key: Type de projet (software, business, service_desk).
+    url: Lien vers des informations sur le projet, par exemple sa documentation.
+    component_ids: Composants du projet.
+    properties: Propriétés du projet, qui permettent d'y stocker des données personnalisées.
+    issue_types: Types de ticket disponibles dans le projet.
+    project_category: Catégorie.
+    title: Titre de la ressource.
+jira_project_role:
+  description_fr: Les rôles de projet associent de façon souple des utilisateurs ou des groupes à des projets donnés.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du rôle de projet.
+    name: Nom du rôle de projet.
+    self: URL des détails du rôle de projet.
+    description: Description du rôle de projet.
+    actor_account_ids: Identifiants des utilisateurs qui occupent ce rôle.
+    actor_names: Identifiants des utilisateurs qui occupent ce rôle.
+    title: Titre de la ressource.
+jira_sprint:
+  description_fr: Un sprint est une courte période pendant laquelle l'équipe de développement réalise et livre un incrément d'application distinct et potentiellement livrable.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    id: Identifiant du sprint.
+    name: Nom du sprint.
+    board_id: Identifiant du tableau auquel appartient le sprint.
+    self: URL des détails du sprint.
+    state: État du sprint.
+    start_date: Date de début du sprint.
+    end_date: Date de fin prévue du sprint.
+    complete_date: Date à laquelle le sprint a été marqué comme terminé.
+    title: Titre de la ressource.
+jira_user:
+  description_fr: Utilisateurs de Jira Cloud.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    display_name: Nom affiché de l'utilisateur. Selon ses paramètres de confidentialité, une autre valeur peut être renvoyée.
+    account_id: Identifiant de compte de l'utilisateur, unique dans tous les produits Atlassian. Par exemple 5b10ac8d82e05b22cc7d4ef5.
+    email_address: Adresse e-mail de l'utilisateur. Selon ses paramètres de confidentialité, elle peut valoir null.
+    account_type: "Type de compte de l'utilisateur : atlassian, app, customer ou unknown."
+    active: Indique si l'utilisateur est actif.
+    self: URL de l'utilisateur.
+    avatar_urls: Avatars de l'utilisateur.
+    group_names: Groupes auxquels appartient l'utilisateur.
+    title: Titre de la ressource.
+jira_workflow:
+  description_fr: Un workflow Jira est un ensemble d'états et de transitions que parcourt un ticket au cours de son cycle de vie ; il représente en général un processus de l'organisation.
+  columns:
+    login_id: Identifiant unique de la connexion de l'utilisateur.
+    name: Nom du workflow.
+    entity_id: Identifiant d'entité du workflow.
+    description: Description du workflow.
+    is_default: Indique s'il s'agit du workflow par défaut.
+    transitions: Transitions du workflow.
+    statuses: États du workflow.
+    title: Titre de la ressource.

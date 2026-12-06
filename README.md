@@ -300,19 +300,59 @@ dans `scripts/import-activepieces/paquets.yaml`, un commit par paquet.
 
 Une table d'API se lit en SQL comme une table Postgres, sans rien importer : chaque requête appelle l'API du service
 par la sortie de l'engine, avec la connexion du projet (ou, pour un type par utilisateur, le jeton OAuth de
-l'utilisateur qui fait la requête). Une même connexion sert aux tables et aux actions des flows.
-
-```sql
-select number, title, author, created_at from github.issues where repository = 'poadio/connectors' and state = 'open';
-select description, total_price from ovh.bill_detail where bill_id = 'FR12345678';
-select name, status, region from ovh.cloud_instance where project_id = '0123abcd…';
-```
-
-Une table vit dans `connecteurs/<id>/tables/<nom>.yaml` (schéma : `schema/table.schema.json`) ; `npm run build` la range
-sous `tables` de son type dans `dist/catalog.json` (schéma de catalogue 2, engine 0.77 au moins).
+l'utilisateur qui fait la requête). Une même connexion sert aux tables et aux actions des flows. Les tables sont
+rangées sous `tables` de leur type dans `dist/catalog.json` (schéma de catalogue 2, engine 0.77 au moins).
 La publication (branche `publication`) dépose chaque catalogue sous `<commit>/catalog.json` et
 `latest-schema-<N>.json` ; `latest.json` ne suit que les schémas jusqu'à celui de `publication-schema`, à relever
 quand l'engine qui lit le schéma suivant est publié.
+
+```sql
+select number, title, author_login, created_at from github.issues where repository_full_name = 'poadio/connectors' and state = 'OPEN';
+select id, description, status from ovh.cloud_projects;
+select id, email, created from stripe.customers where created > now() - interval '30 days';
+```
+
+Deux façons de décrire les tables d'un type :
+
+### Plugin Steampipe exécuté tel quel (`steampipe:`)
+
+OVH, GitHub, Jira et Stripe font lire leurs tables par le plugin Steampipe de leur service (licence Apache 2.0, MIT ou
+BSD seulement ; rien du moteur Steampipe, AGPL). poad-files lance le binaire, lui parle par son protocole gRPC, le
+garde dans une cage (aucune connexion directe, sortie forcée par la sortie de l'engine, vers les seuls hôtes du type)
+et l'arrête au repos. Conception : `infra/docs/2026-12-06-plugins-steampipe.md`.
+
+```yaml
+steampipe:
+  plugin: github                          # nom du plugin (préfixe de ses tables)
+  repo: turbot/steampipe-plugin-github
+  version: v1.11.2                        # étiquette
+  commit: 2cdcb718c86a672f5f8a056e82c8ab4c6c168c10
+  license: Apache-2.0
+  sha256:                                 # binaire décompressé, compilé par scripts/steampipe/build.sh
+    linux_amd64: "…"
+    linux_arm64: "…"
+  config:                                 # configuration HCL de la connexion : {{champ}}, {{base_url}}, {{access_token}}
+    token: "{{api_key}}"
+```
+
+- `scripts/steampipe/build.sh <id>` compile le plugin de façon reproductible (image Go épinglée, `-trimpath`, sans
+  buildid), écrit son schéma (`connecteurs/<id>/steampipe/schema.json`, d'après `GetSchema`) et affiche les sha256 à
+  épingler. `--check` échoue si un sha256 diffère.
+- Le workflow `plugins.yml` recompile chaque plugin, vérifie les sha256 et le schéma, et dépose le binaire compressé
+  sur la branche `plugins` (`<plugin>/<version>/steampipe-plugin-<plugin>_linux_<arch>.gz`), jamais remplacé.
+  poad-files le télécharge par la sortie à la première lecture et revérifie le sha256 à chaque lancement.
+- `npm run build` tire les tables du schéma : nom sans le préfixe du plugin, au pluriel (`github_issue` →
+  `github.issues`), colonnes typées, colonnes clés et colonnes obligatoires du plugin. Les traductions relues sont
+  dans `connecteurs/<id>/steampipe/fr.yaml` (table → `description_fr`, `columns` : colonne → traduction).
+- Le bloc `steampipe` fait partie de la partie sensible du type : une mise à jour en ligne qui change de binaire ou de
+  configuration attend l'accord du projet, comme un changement d'hôte.
+- Un type ne peut pas avoir à la fois `steampipe:` et des tables écrites à la main.
+
+### Tables décrites appel par appel (`tables/`)
+
+Pour une API sans plugin, une table vit dans `connecteurs/<id>/tables/<nom>.yaml` (schéma : `schema/table.schema.json`)
+et poad-files fait les appels HTTP qu'elle décrit. Un type du projet (`poad/connections/types/`) peut aussi déclarer
+ses `tables` dans ce format.
 
 | Clé | Rôle |
 |---|---|
@@ -323,17 +363,8 @@ quand l'engine qui lit le schéma suivant est publié.
 | `limits.max_calls` | Appels au plus par requête (100 par défaut, 2000 au plus) : au-delà, la lecture s'arrête avec un message clair |
 | `source` | Attribution : `origin`, `plugin`, `author`, `version`, `commit`, `file`, `license`, et `changed` si la table a été modifiée |
 
-Les tables sont reprises des plugins Steampipe sous licence Apache 2.0, MIT ou BSD (jamais du moteur, AGPL) :
-`scripts/import-steampipe` lit le code Go du plugin sans l'exécuter, écrit les tables qu'il déduit sans ambiguïté et
-liste les autres dans `import-report.json` (avancement : `scripts/import-steampipe/PROGRESS.md`, attributions : `NOTICE`). Une table écrite ou
-reprise à la main remplace sa première ligne générée par un commentaire : le convertisseur ne la réécrit plus.
-
-```sh
-cd scripts/import-steampipe
-go run . -plugin <clone du plugin> -package ovh -type ovh -origin steampipe-plugin-ovh -author "François de Metz" \
-  -version v0.14.0 -commit <sha> -repo francois2metz/steampipe-plugin-ovh -prefix ovh_ \
-  -hosts eu.api.ovh.com,ca.api.ovh.com,api.us.ovhcloud.com -out ../../connecteurs/ovh/tables -report ../../import-report.json
-```
+`scripts/import-steampipe` (première approche, avant l'engine 0.77) lit le code Go d'un plugin sans l'exécuter et en
+déduit des tables dans ce format ; il n'est plus utilisé pour les types qui déclarent `steampipe:`.
 
 ## Proposer un connecteur
 

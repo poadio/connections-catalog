@@ -66,6 +66,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Hootsuite | `connecteurs/hootsuite/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/hootsuite.svg) | CC0-1.0 |
 | HubSpot | `connecteurs/hubspot/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/hubspot.svg) | CC0-1.0 |
 | Intruder | `connecteurs/intruder/icon.svg` | poad | CC0-1.0 |
+| Jira | `connecteurs/jira/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/jira.svg) | CC0-1.0 |
 | Katana | `connecteurs/katana/icon.svg` | poad | CC0-1.0 |
 | Kizeo Forms | `connecteurs/kizeo-forms/icon.svg` | poad | CC0-1.0 |
 | Klaviyo | `connecteurs/klaviyo/icon.svg` | poad | CC0-1.0 |
