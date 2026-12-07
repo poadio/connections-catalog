@@ -99,7 +99,9 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | PagerDuty | `connecteurs/pagerduty/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pagerduty.svg) | CC0-1.0 |
 | Parseur | `connecteurs/parseur/icon.svg` | poad | CC0-1.0 |
 | PeekShot | `connecteurs/peekshot/icon.svg` | poad | CC0-1.0 |
+| Pexels | `connecteurs/pexels/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pexels.svg) | CC0-1.0 |
 | Photoroom | `connecteurs/photoroom/icon.svg` | poad | CC0-1.0 |
+| Pixabay | `connecteurs/pixabay/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pixabay.svg) | CC0-1.0 |
 | Placid | `connecteurs/placid/icon.svg` | poad | CC0-1.0 |
 | Plausible Analytics | `connecteurs/plausible/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/plausibleanalytics.svg) | CC0-1.0 |
 | Plunk | `connecteurs/plunk/icon.svg` | poad | CC0-1.0 |
