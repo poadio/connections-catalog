@@ -1,0 +1,31 @@
+id: pixabay
+name: Pixabay
+family: applications
+description: Photos et illustrations libres de Pixabay, cherchées par la galerie Médias et copiées dans le projet avec leur crédit.
+extends: generique-query
+icon: icon.svg
+icon_source:
+  origin: simple-icons
+  version: "16.39.0"
+  license: CC0-1.0
+  url: https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pixabay.svg
+docs: https://pixabay.com/api/docs/
+categories: [content-files]
+base_url: https://pixabay.com/api
+base_url_editable: false
+hosts: [pixabay.com]
+fields:
+  - key: api_key
+    label: Clé d'API
+    kind: secret
+    required: true
+    hint: Gratuite, sur https://pixabay.com/api/docs/ après inscription (encadré « key »). 100 requêtes par minute. Elle reste sur le serveur, jamais dans le navigateur.
+# Pixabay n'accepte la clé qu'en paramètre d'URL (key=)
+auth:
+  type: query
+  secret: api_key
+  param: key
+test:
+  method: GET
+  path: /?q=fleur&per_page=3
+provides: [http]
