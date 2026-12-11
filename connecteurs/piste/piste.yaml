@@ -1,0 +1,68 @@
+# Écrit à la main le 11/12/2026 (engine 0.93.3, chantier OAuth, lot 2) : PISTE, la plateforme des API de l’État
+# (Légifrance, Judilibre…), en OAuth 2 client_credentials (machine à machine). Points de jetons vérifiés dans la
+# documentation de PISTE ; l’adresse de production des API n’y est pas confirmée (verified: false).
+id: piste
+name: PISTE (Légifrance, Judilibre…)
+family: applications
+description: Les API de l’État publiées sur PISTE (Légifrance, Judilibre…), par l’application créée sur piste.gouv.fr ; poad obtient et renouvelle le jeton lui-même.
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://piste.gouv.fr/
+verified: false
+categories: [content-files]
+base_url: https://api.piste.gouv.fr
+base_url_editable: false
+hosts: [api.piste.gouv.fr, oauth.piste.gouv.fr]
+fields:
+  - key: client_id
+    label: Client ID (production)
+    kind: text
+    required: true
+    hint: piste.gouv.fr › Applications › votre application de production, abonnée aux API utiles (Légifrance…) après acceptation de leurs conditions.
+  - key: client_secret
+    label: Client secret (production)
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  grant: client_credentials
+  client_id: client_id
+  client_secret: client_secret
+  token_url: https://oauth.piste.gouv.fr/api/oauth/token
+  scopes: [openid]
+# Pas d'adresse d'essai commune à toutes les API : « Tester » obtient un jeton
+test:
+  kind: token
+provides: [http]
+# Modes d’authentification (schéma 4) : production (décrit plus haut), puis bac à sable
+auth_modes:
+  - id: production
+    label: Production
+    label_en: Production
+  - id: sandbox
+    label: Bac à sable
+    label_en: Sandbox
+    description: Le bac à sable de PISTE (sandbox-api.piste.gouv.fr), avec l’application de bac à sable.
+    base_url: https://sandbox-api.piste.gouv.fr
+    hosts: [sandbox-api.piste.gouv.fr, sandbox-oauth.piste.gouv.fr]
+    fields:
+      - key: client_id
+        label: Client ID (bac à sable)
+        kind: text
+        required: true
+        hint: piste.gouv.fr › Applications › votre application de bac à sable.
+      - key: client_secret
+        label: Client secret (bac à sable)
+        kind: secret
+        required: true
+    auth:
+      type: oauth2
+      grant: client_credentials
+      client_id: client_id
+      client_secret: client_secret
+      token_url: https://sandbox-oauth.piste.gouv.fr/api/oauth/token
+      scopes: [openid]
+    test:
+      kind: token

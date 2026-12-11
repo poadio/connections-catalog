@@ -56,3 +56,22 @@ test:
   path: /users/me
 provides:
   - http
+# Modes d’authentification (schéma 4) : OAuth, décrit plus haut, puis Jeton (chantier OAuth, lot 3, 11/12/2026)
+auth_modes:
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+  - id: token
+    label: Jeton
+    label_en: Token
+    description: Un jeton créé dans le compte, sans application OAuth à déclarer ; la connexion agit avec ce compte.
+    docs: https://developer.surveymonkey.com/api/v3/#authentication
+    fields:
+      - key: token
+        label: Jeton d’accès de l’application privée
+        kind: secret
+        required: true
+        hint: "developer.surveymonkey.com › My Apps › application privée › Settings › Access Token (une application en brouillon expire après 90 jours). Comptes UE et Canada : autre adresse d’API."
+    auth:
+      type: bearer
+      secret: token

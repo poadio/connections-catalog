@@ -1,0 +1,37 @@
+# Écrit à la main le 11/12/2026 (engine 0.93.3, chantier OAuth, lot 2) : Sellsy API v2 par un client API
+# « personnel » en client_credentials (corps JSON). Vérifié dans la documentation de Sellsy, pas contre le service.
+id: sellsy
+name: Sellsy
+family: applications
+description: CRM, devis, factures et contacts Sellsy par l’API v2, avec un client API personnel ; poad obtient et renouvelle le jeton lui-même.
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://api.sellsy.com/doc/v2/
+verified: false
+categories: [sales-crm, accounting]
+base_url: https://api.sellsy.com/v2
+base_url_editable: false
+hosts: [api.sellsy.com, login.sellsy.com]
+fields:
+  - key: client_id
+    label: Client ID
+    kind: text
+    required: true
+    hint: Sellsy › Réglages › Portail développeur › Clients API › nouveau client de type « Personnel ».
+  - key: client_secret
+    label: Client secret
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  grant: client_credentials
+  client_id: client_id
+  client_secret: client_secret
+  token_url: https://login.sellsy.com/oauth2/access-tokens
+  token_format: json
+test:
+  method: GET
+  path: /teams
+provides: [http]

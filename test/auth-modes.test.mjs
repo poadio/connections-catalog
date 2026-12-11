@@ -94,7 +94,7 @@ describe('catalogue construit', () => {
     execFileSync('node', [join(REPO, 'scripts/build.mjs'), REPO], { stdio: 'ignore' });
     const doc = JSON.parse(readFileSync(join(REPO, 'dist/catalog.json'), 'utf8'));
     assert.equal(doc.schema_version, 4);
-    assert.equal(doc.min_engine, '0.84.0');
+    assert.equal(doc.min_engine, '0.93.3'); // machine à machine (auth.grant), test « token »
     const ids = new Set(doc.types.map((t) => t.id));
     for (const id of ['todoist-oauth', 'notion-oauth', 'google-sheets-oauth']) assert.ok(!ids.has(id), `${id} : doublon retiré`);
     assert.ok(!doc.types.some((t) => / \(OAuth\)$/.test(t.name)), 'aucune fiche « (OAuth) »');

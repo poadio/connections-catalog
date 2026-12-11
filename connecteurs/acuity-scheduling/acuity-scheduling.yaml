@@ -96,3 +96,28 @@ actions:
         type: textarea
         hint: Notes sur le client.
         hint_en: Notes about the client.
+# Modes d’authentification (schéma 4) : OAuth, décrit plus haut, puis clé d’API (chantier OAuth, lot 3, 11/12/2026)
+auth_modes:
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+  - id: token
+    label: Clé d’API
+    label_en: API key
+    description: L’identifiant utilisateur et la clé d’API du compte, sans application OAuth à déclarer.
+    docs: https://developers.acuityscheduling.com/reference/quick-start
+    fields:
+      - key: user_id
+        label: Identifiant utilisateur
+        kind: text
+        required: true
+        hint: "Acuity › Integrations › API › User ID."
+      - key: api_key
+        label: Clé d’API
+        kind: secret
+        required: true
+        hint: "Acuity › Integrations › API › API Key."
+    auth:
+      type: basic
+      username: user_id
+      password: api_key

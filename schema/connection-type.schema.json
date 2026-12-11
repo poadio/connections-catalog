@@ -4,65 +4,187 @@
   "title": "Type de connexion poad",
   "description": "Un fichier YAML par type de connexion, dans le catalogue public comme dans un projet (poad/connections/types/<id>.yaml).",
   "type": "object",
-  "required": ["id", "name", "family", "description"],
+  "required": [
+    "id",
+    "name",
+    "family",
+    "description"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
-    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
-    "family": { "type": "string", "enum": ["applications", "ia", "bases", "infra", "generique"] },
-    "description": { "type": "string", "minLength": 1, "maxLength": 300 },
-    "extends": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
-    "icon": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*\\.svg$" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "applications",
+        "ia",
+        "bases",
+        "infra",
+        "generique"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$"
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*\\.svg$"
+    },
     "icon_source": {
       "type": "object",
-      "required": ["origin", "license"],
+      "required": [
+        "origin",
+        "license"
+      ],
       "additionalProperties": false,
       "properties": {
-        "origin": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-        "license": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "url": { "type": "string", "pattern": "^https://\\S+$" }
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        }
       }
     },
-    "docs": { "type": "string", "pattern": "^https://\\S+$" },
+    "docs": {
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
     "source": {
       "type": "object",
       "description": "Provenance d'un type repris d'un autre projet (convertisseur Activepieces) : origine, pièce, version du paquet, licence.",
-      "required": ["origin", "piece", "version", "license"],
+      "required": [
+        "origin",
+        "piece",
+        "version",
+        "license"
+      ],
       "additionalProperties": false,
       "properties": {
-        "origin": { "type": "string", "enum": ["activepieces"] },
-        "piece": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,80}$" },
-        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-        "license": { "type": "string", "enum": ["MIT"] },
-        "url": { "type": "string", "pattern": "^https://\\S+$" }
+        "origin": {
+          "type": "string",
+          "enum": [
+            "activepieces"
+          ]
+        },
+        "piece": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "license": {
+          "type": "string",
+          "enum": [
+            "MIT"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        }
       }
     },
-    "verified": { "type": "boolean", "description": "true seulement pour un connecteur essayé en vrai contre le service ; absent = false" },
+    "verified": {
+      "type": "boolean",
+      "description": "true seulement pour un connecteur essayé en vrai contre le service ; absent = false"
+    },
     "categories": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "string",
-        "enum": ["ai", "productivity", "marketing", "communication", "sales-crm", "developer-tools", "content-files", "business-intelligence", "commerce", "forms-surveys", "accounting", "customer-support", "payments", "human-resources"]
+        "enum": [
+          "ai",
+          "productivity",
+          "marketing",
+          "communication",
+          "sales-crm",
+          "developer-tools",
+          "content-files",
+          "business-intelligence",
+          "commerce",
+          "forms-surveys",
+          "accounting",
+          "customer-support",
+          "payments",
+          "human-resources"
+        ]
       }
     },
     "mcp": {
       "type": "object",
       "description": "Serveur MCP distant du service (schéma 3, engine 0.78.0) : « Se connecter » en un clic (OAuth découvert, enregistrement dynamique) ; ses outils complètent les actions REST",
       "additionalProperties": false,
-      "required": ["url"],
+      "required": [
+        "url"
+      ],
       "properties": {
-        "url": { "type": "string", "maxLength": 300, "pattern": "^https://[^\\s{}]+$", "description": "adresse Streamable HTTP du serveur MCP (https)" },
+        "url": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^https://[^\\s{}]+$",
+          "description": "adresse Streamable HTTP du serveur MCP (https)"
+        },
         "same_as": {
           "type": "object",
           "description": "outil MCP → action REST qui fait la même chose : l'outil est caché quand l'action REST est utilisable",
-          "propertyNames": { "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
-          "additionalProperties": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" }
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          }
         },
-        "hide": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$" }, "description": "outils jamais proposés" },
-        "scopes": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "description": "portées demandées si le serveur n'en annonce pas" },
-        "docs": { "type": "string", "pattern": "^https://\\S+$" }
+        "hide": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+          },
+          "description": "outils jamais proposés"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "description": "portées demandées si le serveur n'en annonce pas"
+        },
+        "docs": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        }
       }
     },
     "base_url": {
@@ -70,9 +192,16 @@
       "maxLength": 300,
       "pattern": "^(https?://\\S+|\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}\\S*)$"
     },
-    "base_url_editable": { "type": "boolean" },
-    "per_user": { "type": "boolean" },
-    "per_user_default": { "type": "boolean", "description": "Une nouvelle connexion de ce type est par utilisateur par défaut (compte de l'utilisateur qui déclenche) ; « compte du projet » reste possible (per_user: false)" },
+    "base_url_editable": {
+      "type": "boolean"
+    },
+    "per_user": {
+      "type": "boolean"
+    },
+    "per_user_default": {
+      "type": "boolean",
+      "description": "Une nouvelle connexion de ce type est par utilisateur par défaut (compte de l'utilisateur qui déclenche) ; « compte du projet » reste possible (per_user: false)"
+    },
     "webhooks": {
       "type": "object",
       "additionalProperties": false,
@@ -80,17 +209,49 @@
         "signature": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["type", "header", "secret"],
+          "required": [
+            "type",
+            "header",
+            "secret"
+          ],
           "properties": {
-            "type": { "type": "string", "enum": ["hmac-sha256", "hmac-sha1", "token"] },
-            "header": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,60}$" },
-            "secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-            "encoding": { "type": "string", "enum": ["hex", "base64"] },
-            "prefix": { "type": "string", "maxLength": 20 }
+            "type": {
+              "type": "string",
+              "enum": [
+                "hmac-sha256",
+                "hmac-sha1",
+                "token"
+              ]
+            },
+            "header": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]{1,60}$"
+            },
+            "secret": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,40}$"
+            },
+            "encoding": {
+              "type": "string",
+              "enum": [
+                "hex",
+                "base64"
+              ]
+            },
+            "prefix": {
+              "type": "string",
+              "maxLength": 20
+            }
           }
         },
-        "event": { "type": "string", "maxLength": 100 },
-        "id": { "type": "string", "maxLength": 100 }
+        "event": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 100
+        }
       }
     },
     "hosts": {
@@ -103,50 +264,122 @@
     },
     "fields": {
       "type": "array",
-      "items": { "$ref": "#/$defs/field" }
+      "items": {
+        "$ref": "#/$defs/field"
+      }
     },
-    "auth": { "$ref": "#/$defs/auth" },
+    "auth": {
+      "$ref": "#/$defs/auth"
+    },
     "headers": {
       "type": "object",
-      "additionalProperties": { "type": "string", "maxLength": 300 }
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 300
+      }
     },
-    "test": { "$ref": "#/$defs/test" },
+    "test": {
+      "$ref": "#/$defs/test"
+    },
     "rules": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "rate": { "type": "string", "pattern": "^[0-9]+/(s|min|h)$" },
-        "timeout": { "type": "string", "pattern": "^[0-9]+(ms|s|min)$" }
+        "rate": {
+          "type": "string",
+          "pattern": "^[0-9]+/(s|min|h)$"
+        },
+        "timeout": {
+          "type": "string",
+          "pattern": "^[0-9]+(ms|s|min)$"
+        }
       }
     },
     "provides": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "enum": ["http", "tabular", "postgres", "mysql", "ai"] }
+      "items": {
+        "type": "string",
+        "enum": [
+          "http",
+          "tabular",
+          "postgres",
+          "mysql",
+          "ai"
+        ]
+      }
     },
-    "tabular": { "$ref": "#/$defs/tabular" },
+    "tabular": {
+      "$ref": "#/$defs/tabular"
+    },
     "steampipe": {
       "type": "object",
       "description": "Plugin Steampipe exécuté tel quel par poad-files (engine 0.77.0, catalogue schéma 2) : binaire compilé par la CI depuis l'étiquette épinglée, vérifié par son sha256 ; tables dans steampipe/schema.json",
-      "required": ["plugin", "repo", "version", "commit", "license", "sha256", "config"],
+      "required": [
+        "plugin",
+        "repo",
+        "version",
+        "commit",
+        "license",
+        "sha256",
+        "config"
+      ],
       "additionalProperties": false,
       "properties": {
-        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
-        "version": { "type": "string", "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]{1,40})?$" },
-        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-        "license": { "type": "string", "enum": ["Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "MPL-2.0"] },
+        "plugin": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]{1,40})?$"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "license": {
+          "type": "string",
+          "enum": [
+            "Apache-2.0",
+            "MIT",
+            "BSD-2-Clause",
+            "BSD-3-Clause",
+            "MPL-2.0"
+          ]
+        },
         "sha256": {
           "type": "object",
-          "required": ["linux_amd64", "linux_arm64"],
+          "required": [
+            "linux_amd64",
+            "linux_arm64"
+          ],
           "additionalProperties": false,
-          "properties": { "linux_amd64": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "linux_arm64": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+          "properties": {
+            "linux_amd64": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "linux_arm64": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
         },
         "config": {
           "type": "object",
           "description": "Configuration HCL de la connexion Steampipe : clé → gabarit ({{champ}} de la connexion, {{base_url}}, {{access_token}} en OAuth 2) ; une valeur vide est omise",
-          "propertyNames": { "pattern": "^[a-z_][a-z0-9_]{0,40}$" },
-          "additionalProperties": { "type": "string", "maxLength": 300 }
+          "propertyNames": {
+            "pattern": "^[a-z_][a-z0-9_]{0,40}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 300
+          }
         }
       }
     },
@@ -154,170 +387,509 @@
       "type": "array",
       "minItems": 2,
       "description": "Modes d'authentification d'un même service (schéma 4, engine 0.81.0) : le premier est le type tel que décrit (id, label seulement) ; chacun des suivants ne donne que ce qui change (champs, auth, test, hôtes…). Une seule fiche par service ; la connexion enregistre son mode (auth_mode).",
-      "items": { "$ref": "#/$defs/auth_mode" }
+      "items": {
+        "$ref": "#/$defs/auth_mode"
+      }
     },
-    "plugin_unavailable": { "type": "string", "minLength": 1, "description": "Engine 0.84.0 : comme la clé d'un mode, pour le premier mode (le type tel que décrit) ; propre à ce mode, jamais hérité par les autres (Google en OAuth : les tables demandent le mode Compte de service)" },
+    "plugin_unavailable": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Engine 0.84.0 : comme la clé d'un mode, pour le premier mode (le type tel que décrit) ; propre à ce mode, jamais hérité par les autres (Google en OAuth : les tables demandent le mode Compte de service)"
+    },
     "apis": {
       "type": "object",
       "minProperties": 1,
       "maxProperties": 30,
       "description": "Engine 0.84.0 : adresses de base nommées d'un service réparti sur plusieurs hôtes (Google : gmail, docs, drive…). Une action (ou le test) nomme la sienne (api: docs) ; chaque hôte est couvert par hosts. La connexion reste une seule (même secret, même jeton).",
-      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,30}$" },
-      "additionalProperties": { "type": "string", "pattern": "^https?://[^\\s?#{}]+$", "maxLength": 300 }
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,30}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^https?://[^\\s?#{}]+$",
+        "maxLength": 300
+      }
     },
     "scope_groups": {
       "type": "object",
-      "required": ["groups"],
+      "required": [
+        "groups"
+      ],
       "additionalProperties": false,
       "description": "Engine 0.84.0 : produits du service, cochés à la création de la connexion (scope_groups: [gmail, drive:full]) ; la connexion ne demande que leurs portées (OAuth 2, ou compte de service). Une action citée par un produit n'est servie que s'il est coché ; ajouter un produit relance le consentement OAuth.",
       "properties": {
-        "notice": { "type": "string", "maxLength": 900, "description": "Bandeau d'information de l'écran de connexion (portées restreintes…)" },
-        "notice_en": { "type": "string", "maxLength": 900 },
-        "groups": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/scope_group" } }
+        "notice": {
+          "type": "string",
+          "maxLength": 900,
+          "description": "Bandeau d'information de l'écran de connexion (portées restreintes…)"
+        },
+        "notice_en": {
+          "type": "string",
+          "maxLength": 900
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/scope_group"
+          }
+        }
       }
     },
     "actions": {
       "type": "array",
       "description": "Actions utilisables dans une étape de flow : une requête décrite, jamais du code (README, « Actions »).",
-      "items": { "$ref": "#/$defs/action" }
+      "items": {
+        "$ref": "#/$defs/action"
+      }
     }
   },
   "$defs": {
     "scope_group": {
       "type": "object",
-      "required": ["id", "label"],
+      "required": [
+        "id",
+        "label"
+      ],
       "additionalProperties": false,
       "description": "Un produit : ses portées, ou ses niveaux (le premier, le moins sensible, pris par défaut)",
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,30}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "label_en": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "description": { "type": "string", "maxLength": 300 },
-        "description_en": { "type": "string", "maxLength": 300 },
-        "scopes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9_.:/\\-]{1,200}$" } },
-        "restricted": { "type": "boolean", "description": "Portée restreinte chez le fournisseur (Google : vérification et audit CASA pour une application publique)" },
-        "actions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" } },
-        "levels": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/scope_level" } }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,30}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "label_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "description_en": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "scopes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:/\\-]{1,200}$"
+          }
+        },
+        "restricted": {
+          "type": "boolean",
+          "description": "Portée restreinte chez le fournisseur (Google : vérification et audit CASA pour une application publique)"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          }
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/scope_level"
+          }
+        }
       },
       "oneOf": [
-        { "required": ["scopes"], "not": { "required": ["levels"] } },
-        { "required": ["levels"], "not": { "anyOf": [{ "required": ["scopes"] }, { "required": ["restricted"] }] } }
+        {
+          "required": [
+            "scopes"
+          ],
+          "not": {
+            "required": [
+              "levels"
+            ]
+          }
+        },
+        {
+          "required": [
+            "levels"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "scopes"
+                ]
+              },
+              {
+                "required": [
+                  "restricted"
+                ]
+              }
+            ]
+          }
+        }
       ]
     },
     "scope_level": {
       "type": "object",
-      "required": ["id", "label", "scopes"],
+      "required": [
+        "id",
+        "label",
+        "scopes"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,30}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "label_en": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "description": { "type": "string", "maxLength": 300 },
-        "description_en": { "type": "string", "maxLength": 300 },
-        "scopes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9_.:/\\-]{1,200}$" } },
-        "restricted": { "type": "boolean" },
-        "actions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" } }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,30}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "label_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "description_en": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "scopes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:/\\-]{1,200}$"
+          }
+        },
+        "restricted": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          }
+        }
       }
     },
     "auth_mode": {
       "type": "object",
-      "required": ["id", "label"],
+      "required": [
+        "id",
+        "label"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "label_en": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
-        "docs": { "$ref": "#/properties/docs" },
-        "base_url": { "$ref": "#/properties/base_url" },
-        "base_url_editable": { "type": "boolean" },
-        "per_user": { "type": "boolean" },
-        "per_user_default": { "type": "boolean" },
-        "webhooks": { "$ref": "#/properties/webhooks" },
-        "hosts": { "$ref": "#/properties/hosts" },
-        "fields": { "$ref": "#/properties/fields" },
-        "auth": { "$ref": "#/$defs/auth" },
-        "headers": { "$ref": "#/properties/headers" },
-        "test": { "$ref": "#/$defs/test" },
-        "rules": { "$ref": "#/properties/rules" },
-        "plugin_unavailable": { "type": "string", "minLength": 1, "description": "Engine 0.81.1 : dans ce mode, le plugin (steampipe) du service ne lit pas ; la raison est dite à chaque lecture ou déclaration d'une de ses tables (GitLab en OAuth). Les actions restent." }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "label_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "docs": {
+          "$ref": "#/properties/docs"
+        },
+        "base_url": {
+          "$ref": "#/properties/base_url"
+        },
+        "base_url_editable": {
+          "type": "boolean"
+        },
+        "per_user": {
+          "type": "boolean"
+        },
+        "per_user_default": {
+          "type": "boolean"
+        },
+        "webhooks": {
+          "$ref": "#/properties/webhooks"
+        },
+        "hosts": {
+          "$ref": "#/properties/hosts"
+        },
+        "fields": {
+          "$ref": "#/properties/fields"
+        },
+        "auth": {
+          "$ref": "#/$defs/auth"
+        },
+        "headers": {
+          "$ref": "#/properties/headers"
+        },
+        "test": {
+          "$ref": "#/$defs/test"
+        },
+        "rules": {
+          "$ref": "#/properties/rules"
+        },
+        "plugin_unavailable": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Engine 0.81.1 : dans ce mode, le plugin (steampipe) du service ne lit pas ; la raison est dite à chaque lecture ou déclaration d'une de ses tables (GitLab en OAuth). Les actions restent."
+        }
       }
     },
     "action": {
       "type": "object",
-      "required": ["id", "label", "method", "path"],
+      "required": [
+        "id",
+        "label",
+        "method",
+        "path"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "Version de l'action (semver, 1.0.0 par défaut) ; (id, majeure) est unique dans un type" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "label_en": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "description": { "type": "string", "maxLength": 400 },
-        "description_en": { "type": "string", "maxLength": 400 },
-        "docs": { "type": "string", "pattern": "^https://\\S+$" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "Version de l'action (semver, 1.0.0 par défaut) ; (id, majeure) est unique dans un type"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "label_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "description_en": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "docs": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
         "method": {
           "oneOf": [
-            { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
-            { "type": "string", "pattern": "^\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}$" }
+            {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}$"
+            }
           ]
         },
-        "path": { "type": "string", "pattern": "^(/\\S*|\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\})$", "maxLength": 300 },
+        "path": {
+          "type": "string",
+          "pattern": "^(/\\S*|\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\})$",
+          "maxLength": 300
+        },
         "query": {
           "oneOf": [
-            { "type": "object", "additionalProperties": { "type": "string", "maxLength": 300 } },
-            { "type": "string", "pattern": "^\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}$" }
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{\\s*[a-z][a-z0-9_]*\\s*\\}\\}$"
+            }
           ]
         },
-        "headers": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 300 } },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
         "body": {},
-        "params": { "type": "array", "items": { "$ref": "#/$defs/action_param" } },
-        "pagination": { "$ref": "#/$defs/action_pagination" },
-        "output": { "$ref": "#/$defs/action_output" },
-        "errors": { "type": "array", "items": { "$ref": "#/$defs/action_error" } },
-        "api": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$", "description": "Engine 0.84.0 : adresse nommée du type (apis) où part la requête" },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action_param"
+          }
+        },
+        "pagination": {
+          "$ref": "#/$defs/action_pagination"
+        },
+        "output": {
+          "$ref": "#/$defs/action_output"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action_error"
+          }
+        },
+        "api": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,30}$",
+          "description": "Engine 0.84.0 : adresse nommée du type (apis) où part la requête"
+        },
         "message": {
           "type": "object",
           "minProperties": 1,
           "additionalProperties": false,
           "description": "Engine 0.84.0 : message RFC 5322 composé par poad (pièces jointes lues dans le Stockage) ; {{$message}} (base64url) dans le corps",
           "properties": {
-            "from": { "type": "string", "maxLength": 300 },
-            "to": { "type": "string", "maxLength": 300 },
-            "cc": { "type": "string", "maxLength": 300 },
-            "bcc": { "type": "string", "maxLength": 300 },
-            "reply_to": { "type": "string", "maxLength": 300 },
-            "subject": { "type": "string", "maxLength": 300 },
-            "text": { "type": "string", "maxLength": 300 },
-            "html": { "type": "string", "maxLength": 300 },
-            "attachments": { "type": "string", "maxLength": 300 },
-            "in_reply_to": { "type": "string", "maxLength": 300 },
-            "references": { "type": "string", "maxLength": 300 }
+            "from": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "to": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "cc": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "bcc": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "reply_to": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "subject": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "html": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "attachments": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "in_reply_to": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "references": {
+              "type": "string",
+              "maxLength": 300
+            }
           }
         },
         "upload": {
           "type": "object",
-          "required": ["file", "as"],
+          "required": [
+            "file",
+            "as"
+          ],
           "additionalProperties": false,
           "description": "Engine 0.84.0 : corps = un fichier du Stockage (paramètre file) ; multipart : métadonnées (body) puis le fichier",
-          "properties": { "file": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" }, "as": { "type": "string", "enum": ["multipart", "raw"] } }
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,40}$"
+            },
+            "as": {
+              "type": "string",
+              "enum": [
+                "multipart",
+                "raw"
+              ]
+            }
+          }
         },
         "download": {
           "type": "object",
-          "required": ["to"],
+          "required": [
+            "to"
+          ],
           "additionalProperties": false,
           "description": "Engine 0.84.0 : la réponse (un fichier) est écrite dans le Stockage, au chemin du paramètre file « to »",
-          "properties": { "to": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" } }
+          "properties": {
+            "to": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,40}$"
+            }
+          }
         },
         "then": {
           "type": "object",
-          "required": ["method", "path"],
+          "required": [
+            "method",
+            "path"
+          ],
           "additionalProperties": false,
           "description": "Engine 0.84.0 : seconde requête après la première réussie ; {{$prev.<chemin>}} lit sa réponse ; la sortie de l'action est la sienne",
           "properties": {
-            "api": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$" },
-            "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
-            "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
-            "query": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 300 } },
+            "api": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,30}$"
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/\\S*$",
+              "maxLength": 300
+            },
+            "query": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
             "body": {}
           }
         }
@@ -325,44 +897,120 @@
     },
     "action_param": {
       "type": "object",
-      "required": ["key", "label", "type"],
+      "required": [
+        "key",
+        "label",
+        "type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "label_en": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "label_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
         "type": {
           "type": "string",
-          "enum": ["text", "textarea", "number", "integer", "boolean", "date", "datetime", "select", "list", "object", "path", "file"]
+          "enum": [
+            "text",
+            "textarea",
+            "number",
+            "integer",
+            "boolean",
+            "date",
+            "datetime",
+            "select",
+            "list",
+            "object",
+            "path",
+            "file"
+          ]
         },
-        "items": { "type": "string", "enum": ["text", "number", "object", "file"] },
-        "shape": { "description": "Engine 0.84.0 : gabarit de chaque élément (liste : {{$item}}) ou de chaque fichier ({{$name}}, {{$content_type}}, {{$size}}, {{$base64}})" },
-        "required": { "type": "boolean" },
+        "items": {
+          "type": "string",
+          "enum": [
+            "text",
+            "number",
+            "object",
+            "file"
+          ]
+        },
+        "shape": {
+          "description": "Engine 0.84.0 : gabarit de chaque élément (liste : {{$item}}) ou de chaque fichier ({{$name}}, {{$content_type}}, {{$size}}, {{$base64}})"
+        },
+        "required": {
+          "type": "boolean"
+        },
         "default": {},
-        "placeholder": { "type": "string", "maxLength": 200 },
-        "hint": { "type": "string", "maxLength": 400 },
-        "hint_en": { "type": "string", "maxLength": 400 },
+        "placeholder": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "hint_en": {
+          "type": "string",
+          "maxLength": 400
+        },
         "default_from": {
           "type": "object",
-          "required": ["path", "value"],
+          "required": [
+            "path",
+            "value"
+          ],
           "additionalProperties": false,
           "properties": {
-            "path": { "type": "string", "pattern": "^/\\S*$" },
-            "value": { "type": "string", "minLength": 1, "maxLength": 120 }
+            "path": {
+              "type": "string",
+              "pattern": "^/\\S*$"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
           }
         },
-        "options_from": { "$ref": "#/$defs/list" },
+        "options_from": {
+          "$ref": "#/$defs/list"
+        },
         "options": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["value", "label"],
+            "required": [
+              "value",
+              "label"
+            ],
             "additionalProperties": false,
             "properties": {
-              "value": { "type": "string", "minLength": 1, "maxLength": 120 },
-              "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-              "label_en": { "type": "string", "minLength": 1, "maxLength": 80 }
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "label_en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
             }
           }
         }
@@ -370,67 +1018,179 @@
     },
     "action_pagination": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": ["none", "cursor", "offset", "page"] },
-        "in": { "type": "string", "enum": ["query", "body"] },
-        "param": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "next": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "size_param": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "size": { "type": "integer" },
-        "start": { "type": "integer" },
-        "max_pages": { "type": "integer" }
+        "type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "cursor",
+            "offset",
+            "page"
+          ]
+        },
+        "in": {
+          "type": "string",
+          "enum": [
+            "query",
+            "body"
+          ]
+        },
+        "param": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "size_param": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "size": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "max_pages": {
+          "type": "integer"
+        }
       }
     },
     "action_output": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": ["object", "list", "none"] },
-        "items": { "type": "string", "maxLength": 120 },
-        "fields": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 120 } },
+        "type": {
+          "type": "string",
+          "enum": [
+            "object",
+            "list",
+            "none"
+          ]
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
         "sample": {}
       }
     },
     "action_error": {
       "type": "object",
-      "required": ["status", "message"],
+      "required": [
+        "status",
+        "message"
+      ],
       "additionalProperties": false,
       "properties": {
-        "status": { "type": "integer" },
-        "match": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "message": { "type": "string", "minLength": 1, "maxLength": 300 },
-        "message_en": { "type": "string", "minLength": 1, "maxLength": 300 }
+        "status": {
+          "type": "integer"
+        },
+        "match": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "message_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
       }
     },
-    "templateable": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "templateable": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
     "field": {
       "type": "object",
-      "required": ["key", "label", "kind"],
+      "required": [
+        "key",
+        "label",
+        "kind"
+      ],
       "additionalProperties": false,
       "properties": {
-        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
         "kind": {
           "type": "string",
-          "enum": ["text", "secret", "number", "boolean", "select", "textarea", "secret_textarea"]
+          "enum": [
+            "text",
+            "secret",
+            "number",
+            "boolean",
+            "select",
+            "textarea",
+            "secret_textarea"
+          ]
         },
-        "required": { "type": "boolean" },
-        "placeholder": { "type": "string", "maxLength": 200 },
-        "hint": { "type": "string", "maxLength": 400 },
+        "required": {
+          "type": "boolean"
+        },
+        "placeholder": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 400
+        },
         "default": {},
         "options": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["value", "label"],
+            "required": [
+              "value",
+              "label"
+            ],
             "additionalProperties": false,
             "properties": {
-              "value": { "type": "string", "minLength": 1, "maxLength": 300 },
-              "label": { "type": "string", "minLength": 1, "maxLength": 80 }
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
             }
           }
         }
@@ -442,189 +1202,682 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["none", "bearer", "header", "query", "basic", "signature", "oauth2", "secret_url", "postgres", "mysql", "plugin"]
-        },
-        "secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "header": { "$ref": "#/$defs/templateable" },
-        "prefix": { "type": "string", "maxLength": 40 },
-        "param": { "$ref": "#/$defs/templateable" },
-        "username": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "password": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "signature": { "type": "string", "enum": ["ovh", "google-service-account"] },
-        "application_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "application_secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "consumer_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "service_account": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "subject": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$", "description": "Engine 0.84.0, google-service-account : champ non secret qui nomme le compte délégué (claim sub)" },
-        "client_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "client_secret": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "authorize_url": { "$ref": "#/$defs/templateable" },
-        "token_url": { "$ref": "#/$defs/templateable" },
-        "scopes": {
-          "oneOf": [
-            { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
-            { "$ref": "#/$defs/templateable" }
+          "enum": [
+            "none",
+            "bearer",
+            "header",
+            "query",
+            "basic",
+            "signature",
+            "oauth2",
+            "secret_url",
+            "postgres",
+            "mysql",
+            "plugin"
           ]
         },
-        "pkce": { "type": "boolean" },
-        "revoke_url": { "$ref": "#/$defs/templateable" },
-        "scope_separator": { "type": "string", "enum": [" ", ","] },
-        "client_auth": { "type": "string", "enum": ["body", "basic"] },
-        "authorize_params": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 200 } },
-        "account": { "type": "string", "pattern": "^[a-z_][a-z0-9_.]{0,80}$" },
-        "url": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" }
+        "secret": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "header": {
+          "$ref": "#/$defs/templateable"
+        },
+        "prefix": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "param": {
+          "$ref": "#/$defs/templateable"
+        },
+        "username": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "password": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "signature": {
+          "type": "string",
+          "enum": [
+            "ovh",
+            "google-service-account"
+          ]
+        },
+        "application_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "application_secret": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "consumer_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "service_account": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$",
+          "description": "Engine 0.84.0, google-service-account : champ non secret qui nomme le compte délégué (claim sub)"
+        },
+        "client_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "client_secret": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "authorize_url": {
+          "$ref": "#/$defs/templateable"
+        },
+        "token_url": {
+          "$ref": "#/$defs/templateable"
+        },
+        "scopes": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            {
+              "$ref": "#/$defs/templateable"
+            }
+          ]
+        },
+        "pkce": {
+          "type": "boolean"
+        },
+        "revoke_url": {
+          "$ref": "#/$defs/templateable"
+        },
+        "scope_separator": {
+          "type": "string",
+          "enum": [
+            " ",
+            ","
+          ]
+        },
+        "client_auth": {
+          "type": "string",
+          "enum": [
+            "body",
+            "basic",
+            "private_key_jwt"
+          ],
+          "description": "Engine 0.93.3 : private_key_jwt (assertion JWT signée par la clé du champ private_key)"
+        },
+        "authorize_params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "account": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_.]{0,80}$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "grant": {
+          "type": "string",
+          "enum": [
+            "authorization_code",
+            "client_credentials",
+            "jwt_bearer"
+          ],
+          "description": "Engine 0.93.3 : machine à machine (client_credentials, jwt_bearer) : ni authorize_url ni « Autoriser »"
+        },
+        "grant_type": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_:.-]{1,120}$",
+          "description": "Engine 0.93.3 : valeur de grant_type envoyée en machine à machine (Zoom : account_credentials)"
+        },
+        "token_params": {
+          "type": "object",
+          "maxProperties": 10,
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+            "not": {
+              "enum": [
+                "client_secret",
+                "client_assertion",
+                "assertion",
+                "refresh_token",
+                "code"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/templateable"
+          },
+          "description": "Engine 0.93.3 : paramètres ajoutés à la demande de jeton ({{champ}} non secret permis)"
+        },
+        "token_format": {
+          "type": "string",
+          "enum": [
+            "form",
+            "json"
+          ],
+          "description": "Engine 0.93.3 : corps de la demande de jeton (Sellsy : json)"
+        },
+        "private_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$",
+          "description": "Engine 0.93.3 : champ secret qui porte la clé privée PEM de l’assertion JWT"
+        },
+        "assertion_iss": {
+          "$ref": "#/$defs/templateable",
+          "description": "Engine 0.93.3 : assertion JWT"
+        },
+        "assertion_sub": {
+          "$ref": "#/$defs/templateable",
+          "description": "Engine 0.93.3 : assertion JWT"
+        },
+        "assertion_aud": {
+          "$ref": "#/$defs/templateable",
+          "description": "Engine 0.93.3 : assertion JWT"
+        },
+        "key_id": {
+          "$ref": "#/$defs/templateable",
+          "description": "Engine 0.93.3 : assertion JWT"
+        },
+        "x5t": {
+          "$ref": "#/$defs/templateable",
+          "description": "Engine 0.93.3 : assertion JWT"
+        },
+        "refresh_token_ttl": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Engine 0.93.2 : durée de vie (s) du jeton de rafraîchissement quand le fournisseur ne la rend pas"
+        }
       }
     },
     "test": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "method": { "type": "string", "enum": ["GET", "POST", "HEAD"] },
-        "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
-        "body": { "type": "object" },
-        "kind": { "type": "string", "enum": ["http", "postgres", "mysql", "plugin"] },
-        "table": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,80}$", "description": "kind plugin (engine 0.79.1) : table lue (une ligne) par « Tester »" },
-        "api": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$", "description": "Engine 0.84.0 : adresse nommée du type (apis) sur laquelle « Tester » appelle path" }
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "HEAD"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/\\S*$",
+          "maxLength": 300
+        },
+        "body": {
+          "type": "object"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "http",
+            "postgres",
+            "mysql",
+            "plugin",
+            "token"
+          ]
+        },
+        "table": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,80}$",
+          "description": "kind plugin (engine 0.79.1) : table lue (une ligne) par « Tester »"
+        },
+        "api": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,30}$",
+          "description": "Engine 0.84.0 : adresse nommée du type (apis) sur laquelle « Tester » appelle path"
+        }
       }
     },
     "pagination": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": ["none", "cursor", "offset", "page", "link"] },
-        "in": { "type": "string", "enum": ["query", "body"] },
-        "param": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "next": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "size_param": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "size": { "type": "integer" },
-        "stop": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "start": { "type": "integer" }
+        "type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "cursor",
+            "offset",
+            "page",
+            "link"
+          ]
+        },
+        "in": {
+          "type": "string",
+          "enum": [
+            "query",
+            "body"
+          ]
+        },
+        "param": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "size_param": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "size": {
+          "type": "integer"
+        },
+        "stop": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "start": {
+          "type": "integer"
+        }
       }
     },
     "list": {
       "type": "object",
-      "required": ["path", "value", "label"],
+      "required": [
+        "path",
+        "value",
+        "label"
+      ],
       "additionalProperties": false,
       "properties": {
-        "method": { "type": "string", "enum": ["GET", "POST"] },
-        "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
-        "body": { "type": "object" },
-        "items": { "type": "string", "maxLength": 120 },
-        "value": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "pagination": { "$ref": "#/$defs/pagination" }
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/\\S*$",
+          "maxLength": 300
+        },
+        "body": {
+          "type": "object"
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "pagination": {
+          "$ref": "#/$defs/pagination"
+        }
       }
     },
     "choice": {
       "type": "object",
-      "required": ["value", "label"],
+      "required": [
+        "value",
+        "label"
+      ],
       "additionalProperties": false,
       "properties": {
-        "value": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "records": { "$ref": "#/$defs/records_patch" }
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "records": {
+          "$ref": "#/$defs/records_patch"
+        }
       }
     },
     "each": {
       "type": "object",
-      "required": ["path"],
+      "required": [
+        "path"
+      ],
       "additionalProperties": false,
       "properties": {
-        "method": { "type": "string", "enum": ["GET"] },
-        "path": { "type": "string", "pattern": "^/\\S*\\{item\\}\\S*$", "maxLength": 300 },
-        "max": { "type": "integer" }
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/\\S*\\{item\\}\\S*$",
+          "maxLength": 300
+        },
+        "max": {
+          "type": "integer"
+        }
       }
     },
     "records_patch": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "method": { "type": "string", "enum": ["GET", "POST"] },
-        "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
-        "body": { "type": "object" },
-        "items": { "type": "string", "maxLength": 120 },
-        "root": { "type": "string", "maxLength": 120 },
-        "id": { "type": "string", "maxLength": 120 },
-        "shape": { "type": "string", "enum": ["objects", "rows"] },
-        "pagination": { "$ref": "#/$defs/pagination" },
-        "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
-        "pushdown": { "type": "array", "items": { "$ref": "#/$defs/pushdown" } },
-        "values": { "type": "string", "enum": ["notion"] },
-        "each": { "$ref": "#/$defs/each" },
-        "omit": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 120 } }
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/\\S*$",
+          "maxLength": 300
+        },
+        "body": {
+          "type": "object"
+        },
+        "items": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "root": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "objects",
+            "rows"
+          ]
+        },
+        "pagination": {
+          "$ref": "#/$defs/pagination"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/param"
+          }
+        },
+        "pushdown": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pushdown"
+          }
+        },
+        "values": {
+          "type": "string",
+          "enum": [
+            "notion"
+          ]
+        },
+        "each": {
+          "$ref": "#/$defs/each"
+        },
+        "omit": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
       }
     },
     "object": {
       "type": "object",
-      "required": ["id", "label"],
+      "required": [
+        "id",
+        "label"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,40}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "hint": { "type": "string", "maxLength": 400 },
-        "input": { "type": "boolean" },
-        "list": { "$ref": "#/$defs/list" },
-        "choices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "input": {
+          "type": "boolean"
+        },
+        "list": {
+          "$ref": "#/$defs/list"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        }
       }
     },
     "param": {
       "type": "object",
-      "required": ["name", "label"],
+      "required": [
+        "name",
+        "label"
+      ],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.\\[\\]-]{0,80}$" },
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "hint": { "type": "string", "maxLength": 400 },
-        "required": { "type": "boolean" },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.\\[\\]-]{0,80}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "required": {
+          "type": "boolean"
+        },
         "default": {},
         "default_from": {
           "type": "object",
-          "required": ["path", "value"],
+          "required": [
+            "path",
+            "value"
+          ],
           "additionalProperties": false,
           "properties": {
-            "path": { "type": "string", "pattern": "^/\\S*$" },
-            "value": { "type": "string", "minLength": 1, "maxLength": 120 }
+            "path": {
+              "type": "string",
+              "pattern": "^/\\S*$"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
           }
         }
       }
     },
     "pushdown": {
       "type": "object",
-      "required": ["op", "param"],
+      "required": [
+        "op",
+        "param"
+      ],
       "additionalProperties": false,
       "properties": {
-        "op": { "type": "string", "enum": ["=", "!=", "<", "<=", ">", ">="] },
-        "column": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "param": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "formula": { "type": "string", "enum": ["airtable"] },
-        "format": { "type": "string", "enum": ["rfc3339", "date", "string", "number"] }
+        "op": {
+          "type": "string",
+          "enum": [
+            "=",
+            "!=",
+            "<",
+            "<=",
+            ">",
+            ">="
+          ]
+        },
+        "column": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "param": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "formula": {
+          "type": "string",
+          "enum": [
+            "airtable"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "rfc3339",
+            "date",
+            "string",
+            "number"
+          ]
+        }
       }
     },
     "tabular": {
       "type": "object",
-      "required": ["objects", "records"],
+      "required": [
+        "objects",
+        "records"
+      ],
       "additionalProperties": false,
       "properties": {
-        "objects": { "type": "array", "items": { "$ref": "#/$defs/object" } },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        },
         "records": {
           "type": "object",
-          "required": ["path", "pagination"],
+          "required": [
+            "path",
+            "pagination"
+          ],
           "additionalProperties": false,
           "properties": {
-            "method": { "type": "string", "enum": ["GET", "POST"] },
-            "path": { "type": "string", "pattern": "^/\\S*$", "maxLength": 300 },
-            "body": { "type": "object" },
-            "items": { "type": "string", "maxLength": 120 },
-            "root": { "type": "string", "maxLength": 120 },
-            "id": { "type": "string", "maxLength": 120 },
-            "shape": { "type": "string", "enum": ["objects", "rows"] },
-            "pagination": { "$ref": "#/$defs/pagination" },
-            "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
-            "pushdown": { "type": "array", "items": { "$ref": "#/$defs/pushdown" } },
-            "values": { "type": "string", "enum": ["notion"] },
-            "each": { "$ref": "#/$defs/each" },
-            "omit": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 120 } }
+            "method": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/\\S*$",
+              "maxLength": 300
+            },
+            "body": {
+              "type": "object"
+            },
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "root": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "objects",
+                "rows"
+              ]
+            },
+            "pagination": {
+              "$ref": "#/$defs/pagination"
+            },
+            "params": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/param"
+              }
+            },
+            "pushdown": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pushdown"
+              }
+            },
+            "values": {
+              "type": "string",
+              "enum": [
+                "notion"
+              ]
+            },
+            "each": {
+              "$ref": "#/$defs/each"
+            },
+            "omit": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
           }
         }
       }

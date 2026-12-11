@@ -57,3 +57,8 @@ steampipe:
     base_url: "{{base_url}}"
     username: "{{username}}"
     token: "{{token}}"
+# Serveur MCP officiel (chantier OAuth, lot 3, 11/12/2026) : « Se connecter avec … » autorise le serveur MCP du
+# service, ses outils s'ajoutent à ceux de la connexion (même mécanisme que Notion)
+mcp:
+  url: https://mcp.atlassian.com/v2/mcp
+  docs: https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/

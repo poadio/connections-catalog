@@ -353,3 +353,47 @@ steampipe:
     client_id: "{{client_id}}"
     client_secret: "{{client_secret}}"
     user_id: "{{user_id}}"
+# Modes d’authentification (schéma 4) : OAuth (permissions déléguées, décrit plus haut), puis Application
+# (permissions d’application, machine à machine, engine 0.93.3 : chantier OAuth, lot 2)
+auth_modes:
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+  - id: application
+    label: Application (sans utilisateur)
+    label_en: Application (no user)
+    description: "Microsoft Graph par les permissions d’application de l’inscription (consentement administrateur), sans utilisateur connecté ni « Autoriser » ; poad obtient et renouvelle le jeton lui-même. Les produits cochés ne s’appliquent pas : les permissions sont celles accordées à l’application dans Entra ID."
+    docs: https://learn.microsoft.com/graph/auth-v2-service
+    fields:
+      - key: tenant_id
+        label: Locataire (tenant)
+        kind: text
+        required: true
+        placeholder: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+        hint: L’identifiant du locataire de votre organisation (pas « common ») ; Entra ID › Vue d’ensemble.
+      - key: client_id
+        label: Identifiant de l’application (client)
+        kind: text
+        required: true
+        placeholder: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+        hint: Entra ID › Inscriptions d’applications ; ajoutez les permissions d’application utiles puis « Accorder le consentement administrateur ».
+      - key: client_secret
+        label: Secret client
+        kind: secret
+        required: true
+      - key: user_id
+        label: Utilisateur lu par les tables (facultatif)
+        kind: text
+        placeholder: prenom.nom@exemple.fr
+        hint: Seulement pour les tables Outlook, Agenda, OneDrive (plugin).
+    auth:
+      type: oauth2
+      grant: client_credentials
+      client_id: client_id
+      client_secret: client_secret
+      token_url: https://login.microsoftonline.com/{{tenant_id}}/oauth2/v2.0/token
+      scopes: [https://graph.microsoft.com/.default]
+    test:
+      kind: http
+      method: GET
+      path: /organization

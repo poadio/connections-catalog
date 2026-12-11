@@ -1016,3 +1016,22 @@ actions:
         type: text
         required: true
         hint: Gid of the allocation to delete. Obtain it from List Allocations.
+# Modes d’authentification (schéma 4) : OAuth, décrit plus haut, puis Jeton (chantier OAuth, lot 3, 11/12/2026)
+auth_modes:
+  - id: oauth
+    label: OAuth
+    label_en: OAuth
+  - id: token
+    label: Jeton
+    label_en: Token
+    description: Un jeton créé dans le compte, sans application OAuth à déclarer ; la connexion agit avec ce compte.
+    docs: https://developers.asana.com/docs/personal-access-token
+    fields:
+      - key: token
+        label: Jeton d’accès personnel
+        kind: secret
+        required: true
+        hint: "Asana › Paramètres › Applications › Console du développeur (app.asana.com/0/my-apps) › Jeton d’accès personnel."
+    auth:
+      type: bearer
+      secret: token

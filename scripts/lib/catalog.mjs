@@ -26,7 +26,8 @@ export const SCHEMA_VERSION = 4;
  * (GitLab en OAuth) à partir de la 0.81.1 : min_engine de son entrée du permalink.
  */
 // Clés apis, scope_groups, auth.subject, actions à fichiers (message, upload, download, then) : engine 0.84.0
-export const MIN_ENGINE = '0.84.0';
+// Machine à machine (auth.grant, client_credentials, assertion JWT), auth.refresh_token_ttl : engine 0.93.3
+export const MIN_ENGINE = '0.93.3';
 /** Clés qu'un mode d'authentification peut donner (le reste du type est commun à tous les modes) */
 export const MODE_KEYS = ['description', 'docs', 'base_url', 'base_url_editable', 'per_user', 'per_user_default', 'webhooks', 'hosts', 'fields', 'auth', 'headers', 'test', 'rules', 'plugin_unavailable'];
 /** Identifiant interne du type d'un mode (contrôle seulement, jamais publié) : <type>-<mode> ; le premier est le type */
@@ -433,13 +434,24 @@ function checkResolved(t, file, err) {
         if (!Array.isArray(t.auth.scopes)) err(file, '/auth/scopes', 'liste de scopes obligatoire pour google-service-account');
       }
       break;
-    case 'oauth2':
+    case 'oauth2': {
+      // Machine à machine (engine 0.93.3) : pas d'adresse d'autorisation ; assertion JWT : une clé privée au lieu du secret
+      const machine = t.auth.grant === 'client_credentials' || t.auth.grant === 'jwt_bearer';
+      const jwt = t.auth.client_auth === 'private_key_jwt' || t.auth.grant === 'jwt_bearer';
       needField('client_id', { secret: false });
-      needField('client_secret', { secret: true });
-      for (const key of ['authorize_url', 'token_url']) {
+      if (jwt) needField('private_key', { secret: true });
+      else needField('client_secret', { secret: true });
+      for (const key of machine ? ['token_url'] : ['authorize_url', 'token_url']) {
         if (!t.auth[key]) err(file, `/auth/${key}`, `« auth.${key} » obligatoire pour oauth2`);
       }
+      if (!machine && (t.auth.grant_type || t.auth.token_params || t.auth.token_format)) err(file, '/auth/grant', 'grant_type, token_params, token_format : seulement en machine à machine (grant client_credentials ou jwt_bearer)');
+      if (machine && (t.per_user || t.per_user_default)) err(file, '/per_user', 'per_user : jamais en machine à machine');
+      for (const [k, v] of Object.entries(t.auth.token_params ?? {})) {
+        checkTemplates(`/auth/token_params/${k}`, v);
+        for (const m of String(v).matchAll(/\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/g)) if (isSecret(m[1])) err(file, `/auth/token_params/${k}`, `{{${m[1]}}} : jamais un champ secret`);
+      }
       break;
+    }
     case 'secret_url':
       // L'adresse entière est le secret (flux iCal…) : son hôte doit être déclaré dans hosts
       needField('url', { secret: true });
@@ -471,6 +483,9 @@ function checkResolved(t, file, err) {
     } else if (testKind === 'http') {
       if (!t.test.path) err(file, '/test/path', 'un test http doit donner son chemin');
       if (!t.test.method) err(file, '/test/method', 'un test http doit donner sa méthode');
+    } else if (testKind === 'token') {
+      // Engine 0.93.3 : « Tester » obtient seulement un jeton (machine à machine sans adresse d'essai)
+      if (t.auth.type !== 'oauth2' || !['client_credentials', 'jwt_bearer'].includes(t.auth.grant)) err(file, '/test/kind', 'test « token » : seulement en OAuth 2 machine à machine (grant client_credentials ou jwt_bearer)');
     } else if (testKind !== t.auth.type) {
       err(file, '/test/kind', `test « ${testKind} » incohérent avec auth.type « ${t.auth.type} »`);
     }
