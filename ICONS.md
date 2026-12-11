@@ -101,6 +101,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | PeekShot | `connecteurs/peekshot/icon.svg` | poad | CC0-1.0 |
 | Pexels | `connecteurs/pexels/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pexels.svg) | CC0-1.0 |
 | Photoroom | `connecteurs/photoroom/icon.svg` | poad | CC0-1.0 |
+| PISTE (Légifrance, Judilibre…) | `connecteurs/piste/icon.svg` | poad | CC0-1.0 |
 | Pixabay | `connecteurs/pixabay/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/pixabay.svg) | CC0-1.0 |
 | Placid | `connecteurs/placid/icon.svg` | poad | CC0-1.0 |
 | Plausible Analytics | `connecteurs/plausible/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/plausibleanalytics.svg) | CC0-1.0 |
@@ -124,6 +125,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Salesloft | `connecteurs/salesloft/icon.svg` | poad | CC0-1.0 |
 | Sardis | `connecteurs/sardis/icon.svg` | poad | CC0-1.0 |
 | SavvyCal | `connecteurs/savvycal/icon.svg` | poad | CC0-1.0 |
+| Sellsy | `connecteurs/sellsy/icon.svg` | poad | CC0-1.0 |
 | SendFox | `connecteurs/sendfox/icon.svg` | poad | CC0-1.0 |
 | Sendr | `connecteurs/sendr/icon.svg` | poad | CC0-1.0 |
 | Senja | `connecteurs/senja/icon.svg` | poad | CC0-1.0 |
@@ -174,6 +176,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Xquik | `connecteurs/xquik/icon.svg` | poad | CC0-1.0 |
 | Zendesk | `connecteurs/zendesk/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/zendesk.svg) | CC0-1.0 |
 | Zeplin | `connecteurs/zeplin/icon.svg` | poad | CC0-1.0 |
+| Zoom | `connecteurs/zoom/icon.svg` | poad | CC0-1.0 |
 | AirOps | `connecteurs/air-ops/icon.svg` | poad | CC0-1.0 |
 | AltText.ai | `connecteurs/alt-text-ai/icon.svg` | poad | CC0-1.0 |
 | Anthropic | `connecteurs/anthropic/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/anthropic.svg) | CC0-1.0 |
