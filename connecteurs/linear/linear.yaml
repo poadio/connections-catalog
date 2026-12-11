@@ -50,3 +50,8 @@ steampipe:
     linux_arm64: "f2eceee59ec3a1582d654c55d42572f8f9d6fb2abc762322e53f184dc7dc8def"
   config:
     token: "{{token}}"
+# Serveur MCP officiel (chantier OAuth, lot 3, 11/12/2026) : « Se connecter avec … » autorise le serveur MCP du
+# service, ses outils s'ajoutent à ceux de la connexion (même mécanisme que Notion)
+mcp:
+  url: https://mcp.linear.app/mcp
+  docs: https://linear.app/docs/mcp

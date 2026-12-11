@@ -298,17 +298,36 @@ function safeHost(url) {
 }
 
 function buildAuth(interp, variant, capi, tr) {
+  const oauthHosts = [];
   interp.mode = 'sym';
   interp.lenient = false;
   interp.guards = [];
   const auth = new AuthObj(variant);
   const def = variant.def;
   if (variant.kind === 'OAuth2') {
-    if (def.props && Object.keys(def.props).length) fail('oauth2_props', `champs supplémentaires : ${Object.keys(def.props).join(', ')}`);
     if (typeof def.authUrl !== 'string' || typeof def.tokenUrl !== 'string') fail('oauth2_adresse_calculee', 'authUrl ou tokenUrl non fixe');
-    if (/\{|\}/.test(def.authUrl + def.tokenUrl)) fail('oauth2_adresse_calculee', 'authUrl ou tokenUrl dépend d’un champ');
-    safeHost(def.authUrl);
-    safeHost(def.tokenUrl);
+    // Adresses calculées (chantier OAuth, lot 3) : {tenant_id}, {region}… pris dans les champs non secrets de la
+    // connexion (texte ou liste) et traduits en {{champ}} ; un champ dans le nom d'hôte n'en remplace que le premier
+    // label (https://{sub}.demo.io → hôte *.demo.io déclaré). Un champ que les adresses n'emploient pas : écarté.
+    const used = [...new Set([...(def.authUrl + def.tokenUrl).matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]))];
+    for (const [k, p] of Object.entries(def.props ?? {})) {
+      if (!used.includes(k)) fail('oauth2_props', `champ supplémentaire hors des adresses : ${k}`);
+      if (!['ShortText', 'StaticDropdown'].includes(p?.__prop)) fail('oauth2_props', `champ ${k} : ${p?.__prop ?? '?'}`);
+      if (p.__prop === 'StaticDropdown' && (p.options?.options ?? []).some((o) => typeof o.value !== 'string')) fail('oauth2_props', `liste ${k}`);
+    }
+    for (const k of used) if (!def.props?.[k]) fail('oauth2_adresse_calculee', `{${k}} n’est pas un champ de la connexion`);
+    oauthHosts.length = 0;
+    for (const u of [def.authUrl, def.tokenUrl]) {
+      if (/\{[^}]*$|^[^{]*\}/.test(u)) fail('oauth2_adresse_calculee', u);
+      const m = /^https:\/\/([^/]+)/.exec(u);
+      const hostPart = m ? m[1] : '';
+      if (/\{/.test(hostPart) && !/^\{[A-Za-z_][A-Za-z0-9_]*\}\.[^{}]+$/.test(hostPart)) fail('oauth2_adresse_calculee', `hôte ${hostPart}`);
+      const h = safeHost(u.replace(/\{[A-Za-z_][A-Za-z0-9_]*\}/g, 'x'));
+      if (/\{/.test(hostPart)) {
+        if (h.split('.').length < 3) fail('oauth2_adresse_calculee', `hôte ${hostPart} : domaine trop court pour *.`);
+        oauthHosts.push(`*.${h.split('.').slice(1).join('.')}`);
+      }
+    }
     if (def.grantType && def.grantType !== 'authorization_code' && def.grantType !== 'AUTHORIZATION_CODE') fail('oauth2_grant', String(def.grantType));
     if (!Array.isArray(def.scope) || def.scope.some((s) => typeof s !== 'string')) fail('oauth2_scopes', 'scopes non fixes');
     // Le générique OAuth 2 demande ses portées : une application sans portée ne s'y exprime pas
@@ -427,13 +446,19 @@ function buildAuth(interp, variant, capi, tr) {
     const service = def.displayName && def.displayName !== 'Connection' ? tr(def.displayName) : null;
     fields.push({ key: 'client_id', label: 'Identifiant client OAuth', kind: 'text', required: true, hint: 'L’identifiant de l’application OAuth créée chez le service ; l’adresse de rappel à déclarer est montrée par poad.' });
     fields.push({ key: 'client_secret', label: 'Secret client OAuth', kind: 'secret', required: true });
+    // Champs des adresses calculées (texte ou liste), non secrets
+    for (const [k, p] of Object.entries(def.props ?? {})) {
+      const opts = p.__prop === 'StaticDropdown' ? (p.options?.options ?? []) : null;
+      fields.push({ key: snake(k), label: clip(tr(p.displayName) ?? k, 80), kind: opts ? 'select' : 'text', required: true, hint: clip(tr(p.description), 400), ...(opts ? { options: opts.map((o) => ({ value: o.value, label: clip(tr(o.label) ?? o.value, 80) })) } : {}) });
+      fixtureFields[snake(k)] = opts?.length ? opts[0].value : `faux-${snake(k)}`;
+    }
     void service;
     authYaml = {
       type: 'oauth2',
       client_id: 'client_id',
       client_secret: 'client_secret',
-      authorize_url: def.authUrl,
-      token_url: def.tokenUrl,
+      authorize_url: def.authUrl.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_, k) => `{{${snake(k)}}}`),
+      token_url: def.tokenUrl.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_, k) => `{{${snake(k)}}}`),
       scopes: def.scope.length ? def.scope : undefined,
       client_auth: def.authorizationMethod === 'HEADER' ? 'basic' : def.authorizationMethod === 'BODY' ? 'body' : undefined,
       authorize_params: { ...(def.extra ?? {}), ...(['consent', 'login', 'none'].includes(def.prompt) ? { prompt: def.prompt } : {}) },
@@ -491,12 +516,12 @@ function buildAuth(interp, variant, capi, tr) {
     variant.kind === 'SecretText'
       ? { type: 'SECRET_TEXT', secret_text: fixtureFields.api_key, [AS_TEXT]: fixtureFields.api_key }
       : variant.kind === 'OAuth2'
-        ? { type: 'OAUTH2', access_token: FAKE.token, data: {} }
+        ? { type: 'OAUTH2', access_token: FAKE.token, data: {}, props: Object.fromEntries(Object.keys(def.props ?? {}).map((k) => [k, fixtureFields[snake(k)]])) }
         : variant.kind === 'BasicAuth'
           ? { type: 'BASIC_AUTH', username: fixtureFields.username, password: fixtureFields.password }
           : { type: 'CUSTOM_AUTH', props: concreteProps, ...concreteProps };
 
-  return { variant, auth, base, host, sig, ext, fields, authYaml, extraHeaders, fixtureFields, fixtureAuth, concrete, capi };
+  return { variant, auth, base, host, oauthHosts: [...new Set(oauthHosts)], sig, ext, fields, authYaml, extraHeaders, fixtureFields, fixtureAuth, concrete, capi };
 }
 
 // --- Requêtes ---------------------------------------------------------------------------------------------------
@@ -1187,7 +1212,7 @@ function buildType(ctx, out, actions, test, version) {
     ...(cats.length ? { categories: cats } : {}),
     base_url: ctx.base,
     base_url_editable: false,
-    hosts: [ctx.host],
+    hosts: [ctx.host, ...(ctx.oauthHosts ?? []).filter((h) => h !== ctx.host)],
     fields: ctx.fields,
     auth: ctx.authYaml,
     ...(Object.keys(ctx.extraHeaders).length ? { headers: ctx.extraHeaders } : {}),

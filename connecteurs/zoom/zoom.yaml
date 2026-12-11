@@ -1,0 +1,45 @@
+# Écrit à la main le 11/12/2026 (engine 0.93.3, chantier OAuth, lot 2) : Zoom par une application
+# « Server-to-Server OAuth » (grant account_credentials, identifiant du compte, client en Basic, jeton d’une heure
+# sans rafraîchissement). Vérifié dans la documentation de Zoom, pas contre le service.
+id: zoom
+name: Zoom
+family: applications
+description: Réunions, webinaires et utilisateurs Zoom par l’API, avec une application Server-to-Server OAuth du compte ; poad obtient et renouvelle le jeton lui-même.
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://developers.zoom.us/docs/internal-apps/s2s-oauth/
+verified: false
+categories: [communication]
+base_url: https://api.zoom.us/v2
+base_url_editable: false
+hosts: [api.zoom.us, zoom.us]
+fields:
+  - key: account_id
+    label: Account ID
+    kind: text
+    required: true
+    hint: marketplace.zoom.us › Develop › Build App › Server-to-Server OAuth › App Credentials ; ajoutez les portées utiles puis activez l’application.
+  - key: client_id
+    label: Client ID
+    kind: text
+    required: true
+  - key: client_secret
+    label: Client secret
+    kind: secret
+    required: true
+auth:
+  type: oauth2
+  grant: client_credentials
+  grant_type: account_credentials
+  client_auth: basic
+  client_id: client_id
+  client_secret: client_secret
+  token_url: https://zoom.us/oauth/token
+  token_params:
+    account_id: "{{account_id}}"
+test:
+  method: GET
+  path: /users/me
+provides: [http]

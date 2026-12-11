@@ -139,3 +139,8 @@ actions:
     errors:
       - { status: 422, match: INVALID_FILTER_BY_FORMULA, message: "Formule de filtre invalide.", message_en: "Invalid filter formula." }
       - { status: 404, message: "Base ou table introuvable pour ce jeton.", message_en: "Base or table not found for this token." }
+# Serveur MCP officiel (chantier OAuth, lot 3, 11/12/2026) : « Se connecter avec … » autorise le serveur MCP du
+# service, ses outils s'ajoutent à ceux de la connexion (même mécanisme que Notion)
+mcp:
+  url: https://mcp.airtable.com/mcp
+  docs: https://support.airtable.com/docs/using-the-airtable-mcp-server

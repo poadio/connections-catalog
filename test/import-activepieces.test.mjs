@@ -160,13 +160,28 @@ describe('convertisseur Activepieces', () => {
     assert.deepEqual(r.type.auth, { type: 'query', secret: 'api_key', param: 'api_key' });
   });
 
-  it('écarte un OAuth 2 dont l’adresse d’autorisation dépend d’un champ', () => {
-    const src = index()
-      .replace(/export const auth = PieceAuth\.SecretText\([\s\S]*?\} \}\);\n/, "export const auth = PieceAuth.OAuth2({ required: true, authUrl: 'https://{region}.demo.io/oauth/authorize', tokenUrl: 'https://demo.io/oauth/token', scope: ['read'], props: { region: Property.StaticDropdown({ displayName: 'Region', required: true, options: { options: [{ label: 'EU', value: 'eu' }] } }) } });\n")
+  // Adresses calculées (chantier OAuth, lot 3) : {region}, {tenantId}… deviennent des champs et des {{champ}}
+  const calc = (authLine) => {
+    const me = `createAction({ auth, name: 'get_me', displayName: 'Get Me', props: {},
+      async run({ auth }) { return (await httpClient.sendRequest({ method: HttpMethod.GET, url: \`\${BASE}/me\`, headers: { Authorization: \`Bearer \${auth.access_token}\` } })).body; } }),`;
+    return index({ actions: CREATE.replaceAll('auth.secret_text', 'auth.access_token') + me })
+      .replace(/export const auth = PieceAuth\.SecretText\([\s\S]*?\} \}\);\n/, authLine)
       .replace('auth.secret_text', 'auth.access_token');
+  };
+  it('convertit un OAuth 2 aux adresses calculées depuis un champ (sous-domaine, chemin)', () => {
+    const src = calc("export const auth = PieceAuth.OAuth2({ required: true, authUrl: 'https://{region}.demo.io/oauth/authorize', tokenUrl: 'https://login.demo.io/{tenantId}/oauth/token', scope: ['read'], props: { region: Property.StaticDropdown({ displayName: 'Region', required: true, options: { options: [{ label: 'EU', value: 'eu' }] } }), tenantId: Property.ShortText({ displayName: 'Tenant', required: true }) } });\n");
     const r = analyzePiece(piece({ 'index.ts': src }), 'demo', tr);
-    assert.equal(r.status, 'ecarte');
-    assert.match(r.reason.code, /^oauth2_/);
+    assert.equal(r.status, 'converti', JSON.stringify(r.reason));
+    assert.equal(r.type.auth.authorize_url, 'https://{{region}}.demo.io/oauth/authorize');
+    assert.equal(r.type.auth.token_url, 'https://login.demo.io/{{tenant_id}}/oauth/token');
+    assert.deepEqual(r.type.fields.map((f) => [f.key, f.kind]), [['client_id', 'text'], ['client_secret', 'secret'], ['region', 'select'], ['tenant_id', 'text']]);
+    assert.ok(r.type.hosts.includes('*.demo.io'), r.type.hosts.join(','));
+  });
+  it('écarte un OAuth 2 dont un champ ne sert pas aux adresses, ou dont l’hôte entier est calculé', () => {
+    const unused = calc("export const auth = PieceAuth.OAuth2({ required: true, authUrl: 'https://demo.io/oauth/authorize', tokenUrl: 'https://demo.io/oauth/token', scope: ['read'], props: { region: Property.ShortText({ displayName: 'Region', required: true }) } });\n");
+    assert.equal(analyzePiece(piece({ 'index.ts': unused }), 'demo', tr).reason.code, 'oauth2_props');
+    const host = calc("export const auth = PieceAuth.OAuth2({ required: true, authUrl: 'https://{host}/oauth/authorize', tokenUrl: 'https://demo.io/oauth/token', scope: ['read'], props: { host: Property.ShortText({ displayName: 'Host', required: true }) } });\n");
+    assert.equal(analyzePiece(piece({ 'index.ts': host }), 'demo', tr).reason.code, 'oauth2_adresse_calculee');
   });
 
   it('convertit un OAuth 2 aux adresses fixes, jeton en Bearer', () => {
