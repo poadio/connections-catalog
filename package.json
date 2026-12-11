@@ -4,6 +4,7 @@
   "private": true,
   "description": "Catalogue public des types de connexion de poad.",
   "license": "MIT",
+  "author": "Stéphane Zuccatti",
   "type": "module",
   "engines": {
     "node": ">=20"
