@@ -36,6 +36,7 @@ fields:
     label: Chiffrement (TLS)
     kind: select
     default: require
+    hint: "Exigé (par défaut) : la connexion est chiffrée, mais le certificat n'est pas vérifié (bases à certificat interne ou auto-signé). Vérifié : chiffrée et certificat contrôlé contre le nom d'hôte. Désactivé : en clair, à éviter hors d'un réseau de confiance."
     options:
       - { value: disable, label: Désactivé }
       - { value: require, label: Exigé }
