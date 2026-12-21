@@ -1,0 +1,11 @@
+id: oracle
+name: Oracle Database
+family: bases
+description: Une base Oracle externe, dont les tables et les vues se lisent depuis poad en tables liées (lecture seule, géométries SDO_GEOMETRY comprises). La connexion passe par le tunnel gardé de la sortie.
+extends: generique-oracle
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/configuring-naming-methods.html
+provides: [oracle]

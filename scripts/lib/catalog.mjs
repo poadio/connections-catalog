@@ -49,7 +49,7 @@ export function modeTypes(type) {
 }
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
-const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql', 'plugin']);
+const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql', 'oracle', 'plugin']);
 const TEMPLATE = /\{\{\s*([^}]*?)\s*\}\}/g;
 const FIELD_KEY = /^[a-z][a-z0-9_]{0,40}$/;
 
@@ -463,6 +463,7 @@ function checkResolved(t, file, err) {
       break;
     case 'postgres':
     case 'mysql':
+    case 'oracle':
       for (const key of ['host', 'port', 'database', 'user', 'password']) {
         if (!fields.has(key)) err(file, '/fields', `champ « ${key} » obligatoire pour auth.type « ${t.auth.type} »`);
       }

@@ -305,6 +305,7 @@
           "tabular",
           "postgres",
           "mysql",
+          "oracle",
           "ai"
         ]
       }
@@ -1213,6 +1214,7 @@
             "secret_url",
             "postgres",
             "mysql",
+            "oracle",
             "plugin"
           ]
         },
@@ -1433,6 +1435,7 @@
             "http",
             "postgres",
             "mysql",
+            "oracle",
             "plugin",
             "token"
           ]

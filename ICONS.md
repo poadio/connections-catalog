@@ -229,6 +229,7 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Sentry | `connecteurs/sentry/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/sentry.svg) | CC0-1.0 |
 | Shopify | `connecteurs/shopify/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/shopify.svg) | CC0-1.0 |
 | MySQL | `connecteurs/mysql/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/mysql.svg) | CC0-1.0 |
+| Oracle Database | `connecteurs/oracle/icon.svg` | poad | CC0-1.0 |
 | PostgreSQL | `connecteurs/postgres/icon.svg` | [simple-icons 16.39.0](https://github.com/simple-icons/simple-icons/blob/16.39.0/icons/postgresql.svg) | CC0-1.0 |
 | API OAuth 2.0 | `generiques/generique-oauth2/generique-oauth2.svg` | poad | CC0-1.0 |
 | API par clé dans l'adresse | `generiques/generique-query/generique-query.svg` | poad | CC0-1.0 |
@@ -236,4 +237,5 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | API par identifiant et mot de passe (Basic) | `generiques/generique-basic/generique-basic.svg` | poad | CC0-1.0 |
 | API par jeton porteur (Bearer) | `generiques/generique-bearer/generique-bearer.svg` | poad | CC0-1.0 |
 | Base MySQL | `generiques/generique-mysql/generique-mysql.svg` | poad | CC0-1.0 |
+| Base Oracle | `generiques/generique-oracle/generique-oracle.svg` | poad | CC0-1.0 |
 | Base PostgreSQL | `generiques/generique-postgres/generique-postgres.svg` | poad | CC0-1.0 |
