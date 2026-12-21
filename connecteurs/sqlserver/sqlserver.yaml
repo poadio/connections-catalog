@@ -1,0 +1,11 @@
+id: sqlserver
+name: Microsoft SQL Server
+family: bases
+description: Une base SQL Server ou Azure SQL externe, dont les tables et les vues se lisent depuis poad en tables liées (lecture seule, geometry et geography comprises). La connexion passe par le tunnel gardé de la sortie.
+extends: generique-sqlserver
+icon: icon.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+docs: https://learn.microsoft.com/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port
+provides: [sqlserver]

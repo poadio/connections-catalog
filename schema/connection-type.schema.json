@@ -306,6 +306,7 @@
           "postgres",
           "mysql",
           "oracle",
+          "sqlserver",
           "ai"
         ]
       }
@@ -1215,6 +1216,7 @@
             "postgres",
             "mysql",
             "oracle",
+            "sqlserver",
             "plugin"
           ]
         },
@@ -1436,6 +1438,7 @@
             "postgres",
             "mysql",
             "oracle",
+            "sqlserver",
             "plugin",
             "token"
           ]

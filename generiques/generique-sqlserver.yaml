@@ -1,0 +1,47 @@
+id: generique-sqlserver
+name: Base SQL Server
+family: generique
+description: Une base SQL Server ou Azure SQL joignable depuis poad, lue en lecture seule. La connexion passe par le tunnel gardé de la sortie ; le mot de passe reste dans le coffre.
+icon: generique-sqlserver.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+fields:
+  - key: host
+    label: Hôte
+    kind: text
+    required: true
+    placeholder: sql.exemple.fr
+  - key: port
+    label: Port
+    kind: number
+    required: true
+    default: 1433
+  - key: database
+    label: Base
+    kind: text
+    required: true
+    placeholder: ventes
+  - key: user
+    label: Utilisateur
+    kind: text
+    required: true
+    hint: Un identifiant SQL Server (pas un compte Windows), de préférence membre de db_datareader seulement.
+  - key: password
+    label: Mot de passe
+    kind: secret
+    required: true
+  - key: sslmode
+    label: Chiffrement (TLS)
+    kind: select
+    default: require
+    hint: "Exigé (par défaut) : la connexion est chiffrée, mais le certificat n'est pas vérifié (certificat auto-signé de SQL Server). Vérifié : chiffrée et certificat contrôlé contre le nom d'hôte (Azure SQL). Désactivé : seule l'ouverture de session est chiffrée."
+    options:
+      - { value: disable, label: Désactivé }
+      - { value: require, label: Exigé }
+      - { value: verify-full, label: "Exigé, certificat et nom d'hôte vérifiés" }
+auth:
+  type: sqlserver
+test:
+  kind: sqlserver
+provides: [sqlserver]
