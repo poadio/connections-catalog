@@ -1,0 +1,20 @@
+id: generique-sqlite
+name: Fichier SQLite
+family: generique
+description: Un fichier SQLite déposé dans le Stockage du projet, dont les tables et les vues se lisent depuis poad en tables liées, en lecture seule. Le fichier est copié à chaque changement, jamais modifié.
+icon: generique-sqlite.svg
+icon_source:
+  origin: poad
+  license: CC0-1.0
+fields:
+  - key: storage
+    label: Fichier
+    kind: storage
+    required: true
+    placeholder: donnees/bases/communes.sqlite
+    hint: "Un objet du Stockage du projet (bucket et chemin), 512 Mio au plus. Remplacer le fichier dans le Stockage met la table liée à jour."
+auth:
+  type: sqlite
+test:
+  kind: sqlite
+provides: [sqlite]

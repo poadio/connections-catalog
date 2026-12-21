@@ -241,3 +241,4 @@ ce catalogue (origine `poad`, CC0-1.0), jamais une imitation de son logo.
 | Base Oracle | `generiques/generique-oracle/generique-oracle.svg` | poad | CC0-1.0 |
 | Base PostgreSQL | `generiques/generique-postgres/generique-postgres.svg` | poad | CC0-1.0 |
 | Base SQL Server | `generiques/generique-sqlserver/generique-sqlserver.svg` | poad | CC0-1.0 |
+| Fichier SQLite | `generiques/generique-sqlite/generique-sqlite.svg` | poad | CC0-1.0 |

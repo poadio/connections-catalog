@@ -49,7 +49,7 @@ export function modeTypes(type) {
 }
 const ICON_MAX_BYTES = 20 * 1024;
 const SECRET_KINDS = new Set(['secret', 'secret_textarea']);
-const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql', 'oracle', 'sqlserver', 'plugin']);
+const NO_HOST_AUTH = new Set(['none', 'postgres', 'mysql', 'oracle', 'sqlserver', 'sqlite', 'plugin']);
 const TEMPLATE = /\{\{\s*([^}]*?)\s*\}\}/g;
 const FIELD_KEY = /^[a-z][a-z0-9_]{0,40}$/;
 
@@ -470,6 +470,12 @@ function checkResolved(t, file, err) {
       }
       if (fields.has('password') && !isSecret('password')) err(file, '/fields', 'le champ « password » doit être secret');
       if (!t.provides?.includes(t.auth.type)) err(file, '/provides', `un type « ${t.auth.type} » doit fournir « ${t.auth.type} »`);
+      break;
+    case 'sqlite':
+      // Un fichier du Stockage du projet : un seul champ storage { bucket, path }, jamais d'hôte ni de chemin libre
+      if (t.fields?.find((f) => f.key === 'storage')?.kind !== 'storage') err(file, '/fields', 'champ « storage » (kind storage) obligatoire pour auth.type « sqlite »');
+      for (const f of t.fields ?? []) if (f.key !== 'storage') err(file, '/fields', `auth.type « sqlite » : seul le champ storage est admis (« ${f.key} »)`);
+      if (!t.provides?.includes('sqlite')) err(file, '/provides', 'un type « sqlite » doit fournir « sqlite »');
       break;
   }
 

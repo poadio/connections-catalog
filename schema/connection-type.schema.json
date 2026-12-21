@@ -307,6 +307,7 @@
           "mysql",
           "oracle",
           "sqlserver",
+          "sqlite",
           "ai"
         ]
       }
@@ -1157,7 +1158,8 @@
             "boolean",
             "select",
             "textarea",
-            "secret_textarea"
+            "secret_textarea",
+            "storage"
           ]
         },
         "required": {
@@ -1217,6 +1219,7 @@
             "mysql",
             "oracle",
             "sqlserver",
+            "sqlite",
             "plugin"
           ]
         },
@@ -1439,6 +1442,7 @@
             "mysql",
             "oracle",
             "sqlserver",
+            "sqlite",
             "plugin",
             "token"
           ]
