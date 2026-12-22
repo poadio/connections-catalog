@@ -1,7 +1,7 @@
 {
-  "commit": "b3f36447e4dfd88adb7489ca755280f496776427",
-  "sha256": "ac606da33463aec51dcbef211b24dd1e535e7594122c9b021ab32c992ef007a5",
+  "commit": "55a29898bae79b90d5bb357040ef5c6dd0399b69",
+  "sha256": "6995c1091dfc21412f3f2ab8b55aa1a7d207fb90c8fb459c28d611ffc649a8af",
   "schema": 4,
-  "min_engine": "0.93.3",
-  "built_at": "2026-12-19T17:28:08Z"
+  "min_engine": "0.93.171",
+  "built_at": "2026-12-22T03:02:37Z"
 }
