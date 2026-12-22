@@ -1,7 +1,7 @@
 id: sqlserver
 name: Microsoft SQL Server
 family: bases
-description: Une base SQL Server ou Azure SQL externe, dont les tables et les vues se lisent depuis poad en tables liées (lecture seule, geometry et geography comprises). La connexion passe par le tunnel gardé de la sortie.
+description: Une base SQL Server ou Azure SQL externe, dont les tables et les vues se lisent depuis poad en tables liées (geometry et geography comprises), en lecture seule sauf si tu autorises l’écriture. La connexion passe par le tunnel gardé de la sortie.
 extends: generique-sqlserver
 icon: icon.svg
 icon_source:

@@ -1,7 +1,7 @@
 id: oracle
 name: Oracle Database
 family: bases
-description: Une base Oracle externe, dont les tables et les vues se lisent depuis poad en tables liées (lecture seule, géométries SDO_GEOMETRY comprises). La connexion passe par le tunnel gardé de la sortie.
+description: Une base Oracle externe, dont les tables et les vues se lisent depuis poad en tables liées (géométries SDO_GEOMETRY comprises), en lecture seule sauf si tu autorises l’écriture. La connexion passe par le tunnel gardé de la sortie.
 extends: generique-oracle
 icon: icon.svg
 icon_source:

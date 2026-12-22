@@ -1,7 +1,7 @@
 id: generique-oracle
 name: Base Oracle
 family: generique
-description: Une base Oracle joignable depuis poad, lue en lecture seule. La connexion passe par le tunnel gardé de la sortie ; le mot de passe reste dans le coffre.
+description: Une base Oracle joignable depuis poad, en lecture seule sauf si tu autorises l’écriture. La connexion passe par le tunnel gardé de la sortie ; le mot de passe reste dans le coffre.
 icon: generique-oracle.svg
 icon_source:
   origin: poad
