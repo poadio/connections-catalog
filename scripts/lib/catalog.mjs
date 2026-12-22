@@ -27,7 +27,7 @@ export const SCHEMA_VERSION = 4;
  */
 // Clés apis, scope_groups, auth.subject, actions à fichiers (message, upload, download, then) : engine 0.84.0
 // Machine à machine (auth.grant, client_credentials, assertion JWT), auth.refresh_token_ttl : engine 0.93.3
-export const MIN_ENGINE = '0.93.3';
+export const MIN_ENGINE = '0.93.171';
 /** Clés qu'un mode d'authentification peut donner (le reste du type est commun à tous les modes) */
 export const MODE_KEYS = ['description', 'docs', 'base_url', 'base_url_editable', 'per_user', 'per_user_default', 'webhooks', 'hosts', 'fields', 'auth', 'headers', 'test', 'rules', 'plugin_unavailable'];
 /** Identifiant interne du type d'un mode (contrôle seulement, jamais publié) : <type>-<mode> ; le premier est le type */
